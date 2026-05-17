@@ -399,50 +399,44 @@ CRM-Erweiterung ist zu prüfen."""@de ;
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#isCentralEventIn
+###  https://hisqu.de/ontology#isEventIn
 # ------------------------------------------------------------------------------
 :isEventIn
     rdf:type owl:ObjectProperty ;
-    rdf:type owl:FunctionalProperty ;        # Jedes Ereignis ist zentrales Ereignis in
-                                             # höchstens einem RG-Strukturelement.
 
     rdfs:label
-        "ist zentrales Ereignis in"@de ,
-        "is central event in"@en ;
+        "ist Ereignis in"@de ,
+        "is event in"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein Ereignis mit dem RG-Strukturelement, in dem es das primäre, inhaltlich
-bestimmende Geschehen darstellt. Jedes RG-Strukturelement hat genau ein zentrales
-Ereignis; ein Ereignis kann höchstens ein zentrales Ereignis für ein Strukturelement sein."""@de ,
-        """Links an event to the RG structural element in which it constitutes the primary,
-content-defining occurrence. Each RG structural element has exactly one central event;
+        """Verknüpft ein Ereignis mit dem RG-Strukturelement. Jedes RG-Strukturelement hat genau ein zentrales
+Ereignis und beliebig viele sekundäre Ereignisse; ein Ereignis kann höchstens ein zentrales Ereignis für ein Strukturelement sein."""@de ,
+        """Links an event to the RG structural element. Each RG structural element has exactly one central event and any number of secondary events;
 an event may be the central event of at most one structural element."""@en ;
 
     rdfs:domain :Event ;
     rdfs:range  :RGStructuralElement ;
 
-    owl:inverseOf :hasCentralEvent ;
+    owl:inverseOf :hasEvent ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasCentralEvent  (Inverse)
+###  https://hisqu.de/ontology#hasEvent  (Inverse)
 # ------------------------------------------------------------------------------
-:hasCentralEvent
+:hasEvent
     rdf:type owl:ObjectProperty ;
-    rdf:type owl:InverseFunctionalProperty ;  # Jedes RG-Strukturelement hat höchstens ein
-                                              # zentrales Ereignis.
 
     rdfs:label
-        "hat zentrales Ereignis"@de ,
-        "has central event"@en ;
+        "hat Ereignisse"@de ,
+        "has events"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein RG-Strukturelement mit seinem primären, inhaltlich bestimmenden Ereignis.
-Inverse Property zu :istZentralesEreignisIn."""@de ,
-        """Links an RG structural element to its primary, content-defining event.
-Inverse of :istZentralesEreignisIn."""@en ;
+        """Verknüpft ein RG-Strukturelement mit seinen Ereignissen.
+Inverse Property zu :isEventIn."""@de ,
+        """Links an RG structural element to its events.
+Inverse of :isEventIn."""@en ;
 
     rdfs:domain :RGStructuralElement ;
     rdfs:range  :Event ;
@@ -450,36 +444,6 @@ Inverse of :istZentralesEreignisIn."""@en ;
     owl:inverseOf :isEventIn ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#isSubordinateEventIn
-# ------------------------------------------------------------------------------
-:isSubordinateEventIn
-    rdf:type owl:ObjectProperty ;
-
-    rdfs:label
-        "ist nachgeordnetes Ereignis in"@de ,
-        "is subordinate event in"@en ;
-
-    obo:IAO_0000115
-        """Verknüpft ein Ereignis mit einem übergeordneten Ereignis oder einem RG-Strukturelement,
-dem es inhaltlich untergeordnet ist oder von dem es kausal oder temporal abhängt. Diese
-Property erlaubt die Abbildung hierarchischer Ereignisketten (z. B. einer Resignation, die
-einem Provisionsereignis nachfolgt)."""@de ,
-        """Links an event to a superordinate event or RG structural element to which it is
-subordinate, or upon which it causally or temporally depends. This property allows the
-representation of hierarchical event chains (e.g. a resignation following a provision
-event)."""@en ;
-
-    rdfs:domain :Event ;
-    rdfs:range  [
-        rdf:type owl:Class ;
-        owl:unionOf ( :Event :RGStructuralElement )
-    ] ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
 
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#hasParticipant
