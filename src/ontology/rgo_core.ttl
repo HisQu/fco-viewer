@@ -1,0 +1,611 @@
+# ==============================================================================
+#  Repertorium Germanicum - Kernontologie / Core Ontology
+#  Namespace: https://hisqu.de/ontology#
+#  Version:   0.1.0 (Entwurf / Draft)
+# ==============================================================================
+
+@prefix :        <https://hisqu.de/ontology#> .
+@prefix rg:      <https://hisqu.de/ontology#> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix doap:    <http://usefulinc.com/ns/doap#> .
+
+@base <https://hisqu.de/ontology> .
+
+
+# ==============================================================================
+#  Ontologie-Metadaten / Ontology Metadata
+# ==============================================================================
+
+<https://hisqu.de/ontology>
+    rdf:type owl:Ontology ;
+
+    owl:versionIRI     <https://hisqu.de/ontology/0.1.0> ;
+    owl:versionInfo    "0.1.0" ;
+
+    # Titel
+    dcterms:title
+        "Repertorium Germanicum - Kernontologie"@de ,
+        "Repertorium Germanicum - Core Ontology"@en ;
+
+    # Beschreibung
+    dcterms:description
+        """Die Kernontologie des Repertorium Germanicum modelliert die grundlegenden Strukturelemente
+päpstlicher Kanzleiregister des 14. und 15. Jahrhunderts: Strukturelemente, Personen, Ereignisse,
+Quellennachweise, Datumsangaben und Fundstellen. Sie bildet die semantische Grundlage für die
+digitale Edition und maschinelle Erschließung der RG-Bände.
+
+Zukünftige Versionen werden formale Alignments zu CIDOC-CRM, der NFDIcore-Ontologie oder der
+nfdi4culture-Ontologie enthalten."""@de ,
+        """The core ontology of the Repertorium Germanicum models the fundamental structural elements
+of 14th- and 15th-century papal chancery registers: structural elements, persons, events,
+source references, dates, and locations in sources. It provides the semantic foundation for the
+digital edition and computational indexing of the RG volumes.
+
+Future versions will include formal alignments to CIDOC-CRM, the NFDIcore ontology, and the
+nfdi4culture ontology."""@en ;
+
+    # Erstellung / Lizenz
+    dcterms:created   "2026-05-17"^^xsd:date ;
+    dcterms:modified  "2026-05-17"^^xsd:date ;
+    dcterms:license   <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:language
+        <http://id.loc.gov/vocabulary/iso639-1/de> ,
+        <http://id.loc.gov/vocabulary/iso639-1/en> ;
+
+    # Urheber - Platzhalter, bitte ersetzen / Creator - placeholder, please replace
+    # dcterms:creator <https://orcid.org/0000-0000-0000-0000> ;
+
+    # Herausgeber / Publisher - Platzhalter
+    # dcterms:publisher <https://hisqu.de> ;
+
+    # Namespace-Präferenz
+    vann:preferredNamespacePrefix "rgo" ;
+    vann:preferredNamespaceUri    "https://hisqu.de/ontology#" ;
+
+    # Status und Label
+    bibo:status "Ontology Specification Draft"@en ;
+    rdfs:label
+        "Repertorium Germanicum Kernontologie"@de ,
+        "Repertorium Germanicum Core Ontology"@en ;
+
+    # Quellcode-Repository - Platzhalter
+    # doap:repository <https://github.com/hisqu/rg-ontology> ;
+
+    # Vorgänger-Version (noch keine)
+    # owl:priorVersion <https://hisqu.de/ontology/0.0.1> ;
+
+    rdfs:comment
+        """Diese Ontologie befindet sich in aktiver Entwicklung. Alignments zu CIDOC-CRM, NFDIcore und nfdi4culture sind für eine spätere Version
+geplant. Die entsprechenden Mapping-Properties (owl:equivalentClass, skos:exactMatch,
+skos:closeMatch) werden dann ergänzt."""@de ,
+        """This ontology is under active development. Alignments to CIDOC-CRM, NFDIcore, and nfdi4culture are planned for a future release. The
+corresponding mapping properties (owl:equivalentClass, skos:exactMatch, skos:closeMatch) will
+be added at that point."""@en .
+
+
+# ==============================================================================
+#  Annotationseigenschaften (extern, nur deklariert)
+#  Annotation Properties (external, declaration only)
+# ==============================================================================
+
+###  http://purl.obolibrary.org/obo/IAO_0000115  -  definition / Definition
+obo:IAO_0000115
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label
+        "Definition"@de ,
+        "definition"@en .
+
+###  http://purl.obolibrary.org/obo/IAO_0000112  -  Verwendungsbeispiel / example of usage
+obo:IAO_0000112
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label
+        "Verwendungsbeispiel"@de ,
+        "example of usage"@en .
+
+###  http://purl.obolibrary.org/obo/IAO_0000118  -  alternatives Label / alternative label
+obo:IAO_0000118
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label
+        "Alternatives Label"@de ,
+        "alternative label"@en .
+
+
+# ==============================================================================
+#  Klassen / Classes
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#RGStructuralElement
+# ------------------------------------------------------------------------------
+:RGStructuralElement
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "RG-Strukturelement"@de ,
+        "RG Structural Element"@en ;
+
+    obo:IAO_0000115
+        """Ein abgrenzbares Strukturelement des Repertorium Germanicum, das eine einzelne Einheit der
+päpstlichen Kanzleiüberlieferung repräsentiert - etwa einen Supplikeneintrag, einen
+Expeditionsvermerk, eine Gratialeintragung oder einen sonstigen Registereintrag. Das
+RG-Strukturelement bildet den zentralen Knotenpunkt, an den Ereignisse, Personen, Daten
+und Quellenbelege geknüpft werden."""@de ,
+        """A discrete structural element of the Repertorium Germanicum representing a single unit of
+papal chancery transmission - such as a supplication entry, an expedition note, a grace
+entry, or any other register entry. The RG structural element forms the central node to
+which events, persons, dates, and source references are attached."""@en ;
+
+    obo:IAO_0000112
+        """Eintrag Nr. 1234 im RG-Band IV (Martin V.), der eine Provision für einen Kleriker aus dem
+Bistum Köln dokumentiert."""@de ,
+        """Entry no. 1234 in RG volume IV (Martin V.), documenting a provision for a cleric from the
+diocese of Cologne."""@en ;
+
+    skos:scopeNote
+        """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E73_Information_Object
+oder crm:E31_Document (CIDOC-CRM); Mapping zu nfdicore:Resource und
+nfdi4culture:SourceDocument vorgesehen."""@de ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#Actor
+# ------------------------------------------------------------------------------
+:Actor
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Akteur"@de ,
+        "Actor"@en ;
+
+    obo:IAO_0000115
+        """Diese Klasse umfasst Personen, sowohl einzeln als auch in Gruppen, die das Potenzial haben, absichtliche Handlungen auszuführen, für die jemand verantwortlich gemacht werden kann. "This class comprises people, either individually or in groups, who have the potential to perform intentional actions of kinds for which someone may be held responsible." (CIDOC)"""@de ,
+        """This class comprises people, either individually or in groups, who have the potential to perform intentional actions of kinds for which someone may be held responsible. (CIDOC)"""@en ;
+
+    obo:IAO_0000112
+        """Johannes de Mera, Kleriker der Diözese Trier, als Supplikant in einem RG-Eintrag aus
+dem Jahr 1420."""@de ,
+        """Johannes de Mera, cleric of the diocese of Trier, appearing as supplicant in an RG
+entry dated 1420."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#Event
+# ------------------------------------------------------------------------------
+:Event
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Ereignis"@de ,
+        "Event"@en ;
+
+    obo:IAO_0000115
+        """Ein historisches Geschehen, das in einem RG-Strukturelement dokumentiert oder auf dieses
+bezogen ist. Ereignisse können rechtlicher (z. B. Provision, Resignation, Dispens), administrativer
+(z. B. Expedition, Registrierung) oder biographischer Natur (z. B. Tod, Weihe) sein. Ein
+RG-Strukturelement kann genau ein zentrales Ereignis und beliebig viele nachgeordnete Ereignisse
+besitzen."""@de ,
+        """A historical occurrence documented in or related to an RG structural element. Events may
+be legal (e.g. provision, resignation, dispensation), administrative (e.g. expedition,
+registration), or biographical (e.g. death, ordination) in nature. An RG structural element
+may have exactly one central event and any number of subordinate events."""@en ;
+
+    obo:IAO_0000112
+        """Die Provision eines Benefiziums durch Papst Martin V. im Jahr 1423 als zentrales Ereignis
+eines Registereintrags."""@de ,
+        """The provision of a benefice by Pope Martin V. in 1423 as the central event of a register
+entry."""@en ;
+
+    skos:scopeNote
+        """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E5_Event (CIDOC-CRM)."""@de ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#SourceReference
+# ------------------------------------------------------------------------------
+:SourceReference
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Quellenbeleg"@de ,
+        "Source Reference"@en ;
+
+    obo:IAO_0000115
+        """Ein Nachweis für eine Quelle oder ein Dokument, das einen im Repertorium Germanicum
+dokumentierten Sachverhalt belegt, ergänzt oder widerlegt. Quellennachweise können auf
+Archivdokumente (z. B. Originalurkunden, Kopien), Regestenwerke, gedruckte Editionen oder
+Sekundärliteratur verweisen."""@de ,
+        """A reference to a source or document that attests, supplements, or contradicts a matter
+documented in the Repertorium Germanicum. Source references may point to archival documents
+(e.g. original charters, copies), regesta works, printed editions, or secondary literature."""@en ;
+
+    obo:IAO_0000112
+        """Vatikanisches Apostolisches Archiv, Reg. Lat. 234, fol. 15r als Quellenbeleg für einen
+Provisionseintrag."""@de ,
+        """Vatican Apostolic Archive, Reg. Lat. 234, fol. 15r as source reference for a provision
+entry."""@en ;
+
+    skos:scopeNote
+        """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E73_Information_Object
+(CIDOC-CRM); Abgrenzung zu :LocationInSource: Der Quellenbeleg benennt das Dokument als Ganzes,
+die Fundstelle verortet den konkreten Textstellen innerhalb des Dokuments."""@de ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#Date
+# ------------------------------------------------------------------------------
+:Date
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Datum"@de ,
+        "Date"@en ;
+
+    obo:IAO_0000115
+        """Eine zeitliche Angabe zu einem RG-Strukturelement oder Ereignis. Die Klasse ist als
+eigenständige Ressource modelliert, um neben präzisen Kalenderdaten auch unsichere,
+approximative, quellenimmanente oder nach verschiedenen Kalendersystemen überlieferte
+Zeitangaben sowie Datierungskommentare ausdrücken zu können."""@de ,
+        """A temporal specification relating to an RG structural element or event. The class is
+modelled as an independent resource in order to express not only precise calendar dates but
+also uncertain, approximate, or source-inherent time references, dates transmitted in
+different calendar systems, and dating commentary."""@en ;
+
+    obo:IAO_0000112
+        """1423 März 15' als präzises Ausstellungsdatum; nach 1420, vor 1430' als approximative
+Datierung eines undatierten Eintrags."""@de ,
+        """'1423 March 15' as a precise issue date; 'after 1420, before 1430' as an approximate
+dating of an undated entry."""@en ;
+
+    skos:scopeNote
+        """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E52_Time-Span (CIDOC-CRM).
+Datumsliterale (xsd:date) können als Datentyp-Properties ergänzt werden, sobald das
+Datenmodell konsolidiert ist."""@de ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#LocationInSource
+# ------------------------------------------------------------------------------
+:LocationInSource
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Fundstelle"@de ,
+        "Location in Source"@en ;
+
+    obo:IAO_0000115
+        """Eine konkrete Stelle innerhalb einer Quelle, an der ein RG-Eintrag oder ein darauf
+bezogener Inhalt physisch oder digital lokalisiert werden kann. Fundstellen umfassen
+Folio-Angaben, Spalten- und Zeilenverweise, Bandnummern, Signaturen sowie entsprechende
+digitale Identifikatoren (z. B. URIs, Scan-Seiten)."""@de ,
+        """A concrete location within a source at which an RG entry or related content can be
+physically or digitally located. Locations in sources include folio references, column and
+line numbers, volume numbers, shelfmarks, and corresponding digital identifiers (e.g. URIs,
+scan page numbers)."""@en ;
+
+    obo:IAO_0000112
+        """fol. 15r, col. 2' als Fundstelle eines Eintrags im päpstlichen Registerband Reg. Lat.
+234."""@de ,
+        """'fol. 15r, col. 2' as the location of an entry within the papal register volume
+Reg. Lat. 234."""@en ;
+
+    skos:scopeNote
+        """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E33_Linguistic_Object
+oder crm:E34_Inscription (CIDOC-CRM), je nach Verwendungskontext.
+Abgrenzung zu :SourceReference: Die Fundstelle lokalisiert eine Textstelle; der Quellenbeleg
+identifiziert das Dokument als Ganzes."""@de ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#Place
+# ------------------------------------------------------------------------------
+
+:Place 
+    rdfs:type owl:Class ;
+
+    rdfs:subClassOf owl:Thing ;
+
+    rdfs:label
+        "Ort"@de ,
+        "Place"@en ;
+    
+    obo:IAO_0000115
+        """Diese Klasse umfasst Ausdehnungen im natürlichen Raum, in dem wir leben, insbesondere
+auf der Oberfläche der Erde, im rein physikalischen Sinn: unabhängig von zeitlichen Phänomenen und 
+von Materie. Sie können zur Beschreibung der physischen Lage von Dingen oder Phänomenen oder anderer
+Bereiche von Interesse dienen. Geometrisch bilden Instanzen von E53 Place einzelne zusammenhängende 
+Flächen oder eine endliche Aggregation voneinander getrennter Flächen im Raum, die jeweils für sich 
+zusammenhängend sind. Sie können unscharfe Grenzen aufweisen."""@de ,
+        """This class comprises extensions in the natural space in which we live, particularly on 
+the surface of the Earth, in the purely physical sense: independent of temporal phenomena and matter. 
+They can be used to describe the physical location of things or phenomena or other areas of interest. 
+Geometrically, instances of E53 Place form single contiguous surfaces or a finite aggregation of 
+separate surfaces in space, each of which is contiguous in itself. They may have fuzzy 
+boundaries."""@en ;
+
+  skos:definition "„Diese Klasse umfasst Ausdehnungen im natürlichen Raum, in dem wir leben, insbesondere auf der Oberfläche der Erde, im rein physikalischen Sinn: unabhängig von zeitlichen Phänomenen und von Materie. Sie können zur Beschreibung der physischen Lage von Dingen oder Phänomenen oder anderer Bereiche von Interesse dienen. Geometrisch bilden Instanzen von E53 Place einzelne zusammenhängende Flächen oder eine endliche Aggregation voneinander getrennter Flächen im Raum, die jeweils für sich zusammenhängend sind. Sie können unscharfe Grenzen aufweisen.“ (CIDOC)"@de ;
+
+  skos:scopeNote
+      """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E53_Place (CIDOC-CRM)."""@de ;
+
+  skos:example "Berlin"@de, "Diözese Magdeburg"@de , "Grafschaft Ruppin"@de ;
+
+  rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#Role
+# ------------------------------------------------------------------------------
+:Role
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Rolle"@de ,
+        "Role"@en ;
+
+    obo:IAO_0000115
+        """Eine abstrakte, sozial oder institutionell konstituierte Position, die ein Akteur einnehmen
+kann und an die typischerweise Rechte, Pflichten, Tätigkeiten oder Einkünfte geknüpft sind. Eine
+Rolle ist von ihrem Träger und vom Akt ihrer Übernahme zu unterscheiden: sie besteht als stabile
+Entität fort, unabhängig davon, ob sie aktuell besetzt, vakant oder anwartschaftlich erwartet
+wird. Im Repertorium Germanicum subsumiert die Klasse kirchliche und weltliche Ämter, Pfründen,
+institutionalisierte Funktionen sowie Berufe."""@de ,
+        """An abstract, socially or institutionally constituted position which an actor can occupy and
+to which rights, duties, activities, or revenues are typically attached. A role is distinct from
+its incumbent and from the act of taking it on: it persists as a stable entity regardless of
+whether it is currently held, vacant, or held only as an expectancy. Within the Repertorium
+Germanicum the class subsumes ecclesiastical and secular offices, benefices, institutionalised
+functions, and occupations."""@en ;
+
+    obo:IAO_0000112
+        """Das Amt eines Kanonikers an St. Severus in Erfurt; eine Anwartschaft auf eine vakante
+Pfarrei (Pfründe); die Funktion eines päpstlichen Familiars; der Beruf eines Arztes."""@de ,
+        """The office of a canon at St Severus in Erfurt; an expectancy of a vacant parish (benefice);
+the function of a papal familiar; the occupation of a physician."""@en ;
+
+    skos:scopeNote
+        """Oberklasse für die in der erweiterten RG-Ontologie geführten Klassen :Amt, :Pfruende,
+:Funktion und :Beruf. Begrifflich zu unterscheiden von Status-Klassen wie :Pfruendenstatus, die
+den Zustand einer Rolle beschreiben (vakant, besetzt, expectativ), nicht die Rolle selbst, und
+von :Aktivitaet, die die zeitlich gebundene Ausübung einer Rolle bezeichnet.
+Geplantes Alignment (zukünftige Version): in der CIDOC-CRM-Kernspezifikation existiert kein
+direktes Äquivalent; eine Modellierung über crm:E55_Type oder als eigenständige Klasse in einer
+CRM-Erweiterung ist zu prüfen."""@de ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ==============================================================================
+#  Objekt-Properties / Object Properties
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#isCentralEventIn
+# ------------------------------------------------------------------------------
+:isEventIn
+    rdf:type owl:ObjectProperty ;
+    rdf:type owl:FunctionalProperty ;        # Jedes Ereignis ist zentrales Ereignis in
+                                             # höchstens einem RG-Strukturelement.
+
+    rdfs:label
+        "ist zentrales Ereignis in"@de ,
+        "is central event in"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein Ereignis mit dem RG-Strukturelement, in dem es das primäre, inhaltlich
+bestimmende Geschehen darstellt. Jedes RG-Strukturelement hat genau ein zentrales
+Ereignis; ein Ereignis kann höchstens ein zentrales Ereignis für ein Strukturelement sein."""@de ,
+        """Links an event to the RG structural element in which it constitutes the primary,
+content-defining occurrence. Each RG structural element has exactly one central event;
+an event may be the central event of at most one structural element."""@en ;
+
+    rdfs:domain :Event ;
+    rdfs:range  :RGStructuralElement ;
+
+    owl:inverseOf :hasCentralEvent ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#hasCentralEvent  (Inverse)
+# ------------------------------------------------------------------------------
+:hasCentralEvent
+    rdf:type owl:ObjectProperty ;
+    rdf:type owl:InverseFunctionalProperty ;  # Jedes RG-Strukturelement hat höchstens ein
+                                              # zentrales Ereignis.
+
+    rdfs:label
+        "hat zentrales Ereignis"@de ,
+        "has central event"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein RG-Strukturelement mit seinem primären, inhaltlich bestimmenden Ereignis.
+Inverse Property zu :istZentralesEreignisIn."""@de ,
+        """Links an RG structural element to its primary, content-defining event.
+Inverse of :istZentralesEreignisIn."""@en ;
+
+    rdfs:domain :RGStructuralElement ;
+    rdfs:range  :Event ;
+
+    owl:inverseOf :isEventIn ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#isSubordinateEventIn
+# ------------------------------------------------------------------------------
+:isSubordinateEventIn
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "ist nachgeordnetes Ereignis in"@de ,
+        "is subordinate event in"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein Ereignis mit einem übergeordneten Ereignis oder einem RG-Strukturelement,
+dem es inhaltlich untergeordnet ist oder von dem es kausal oder temporal abhängt. Diese
+Property erlaubt die Abbildung hierarchischer Ereignisketten (z. B. einer Resignation, die
+einem Provisionsereignis nachfolgt)."""@de ,
+        """Links an event to a superordinate event or RG structural element to which it is
+subordinate, or upon which it causally or temporally depends. This property allows the
+representation of hierarchical event chains (e.g. a resignation following a provision
+event)."""@en ;
+
+    rdfs:domain :Event ;
+    rdfs:range  [
+        rdf:type owl:Class ;
+        owl:unionOf ( :Event :RGStructuralElement )
+    ] ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#hasParticipant
+# ------------------------------------------------------------------------------
+:hasParticipant
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "hat Beteiligten"@de ,
+        "has participant"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein RG-Strukturelement oder ein Ereignis mit einem Akteur, der an dem
+dokumentierten Sachverhalt beteiligt ist. Die Art der Beteiligung (Supplikant, Benefiziat,
+Zeuge usw.) kann durch Unterproperties oder ergänzende Rollenbeschreibungen spezifiziert
+werden."""@de ,
+        """Links an RG structural element or event to an actor who is involved in the documented
+matter. The nature of involvement (supplicant, beneficiary, witness, etc.) may be specified
+through sub-properties or additional role descriptions."""@en ;
+
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf ( :RGStructuralElement :Event )
+    ] ;
+    rdfs:range :Actor ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#hasSourceReference
+# ------------------------------------------------------------------------------
+:hasSourceReference
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "hat Quellenbeleg"@de ,
+        "has source reference"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein RG-Strukturelement oder ein Ereignis mit einem Quellenbeleg, der den
+dokumentierten Sachverhalt belegt oder ergänzt."""@de ,
+        """Links an RG structural element or event to a source reference that attests or
+supplements the documented matter."""@en ;
+
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf ( :RGStructuralElement :Event )
+    ] ;
+    rdfs:range :SourceReference ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#hasDate
+# ------------------------------------------------------------------------------
+:hasDate
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "hat Datum"@de ,
+        "has date"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein RG-Strukturelement oder ein Ereignis mit einer zeitlichen Angabe.
+Mehrere Datumsobjekte sind möglich (z. B. Ausstellungsdatum und Registrierungsdatum)."""@de ,
+        """Links an RG structural element or event to a temporal specification.
+Multiple date objects are possible (e.g. date of issue and date of registration)."""@en ;
+
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf ( :RGStructuralElement :Event )
+    ] ;
+    rdfs:range :Date ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#hasLocationInSource
+# ------------------------------------------------------------------------------
+:hasLocationInSource
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "hat Fundstelle"@de ,
+        "has location in source"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein RG-Strukturelement oder einen Quellenbeleg mit einer konkreten Fundstelle
+innerhalb einer Quelle (z. B. Folio, Spalte, Zeile, Scan-Seite)."""@de ,
+        """Links an RG structural element or source reference to a concrete location within a
+source (e.g. folio, column, line, scan page)."""@en ;
+
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf ( :RGStructuralElement :SourceReference )
+    ] ;
+    rdfs:range :LocationInSource ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#hasRole
+# ------------------------------------------------------------------------------
+:hasRole
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "hat Rolle"@de ,
+        "has role"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft einen Akteur mit einer Rolle, die er innehat. Rollen können kirchliche und 
+        weltliche Ämter, Pfründen, institutionalisierte Funktionen oder Berufe sein."""@de ,
+        """Links an actor to a role that they hold in an RG structural element or event. Roles 
+        may be ecclesiastical and secular offices, benefices, institutionalised functions, or 
+        occupations."""@en ;
+
+    rdfs:domain :Actor ;
+    rdfs:range :Role ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+# ==============================================================================
+#  Ende der Ontologie / End of Ontology
+# ==============================================================================
