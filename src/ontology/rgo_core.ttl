@@ -697,36 +697,6 @@ date of issue and date of registration)."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasInferredDate
-# ------------------------------------------------------------------------------
-:hasInferredDate
-    rdf:type owl:ObjectProperty ;
-
-    rdfs:subPropertyOf :hasDate ;
-
-    rdfs:label
-        "hat erschlossenes Datum"@de ,
-        "has inferred date"@en ;
-
-    obo:IAO_0000115
-        """Verknüpft ein Ereignis mit einer erschlossenen, konsolidierten oder aus mehreren
-Faktoiden abgeleiteten historischen Datierung. Diese Property ist für Datierungen gedacht, die
-über die unmittelbare quellennahe Aussage eines einzelnen Faktoids hinausgehen."""@de ,
-        """Links an event to an inferred, consolidated, or historically derived date, possibly
-based on multiple factoids. This property is intended for dates that go beyond the immediate
-source-near claim of a single factoid."""@en ;
-
-    obo:IAO_0000112
-        """:Provision_1234 :hasInferredDate :Date_1423_03_15_consolidated ."""@de ,
-        """:Provision_1234 :hasInferredDate :Date_1423_03_15_consolidated ."""@en ;
-
-    rdfs:domain :Event ;
-    rdfs:range  :Date ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#hasLocationInSource
 # ------------------------------------------------------------------------------
 :hasLocationInSource
