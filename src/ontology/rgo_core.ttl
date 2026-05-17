@@ -233,6 +233,24 @@ dating."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
 # ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#Interpretation
+# ------------------------------------------------------------------------------
+:Interpretation
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :Assertion ;
+
+    rdfs:label
+        "Interpretation"@de ,
+        "Interpretation"@en ;
+
+    obo:IAO_0000115
+        """Eine durch Hinzunahme nicht-quellenimmanenter Informationen gewonnene Aussage."""@de ,
+        """An interpretation derived from the addition of non-source-specific information."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+# ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#Actor
 # ------------------------------------------------------------------------------
 :Actor
