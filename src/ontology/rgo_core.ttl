@@ -232,7 +232,6 @@ dating."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
-
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#Actor
 # ------------------------------------------------------------------------------
@@ -358,7 +357,7 @@ entry."""@en ;
     skos:scopeNote
         """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E73_Information_Object
 (CIDOC-CRM); Abgrenzung zu :LocationInSource: Der Quellenbeleg benennt das Dokument als Ganzes,
-die Fundstelle verortet den konkreten Textstellen innerhalb des Dokuments."""@de ;
+die Fundstelle verortet den konkreten Textstellen innerhalb des Dokuments. Oder auch zu prov:used."""@de ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
@@ -522,27 +521,27 @@ CRM-Erweiterung ist zu prüfen."""@de ;
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasFactoid
+###  https://hisqu.de/ontology#hasAssertion
 # ------------------------------------------------------------------------------
-:hasFactoid
+:hasAssertion
     rdf:type owl:ObjectProperty ;
 
     rdfs:label
-        "hat Faktoid"@de ,
-        "has factoid"@en ;
+        "hat Aussage"@de ,
+        "has assertion"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein RG-Strukturelement mit einem Faktoid, das eine quellennahe Aussage aus
+        """Verknüpft ein RG-Strukturelement mit einer Assertion, die eine quellennahe Aussage aus
 diesem Strukturelement oder aus dessen editorischer Erschließung bündelt."""@de ,
-        """Links an RG structural element to a factoid that bundles a source-near claim derived
+        """Links an RG structural element to an assertion that bundles a source-near claim derived
 from that structural element or its editorial interpretation."""@en ;
 
     obo:IAO_0000112
-        """:RG_IV_1234 :hasFactoid :Factoid_Provision_1234 ."""@de ,
-        """:RG_IV_1234 :hasFactoid :Factoid_Provision_1234 ."""@en ;
+        """:RG_IV_1234 :hasAssertion :Factoid_Provision_1234 ."""@de ,
+        """:RG_IV_1234 :hasAssertion :Factoid_Provision_1234 ."""@en ;
 
     rdfs:domain :RGStructuralElement ;
-    rdfs:range  :Factoid ;
+    rdfs:range  :Assertion ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
@@ -569,7 +568,7 @@ event."""@en ;
         """:Factoid_Provision_1234 :assertsEvent :Provision_1234 ."""@de ,
         """:Factoid_Provision_1234 :assertsEvent :Provision_1234 ."""@en ;
 
-    rdfs:domain :Factoid ;
+    rdfs:domain :Assertion ;
     rdfs:range  :Event ;
 
     owl:inverseOf :isAssertedByFactoid ;
@@ -578,23 +577,23 @@ event."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#isAssertedByFactoid  (Inverse)
+###  https://hisqu.de/ontology#isAssertedBy  (Inverse)
 # ------------------------------------------------------------------------------
-:isAssertedByFactoid
+:isAssertedBy
     rdf:type owl:ObjectProperty ;
 
     rdfs:label
-        "wird durch Faktoid behauptet"@de ,
-        "is asserted by factoid"@en ;
+        "wird durch Aussage behauptet"@de ,
+        "is asserted by an assertion"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein Ereignis mit dem Faktoid, das dieses Ereignis behauptet.
+        """Verknüpft ein Ereignis mit der Aussage, die dieses Ereignis behauptet.
 Inverse Property zu :assertsEvent."""@de ,
-        """Links an event to the factoid that asserts it.
+        """Links an event to the assertion that asserts it.
 Inverse of :assertsEvent."""@en ;
 
     rdfs:domain :Event ;
-    rdfs:range  :Factoid ;
+    rdfs:range  :Assertion ;
 
     owl:inverseOf :assertsEvent ;
 
@@ -683,89 +682,6 @@ The role is therefore contextual and is not modelled as a global attribute of th
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#isEventIn  (Deprecated)
-# ------------------------------------------------------------------------------
-:isEventIn
-    rdf:type owl:ObjectProperty ;
-
-    rdfs:label
-        "ist Ereignis in"@de ,
-        "is event in"@en ;
-
-    obo:IAO_0000115
-        """Veraltete direkte Verknüpfung eines Ereignisses mit einem RG-Strukturelement. Ereignisse
-sollen nun über Faktoide erreicht werden: :RGStructuralElement :hasFactoid :Factoid ;
-:Factoid :assertsEvent :Event."""@de ,
-        """Deprecated direct link from an event to an RG structural element. Events should now be
-reached through factoids: :RGStructuralElement :hasFactoid :Factoid ; :Factoid :assertsEvent
-:Event."""@en ;
-
-    rdfs:domain :Event ;
-    rdfs:range  :RGStructuralElement ;
-
-    owl:deprecated "true"^^xsd:boolean ;
-    owl:inverseOf :hasEvent ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasEvent  (Deprecated)
-# ------------------------------------------------------------------------------
-:hasEvent
-    rdf:type owl:ObjectProperty ;
-
-    rdfs:label
-        "hat Ereignis"@de ,
-        "has event"@en ;
-
-    obo:IAO_0000115
-        """Veraltete direkte Verknüpfung eines RG-Strukturelements mit einem Ereignis. Diese
-Property wurde durch die Kombination :hasFactoid und :assertsEvent ersetzt, damit die
-quellennahe Aussage vom historischen Ereignis unterschieden werden kann."""@de ,
-        """Deprecated direct link from an RG structural element to an event. This property has
-been replaced by the combination of :hasFactoid and :assertsEvent so that the source-near
-claim can be distinguished from the historical event."""@en ;
-
-    rdfs:domain :RGStructuralElement ;
-    rdfs:range  :Event ;
-
-    owl:deprecated "true"^^xsd:boolean ;
-    owl:inverseOf :isEventIn ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasParticipant  (Deprecated)
-# ------------------------------------------------------------------------------
-:hasParticipant
-    rdf:type owl:ObjectProperty ;
-
-    rdfs:label
-        "hat Beteiligten"@de ,
-        "has participant"@en ;
-
-    obo:IAO_0000115
-        """Veraltete flache Verknüpfung eines RG-Strukturelements oder Ereignisses mit einem
-Akteur. Beteiligungen sollen nun über :hasParticipation, :byActor und :inRole modelliert
-werden, damit die Rolle eines Akteurs ereignisbezogen ausgedrückt werden kann."""@de ,
-        """Deprecated flat link from an RG structural element or event to an actor. Participation
-should now be modelled through :hasParticipation, :byActor, and :inRole so that an actor's
-role can be expressed in an event-specific way."""@en ;
-
-    rdfs:domain [
-        rdf:type owl:Class ;
-        owl:unionOf ( :RGStructuralElement :Event )
-    ] ;
-    rdfs:range :Actor ;
-
-    owl:deprecated "true"^^xsd:boolean ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#hasSourceReference
 # ------------------------------------------------------------------------------
 :hasSourceReference
@@ -776,17 +692,14 @@ role can be expressed in an event-specific way."""@en ;
         "has source reference"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein RG-Strukturelement, ein Faktoid oder ein Ereignis mit einem Quellenbeleg,
+        """Verknüpft eine Assertion mit einem Quellenbeleg,
 der den dokumentierten Sachverhalt belegt oder ergänzt. Für quellennahe Aussagen ist die
-Verknüpfung am Faktoid vorzuziehen."""@de ,
-        """Links an RG structural element, factoid, or event to a source reference that attests or
+Verknüpfung auf der Assertion vorzuziehen."""@de ,
+        """Links an RG structural element, assertion, or event to a source reference that attests or
 supplements the documented matter. For source-near claims, the link should preferably be made
-on the factoid."""@en ;
+on the assertion."""@en ;
 
-    rdfs:domain [
-        rdf:type owl:Class ;
-        owl:unionOf ( :RGStructuralElement :Factoid :Event )
-    ] ;
+    rdfs:domain :Assertion ;
     rdfs:range :SourceReference ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
@@ -803,20 +716,20 @@ on the factoid."""@en ;
         "has date"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein Faktoid oder ein Ereignis mit einer zeitlichen Angabe. Primär soll die
-Property am Faktoid verwendet werden, um die quellennahe Datierung einer Aussage zu
+        """Verknüpft eine Assertion oder ein Ereignis mit einer zeitlichen Angabe. Primär soll die
+Property auf der Assertion verwendet werden, um die quellennahe Datierung einer Aussage zu
 dokumentieren. Am Ereignis bezeichnet sie nur erschlossene, konsolidierte oder inferierte
 historische Datierungen; dafür ist die spezifischere Property :hasInferredDate vorzuziehen.
 Mehrere Datumsobjekte sind möglich (z. B. Ausstellungsdatum und Registrierungsdatum)."""@de ,
-        """Links a factoid or event to a temporal specification. The property should primarily be
-used on a factoid to document the source-near dating of a claim. On an event it denotes only
+        """Links an assertion or event to a temporal specification. The property should primarily be
+used on an assertion to document the source-near dating of a claim. On an event it denotes only
 inferred, consolidated, or otherwise derived historical dating; for that use, the more
 specific property :hasInferredDate is preferred. Multiple date objects are possible (e.g.
 date of issue and date of registration)."""@en ;
 
     rdfs:domain [
         rdf:type owl:Class ;
-        owl:unionOf ( :Factoid :Event )
+        owl:unionOf ( :Assertion :Event )
     ] ;
     rdfs:range :Date ;
 
@@ -874,35 +787,6 @@ source (e.g. folio, column, line, scan page)."""@en ;
         owl:unionOf ( :RGStructuralElement :SourceReference )
     ] ;
     rdfs:range :LocationInSource ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasRole  (Deprecated)
-# ------------------------------------------------------------------------------
-:hasRole
-    rdf:type owl:ObjectProperty ;
-
-    rdfs:label
-        "hat Rolle"@de ,
-        "has role"@en ;
-
-    obo:IAO_0000115
-        """Veraltete direkte Verknüpfung eines Akteurs mit einer Rolle. Rollen sollen nun über eine
-Beteiligung modelliert werden (:Event :hasParticipation :Participation ; :Participation
-:byActor :Actor ; :Participation :inRole :Role), da die Rolle eines Akteurs kontextuell an ein
-bestimmtes Ereignis bzw. eine bestimmte Ereignisbehauptung gebunden ist und keine globale
-Eigenschaft des Akteurs darstellt."""@de ,
-        """Deprecated direct link from an actor to a role. Roles should now be modelled through a
-participation (:Event :hasParticipation :Participation ; :Participation :byActor :Actor ;
-:Participation :inRole :Role), because an actor's role is contextual to a specific event or
-event claim and is not a global attribute of the actor."""@en ;
-
-    rdfs:domain :Actor ;
-    rdfs:range :Role ;
-
-    owl:deprecated "true"^^xsd:boolean ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
