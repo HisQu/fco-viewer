@@ -60,11 +60,11 @@ nfdi4culture ontology."""@en ;
         <http://id.loc.gov/vocabulary/iso639-1/de> ,
         <http://id.loc.gov/vocabulary/iso639-1/en> ;
 
-    # Urheber - Platzhalter, bitte ersetzen / Creator - placeholder, please replace
-    # dcterms:creator <https://orcid.org/0000-0000-0000-0000> ;
+    # Urheber / Creator
+    dcterms:creator <https://orcid.org/0009-0005-5380-5464> ;
 
-    # Herausgeber / Publisher - Platzhalter
-    # dcterms:publisher <https://hisqu.de> ;
+    # Herausgeber / Publisher
+    dcterms:publisher <https://hisqu.de> ;
 
     # Namespace-Präferenz
     vann:preferredNamespacePrefix "rgo" ;
@@ -76,8 +76,8 @@ nfdi4culture ontology."""@en ;
         "Repertorium Germanicum Kernontologie"@de ,
         "Repertorium Germanicum Core Ontology"@en ;
 
-    # Quellcode-Repository - Platzhalter
-    # doap:repository <https://github.com/hisqu/rg-ontology> ;
+    # Quellcode-Repository
+    doap:repository <https://github.com/HisQu/Ontology-Development> ;
 
     # Vorgänger-Version (noch keine)
     # owl:priorVersion <https://hisqu.de/ontology/0.0.1> ;
