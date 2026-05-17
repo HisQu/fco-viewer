@@ -38,16 +38,16 @@
     # Beschreibung
     dcterms:description
         """Die Kernontologie des Repertorium Germanicum modelliert die grundlegenden Strukturelemente
-päpstlicher Kanzleiregister des 14. und 15. Jahrhunderts: Strukturelemente, Personen, Ereignisse,
-Quellennachweise, Datumsangaben und Fundstellen. Sie bildet die semantische Grundlage für die
-digitale Edition und maschinelle Erschließung der RG-Bände.
+päpstlicher Kanzleiregister des 14. und 15. Jahrhunderts: Strukturelemente, Faktoide, Personen,
+Ereignisse, Beteiligungen, Quellennachweise, Datumsangaben und Fundstellen. Sie bildet die semantische 
+Grundlage für diedigitale Edition und maschinelle Erschließung der RG-Bände.
 
 Zukünftige Versionen werden formale Alignments zu CIDOC-CRM, der NFDIcore-Ontologie oder der
 nfdi4culture-Ontologie enthalten."""@de ,
         """The core ontology of the Repertorium Germanicum models the fundamental structural elements
-of 14th- and 15th-century papal chancery registers: structural elements, persons, events,
-source references, dates, and locations in sources. It provides the semantic foundation for the
-digital edition and computational indexing of the RG volumes.
+of 14th- and 15th-century papal chancery registers: structural elements, factoids, persons,
+events, participations, source references, dates, and locations in sources. It provides the semantic 
+foundation for the digital edition and computational indexing of the RG volumes.
 
 Future versions will include formal alignments to CIDOC-CRM, the NFDIcore ontology, and the
 nfdi4culture ontology."""@en ;
@@ -83,12 +83,12 @@ nfdi4culture ontology."""@en ;
     # owl:priorVersion <https://hisqu.de/ontology/0.0.1> ;
 
     rdfs:comment
-        """Diese Ontologie befindet sich in aktiver Entwicklung. Alignments zu CIDOC-CRM, NFDIcore und nfdi4culture sind für eine spätere Version
-geplant. Die entsprechenden Mapping-Properties (owl:equivalentClass, skos:exactMatch,
-skos:closeMatch) werden dann ergänzt."""@de ,
-        """This ontology is under active development. Alignments to CIDOC-CRM, NFDIcore, and nfdi4culture are planned for a future release. The
-corresponding mapping properties (owl:equivalentClass, skos:exactMatch, skos:closeMatch) will
-be added at that point."""@en .
+        """Diese Ontologie befindet sich in aktiver Entwicklung. Alignments zu CIDOC-CRM, NFDIcore 
+und nfdi4culture sind für eine spätere Version geplant. Die entsprechenden Mapping-Properties 
+(owl:equivalentClass, skos:exactMatch, skos:closeMatch) werden dann ergänzt."""@de ,
+        """This ontology is under active development. Alignments to CIDOC-CRM, NFDIcore, and 
+nfdi4culture are planned for a future release. The corresponding mapping properties 
+(owl:equivalentClass, skos:exactMatch, skos:closeMatch) will be added at that point."""@en .
 
 
 # ==============================================================================
@@ -136,12 +136,12 @@ obo:IAO_0000118
         """Ein abgrenzbares Strukturelement des Repertorium Germanicum, das eine einzelne Einheit der
 päpstlichen Kanzleiüberlieferung repräsentiert - etwa einen Supplikeneintrag, einen
 Expeditionsvermerk, eine Gratialeintragung oder einen sonstigen Registereintrag. Das
-RG-Strukturelement bildet den zentralen Knotenpunkt, an den Ereignisse, Personen, Daten
+RG-Strukturelement bildet den zentralen Knotenpunkt, an den Faktoide, Personen, Daten
 und Quellenbelege geknüpft werden."""@de ,
         """A discrete structural element of the Repertorium Germanicum representing a single unit of
 papal chancery transmission - such as a supplication entry, an expedition note, a grace
 entry, or any other register entry. The RG structural element forms the central node to
-which events, persons, dates, and source references are attached."""@en ;
+which factoids, persons, dates, and source references are attached."""@en ;
 
     obo:IAO_0000112
         """Eintrag Nr. 1234 im RG-Band IV (Martin V.), der eine Provision für einen Kleriker aus dem
@@ -158,6 +158,82 @@ nfdi4culture:SourceDocument vorgesehen."""@de ;
 
 
 # ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#Assertion
+# ------------------------------------------------------------------------------
+:Assertion
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Aussage"@de ,
+        "Assertion"@en ;
+
+    obo:IAO_0000115
+        """Eine modellierte Aussage oder Behauptung über einen Sachverhalt. Eine
+Aussage trennt die im Quellen- oder Editionskontext vorliegende Behauptung von dem
+Ereignis oder Zustand, auf den sie sich bezieht. Dadurch können konkurrierende,
+unsichere oder unterschiedlich interpretierte Angaben nebeneinander dokumentiert werden."""@de ,
+        """A modelled assertion or claim about a matter. An assertion separates the
+claim made in a source or editorial context from the event or state to which it
+refers. This allows competing, uncertain, or differently interpreted statements to be
+documented side by side."""@en ;
+
+    obo:IAO_0000112
+        """Die Aussage eines Registereintrags, dass eine Provision an einem bestimmten Datum
+erfolgte, ohne damit bereits die historische Gewissheit dieses Datums festzulegen."""@de ,
+        """The assertion made by a register entry that a provision occurred on a particular date,
+without thereby establishing the historical certainty of that date."""@en ;
+
+    skos:scopeNote
+        """Abstrakte Oberklasse für quellen- und editionsbezogene Behauptungen. Spezifische
+Behauptungstypen können als Unterklassen modelliert werden; für RG-Einträge ist :Factoid die
+zentrale Unterklasse."""@de ,
+        """Abstract superclass for source-based and editorial claims. Specific kinds of claims may
+be modelled as subclasses; for RG entries, :Factoid is the central subclass."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#Factoid
+# ------------------------------------------------------------------------------
+:Factoid
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :Assertion ;
+
+    rdfs:label
+        "Faktoid"@de ,
+        "Factoid"@en ;
+
+    obo:IAO_0000115
+        """Eine aus einem RG-Strukturelement oder einer zugehörigen Bearbeitung gewonnene
+quellennahe Behauptung über einen Sachverhalt. Ein Faktoid bündelt, was die Quelle bzw. die
+Edition über ein Ereignis, seine Datierung und seine Beteiligten aussagt, ohne diese Angaben
+unmittelbar als historisch gesicherte Tatsachen auszugeben."""@de ,
+        """A source-near claim derived from an RG structural element or associated editorial work.
+A factoid bundles what the source or edition asserts about an event, its dating, and its
+participants, without directly treating those statements as historically certain facts."""@en ;
+
+    obo:IAO_0000112
+        """Das Faktoid eines Provisionseintrags behauptet ein Provisionereignis, nennt die im Text
+überlieferte Datierung und beschreibt die beteiligten Akteure in ihren jeweiligen Rollen."""@de ,
+        """The factoid of a provision entry asserts a provision event, records the date transmitted
+in the text, and describes the participating actors in their respective roles."""@en ;
+
+    skos:scopeNote
+        """Faktoide bilden die Vermittlungsschicht zwischen RG-Strukturelementen und Ereignissen:
+Ein Strukturelement hat Faktoide; ein Faktoid behauptet Ereignisse. Datierungen am Faktoid
+beschreiben die quellennahe Aussage, während Datierungen am Ereignis nur für erschlossene oder
+konsolidierte historische Datierungen verwendet werden sollen."""@de ,
+        """Factoids form the mediating layer between RG structural elements and events: a structural
+element has factoids; a factoid asserts events. Dates on a factoid describe the source-near
+claim, while dates on an event should be reserved for inferred or consolidated historical
+dating."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#Actor
 # ------------------------------------------------------------------------------
 :Actor
@@ -168,8 +244,12 @@ nfdi4culture:SourceDocument vorgesehen."""@de ;
         "Actor"@en ;
 
     obo:IAO_0000115
-        """Diese Klasse umfasst Personen, sowohl einzeln als auch in Gruppen, die das Potenzial haben, absichtliche Handlungen auszuführen, für die jemand verantwortlich gemacht werden kann. "This class comprises people, either individually or in groups, who have the potential to perform intentional actions of kinds for which someone may be held responsible." (CIDOC)"""@de ,
-        """This class comprises people, either individually or in groups, who have the potential to perform intentional actions of kinds for which someone may be held responsible. (CIDOC)"""@en ;
+        """Diese Klasse umfasst Personen, sowohl einzeln als auch in Gruppen, die das Potenzial haben, 
+        absichtliche Handlungen auszuführen, für die jemand verantwortlich gemacht werden kann. 
+        "This class comprises people, either individually or in groups, who have the potential to perform 
+        intentional actions of kinds for which someone may be held responsible." (CIDOC)"""@de ,
+        """This class comprises people, either individually or in groups, who have the potential to 
+        perform intentional actions of kinds for which someone may be held responsible. (CIDOC)"""@en ;
 
     obo:IAO_0000112
         """Johannes de Mera, Kleriker der Diözese Trier, als Supplikant in einem RG-Eintrag aus
@@ -191,15 +271,16 @@ entry dated 1420."""@en ;
         "Event"@en ;
 
     obo:IAO_0000115
-        """Ein historisches Geschehen, das in einem RG-Strukturelement dokumentiert oder auf dieses
-bezogen ist. Ereignisse können rechtlicher (z. B. Provision, Resignation, Dispens), administrativer
-(z. B. Expedition, Registrierung) oder biographischer Natur (z. B. Tod, Weihe) sein. Ein
-RG-Strukturelement kann genau ein zentrales Ereignis und beliebig viele nachgeordnete Ereignisse
-besitzen."""@de ,
-        """A historical occurrence documented in or related to an RG structural element. Events may
-be legal (e.g. provision, resignation, dispensation), administrative (e.g. expedition,
-registration), or biographical (e.g. death, ordination) in nature. An RG structural element
-may have exactly one central event and any number of subordinate events."""@en ;
+        """Ein Geschehen, das durch ein Faktoid behauptet oder auf dieses bezogen ist.
+Ereignisse können rechtlicher (z. B. Provision, Resignation, Dispens), administrativer
+(z. B. Expedition, Registrierung) oder biographischer Natur (z. B. Tod, Weihe) sein. Die
+quellennahe Aussage über ein Ereignis wird am Faktoid dokumentiert; das Ereignis selbst kann
+für konsolidierte oder erschlossene historische Modellierung verwendet werden."""@de ,
+        """An occurrence asserted by or related to a factoid. Events may be legal (e.g.
+provision, resignation, dispensation), administrative (e.g. expedition, registration), or
+biographical (e.g. death, ordination) in nature. The source-near claim about an event is
+documented on the factoid; the event itself may be used for consolidated or inferred
+historical modelling."""@en ;
 
     obo:IAO_0000112
         """Die Provision eines Benefiziums durch Papst Martin V. im Jahr 1423 als zentrales Ereignis
@@ -208,7 +289,43 @@ eines Registereintrags."""@de ,
 entry."""@en ;
 
     skos:scopeNote
-        """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E5_Event (CIDOC-CRM)."""@de ;
+        """Diese Klasse verbindet Faktoide mit Akteuren. Ein Ereignis verweist mit 
+:hasParticipation auf eine Beteiligung; die Beteiligung verweist mit :byActor 
+auf den Akteur und mit :inRole auf die Rolle, die in diesem konkreten Ereignis 
+behauptet wird."""@de ,
+        """This class connects factoids to actors. An event points to a participation 
+with :hasParticipation; the participation points to the actor with :byActor and to the 
+role asserted in this specific event with :inRole."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#Participation
+# ------------------------------------------------------------------------------
+:Participation
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Beteiligung"@de ,
+        "Participation"@en ;
+
+    obo:IAO_0000115
+        """Eine ereignisbezogene Beteiligung eines Akteurs in einer bestimmten Rolle. Beteiligungen
+vermitteln zwischen Ereignissen und Akteuren."""@de ,
+        """An event-specific participation of an actor in a particular role. Participations mediate
+between events and actors so that roles are modelled in context of a particular event."""@en ;
+
+    obo:IAO_0000112
+        """:Partic_A bezeichnet die Beteiligung von :Joannes_XYZ als :Recipient an
+:Conferral_001; :Partic_B bezeichnet die Beteiligung von :PopeClementV als :Grantor an
+demselben Ereignis."""@de ,
+        """:Partic_A denotes the participation of :Joannes_XYZ as :Recipient in :Conferral_001;
+:Partic_B denotes the participation of :PopeClementV as :Grantor in the same event."""@en ;
+
+    skos:scopeNote
+        """Die Klasse erlaubt die Modellierung eines Akteurs mit einer bestimmten Rolle."""@de ,
+        """This class allows to model an actor as participant in a specific role."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
@@ -257,11 +374,11 @@ die Fundstelle verortet den konkreten Textstellen innerhalb des Dokuments."""@de
         "Date"@en ;
 
     obo:IAO_0000115
-        """Eine zeitliche Angabe zu einem RG-Strukturelement oder Ereignis. Die Klasse ist als
+        """Eine zeitliche Angabe zu einem Faktoid oder Ereignis. Die Klasse ist als
 eigenständige Ressource modelliert, um neben präzisen Kalenderdaten auch unsichere,
 approximative, quellenimmanente oder nach verschiedenen Kalendersystemen überlieferte
 Zeitangaben sowie Datierungskommentare ausdrücken zu können."""@de ,
-        """A temporal specification relating to an RG structural element or event. The class is
+        """A temporal specification relating to a factoid or event. The class is
 modelled as an independent resource in order to express not only precise calendar dates but
 also uncertain, approximate, or source-inherent time references, dates transmitted in
 different calendar systems, and dating commentary."""@en ;
@@ -320,7 +437,7 @@ identifiziert das Dokument als Ganzes."""@de ;
 # ------------------------------------------------------------------------------
 
 :Place 
-    rdfs:type owl:Class ;
+    rdf:type owl:Class ;
 
     rdfs:subClassOf owl:Thing ;
 
@@ -342,7 +459,13 @@ Geometrically, instances of E53 Place form single contiguous surfaces or a finit
 separate surfaces in space, each of which is contiguous in itself. They may have fuzzy 
 boundaries."""@en ;
 
-  skos:definition "„Diese Klasse umfasst Ausdehnungen im natürlichen Raum, in dem wir leben, insbesondere auf der Oberfläche der Erde, im rein physikalischen Sinn: unabhängig von zeitlichen Phänomenen und von Materie. Sie können zur Beschreibung der physischen Lage von Dingen oder Phänomenen oder anderer Bereiche von Interesse dienen. Geometrisch bilden Instanzen von E53 Place einzelne zusammenhängende Flächen oder eine endliche Aggregation voneinander getrennter Flächen im Raum, die jeweils für sich zusammenhängend sind. Sie können unscharfe Grenzen aufweisen.“ (CIDOC)"@de ;
+  skos:definition """„Diese Klasse umfasst Ausdehnungen im natürlichen Raum, in dem wir leben, 
+  insbesondere auf der Oberfläche der Erde, im rein physikalischen Sinn: unabhängig von zeitlichen 
+  Phänomenen und von Materie. Sie können zur Beschreibung der physischen Lage von Dingen oder 
+  Phänomenen oder anderer Bereiche von Interesse dienen. Geometrisch bilden Instanzen von E53 Place 
+  einzelne zusammenhängende Flächen oder eine endliche Aggregation voneinander getrennter Flächen 
+  im Raum, die jeweils für sich zusammenhängend sind. Sie können unscharfe Grenzen aufweisen.“ 
+  (CIDOC)"""@de ;
 
   skos:scopeNote
       """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E53_Place (CIDOC-CRM)."""@de ;
@@ -399,7 +522,168 @@ CRM-Erweiterung ist zu prüfen."""@de ;
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#isEventIn
+###  https://hisqu.de/ontology#hasFactoid
+# ------------------------------------------------------------------------------
+:hasFactoid
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "hat Faktoid"@de ,
+        "has factoid"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein RG-Strukturelement mit einem Faktoid, das eine quellennahe Aussage aus
+diesem Strukturelement oder aus dessen editorischer Erschließung bündelt."""@de ,
+        """Links an RG structural element to a factoid that bundles a source-near claim derived
+from that structural element or its editorial interpretation."""@en ;
+
+    obo:IAO_0000112
+        """:RG_IV_1234 :hasFactoid :Factoid_Provision_1234 ."""@de ,
+        """:RG_IV_1234 :hasFactoid :Factoid_Provision_1234 ."""@en ;
+
+    rdfs:domain :RGStructuralElement ;
+    rdfs:range  :Factoid ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#assertsEvent
+# ------------------------------------------------------------------------------
+:assertsEvent
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "behauptet Ereignis"@de ,
+        "asserts event"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein Faktoid mit einem Ereignis, das durch die quellennahe Aussage behauptet
+oder beschrieben wird. Die Property ersetzt die frühere direkte Verknüpfung :hasEvent vom
+RG-Strukturelement zum Ereignis."""@de ,
+        """Links a factoid to an event asserted or described by the source-near claim. This
+property replaces the former direct :hasEvent link from an RG structural element to an
+event."""@en ;
+
+    obo:IAO_0000112
+        """:Factoid_Provision_1234 :assertsEvent :Provision_1234 ."""@de ,
+        """:Factoid_Provision_1234 :assertsEvent :Provision_1234 ."""@en ;
+
+    rdfs:domain :Factoid ;
+    rdfs:range  :Event ;
+
+    owl:inverseOf :isAssertedByFactoid ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#isAssertedByFactoid  (Inverse)
+# ------------------------------------------------------------------------------
+:isAssertedByFactoid
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "wird durch Faktoid behauptet"@de ,
+        "is asserted by factoid"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein Ereignis mit dem Faktoid, das dieses Ereignis behauptet.
+Inverse Property zu :assertsEvent."""@de ,
+        """Links an event to the factoid that asserts it.
+Inverse of :assertsEvent."""@en ;
+
+    rdfs:domain :Event ;
+    rdfs:range  :Factoid ;
+
+    owl:inverseOf :assertsEvent ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#hasParticipation
+# ------------------------------------------------------------------------------
+:hasParticipation
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "hat Beteiligung"@de ,
+        "has participation"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein Ereignis mit einer Beteiligung, die den beteiligten Akteur und seine
+kontextuelle Rolle in diesem Ereignis beschreibt."""@de ,
+        """Links an event to a participation that describes the participating actor and the
+actor's contextual role in that event."""@en ;
+
+    obo:IAO_0000112
+        """:Conferral_001 :hasParticipation :Partic_A , :Partic_B ."""@de ,
+        """:Conferral_001 :hasParticipation :Partic_A , :Partic_B ."""@en ;
+
+    rdfs:domain :Event ;
+    rdfs:range  :Participation ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#byActor
+# ------------------------------------------------------------------------------
+:byActor
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "durch Akteur"@de ,
+        "by actor"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine Beteiligung mit dem Akteur, der in dieser Beteiligung handelt, betroffen
+ist oder in anderer Weise am Ereignis teilnimmt."""@de ,
+        """Links a participation to the actor who acts, is affected, or otherwise participates in
+the event through that participation."""@en ;
+
+    obo:IAO_0000112
+        """:Partic_A :byActor :Joannes_XYZ ."""@de ,
+        """:Partic_A :byActor :Joannes_XYZ ."""@en ;
+
+    rdfs:domain :Participation ;
+    rdfs:range  :Actor ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#inRole
+# ------------------------------------------------------------------------------
+:inRole
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "in Rolle"@de ,
+        "in role"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine Beteiligung mit der Rolle, in der der Akteur in diesem konkreten
+Ereignis auftritt. Die Rolle ist damit kontextuell und nicht als globale Eigenschaft des
+Akteurs modelliert."""@de ,
+        """Links a participation to the role in which the actor appears in this specific event.
+The role is therefore contextual and is not modelled as a global attribute of the actor."""@en ;
+
+    obo:IAO_0000112
+        """:Partic_A :inRole :Recipient .
+:Partic_B :inRole :Grantor ."""@de ,
+        """:Partic_A :inRole :Recipient .
+:Partic_B :inRole :Grantor ."""@en ;
+
+    rdfs:domain :Participation ;
+    rdfs:range  :Role ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#isEventIn  (Deprecated)
 # ------------------------------------------------------------------------------
 :isEventIn
     rdf:type owl:ObjectProperty ;
@@ -409,44 +693,51 @@ CRM-Erweiterung ist zu prüfen."""@de ;
         "is event in"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein Ereignis mit dem RG-Strukturelement. Jedes RG-Strukturelement hat genau ein zentrales
-Ereignis und beliebig viele sekundäre Ereignisse; ein Ereignis kann höchstens ein zentrales Ereignis für ein Strukturelement sein."""@de ,
-        """Links an event to the RG structural element. Each RG structural element has exactly one central event and any number of secondary events;
-an event may be the central event of at most one structural element."""@en ;
+        """Veraltete direkte Verknüpfung eines Ereignisses mit einem RG-Strukturelement. Ereignisse
+sollen nun über Faktoide erreicht werden: :RGStructuralElement :hasFactoid :Factoid ;
+:Factoid :assertsEvent :Event."""@de ,
+        """Deprecated direct link from an event to an RG structural element. Events should now be
+reached through factoids: :RGStructuralElement :hasFactoid :Factoid ; :Factoid :assertsEvent
+:Event."""@en ;
 
     rdfs:domain :Event ;
     rdfs:range  :RGStructuralElement ;
 
+    owl:deprecated "true"^^xsd:boolean ;
     owl:inverseOf :hasEvent ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasEvent  (Inverse)
+###  https://hisqu.de/ontology#hasEvent  (Deprecated)
 # ------------------------------------------------------------------------------
 :hasEvent
     rdf:type owl:ObjectProperty ;
 
     rdfs:label
-        "hat Ereignisse"@de ,
-        "has events"@en ;
+        "hat Ereignis"@de ,
+        "has event"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein RG-Strukturelement mit seinen Ereignissen.
-Inverse Property zu :isEventIn."""@de ,
-        """Links an RG structural element to its events.
-Inverse of :isEventIn."""@en ;
+        """Veraltete direkte Verknüpfung eines RG-Strukturelements mit einem Ereignis. Diese
+Property wurde durch die Kombination :hasFactoid und :assertsEvent ersetzt, damit die
+quellennahe Aussage vom historischen Ereignis unterschieden werden kann."""@de ,
+        """Deprecated direct link from an RG structural element to an event. This property has
+been replaced by the combination of :hasFactoid and :assertsEvent so that the source-near
+claim can be distinguished from the historical event."""@en ;
 
     rdfs:domain :RGStructuralElement ;
     rdfs:range  :Event ;
 
+    owl:deprecated "true"^^xsd:boolean ;
     owl:inverseOf :isEventIn ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
+
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasParticipant
+###  https://hisqu.de/ontology#hasParticipant  (Deprecated)
 # ------------------------------------------------------------------------------
 :hasParticipant
     rdf:type owl:ObjectProperty ;
@@ -456,19 +747,20 @@ Inverse of :isEventIn."""@en ;
         "has participant"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein RG-Strukturelement oder ein Ereignis mit einem Akteur, der an dem
-dokumentierten Sachverhalt beteiligt ist. Die Art der Beteiligung (Supplikant, Benefiziat,
-Zeuge usw.) kann durch Unterproperties oder ergänzende Rollenbeschreibungen spezifiziert
-werden."""@de ,
-        """Links an RG structural element or event to an actor who is involved in the documented
-matter. The nature of involvement (supplicant, beneficiary, witness, etc.) may be specified
-through sub-properties or additional role descriptions."""@en ;
+        """Veraltete flache Verknüpfung eines RG-Strukturelements oder Ereignisses mit einem
+Akteur. Beteiligungen sollen nun über :hasParticipation, :byActor und :inRole modelliert
+werden, damit die Rolle eines Akteurs ereignisbezogen ausgedrückt werden kann."""@de ,
+        """Deprecated flat link from an RG structural element or event to an actor. Participation
+should now be modelled through :hasParticipation, :byActor, and :inRole so that an actor's
+role can be expressed in an event-specific way."""@en ;
 
     rdfs:domain [
         rdf:type owl:Class ;
         owl:unionOf ( :RGStructuralElement :Event )
     ] ;
     rdfs:range :Actor ;
+
+    owl:deprecated "true"^^xsd:boolean ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
@@ -484,14 +776,16 @@ through sub-properties or additional role descriptions."""@en ;
         "has source reference"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein RG-Strukturelement oder ein Ereignis mit einem Quellenbeleg, der den
-dokumentierten Sachverhalt belegt oder ergänzt."""@de ,
-        """Links an RG structural element or event to a source reference that attests or
-supplements the documented matter."""@en ;
+        """Verknüpft ein RG-Strukturelement, ein Faktoid oder ein Ereignis mit einem Quellenbeleg,
+der den dokumentierten Sachverhalt belegt oder ergänzt. Für quellennahe Aussagen ist die
+Verknüpfung am Faktoid vorzuziehen."""@de ,
+        """Links an RG structural element, factoid, or event to a source reference that attests or
+supplements the documented matter. For source-near claims, the link should preferably be made
+on the factoid."""@en ;
 
     rdfs:domain [
         rdf:type owl:Class ;
-        owl:unionOf ( :RGStructuralElement :Event )
+        owl:unionOf ( :RGStructuralElement :Factoid :Event )
     ] ;
     rdfs:range :SourceReference ;
 
@@ -509,16 +803,52 @@ supplements the documented matter."""@en ;
         "has date"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein RG-Strukturelement oder ein Ereignis mit einer zeitlichen Angabe.
+        """Verknüpft ein Faktoid oder ein Ereignis mit einer zeitlichen Angabe. Primär soll die
+Property am Faktoid verwendet werden, um die quellennahe Datierung einer Aussage zu
+dokumentieren. Am Ereignis bezeichnet sie nur erschlossene, konsolidierte oder inferierte
+historische Datierungen; dafür ist die spezifischere Property :hasInferredDate vorzuziehen.
 Mehrere Datumsobjekte sind möglich (z. B. Ausstellungsdatum und Registrierungsdatum)."""@de ,
-        """Links an RG structural element or event to a temporal specification.
-Multiple date objects are possible (e.g. date of issue and date of registration)."""@en ;
+        """Links a factoid or event to a temporal specification. The property should primarily be
+used on a factoid to document the source-near dating of a claim. On an event it denotes only
+inferred, consolidated, or otherwise derived historical dating; for that use, the more
+specific property :hasInferredDate is preferred. Multiple date objects are possible (e.g.
+date of issue and date of registration)."""@en ;
 
     rdfs:domain [
         rdf:type owl:Class ;
-        owl:unionOf ( :RGStructuralElement :Event )
+        owl:unionOf ( :Factoid :Event )
     ] ;
     rdfs:range :Date ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#hasInferredDate
+# ------------------------------------------------------------------------------
+:hasInferredDate
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:subPropertyOf :hasDate ;
+
+    rdfs:label
+        "hat erschlossenes Datum"@de ,
+        "has inferred date"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein Ereignis mit einer erschlossenen, konsolidierten oder aus mehreren
+Faktoiden abgeleiteten historischen Datierung. Diese Property ist für Datierungen gedacht, die
+über die unmittelbare quellennahe Aussage eines einzelnen Faktoids hinausgehen."""@de ,
+        """Links an event to an inferred, consolidated, or historically derived date, possibly
+based on multiple factoids. This property is intended for dates that go beyond the immediate
+source-near claim of a single factoid."""@en ;
+
+    obo:IAO_0000112
+        """:Provision_1234 :hasInferredDate :Date_1423_03_15_consolidated ."""@de ,
+        """:Provision_1234 :hasInferredDate :Date_1423_03_15_consolidated ."""@en ;
+
+    rdfs:domain :Event ;
+    rdfs:range  :Date ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
@@ -549,7 +879,7 @@ source (e.g. folio, column, line, scan page)."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasRole
+###  https://hisqu.de/ontology#hasRole  (Deprecated)
 # ------------------------------------------------------------------------------
 :hasRole
     rdf:type owl:ObjectProperty ;
@@ -559,14 +889,20 @@ source (e.g. folio, column, line, scan page)."""@en ;
         "has role"@en ;
 
     obo:IAO_0000115
-        """Verknüpft einen Akteur mit einer Rolle, die er innehat. Rollen können kirchliche und 
-        weltliche Ämter, Pfründen, institutionalisierte Funktionen oder Berufe sein."""@de ,
-        """Links an actor to a role that they hold in an RG structural element or event. Roles 
-        may be ecclesiastical and secular offices, benefices, institutionalised functions, or 
-        occupations."""@en ;
+        """Veraltete direkte Verknüpfung eines Akteurs mit einer Rolle. Rollen sollen nun über eine
+Beteiligung modelliert werden (:Event :hasParticipation :Participation ; :Participation
+:byActor :Actor ; :Participation :inRole :Role), da die Rolle eines Akteurs kontextuell an ein
+bestimmtes Ereignis bzw. eine bestimmte Ereignisbehauptung gebunden ist und keine globale
+Eigenschaft des Akteurs darstellt."""@de ,
+        """Deprecated direct link from an actor to a role. Roles should now be modelled through a
+participation (:Event :hasParticipation :Participation ; :Participation :byActor :Actor ;
+:Participation :inRole :Role), because an actor's role is contextual to a specific event or
+event claim and is not a global attribute of the actor."""@en ;
 
     rdfs:domain :Actor ;
     rdfs:range :Role ;
+
+    owl:deprecated "true"^^xsd:boolean ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
