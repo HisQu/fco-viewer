@@ -1,0 +1,65 @@
+@prefix :        <https://hisqu.de/ontology#> .
+@prefix rg:      <https://hisqu.de/ontology#> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix doap:    <http://usefulinc.com/ns/doap#> .
+
+@base <https://hisqu.de/ontology> .
+
+# ==============================================================================
+#  Repertorium Germanicum - Bibliographiemodul / Bibliography Module
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#CurialUnitOfTransmission
+# ------------------------------------------------------------------------------
+:CurialUnitOfTransmission
+    rdf:type owl:Class ;
+    rdfs:subClassOf :SourceReference ;
+
+    rdfs:label
+        "Kuriale Überlieferungseinheit"@de ,
+        "Curial Unit of Transmission"@en ;
+
+    obo:IAO_0000115
+        """Informationseinheit, die eine konkrete Einheit der Überlieferung von Schriftgut der päpstlichen Kurie repräsentiert."""@de ,
+        """A unit of information representing a concrete unit of transmission of written materials from the papal curia."""@en ;
+
+    obo:IAO_0000112
+        """fol. 15r, col. 2' als Fundstelle eines Eintrags im päpstlichen Registerband Reg. Lat.
+234."""@de ,
+        """'fol. 15r, col. 2' as the location of an entry within the papal register volume
+Reg. Lat. 234."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#hasLocationInVaticanArchive
+# ------------------------------------------------------------------------------
+:hasLocationInVaticanArchive
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "hat Fundstelle"@de ,
+        "has location in source"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein RG-Strukturelement oder einen Quellenbeleg mit einer konkreten Fundstelle
+innerhalb einer Quelle (z. B. Folio, Spalte, Zeile, Scan-Seite)."""@de ,
+        """Links an RG structural element or source reference to a concrete location within a
+source (e.g. folio, column, line, scan page)."""@en ;
+
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf ( :RGStructuralElement :SourceReference )
+    ] ;
+    rdfs:range :CurialUnitOfTransmission ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .

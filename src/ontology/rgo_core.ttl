@@ -357,44 +357,8 @@ Datenmodell konsolidiert ist."""@de ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#LocationInSource
-# ------------------------------------------------------------------------------
-:LocationInSource
-    rdf:type owl:Class ;
-
-    rdfs:label
-        "Fundstelle"@de ,
-        "Location in Source"@en ;
-
-    obo:IAO_0000115
-        """Eine konkrete Stelle innerhalb einer Quelle, an der ein RG-Eintrag oder ein darauf
-bezogener Inhalt physisch oder digital lokalisiert werden kann. Fundstellen umfassen
-Folio-Angaben, Spalten- und Zeilenverweise, Bandnummern, Signaturen sowie entsprechende
-digitale Identifikatoren (z. B. URIs, Scan-Seiten)."""@de ,
-        """A concrete location within a source at which an RG entry or related content can be
-physically or digitally located. Locations in sources include folio references, column and
-line numbers, volume numbers, shelfmarks, and corresponding digital identifiers (e.g. URIs,
-scan page numbers)."""@en ;
-
-    obo:IAO_0000112
-        """fol. 15r, col. 2' als Fundstelle eines Eintrags im päpstlichen Registerband Reg. Lat.
-234."""@de ,
-        """'fol. 15r, col. 2' as the location of an entry within the papal register volume
-Reg. Lat. 234."""@en ;
-
-    skos:scopeNote
-        """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E33_Linguistic_Object
-oder crm:E34_Inscription (CIDOC-CRM), je nach Verwendungskontext.
-Abgrenzung zu :SourceReference: Die Fundstelle lokalisiert eine Textstelle; der Quellenbeleg
-identifiziert das Dokument als Ganzes."""@de ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#Place
 # ------------------------------------------------------------------------------
-
 :Place 
     rdf:type owl:Class ;
 
@@ -692,31 +656,6 @@ date of issue and date of registration)."""@en ;
         owl:unionOf ( :Assertion :Event )
     ] ;
     rdfs:range :Date ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasLocationInSource
-# ------------------------------------------------------------------------------
-:hasLocationInSource
-    rdf:type owl:ObjectProperty ;
-
-    rdfs:label
-        "hat Fundstelle"@de ,
-        "has location in source"@en ;
-
-    obo:IAO_0000115
-        """Verknüpft ein RG-Strukturelement oder einen Quellenbeleg mit einer konkreten Fundstelle
-innerhalb einer Quelle (z. B. Folio, Spalte, Zeile, Scan-Seite)."""@de ,
-        """Links an RG structural element or source reference to a concrete location within a
-source (e.g. folio, column, line, scan page)."""@en ;
-
-    rdfs:domain [
-        rdf:type owl:Class ;
-        owl:unionOf ( :RGStructuralElement :SourceReference )
-    ] ;
-    rdfs:range :LocationInSource ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
