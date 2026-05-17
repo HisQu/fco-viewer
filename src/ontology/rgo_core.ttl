@@ -249,11 +249,11 @@ entry."""@en ;
 
     skos:scopeNote
         """Diese Klasse verbindet Faktoide mit Akteuren. Ein Ereignis verweist mit 
-:hasParticipation auf eine Beteiligung; die Beteiligung verweist mit :byActor 
+:hasParticipation auf eine Beteiligung; die Beteiligung verweist mit :participatingActor 
 auf den Akteur und mit :inRole auf die Rolle, die in diesem konkreten Ereignis 
 behauptet wird."""@de ,
         """This class connects factoids to actors. An event points to a participation 
-with :hasParticipation; the participation points to the actor with :byActor and to the 
+with :hasParticipation; the participation points to the actor with :participatingActor and to the 
 role asserted in this specific event with :inRole."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
@@ -531,7 +531,7 @@ event."""@en ;
     rdfs:domain :Assertion ;
     rdfs:range  :Event ;
 
-    owl:inverseOf :isAssertedByFactoid ;
+    owl:inverseOf :isAssertedBy ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
@@ -587,14 +587,14 @@ actor's contextual role in that event."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#byActor
+###  https://hisqu.de/ontology#participatingActor
 # ------------------------------------------------------------------------------
-:byActor
+:participatingActor
     rdf:type owl:ObjectProperty ;
 
     rdfs:label
-        "durch Akteur"@de ,
-        "by actor"@en ;
+        "beteiligter Akteur"@de ,
+        "participating actor"@en ;
 
     obo:IAO_0000115
         """Verknüpft eine Beteiligung mit dem Akteur, der in dieser Beteiligung handelt, betroffen
@@ -603,8 +603,8 @@ ist oder in anderer Weise am Ereignis teilnimmt."""@de ,
 the event through that participation."""@en ;
 
     obo:IAO_0000112
-        """:Partic_A :byActor :Joannes_XYZ ."""@de ,
-        """:Partic_A :byActor :Joannes_XYZ ."""@en ;
+        """:Partic_A :participatingActor :Joannes_XYZ ."""@de ,
+        """:Partic_A :participatingActor :Joannes_XYZ ."""@en ;
 
     rdfs:domain :Participation ;
     rdfs:range  :Actor ;
