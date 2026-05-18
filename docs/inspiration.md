@@ -1,5 +1,9 @@
 # Inspiration
 
+## Foundational Ontology
+
+- nfdi MEMO module. https://nfdi.fiz-karlsruhe.de/4memory/ontology/#https://nfdi.fiz-karlsruhe.de/ontology/Event
+
 ## Provenance
 
 - Viewsari: https://viewsari.ise.fiz-karlsruhe.de/ontology/docs/
