@@ -13,3 +13,30 @@ A prov:Activity subclass representing a single run of the co-occurrence extracti
 ### Bibliographical info
 See: [Viewsari](https://viewsari.ise.fiz-karlsruhe.de/biography/baldovinetti/77?page=69) (click Scan after opening the website)
 ![Viewsari graph](viewsari.png)
+
+### Just some example for me
+```ttl
+rgo:RG_IV_1234
+    a rgo:RGStructuralElement, prov:Entity ;
+    rgo:hasFactoid rgo:Factoid_Provision_1234 ;
+    prov:hadPrimarySource rgo:VatRegLat234_f15r .
+
+rgo:VatRegLat234_f15r
+    a rgo:SourceReference, prov:Entity ;
+    rgo:hasLocationInSource rgo:Loc_RegLat234_f15r .
+
+rgo:Extraction_2026_05_17_001
+    a rgo:ExtractionActivity, prov:Activity ;
+    prov:used rgo:RG_IV_1234 ;
+    prov:used rgo:VatRegLat234_f15r ;
+    prov:wasAssociatedWith rgo:Editor_Mueller ;
+    prov:startedAtTime "2026-05-17T10:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime   "2026-05-17T10:20:00Z"^^xsd:dateTime .
+
+rgo:Factoid_Provision_1234
+    a rgo:Factoid, prov:Entity ;
+    rgo:assertsEvent rgo:Provision_1234 ;
+    prov:wasGeneratedBy rgo:Extraction_2026_05_17_001 ;
+    prov:wasDerivedFrom rgo:RG_IV_1234 ;
+    prov:wasAttributedTo rgo:Editor_Mueller .
+```
