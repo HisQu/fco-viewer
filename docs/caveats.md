@@ -1,10 +1,18 @@
 # RG Core Ontology Caveats
 
-- What is the difference between RG-Strukturelement, Quellenbeleg and Fundstelle?
-
+## A work becomes a source by being used as a source. They are not in and of themselves sources.
 - Can we make a `:SourceReference` a `:Source` and then it would be a `fabio:work`?
+- What is the difference between "RG-Strukturelement", "Quellenbeleg" and "Fundstelle"?
 
-- What is `:RGStructuralElement` in Relation to `prov:Entity`?
+## Regest structure
 - What are the constituting parts of a `Regest`?
+- What subclasses does `RGStructuralElement` have?
 
-- Actor is not really a good hypernym for Person, Institution. Whether somebody is an actor is determined by an action. A person becomes an actor by acting.
+## PROV-O integration
+- What is `:RGStructuralElement` in Relation to `prov:Entity`?
+
+## Is Actor an adequate hypernym for Person, Institution, Group?
+
+**Concern:** Actor is not really a good hypernym for Person, Institution. Whether somebody is an actor is determined by an action. A person becomes an actor by acting. 
+
+**Resolution:** It seems as if other ontologies use this term as a hypernym for Group and Person, e.g. CIDOC-CRM E39.
