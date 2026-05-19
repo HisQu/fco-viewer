@@ -204,17 +204,22 @@ be modelled as subclasses; for RG entries, :Factoid is the central subclass."""@
 
     obo:IAO_0000115
         """Diese Klasse umfasst Personen, sowohl einzeln als auch in Gruppen, die das Potenzial haben, 
-        absichtliche Handlungen auszuführen, für die jemand verantwortlich gemacht werden kann. 
-        "This class comprises people, either individually or in groups, who have the potential to perform 
-        intentional actions of kinds for which someone may be held responsible." (CIDOC)"""@de ,
+        absichtliche Handlungen auszuführen, für die jemand verantwortlich gemacht werden kann. """@de ,
         """This class comprises people, either individually or in groups, who have the potential to 
-        perform intentional actions of kinds for which someone may be held responsible. (CIDOC)"""@en ;
+        perform intentional actions of kinds for which someone may be held responsible."""@en ;
+        # taken from CIDOC
 
     obo:IAO_0000112
         """Johannes de Mera, Kleriker der Diözese Trier, als Supplikant in einem RG-Eintrag aus
 dem Jahr 1420."""@de ,
         """Johannes de Mera, cleric of the diocese of Trier, appearing as supplicant in an RG
 entry dated 1420."""@en ;
+
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :inRole ;
+        owl:someValuesFrom :Role
+    ] ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
@@ -290,14 +295,14 @@ demselben Ereignis."""@de ,
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#SourceReference
+###  https://hisqu.de/ontology#Source
 # ------------------------------------------------------------------------------
-:SourceReference
+:Source
     rdf:type owl:Class ;
 
     rdfs:label
-        "Quellenbeleg"@de ,
-        "Source Reference"@en ;
+        "Quelle"@de ,
+        "Source"@en ;
 
     obo:IAO_0000115
         """Ein Nachweis für eine Quelle oder ein Dokument, das einen im Repertorium Germanicum
@@ -606,14 +611,14 @@ The role is therefore contextual and is not modelled as a global attribute of th
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasSourceReference
+###  https://hisqu.de/ontology#hasSource
 # ------------------------------------------------------------------------------
-:hasSourceReference
+:hasSource
     rdf:type owl:ObjectProperty ;
 
     rdfs:label
-        "hat Quellenbeleg"@de ,
-        "has source reference"@en ;
+        "hat Quelle"@de ,
+        "has source"@en ;
 
     obo:IAO_0000115
         """Verknüpft eine Assertion mit einem Quellenbeleg,
@@ -624,7 +629,7 @@ supplements the documented matter. For source-near claims, the link should prefe
 on the assertion."""@en ;
 
     rdfs:domain :Assertion ;
-    rdfs:range :SourceReference ;
+    rdfs:range :Source ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 

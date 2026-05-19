@@ -22,7 +22,7 @@
 # ------------------------------------------------------------------------------
 :CurialUnitOfTransmission
     rdf:type owl:Class ;
-    rdfs:subClassOf :SourceReference ;
+    rdfs:subClassOf :Source ;
 
     rdfs:label
         "Kuriale Überlieferungseinheit"@de ,
@@ -58,8 +58,12 @@ source (e.g. folio, column, line, scan page)."""@en ;
 
     rdfs:domain [
         rdf:type owl:Class ;
-        owl:unionOf ( :RGStructuralElement :SourceReference )
+        owl:unionOf ( :RGStructuralElement :Source )
     ] ;
     rdfs:range :CurialUnitOfTransmission ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+## Wikibase Instanz von Göttingen konsultieren, für die sturkturellen Informationen über das RG
+## 
