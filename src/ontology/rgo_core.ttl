@@ -123,41 +123,6 @@ obo:IAO_0000118
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#RGStructuralElement
-# ------------------------------------------------------------------------------
-:RGStructuralElement
-    rdf:type owl:Class ;
-
-    rdfs:label
-        "RG-Strukturelement"@de ,
-        "RG Structural Element"@en ;
-
-    obo:IAO_0000115
-        """Ein abgrenzbares Strukturelement des Repertorium Germanicum, das eine einzelne Einheit der
-päpstlichen Kanzleiüberlieferung repräsentiert - etwa einen Supplikeneintrag, einen
-Expeditionsvermerk, eine Gratialeintragung oder einen sonstigen Registereintrag. Das
-RG-Strukturelement bildet den zentralen Knotenpunkt, an den Faktoide, Personen, Daten
-und Quellenbelege geknüpft werden."""@de ,
-        """A discrete structural element of the Repertorium Germanicum representing a single unit of
-papal chancery transmission - such as a supplication entry, an expedition note, a grace
-entry, or any other register entry. The RG structural element forms the central node to
-which factoids, persons, dates, and source references are attached."""@en ;
-
-    obo:IAO_0000112
-        """Eintrag Nr. 1234 im RG-Band IV (Martin V.), der eine Provision für einen Kleriker aus dem
-Bistum Köln dokumentiert."""@de ,
-        """Entry no. 1234 in RG volume IV (Martin V.), documenting a provision for a cleric from the
-diocese of Cologne."""@en ;
-
-    skos:scopeNote
-        """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E73_Information_Object
-oder crm:E31_Document (CIDOC-CRM); Mapping zu nfdicore:Resource und
-nfdi4culture:SourceDocument vorgesehen."""@de ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#Assertion
 # ------------------------------------------------------------------------------
 :Assertion
@@ -295,34 +260,24 @@ demselben Ereignis."""@de ,
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#Source
+###  https://hisqu.de/ontology#Fragment
 # ------------------------------------------------------------------------------
-:Source
+:Fragment
     rdf:type owl:Class ;
 
     rdfs:label
-        "Quelle"@de ,
-        "Source"@en ;
+        "Fragment"@de ,
+        "Fragment"@en ;
 
     obo:IAO_0000115
-        """Ein Nachweis für eine Quelle oder ein Dokument, das einen im Repertorium Germanicum
-dokumentierten Sachverhalt belegt, ergänzt oder widerlegt. Quellennachweise können auf
-Archivdokumente (z. B. Originalurkunden, Kopien), Regestenwerke, gedruckte Editionen oder
-Sekundärliteratur verweisen."""@de ,
-        """A reference to a source or document that attests, supplements, or contradicts a matter
-documented in the Repertorium Germanicum. Source references may point to archival documents
-(e.g. original charters, copies), regesta works, printed editions, or secondary literature."""@en ;
-
-    obo:IAO_0000112
-        """Vatikanisches Apostolisches Archiv, Reg. Lat. 234, fol. 15r als Quellenbeleg für einen
-Provisionseintrag."""@de ,
-        """Vatican Apostolic Archive, Reg. Lat. 234, fol. 15r as source reference for a provision
-entry."""@en ;
-
-    skos:scopeNote
-        """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E73_Information_Object
-(CIDOC-CRM); Abgrenzung zu :LocationInSource: Der Quellenbeleg benennt das Dokument als Ganzes,
-die Fundstelle verortet den konkreten Textstellen innerhalb des Dokuments. Oder auch zu prov:used."""@de ;
+        """Eine beliebig kleine zitierfähige Einheit aus einem beliebigen Text, also insbesondere aus 
+einem RG-Strukturelement in den Online- und Offline-Editionen des Repertorium Germanicum. Fragmente 
+können ganze Einträge, Absätze, Sätze, Teilsätze oder auch einzelne Wörter oder Zeichen umfassen. 
+Sie dienen der präzisen Verortung von Aussagen, Ereignissen oder Akteuren."""@de,
+        """An arbitrarily large, citable unit of text from any source, particularly from 
+a structure element in the online and offline editions of the Repertorium Germanicum. Fragments 
+can include entire entries, paragraphs, sentences, clauses, or even individual words or characters. 
+They serve for precise location of statements, events, or actors."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
