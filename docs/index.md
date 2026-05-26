@@ -5,6 +5,7 @@
 The Repeortorium Germanicum Ontology (RGO) is a modularised ontology. It consist of several modules:
 
 - core
+- persons
 - provenance
 - benefice (planned)
 - payments (planned)

@@ -26,7 +26,7 @@ rgo:RG_IV_1234
     prov:hadPrimarySource rgo:VatRegLat234_f15r .
 
 rgo:VatRegLat234_f15r
-    a rgo:SourceReference, prov:Entity ;
+    a rgo:Source, prov:Entity ;
     rgo:hasLocationInSource rgo:Loc_RegLat234_f15r .
 
 rgo:Extraction_2026_05_17_001
