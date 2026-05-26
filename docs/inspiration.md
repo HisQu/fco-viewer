@@ -1,5 +1,8 @@
 # Inspiration
 
+## Factoids (& Prosopography)
+https://github.com/johnBradley501/FPO/
+
 ## Foundational Ontology
 
 - nfdi MEMO module. https://nfdi.fiz-karlsruhe.de/4memory/ontology/#https://nfdi.fiz-karlsruhe.de/ontology/Event
