@@ -198,7 +198,7 @@ entry dated 1420."""@en ;
 :Fragment
     rdf:type owl:Class ;
 
-    rdfs:subclassOf prov:Entity ;
+    rdfs:subClassOf prov:Entity ;
 
     rdfs:label
         "Fragment"@de ,
