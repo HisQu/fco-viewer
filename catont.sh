@@ -7,7 +7,8 @@ HASH_FILE=".combined.hash"
 
 build() {
   local -a inputs=()
-  local newhash_tmp
+  local tmp newhash_tmp
+  tmp="$(mktemp)"
   newhash_tmp="$(mktemp)"
 
   shopt -s nullglob dotglob
@@ -18,9 +19,14 @@ build() {
     # Ignore the output file if it is inside the watched dir
     [[ "$(realpath "$file")" == "$(realpath "$OUT" 2>/dev/null || true)" ]] && continue
 
-    # Ignore common editor/temp files
+    # Ignore files inside the imports subdirectory
+    [[ "$(realpath "$file")" == "$(realpath "$DIR/imports")"/* ]] && continue
+
+    # Only include recognised ontology formats
     case "$(basename "$file")" in
-      .*~|*~|*.swp|*.swo|*.tmp|*.bak|.DS_Store)
+      *.ttl|*.rdf|*.owl|*.nt|*.n3|*.jsonld|*.trig)
+        ;;
+      *)
         continue
         ;;
     esac
@@ -30,7 +36,7 @@ build() {
 
   if [[ ${#inputs[@]} -eq 0 ]]; then
     echo "No ontology files found in $DIR — skipping." >&2
-    rm -f "$newhash_tmp"
+    rm -f "$tmp" "$newhash_tmp"
     return
   fi
 
@@ -38,18 +44,16 @@ build() {
   printf '%s\0' "${inputs[@]}" | sort -z | xargs -0 sha256sum | sha256sum | awk '{print $1}' > "$newhash_tmp"
 
   if [[ -f "$HASH_FILE" ]] && cmp -s "$newhash_tmp" "$HASH_FILE"; then
-    rm -f "$newhash_tmp"
+    rm -f "$tmp" "$newhash_tmp"
     return
   fi
 
-  # Build --input flags for robot merge
-  local -a robot_args=()
   for file in "${inputs[@]}"; do
-    robot_args+=(--input "$file")
-  done
+    cat "$file"
+    printf '\n'
+  done > "$tmp"
 
-  robot merge "${robot_args[@]}" --output "$OUT"
-
+  mv "$tmp" "$OUT"
   mv "$newhash_tmp" "$HASH_FILE"
   echo "Updated $OUT"
 }
