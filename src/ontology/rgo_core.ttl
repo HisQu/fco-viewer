@@ -316,12 +316,37 @@ from that structural element or its editorial interpretation."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#asserts
+# ------------------------------------------------------------------------------
+:asserts 
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "behauptet"@de ,
+        "asserts"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine beliebig kleine zitierfähige Einheit mit einer Behauptung."""@de ,
+        """Links an arbitrarily large, citable unit to a claim."""@en ;
+
+    obo:IAO_0000112
+        """Soll nicht direkt verwendet werden. Für Ereignisse sollte :assertsEvent verwendet werden."""@de ,
+        """Should not be used directly. For events, :assertsEvent should be used."""@en ;
+
+    rdfs:domain :Assertion ;
+    rdfs:range  owl:Thing ; # todo: is this right?
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    
 
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#assertsEvent
 # ------------------------------------------------------------------------------
 :assertsEvent
     rdf:type owl:ObjectProperty ;
+
+    rdfs:subPropertyOf :asserts ;
 
     rdfs:label
         "behauptet Ereignis"@de ,
@@ -338,11 +363,6 @@ event."""@en ;
     obo:IAO_0000112
         """:Factoid_Provision_1234 :assertsEvent :Provision_1234 ."""@de ,
         """:Factoid_Provision_1234 :assertsEvent :Provision_1234 ."""@en ;
-
-    rdfs:domain :Assertion ;
-    rdfs:range  :Event ;
-
-    owl:inverseOf :isAssertedBy ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
