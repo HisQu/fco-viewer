@@ -1,3 +1,9 @@
+# ==============================================================================
+#  Repertorium Germanicum - Provenance module
+#  Namespace: https://hisqu.de/ontology#
+#  Version:   0.1.0 (Entwurf / Draft)
+# ==============================================================================
+
 @prefix :        <https://hisqu.de/ontology#> .
 @prefix rg:      <https://hisqu.de/ontology#> .
 @prefix obo:     <http://purl.obolibrary.org/obo/> .
@@ -13,9 +19,6 @@
 
 @base <https://hisqu.de/ontology> .
 
-# ==============================================================================
-#  Repertorium Germanicum - Provenienzmodul / Provenance Module
-# ==============================================================================
 
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#Factoid

@@ -6,7 +6,8 @@ OUT="./combined.ttl"
 HASH_FILE=".combined.hash"
 
 build() {
-  tmp="$(mktemp)"
+  local -a inputs=()
+  local newhash_tmp
   newhash_tmp="$(mktemp)"
 
   shopt -s nullglob dotglob
@@ -24,19 +25,33 @@ build() {
         ;;
     esac
 
-    cat "$file"
-    printf '\n'
-  done > "$tmp"
+    inputs+=("$file")
+  done
 
-  sha256sum "$tmp" | awk '{print $1}' > "$newhash_tmp"
-
-  if [[ ! -f "$HASH_FILE" ]] || ! cmp -s "$newhash_tmp" "$HASH_FILE"; then
-    mv "$tmp" "$OUT"
-    mv "$newhash_tmp" "$HASH_FILE"
-    echo "Updated $OUT"
-  else
-    rm -f "$tmp" "$newhash_tmp"
+  if [[ ${#inputs[@]} -eq 0 ]]; then
+    echo "No ontology files found in $DIR — skipping." >&2
+    rm -f "$newhash_tmp"
+    return
   fi
+
+  # Hash the sorted list of files + their contents to detect real changes
+  printf '%s\0' "${inputs[@]}" | sort -z | xargs -0 sha256sum | sha256sum | awk '{print $1}' > "$newhash_tmp"
+
+  if [[ -f "$HASH_FILE" ]] && cmp -s "$newhash_tmp" "$HASH_FILE"; then
+    rm -f "$newhash_tmp"
+    return
+  fi
+
+  # Build --input flags for robot merge
+  local -a robot_args=()
+  for file in "${inputs[@]}"; do
+    robot_args+=(--input "$file")
+  done
+
+  robot merge "${robot_args[@]}" --output "$OUT"
+
+  mv "$newhash_tmp" "$HASH_FILE"
+  echo "Updated $OUT"
 }
 
 build
