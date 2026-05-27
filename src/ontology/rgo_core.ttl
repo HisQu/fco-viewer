@@ -182,14 +182,7 @@ dem Jahr 1420."""@de ,
         """Johannes de Mera, cleric of the diocese of Trier, appearing as supplicant in an RG
 entry dated 1420."""@en ;
 
-    owl:equivalentClass [
-        rdf:type owl:Restriction ;
-        owl:onProperty :inRole ;
-        owl:someValuesFrom :Role
-    ] ;
-
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
 
 
 # ------------------------------------------------------------------------------
@@ -296,6 +289,7 @@ boundaries."""@en ;
 # ==============================================================================
 #  Objekt-Properties / Object Properties
 # ==============================================================================
+
 
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#hasAssertion
@@ -482,7 +476,3 @@ date of issue and date of registration)."""@en ;
     rdfs:range :Date ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-# ==============================================================================
-#  Ende der Ontologie / End of Ontology
-# ==============================================================================

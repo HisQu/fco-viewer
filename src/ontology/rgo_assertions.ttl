@@ -19,6 +19,7 @@
 
 @base <https://hisqu.de/ontology> .
 
+
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#Event
 # ------------------------------------------------------------------------------
@@ -68,6 +69,22 @@ role asserted in this specific event with :inRole."""@en ;
     rdfs:label
         "Beteiligung"@de ,
         "Participation"@en ;
+
+    rdfs:subClassOf [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            [ 
+                rdf:type owl:Restriction ;
+                owl:onProperty :inRole ;
+                owl:someValuesFrom :Role 
+            ]
+            [ 
+                rdf:type owl:Restriction ;
+                owl:onProperty :participatingActor ;
+                owl:someValuesFrom :Actor 
+            ]
+        )
+    ] ;
 
     obo:IAO_0000115
         """Eine ereignisbezogene Beteiligung eines Akteurs in einer bestimmten Rolle. Beteiligungen

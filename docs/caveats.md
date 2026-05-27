@@ -1,5 +1,8 @@
 # RG Core Ontology Caveats
 
+## What makes it into the core ontology?
+- I did some refactoring into modules, and now I think the purpose of the core ontology has become unclear. I should re-refactor this.
+
 ## A work becomes a source by being used as a source. They are not in and of themselves sources.
 - Can we make a `:SourceReference` a `:Source` and then it would be a `fabio:work`?
 - What is the difference between "RG-Strukturelement", "Quellenbeleg" and "Fundstelle"?
