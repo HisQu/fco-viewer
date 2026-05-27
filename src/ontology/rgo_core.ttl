@@ -56,7 +56,7 @@ nfdi4culture ontology."""@en ;
 
     # Erstellung / Lizenz
     dcterms:created   "2026-05-17"^^xsd:date ;
-    dcterms:modified  "2026-05-17"^^xsd:date ;
+    dcterms:modified  "2026-05-27"^^xsd:date ;
     dcterms:license   <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:language
         <http://id.loc.gov/vocabulary/iso639-1/de> ,
