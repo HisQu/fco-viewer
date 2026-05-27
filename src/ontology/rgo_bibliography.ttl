@@ -73,10 +73,6 @@ source (e.g. folio, column, line, scan page)."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#VitaEntry
-# ------------------------------------------------------------------------------
-
-# ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#RGStructuralElement
 # ------------------------------------------------------------------------------
 :RGStructuralElement
@@ -111,6 +107,111 @@ oder crm:E31_Document (CIDOC-CRM); Mapping zu nfdicore:Resource und prov:Entity 
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#PetitionerVita
+# ------------------------------------------------------------------------------
+:PetitionerVita
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :RGStructuralElement ;
+
+    rdfs:label
+        "Petentenvita"@de ,
+        "Petitioner Vita"@en ;
+
+    obo:IAO_0000115
+        """"Sammlung von Regesten für je einen Bittsteller/Gruppe von Bittstellern, incl. dem Kopf der Petentenvita"""@de ,
+        """Collection of regesta for each petitioner/group of petitioners, including the head of the petitioner vita"""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#PetitionerVitaHead
+# ------------------------------------------------------------------------------
+:PetitionerVitaHead
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :RGStructuralElement ;
+
+    rdfs:label
+        "Kopf der Petentenvita"@de ,
+        "head of petitioner vita"@en ;
+
+    obo:IAO_0000115
+        """Ein abgrenzbares Strukturelement der Petentenvita, das die biographischen und sozialen Informationen über den Bittsteller enthält."""@de ,
+        """A discrete structural element of the petitioner vita containing the biographical and social information about the petitioner."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#Regesta
+# ------------------------------------------------------------------------------
+:Regesta
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :RGStructuralElement ;
+
+    rdfs:label
+        "Regest"@de ,
+        "Regest"@en ;
+
+    obo:IAO_0000115
+        """Ein abgrenzbares Strukturelement des Repertorium Germanicum, das eine Kompilation
+von Aussagen aus kurialen Überlieferungen, Archiven, Register und dergleichen über einen Bittsteller 
+darstellt."""@de ,
+        """A compilation of statements from papal chancery transmissions, archives, registers and 
+the like about a petitioner."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#hasRGStructuralElement
+# ------------------------------------------------------------------------------
+:hasRGStructuralElement
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "hat Vita-Teil"@de ,
+        "has vita part"@en ;
+    
+    rdfs:domain :PetitionerVita ;
+
+    rdfs:range :RGStructuralElement ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#hasVitaHead
+# ------------------------------------------------------------------------------
+:hasVitaHead
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "Kopf der Petentenvita"@de ,
+        "head of petitioner vita"@en ;
+        
+    rdfs:subPropertyOf :hasVitaPart ; 
+
+    rdfs:range :PetitionerVitaHead .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#hasRegesta
+# ------------------------------------------------------------------------------
+:hasRegesta
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "hat Regest"@de ,
+        "has regest"@en ;
+    
+    rdfs:subPropertyOf :hasVitaPart ; 
+    
+    rdfs:range :Regesta .         
 
 ## Wikibase Instanz von Göttingen konsultieren, für die sturkturellen Informationen über das RG
 ## 
