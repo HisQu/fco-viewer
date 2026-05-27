@@ -430,35 +430,6 @@ the event through that participation."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#inRole
-# ------------------------------------------------------------------------------
-:inRole
-    rdf:type owl:ObjectProperty ;
-
-    rdfs:label
-        "in Rolle"@de ,
-        "in role"@en ;
-
-    obo:IAO_0000115
-        """Verknüpft eine Beteiligung mit der Rolle, in der der Akteur in diesem konkreten
-Ereignis auftritt. Die Rolle ist damit kontextuell und nicht als globale Eigenschaft des
-Akteurs modelliert."""@de ,
-        """Links a participation to the role in which the actor appears in this specific event.
-The role is therefore contextual and is not modelled as a global attribute of the actor."""@en ;
-
-    obo:IAO_0000112
-        """:Partic_A :inRole :Recipient .
-:Partic_B :inRole :Grantor ."""@de ,
-        """:Partic_A :inRole :Recipient .
-:Partic_B :inRole :Grantor ."""@en ;
-
-    rdfs:domain :Participation ;
-    rdfs:range  :Role ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#hasSource
 # ------------------------------------------------------------------------------
 :hasSource
