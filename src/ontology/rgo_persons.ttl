@@ -23,6 +23,7 @@
 #  Repertorium Germanicum - Personenmodul / Persons Module
 # ==============================================================================
 
+
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#Person
 # ------------------------------------------------------------------------------
@@ -30,6 +31,8 @@
     rdf:type owl:Class ;
 
     rdfs:subClassOf :Actor ;
+
+    owl:disjointWith :Group ;
 
     rdfs:label
         "Person"@de ,
@@ -50,6 +53,51 @@ entry dated 1420."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#preferredNameForThePerson
+# ------------------------------------------------------------------------------
+:preferredNameForThePerson
+    rdf:type owl:ObjectProperty ;
+
+    ###  planned: owl:sameAs gndo:preferredNameForThePerson
+
+    rdfs:domain :Person ;
+    rdfs:range xsd:string ;
+
+    rdfs:label
+        "bevorzugter Name"@de ,
+        "preferred name"@en ;
+
+    obo:IAO_0000112
+        """Der bevorzugte Name einer Person, z.B. der in einem RG-Eintrag angegebene Name."""@de ,
+        """The preferred name of a person, e.g. the name given in an RG entry."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#variantNameForThePerson
+# ------------------------------------------------------------------------------
+:variantNameForThePerson
+    rdf:type owl:ObjectProperty ;
+
+    ###  planned: owl:sameAs gndo:variantNameForThePerson
+
+    rdfs:domain :Person ;
+    rdfs:range xsd:string ;
+
+    rdfs:label
+        "Namensvariante"@de ,
+        "variant name"@en ;
+
+    obo:IAO_0000112
+        """Eine Variante des Namens einer Person, z.B. ein alter oder ein alternativ verwendetes Name."""@de ,
+        """A variant of the name of a person, e.g. an old or alternatively used name."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#Group
 ###  planned to move it to a groups/institution module
@@ -58,6 +106,8 @@ entry dated 1420."""@en ;
     rdf:type owl:Class ;
 
     rdfs:subClassOf :Actor ;
+
+    owl:disjointWith :Person ;
 
     rdfs:label
         "Gruppe"@de ,
