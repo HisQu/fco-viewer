@@ -21,52 +21,23 @@
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#Source
-# ------------------------------------------------------------------------------
-:Source
-    rdf:type owl:Class ;
-
-    rdfs:label
-        "Quelle"@de ,
-        "Source"@en ;
-
-    obo:IAO_0000115
-        """Ein Nachweis für eine Quelle oder ein Dokument, das einen im Repertorium Germanicum
-dokumentierten Sachverhalt belegt, ergänzt oder widerlegt. Quellennachweise können auf
-Archivdokumente (z. B. Originalurkunden, Kopien), Regestenwerke, gedruckte Editionen oder
-Sekundärliteratur verweisen."""@de ,
-        """A reference to a source or document that attests, supplements, or contradicts a matter
-documented in the Repertorium Germanicum. Source references may point to archival documents
-(e.g. original charters, copies), regesta works, printed editions, or secondary literature."""@en ;
-
-    obo:IAO_0000112
-        """Vatikanisches Apostolisches Archiv, Reg. Lat. 234, fol. 15r als Quellenbeleg für einen
-Provisionseintrag."""@de ,
-        """Vatican Apostolic Archive, Reg. Lat. 234, fol. 15r as source reference for a provision
-entry."""@en ;
-
-    skos:scopeNote
-        """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E73_Information_Object
-(CIDOC-CRM); Abgrenzung zu :LocationInSource: Der Quellenbeleg benennt das Dokument als Ganzes,
-die Fundstelle verortet den konkreten Textstellen innerhalb des Dokuments. Oder auch zu prov:used."""@de ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#CurialUnitOfTransmission
 # ------------------------------------------------------------------------------
 :CurialUnitOfTransmission
     rdf:type owl:Class ;
-    rdfs:subClassOf :Source ;
+    rdfs:subClassOf :Fragment ;
 
     rdfs:label
         "Kuriale Überlieferungseinheit"@de ,
         "Curial Unit of Transmission"@en ;
 
     obo:IAO_0000115
-        """Informationseinheit, die eine konkrete Einheit der Überlieferung von Schriftgut der päpstlichen Kurie repräsentiert."""@de ,
-        """A unit of information representing a concrete unit of transmission of written materials from the papal curia."""@en ;
+            """Ein Dokument, auf das sich im Repertorium Germanicum bezogen wird, das eine Darstellung zu belegt,
+ergänzt oder widerlegt. Quellennachweise können auf Archivdokumente (z. B. Originalurkunden, Kopien), 
+Regestenwerke, gedruckte Editionen oder Sekundärliteratur verweisen."""@de ,
+        """A reference to a source or document that attests, supplements, or contradicts a matter
+documented in the Repertorium Germanicum. Source references may point to archival documents
+(e.g. original charters, copies), regesta works, printed editions, or secondary literature."""@en ;
 
     obo:IAO_0000112
         """fol. 15r, col. 2' als Fundstelle eines Eintrags im päpstlichen Registerband Reg. Lat.
@@ -78,14 +49,14 @@ Reg. Lat. 234."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasLocationInVaticanArchive
+###  https://hisqu.de/ontology#hasLocationInArchive
 # ------------------------------------------------------------------------------
-:hasLocationInVaticanArchive
+:hasLocationInArchive
     rdf:type owl:ObjectProperty ;
 
     rdfs:label
-        "hat Fundstelle"@de ,
-        "has location in source"@en ;
+        "hat Fundstelle in Archiv"@de ,
+        "has source in archive"@en ;
 
     obo:IAO_0000115
         """Verknüpft ein RG-Strukturelement oder einen Quellenbeleg mit einer konkreten Fundstelle
@@ -95,7 +66,7 @@ source (e.g. folio, column, line, scan page)."""@en ;
 
     rdfs:domain [
         rdf:type owl:Class ;
-        owl:unionOf ( :RGStructuralElement :Source )
+        owl:unionOf ( :RGStructuralElement :CurialUnitOfTransmission )
     ] ;
     rdfs:range :CurialUnitOfTransmission ;
 
@@ -111,7 +82,7 @@ source (e.g. folio, column, line, scan page)."""@en ;
 :RGStructuralElement
     rdf:type owl:Class ;
 
-    rdf:subClassOf :Fragment ;
+    rdfs:subClassOf :Fragment ;
 
     rdfs:label
         "RG-Strukturelement"@de ,

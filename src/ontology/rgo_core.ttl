@@ -30,6 +30,8 @@
     owl:versionIRI     <https://hisqu.de/ontology/0.1.0> ;
     owl:versionInfo    "0.1.0" ;
 
+    owl:imports <http://www.w3.org/ns/prov#> ;
+
     # Titel
     dcterms:title
         "Repertorium Germanicum - Kernontologie"@de ,
@@ -195,6 +197,8 @@ entry dated 1420."""@en ;
 # ------------------------------------------------------------------------------
 :Fragment
     rdf:type owl:Class ;
+
+    rdfs:subclassOf prov:Entity ;
 
     rdfs:label
         "Fragment"@de ,
@@ -473,7 +477,7 @@ supplements the documented matter. For source-near claims, the link should prefe
 on the assertion."""@en ;
 
     rdfs:domain :Assertion ;
-    rdfs:range :Source ;
+    rdfs:range :Fragment ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
