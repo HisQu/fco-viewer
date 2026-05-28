@@ -13,7 +13,7 @@
 
 ## PROV-O integration
 - What is `:RGStructuralElement` in Relation to `prov:Entity`?
-- What is `:Role` in relation to `prov:Role`? (Should I maybe rename the `:Role` to avoid confusion?)
+- What is `:Role` in relation to `prov:Role`? (Should I maybe rename the `:Role` to avoid confusion?) → addressed by refactoring `:Role` to `:ActorRole`
 
 ## Is Actor an adequate hypernym for Person, Institution, Group?
 

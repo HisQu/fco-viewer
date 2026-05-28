@@ -211,40 +211,6 @@ They serve for precise location of statements, events, or actors."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#Date
-# ------------------------------------------------------------------------------
-:Date
-    rdf:type owl:Class ;
-
-    rdfs:label
-        "Datum"@de ,
-        "Date"@en ;
-
-    obo:IAO_0000115
-        """Eine zeitliche Angabe zu einem Faktoid oder Ereignis. Die Klasse ist als
-eigenständige Ressource modelliert, um neben präzisen Kalenderdaten auch unsichere,
-approximative, quellenimmanente oder nach verschiedenen Kalendersystemen überlieferte
-Zeitangaben sowie Datierungskommentare ausdrücken zu können."""@de ,
-        """A temporal specification relating to a factoid or event. The class is
-modelled as an independent resource in order to express not only precise calendar dates but
-also uncertain, approximate, or source-inherent time references, dates transmitted in
-different calendar systems, and dating commentary."""@en ;
-
-    obo:IAO_0000112
-        """1423 März 15' als präzises Ausstellungsdatum; nach 1420, vor 1430' als approximative
-Datierung eines undatierten Eintrags."""@de ,
-        """'1423 March 15' as a precise issue date; 'after 1420, before 1430' as an approximate
-dating of an undated entry."""@en ;
-
-    skos:scopeNote
-        """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E52_Time-Span (CIDOC-CRM).
-Datumsliterale (xsd:date) können als Datentyp-Properties ergänzt werden, sobald das
-Datenmodell konsolidiert ist."""@de ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#Place
 # ------------------------------------------------------------------------------
 :Place 
@@ -463,36 +429,5 @@ on the assertion."""@en ;
 
     rdfs:domain :Assertion ;
     rdfs:range :Fragment ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasDate
-# ------------------------------------------------------------------------------
-:hasDate
-    rdf:type owl:ObjectProperty ;
-
-    rdfs:label
-        "hat Datum"@de ,
-        "has date"@en ;
-
-    obo:IAO_0000115
-        """Verknüpft eine Assertion oder ein Ereignis mit einer zeitlichen Angabe. Primär soll die
-Property auf der Assertion verwendet werden, um die quellennahe Datierung einer Aussage zu
-dokumentieren. Am Ereignis bezeichnet sie nur erschlossene, konsolidierte oder inferierte
-historische Datierungen; dafür ist die spezifischere Property :hasInferredDate vorzuziehen.
-Mehrere Datumsobjekte sind möglich (z. B. Ausstellungsdatum und Registrierungsdatum)."""@de ,
-        """Links an assertion or event to a temporal specification. The property should primarily be
-used on an assertion to document the source-near dating of a claim. On an event it denotes only
-inferred, consolidated, or otherwise derived historical dating; for that use, the more
-specific property :hasInferredDate is preferred. Multiple date objects are possible (e.g.
-date of issue and date of registration)."""@en ;
-
-    rdfs:domain [
-        rdf:type owl:Class ;
-        owl:unionOf ( :Assertion :Event )
-    ] ;
-    rdfs:range :Date ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
