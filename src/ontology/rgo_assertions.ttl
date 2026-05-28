@@ -76,7 +76,7 @@ role asserted in this specific event with :inRole."""@en ;
             [ 
                 rdf:type owl:Restriction ;
                 owl:onProperty :inRole ;
-                owl:someValuesFrom :Role 
+                owl:someValuesFrom :ActorRole 
             ]
             [ 
                 rdf:type owl:Restriction ;
@@ -109,12 +109,12 @@ demselben Ereignis."""@de ,
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#Role
 # ------------------------------------------------------------------------------
-:Role
+:ActorRole
     rdf:type owl:Class ;
 
     rdfs:label
-        "Rolle"@de ,
-        "Role"@en ;
+        "Akteur-Rolle"@de ,
+        "Actor Role"@en ;
 
     obo:IAO_0000115
         """Eine abstrakte, sozial oder institutionell konstituierte Position, die ein Akteur einnehmen
@@ -172,6 +172,6 @@ The role is therefore contextual and is not modelled as a global attribute of th
 :Partic_B :inRole :Grantor ."""@en ;
 
     rdfs:domain :Participation ;
-    rdfs:range  :Role ;
+    rdfs:range  :ActorRole ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
