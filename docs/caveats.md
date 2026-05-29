@@ -1,5 +1,11 @@
 # RG Core Ontology Caveats
 
+## With the background knowledge that this ontology will be used by agents...
+we need to make sure, that the usage is clear. For example, what's the difference between an interpretation and a factoid. For example, if the petitioner's vita mentions that two individuals are married, should we create a statement that two persons have been married before this date? And should we assert that there is a claim that this happened before 1379-11-17? (referring to RG1/377)
+
+And do we even want to assert that there has been the event of marriage? Or should it be modeled as a factoid, which asserts a marital state. 
+
+
 ## How are dates to be modeled?
 - https://d-nb.info/standards/elementset/gnd#associatedDate
 - Actually, we only know that there is a claim in the RG which says, that e.g. two people have been married before the regesta was written (except for the case where it claims that they married at a certain date). So we could model this event based and say, that they married before 1379-11-17.
