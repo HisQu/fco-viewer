@@ -5,6 +5,11 @@ we need to make sure, that the usage is clear. For example, what's the differenc
 
 And do we even want to assert that there has been the event of marriage? Or should it be modeled as a factoid, which asserts a marital state. 
 
+However, introducing states also implies that we can locate the start and end of the state. But the situation is, that we only know, that it might have started before a certain point in time. And then there is an even finer differentiation: we know, that the text claims, that someone has been married, but it could be considered an interpretation, that the text claims, that this happened before the date of the regesta. We could instead model it so, that a text from a specific point in time claims that this is true at the same point in time.
+
+## Fragments
+- I need a generic relation which speicifies generla part relationships between fragments. I need to be able to say that a regesta is part of a petitioner vita in the same way, that a token in a text is part of the text, where the text might be a petitioner vita, or just one regesta.
+- The term "Fragment" makes the claim, that there might be a "Whole", can I find a different term, that does not have this implication different term, that does not have this implication?
 
 ## How are dates to be modeled?
 - https://d-nb.info/standards/elementset/gnd#associatedDate
