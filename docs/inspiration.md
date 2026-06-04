@@ -4,6 +4,10 @@
 ## ODP
 - https://odpa.github.io/patterns-repository/
 
+
+## Semantic Units
+https://arxiv.org/abs/2301.01227
+
 ## Factoids (& Prosopography)
 https://github.com/johnBradley501/FPO/
 
