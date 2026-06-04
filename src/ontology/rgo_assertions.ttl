@@ -61,6 +61,34 @@ role asserted in this specific event with :inRole."""@en ;
 
 
 # ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#State
+# ------------------------------------------------------------------------------
+:State
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Zustand"@de ,
+        "State"@en ;
+
+    obo:IAO_0000115
+        """Ein Zustand, der durch eine behauptet wird. Zustände können rechtlicher (z. B. Besitz, Pfründenstatus), administrativer
+(z. B. Registrierung, Expedition) oder biographischer Natur (z. B. Status als Kanoniker) sein. Die quellennahe Aussage über einen 
+Zustand wird am Faktoid dokumentiert."""@de ,
+        """A state asserted by a factoid. States may be legal (e.g. possession, benefice status), administrative (e.g. registration, 
+expedition), or biographical (e.g. status as canon) in nature. The source-near claim about a state is documented on the factoid."""@en ;
+
+    obo:IAO_0000112
+        """Der Besitz eines Benefiziums durch einen Akteur; die Registrierung eines Kanonikers in einem Domkapitel."""@de ,
+        """The possession of a benefice by an actor; the registration of a canon in a cathedral chapter."""@en ;
+
+    skos:scopeNote
+        """Diese Klasse verbindet Faktoide mit Akteuren. Ein Zustand verweist mit :hasParticipation auf eine Beteiligung; die Beteiligung verweist mit :participatingActor auf den Akteur und mit :inRole auf die Rolle, die in diesem konkreten Zustand behauptet wird."""@de ,
+        """This class connects factoids to actors. A state points to a participation with :hasParticipation; the participation points to the actor with :participatingActor and to the role asserted in this specific state with :inRole."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#Participation
 # ------------------------------------------------------------------------------
 :Participation
