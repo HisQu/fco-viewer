@@ -42,7 +42,7 @@
         """Die Kernontologie des Repertorium Germanicum modelliert die grundlegenden Strukturelemente
 päpstlicher Kanzleiregister des 14. und 15. Jahrhunderts: Strukturelemente, Faktoide, Personen,
 Ereignisse, Beteiligungen, Quellennachweise, Datumsangaben und Fundstellen. Sie bildet die semantische 
-Grundlage für diedigitale Edition und maschinelle Erschließung der RG-Bände.
+Grundlage für die digitale Edition und maschinelle Erschließung der RG-Bände.
 
 Zukünftige Versionen werden formale Alignments zu CIDOC-CRM, der NFDIcore-Ontologie oder der
 nfdi4culture-Ontologie enthalten."""@de ,
@@ -314,6 +314,9 @@ from that structural element or its editorial interpretation."""@en ;
 
     rdfs:subPropertyOf :asserts ;
 
+    rdfs:domain :Assertion ;
+    rdfs:range :Event ;
+
     rdfs:label
         "behauptet Ereignis"@de ,
         "asserts event"@en ;
@@ -332,27 +335,33 @@ event."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
-
+  
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#isAssertedBy  (Inverse)
+###  https://hisqu.de/ontology#assertsState
 # ------------------------------------------------------------------------------
-:isAssertedBy
+:assertsState
     rdf:type owl:ObjectProperty ;
 
+    rdfs:subPropertyOf :asserts ;
+
+    rdfs:domain :Assertion ;
+    rdfs:range :State ;
+
     rdfs:label
-        "wird durch Aussage behauptet"@de ,
-        "is asserted by an assertion"@en ;
+        "behauptet Zustand"@de ,
+        "asserts state"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein Ereignis mit der Aussage, die dieses Ereignis behauptet.
-Inverse Property zu :assertsEvent."""@de ,
-        """Links an event to the assertion that asserts it.
-Inverse of :assertsEvent."""@en ;
+        """Verknüpft ein Faktoid mit einem Zustand, der durch die quellennahe Aussage behauptet
+oder beschrieben wird. Die Property ersetzt die frühere direkte Verknüpfung :hasState vom
+RG-Strukturelement zum Zustand."""@de ,
+        """Links a factoid to a state asserted or described by the source-near claim. This
+property replaces the former direct :hasState link from an RG structural element to a
+state."""@en ;
 
-    rdfs:domain :Event ;
-    rdfs:range  :Assertion ;
-
-    owl:inverseOf :assertsEvent ;
+    obo:IAO_0000112
+        """:Factoid_Marriage_1234 :assertsState :Marriage_1234 ."""@de ,
+        """:Factoid_Marriage_1234 :assertsState :Marriage_1234 ."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
