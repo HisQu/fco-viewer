@@ -121,3 +121,33 @@ entry dated 1420."""@en ;
         # taken from CIDOC
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#Institution
+# ------------------------------------------------------------------------------
+:Institution
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :Actor ;
+
+    owl:disjointWith :Group ;
+
+    rdfs:label
+        "Institution"@de ,
+        "Institution"@en ;
+
+    obo:IAO_0000115
+        """Diese Klasse umfasst Institutionen, die das Potenzial haben, 
+        absichtliche Handlungen auszuführen, für die jemand verantwortlich gemacht werden kann. """@de ,
+        """This class comprises institutions, who have the potential to 
+        perform intentional actions of kinds for which someone may be held responsible."""@en ;
+        # taken from CIDOC
+
+    obo:IAO_0000112
+        """Johannes de Mera, Kleriker der Diözese Trier, als Supplikant in einem RG-Eintrag aus
+dem Jahr 1420."""@de ,
+        """Johannes de Mera, cleric of the diocese of Trier, appearing as supplicant in an RG
+entry dated 1420."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
