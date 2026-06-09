@@ -66,3 +66,21 @@ I've reviewed the ontology (HisQu Repertorium Germanicum core). Before I write t
 
 If you'd rather I just commit to the most plausible reading and produce the TTL (with comments flagging the choices), say "go ahead" and I'll do that.
 ```
+
+## How should a grant be modeled?
+> How should I model the central act ("rem. plen." = plenary remission/indulgence) given the ontology's Event vs. State distinction?
++ As an Event (grant occurred)
++ As a State (status held)
+
+-> Should be resolved in the ontology / usage guide.
+
+## When using abbreviations
+... we have to model the context from where the abbreviation comes from because it changes the meaning.
+
+
+## Fragen an das RG vs Fragen an den Forschungsprozess
+Die Frage, ob sich der Glaube an eine Auswertung im RG geändert hat, ist eine Frage an den Forschungsprozess und nicht an das RG selbst. Sollte es also in der RG-Ontologie sein?
+
+## Daten und Proposition Sets
+Wie können wir alle Factoids aus einer Petentenvita auf dasselbe Datum verweisen lassen?
+→ Welche CQs würden das modellieren?
