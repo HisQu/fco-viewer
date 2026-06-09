@@ -1,5 +1,57 @@
 # Inspiration
 
+## CRMinf
+https://cidoc-crm.org/crminf
+
+CRMinf is a formal ontology intended to be used as a global schema for integrating metadata about argumentation and inference making in descriptive and empirical sciences such ... cultural heritage ...
+
+Besides application-specific extensions, this model is intended to be complemented by CRMsci, a more detailed model and extension of the CIDOC CRM for metadata about scientific observation, ...
+
+- Introduces propositions, which result from argumentations, which create beliefs (which are subject of a proposition set).
+- Allow to express that an argumentation was an inference or a belief adoption
+
+Example ABox:
+```ttl
+ex:benefice-st-mary
+    a exo:Benefice ;
+    crm:P1_is_identified_by ex:name-benefice-st-mary .
+
+ex:name-benefice-st-mary
+    a crm:E41_Appellation ;
+    rdfs:label "Benefice of St Mary"@en .
+
+ex:period-1450-1460
+    a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "1450-01-01"^^xsd:date ;
+    crm:P82b_end_of_the_end "1460-12-31"^^xsd:date .
+
+ex:prop-john-held-benefice
+    a exo:BeneficeHoldingSituation ;
+    exo:hasBeneficeHolder ex:person-john-of-x ;
+    exo:hasHeldBenefice ex:benefice-st-mary ;
+    crminf:J24_held_at_least_for ex:period-1450-1460 ;
+    crminf:J26_has_unambiguous_description ex:desc-john-held-benefice .
+
+ex:desc-john-held-benefice
+    a crm:E73_Information_Object ;
+    rdfs:label "John of X held the Benefice of St Mary from 1450 to 1460."@en .
+
+ex:belief-john-held-benefice
+    a exo:HistoricalClaim ;
+    crminf:J4_that ex:prop-john-held-benefice ;
+    crminf:J5_holds_to_be ex:true .
+```
+
+https://cidoc-crm.org/Issue/ID-288-issue-about-p82-and-p81-usage
+
+## Nanopublications
+https://nanopub.net/
+
+## CATMA
+https://digitalhumanities.de/projekt/catma/
+
+## AO (W3C)
+https://www.w3.org/TR/annotation-model/
 
 ## ODP
 - https://odpa.github.io/patterns-repository/
