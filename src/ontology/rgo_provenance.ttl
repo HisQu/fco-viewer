@@ -37,7 +37,6 @@
 quellennahe Behauptung über einen Sachverhalt. Ein Faktoid bündelt, was die Quelle bzw. die
 Edition über ein Ereignis, seine Datierung und seine Beteiligten aussagt, ohne diese Angaben
 unmittelbar als historisch gesicherte Tatsachen auszugeben."""@de ,
-        # eigentlich eine Interpretation, von der aber behauptet wird, sie bilde die intendierte Bedeutung ab.
         """A source-near claim derived from an RG structural element or associated editorial work.
 A factoid bundles what the source or edition asserts about an event, its dating, and its
 participants, without directly treating those statements as historically certain facts."""@en ;
