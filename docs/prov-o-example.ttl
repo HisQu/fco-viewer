@@ -20,19 +20,19 @@ rgi:User_Daniel_Motz
     rdf:type prov:Person ;
     rdfs:label "Daniel Motz"@en .
 
-<https://www.anthropic.com/claude/claude-sonnet-4-6>
+<https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz>
     rdf:type prov:SoftwareAgent ;
-    rdfs:label "Claude Sonnet 4.6 (Anthropic)"@en ;
+    rdfs:label "Datamodel Workflow v0.1.0"@en ;
     prov:actedOnBehalfOf rgi:User_Daniel_Motz .
 #----------------------------------------------------------------
 #  Activity
 #----------------------------------------------------------------
 rgi:Activity_FactoidExtraction_1_377_run_1
     rdf:type prov:Activity ;
-    rdfs:label "Modelling of factoids from regesta"@en ;
+    rdfs:label "Modelling of factoids from regesta using Ontology v0.1.0 and Datamodel Workflow (hash 4e21a17)"@en ;
     prov:startedAtTime  "2026-06-22T00:00:00Z"^^xsd:dateTime ;
     prov:endedAtTime    "2026-06-22T00:10:00Z"^^xsd:dateTime ;
-    prov:wasAssociatedWith <https://www.anthropic.com/claude/claude-sonnet-4-6> ;
+    prov:wasAssociatedWith <https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz> ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
     prov:used rgi:Regesta_1_377 ;
     prov:used <https://hisqu.de/ontology/0.1.0> .
