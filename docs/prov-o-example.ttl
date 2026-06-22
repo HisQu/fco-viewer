@@ -1,0 +1,50 @@
+#################################################################
+#  Provenance (PROV-O)
+#################################################################
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+#----------------------------------------------------------------
+#  Entities
+#----------------------------------------------------------------
+rgi:Source_A_223_91
+    rdf:type prov:Entity ;
+    rdfs:label "A 223, fol. 91 (source regesta)"@en .
+
+<https://hisqu.de/ontology/0.1.0>
+    rdf:type prov:Entity ;
+    rdfs:label "Repertorium Germanicum Ontology"@en .
+#----------------------------------------------------------------
+#  Agents
+#----------------------------------------------------------------
+rgi:User_Daniel_Motz
+    rdf:type prov:Person ;
+    rdfs:label "Daniel Motz"@en .
+
+<https://www.anthropic.com/claude/claude-sonnet-4-6>
+    rdf:type prov:SoftwareAgent ;
+    rdfs:label "Claude Sonnet 4.6 (Anthropic)"@en ;
+    prov:actedOnBehalfOf rgi:User_Daniel_Motz .
+#----------------------------------------------------------------
+#  Activity
+#----------------------------------------------------------------
+rgi:Activity_FactoidExtraction_1_377_run_1
+    rdf:type prov:Activity ;
+    rdfs:label "Modelling of factoids from regesta"@en ;
+    prov:startedAtTime  "2026-06-22T00:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime    "2026-06-22T00:10:00Z"^^xsd:dateTime ;
+    prov:wasAssociatedWith <https://www.anthropic.com/claude/claude-sonnet-4-6> ;
+    prov:wasAssociatedWith rgi:User_Daniel_Motz ;
+    prov:used rgi:Regesta_1_377 ;
+    prov:used <https://hisqu.de/ontology/0.1.0> .
+#----------------------------------------------------------------
+#  Factoids
+#----------------------------------------------------------------
+rgi:Factoid_Event_1_377
+    rdf:type prov:Entity ;
+    prov:wasGeneratedBy  rgi:Activity_FactoidExtraction_1_377_run_1  ;
+    prov:wasDerivedFrom  rgi:Regesta_1_377 .
+
+rgi:Factoid_DiocAffil_1_377
+    rdf:type prov:Entity ;
+    prov:wasGeneratedBy  rgi:Activity_FactoidExtraction_1_377_run_1 ;
+    prov:wasDerivedFrom  rgi:Regesta_1_377 .

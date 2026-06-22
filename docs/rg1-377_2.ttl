@@ -28,22 +28,21 @@
 #  Structural element
 #################################################################
 
-rgi:Regesta_A_223_91 rdf:type rg:Regesta ;
+rgi:Regesta_1_377 rdf:type rg:Regesta ;
     rdfs:label "Colinus Voginelet et uxor Margarita Meten. dioc. rem. plen. 17 nov. 1379 A 223 91."@la ;
-    rg:hasAssertion rgi:Factoid_A_223_91 ,
-                    rgi:Factoid_DiocAffil_A_223_91 ;
+    rg:hasAssertion rgi:Factoid_Event_1_377 ,
+                    rgi:Factoid_DiocAffil_1_377 ;
     rg:hasLocationInArchive rgi:Source_A_223_91 .
 
 #################################################################
 #  Factoid 1: plenary remission (source-near claim)
 #################################################################
 
-rgi:Factoid_A_223_91 rdf:type rg:Factoid ;
+rgi:Factoid_Event_1_377 rdf:type rg:Factoid ;
     rdfs:label "Faktoid: rem. plen. für Colinus Voginelet und Ehefrau Margarita, 17 nov. 1379"@de ,
                "Factoid: plenary remission for Colinus Voginelet and wife Margarita, 17 Nov. 1379"@en ;
-    rg:assertsEvent rgi:Event_RemPlen_A_223_91 ;
-    rg:hasSource rgi:Regesta_A_223_91 ;
-    rg:hasLocationInArchive rgi:Source_A_223_91 ;
+    rg:assertsEvent rgi:Event_RemPlen_1_377 ;
+    rg:hasSource rgi:Regesta_1_377 ;
     # source-near dating of the claim (verbatim: "17 nov. 1379")
     rdfs:comment "Quellennahe Datierung: 17 nov. 1379"@de .
 
@@ -51,17 +50,17 @@ rgi:Factoid_A_223_91 rdf:type rg:Factoid ;
 #  Factoid 2: diocesan affiliation ("Meten. dioc.")
 #################################################################
 
-rgi:Factoid_DiocAffil_A_223_91 rdf:type rg:Factoid ;
+rgi:Factoid_DiocAffil_1_377 rdf:type rg:Factoid ;
     rdfs:label "Faktoid: Zugehörigkeit zur Diözese Metz (Meten. dioc.)"@de ,
                "Factoid: diocesan affiliation — diocese of Metz (Meten. dioc.)"@en ;
-    rg:assertsState rgi:State_DiocAffil_A_223_91 ;
-    rg:hasSource rgi:Regesta_A_223_91 .
+    rg:assertsState rgi:State_DiocAffil_1_377 ;
+    rg:hasSource rgi:Regesta_1_377 .
 
 #################################################################
 #  State: diocesan membership ("Meten. dioc.")
 #################################################################
 
-rgi:State_DiocAffil_A_223_91 rdf:type rg:State ;
+rgi:State_DiocAffil_1_377 rdf:type rg:State ;
     rdfs:label "Zugehörigkeit zur Diözese Metz (Colinus Voginelet und Margarita)"@de ,
                "membership in the diocese of Metz (Colinus Voginelet and Margarita)"@en ;
     rdfs:comment "The source abbreviation 'Meten. dioc.' (Metensis diocesis) asserts that both petitioners belong to the diocese of Metz. No start or end date for this state is transmitted."@en ;
@@ -84,7 +83,7 @@ rgi:Partic_Margarita_Dioc rdf:type rg:Participation ;
 #  Event: granting of plenary remission ("rem. plen.")
 #################################################################
 
-rgi:Event_RemPlen_A_223_91 rdf:type rg:Event ;
+rgi:Event_RemPlen_1_377 rdf:type rg:Event ;
     rdfs:label "rem. plen. (17 nov. 1379)"@la ,
                "Gewährung der remissio plenaria"@de ,
                "grant of plenary remission"@en ;
