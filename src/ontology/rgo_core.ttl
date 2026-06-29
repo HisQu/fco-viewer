@@ -256,12 +256,13 @@ boundaries."""@en ;
 #  Objekt-Properties / Object Properties
 # ==============================================================================
 
-
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#hasAssertion
 # ------------------------------------------------------------------------------
 :hasAssertion
     rdf:type owl:ObjectProperty ;
+
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
 
     rdfs:label
         "hat Aussage"@de ,
@@ -304,6 +305,7 @@ from that structural element or its editorial interpretation."""@en ;
     rdfs:range  owl:Thing ; # todo: is this right?
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
     
 
 # ------------------------------------------------------------------------------
