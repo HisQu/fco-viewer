@@ -1,0 +1,845 @@
+# ==============================================================================
+#  Factoid Core Ontology (FCO)
+#  Namespace: https://hisqu.de/fco#
+#  Version:   0.1.0 (Entwurf / Draft)
+# ==============================================================================
+
+@prefix fco:     <https://hisqu.de/fco#> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix doap:    <http://usefulinc.com/ns/doap#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+
+@base <https://hisqu.de/fco> .
+
+
+# ==============================================================================
+#  Ontologie-Metadaten / Ontology Metadata
+# ==============================================================================
+
+<https://hisqu.de/fco>
+    rdf:type owl:Ontology ;
+
+    owl:versionIRI     <https://hisqu.de/fco/0.1.0> ;
+    owl:versionInfo    "0.1.0" ;
+
+    owl:imports <http://www.w3.org/ns/prov#> ;
+
+    # Titel
+    dcterms:title
+        "Faktoid-Kern-Ontologie"@de ,
+        "Factoid Core Ontology"@en ;
+
+    # Beschreibung
+    dcterms:description
+        """Eine domänenneutrale Kernontologie zur Modellierung quellenbasierter Behauptungen
+(Faktoide) und ihrer Beziehungen zu Ereignissen, Akteuren und Rollen. Die Ontologie folgt
+dem Faktoid-Prosopographie-Ansatz von Bradley und Pasin (King's College London) und ist
+als wiederverwendbare Grundlage für digitale Geisteswissenschaften konzipiert."""@de ,
+        """A domain-neutral core ontology for modelling source-based claims (factoids) and
+their relationships to events, actors, and roles. The ontology follows the factoid
+prosopography approach of Bradley and Pasin (King's College London) and is designed as a
+reusable foundation for digital humanities projects."""@en ;
+
+    # Erstellung / Lizenz
+    dcterms:created   "2026-07-01"^^xsd:date ;
+    dcterms:license   <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:language
+        <http://id.loc.gov/vocabulary/iso639-1/de> ,
+        <http://id.loc.gov/vocabulary/iso639-1/en> ;
+
+    # Urheber / Creator
+    dcterms:creator <https://orcid.org/0009-0005-5380-5464> ;
+
+    # Herausgeber / Publisher
+    dcterms:publisher <https://hisqu.de> ;
+
+    # Namespace-Präferenz
+    vann:preferredNamespacePrefix "fco" ;
+    vann:preferredNamespaceUri    "https://hisqu.de/fco#" ;
+
+    # Status und Label
+    bibo:status "Ontology Specification Draft"@en ;
+    rdfs:label
+        "Faktoid-Kern-Ontologie"@de ,
+        "Factoid Core Ontology"@en ;
+
+    # Quellcode-Repository
+    doap:repository <https://github.com/HisQu/Ontology-Development> ;
+
+    rdfs:comment
+        """Diese Ontologie befindet sich in aktiver Entwicklung."""@de ,
+        """This ontology is under active development."""@en .
+
+
+# ==============================================================================
+#  Annotationseigenschaften (extern, nur deklariert)
+#  Annotation Properties (external, declaration only)
+# ==============================================================================
+
+###  http://purl.obolibrary.org/obo/IAO_0000115  -  definition / Definition
+obo:IAO_0000115
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label
+        "Definition"@de ,
+        "definition"@en .
+
+###  http://purl.obolibrary.org/obo/IAO_0000112  -  Verwendungsbeispiel / example of usage
+obo:IAO_0000112
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label
+        "Verwendungsbeispiel"@de ,
+        "example of usage"@en .
+
+###  http://purl.obolibrary.org/obo/IAO_0000118  -  alternatives Label / alternative label
+obo:IAO_0000118
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label
+        "Alternatives Label"@de ,
+        "alternative label"@en .
+
+
+# ==============================================================================
+#  Klassen / Classes
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#Assertion
+# ------------------------------------------------------------------------------
+fco:Assertion
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf prov:Entity ;
+
+    rdfs:label
+        "Aussage"@de ,
+        "Assertion"@en ;
+
+    obo:IAO_0000115
+        """Eine modellierte Aussage oder Behauptung über einen Sachverhalt. Eine Aussage trennt
+die im Quellen- oder Kontextbezug vorliegende Behauptung von dem Ereignis oder Zustand, auf
+den sie sich bezieht. Dadurch können konkurrierende, unsichere oder unterschiedlich
+interpretierte Angaben nebeneinander dokumentiert werden."""@de ,
+        """A modelled assertion or claim about a matter. An assertion separates the claim made
+in a source or contextual setting from the event or state to which it refers. This allows
+competing, uncertain, or differently interpreted statements to be documented side by side."""@en ;
+
+    obo:IAO_0000112
+        """Die Aussage einer Urkunde, dass ein Rechtsakt an einem bestimmten Datum stattfand,
+ohne damit die historische Gewissheit dieses Datums festzulegen."""@de ,
+        """The assertion of a document that a legal act occurred on a particular date, without
+thereby establishing the historical certainty of that date."""@en ;
+
+    skos:scopeNote
+        """Abstrakte Oberklasse für quellen- und kontextbezogene Behauptungen. Spezifische
+Behauptungstypen werden als Unterklassen modelliert; fco:Factoid ist die zentrale
+quellennahe Unterklasse."""@de ,
+        """Abstract superclass for source-based and contextual claims. Specific kinds of claims
+are modelled as subclasses; fco:Factoid is the central source-near subclass."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#Fragment
+# ------------------------------------------------------------------------------
+fco:Fragment
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf prov:Entity ;
+
+    rdfs:label
+        "Fragment"@de ,
+        "Fragment"@en ;
+
+    obo:IAO_0000115
+        """Eine beliebig kleine zitierfähige Einheit aus einem beliebigen Quelltext. Fragmente
+können ganze Dokumente, Absätze, Sätze, Teilsätze oder auch einzelne Wörter oder Zeichen
+umfassen. Sie dienen der präzisen Verortung von Aussagen, Ereignissen oder Akteuren im
+Quelltext."""@de ,
+        """An arbitrarily small, citable unit of text from any source document. Fragments can
+include entire documents, paragraphs, sentences, clauses, or even individual words or
+characters. They serve for the precise location of statements, events, or actors within a
+source text."""@en ;
+
+    obo:IAO_0000112
+        """Ein einzelner Eintrag in einem Register; ein Absatz in einer gedruckten Edition; eine Passage, das einen Namen enthält."""@de ,
+        """A single entry in a register; a paragraph in a printed edition; a text span containing a name."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#Actor
+# ------------------------------------------------------------------------------
+fco:Actor
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Akteur"@de ,
+        "Actor"@en ;
+
+    obo:IAO_0000115
+        """Diese Klasse umfasst Personen, sowohl einzeln als auch in Gruppen, die das Potenzial
+haben, absichtliche Handlungen auszuführen, für die jemand verantwortlich gemacht werden
+kann."""@de ,
+        """This class comprises people, either individually or in groups, who have the potential
+to perform intentional actions of kinds for which someone may be held responsible."""@en ;
+        # taken from CIDOC
+
+    obo:IAO_0000112
+        """Ein Kleriker, eine Kaufmannsgilde oder ein Kloster als handelnde Instanzen in einer
+historischen Quelle."""@de ,
+        """A cleric, a merchant guild, or a monastery as agents appearing in a historical
+source."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#Person
+# ------------------------------------------------------------------------------
+fco:Person
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Actor ;
+
+    owl:disjointWith fco:Group ;
+    owl:disjointWith fco:Institution ;
+
+    rdfs:label
+        "Person"@de ,
+        "Person"@en ;
+
+    obo:IAO_0000115
+        """Diese Klasse umfasst Personen, die das Potenzial haben, absichtliche Handlungen
+auszuführen, für die jemand verantwortlich gemacht werden kann."""@de ,
+        """This class comprises people who have the potential to perform intentional actions of
+kinds for which someone may be held responsible."""@en ;
+        # taken from CIDOC
+
+    obo:IAO_0000112
+        """Eine einzelne natürliche Person als Akteur in einer historischen Quelle, z. B. als
+Aussteller, Empfänger oder Zeuge einer Urkunde."""@de ,
+        """An individual natural person as an agent in a historical source, e.g. as the issuer,
+recipient, or witness of a document."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#Group
+# ------------------------------------------------------------------------------
+fco:Group
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Actor ;
+
+    owl:disjointWith fco:Person ;
+    owl:disjointWith fco:Institution ;
+
+    rdfs:label
+        "Gruppe"@de ,
+        "Group"@en ;
+
+    obo:IAO_0000115
+        """Diese Klasse umfasst Gruppen von Personen, die das Potenzial haben, absichtliche
+Handlungen auszuführen, für die jemand verantwortlich gemacht werden kann."""@de ,
+        """This class comprises groups of people who have the potential to perform intentional
+actions of kinds for which someone may be held responsible."""@en ;
+        # taken from CIDOC
+
+    obo:IAO_0000112
+        """Eine Gruppe von Miterben; eine Abordnung von Gesandten; eine Pilgergemeinschaft."""@de ,
+        """A group of co-heirs; a delegation of envoys; a community of pilgrims."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#Institution
+# ------------------------------------------------------------------------------
+fco:Institution
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Actor ;
+
+    owl:disjointWith fco:Person ;
+    owl:disjointWith fco:Group ;
+
+    rdfs:label
+        "Institution"@de ,
+        "Institution"@en ;
+
+    obo:IAO_0000115
+        """Diese Klasse umfasst Institutionen, die das Potenzial haben, absichtliche Handlungen
+auszuführen, für die jemand verantwortlich gemacht werden kann."""@de ,
+        """This class comprises institutions that have the potential to perform intentional
+actions of kinds for which someone may be held responsible."""@en ;
+        # taken from CIDOC
+
+    obo:IAO_0000112
+        """Ein Domkapitel; eine Stadtkanzlei; ein Kloster als handelnde Institution in einer
+historischen Quelle."""@de ,
+        """A cathedral chapter; a municipal chancellery; a monastery as an acting institution in
+a historical source."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#Place
+# ------------------------------------------------------------------------------
+fco:Place
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf owl:Thing ;
+
+    rdfs:label
+        "Ort"@de ,
+        "Place"@en ;
+
+    obo:IAO_0000115
+        """Diese Klasse umfasst Ausdehnungen im natürlichen Raum, in dem wir leben, insbesondere
+auf der Oberfläche der Erde, im rein physikalischen Sinn: unabhängig von zeitlichen Phänomenen
+und von Materie. Sie können zur Beschreibung der physischen Lage von Dingen oder Phänomenen
+oder anderer Bereiche von Interesse dienen. Geometrisch bilden Instanzen dieser Klasse einzelne
+zusammenhängende Flächen oder eine endliche Aggregation voneinander getrennter Flächen im Raum,
+die jeweils für sich zusammenhängend sind. Sie können unscharfe Grenzen aufweisen."""@de ,
+        """This class comprises extensions in the natural space in which we live, particularly
+on the surface of the Earth, in the purely physical sense: independent of temporal phenomena
+and matter. They can be used to describe the physical location of things or phenomena or other
+areas of interest. Geometrically, instances of this class form single contiguous surfaces or a
+finite aggregation of separate surfaces in space, each of which is contiguous in itself. They
+may have fuzzy boundaries."""@en ;
+
+    skos:definition
+        """„Diese Klasse umfasst Ausdehnungen im natürlichen Raum, in dem wir leben, insbesondere
+auf der Oberfläche der Erde, im rein physikalischen Sinn: unabhängig von zeitlichen Phänomenen
+und von Materie." (CIDOC-CRM E53 Place)"""@de ;
+
+    skos:scopeNote
+        """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E53_Place (CIDOC-CRM)."""@de ;
+
+    skos:example "Berlin"@de , "London"@en , "Rhein"@de ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#Factoid
+# ------------------------------------------------------------------------------
+fco:Factoid
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Assertion ;
+
+    rdfs:label
+        "Faktoid"@de ,
+        "Factoid"@en ;
+
+    obo:IAO_0000115
+        """Eine quellennahe Aussage, die aus einer zitierfähigen Einheit eines Quelltexts gewonnen
+wurde. Ein Faktoid bündelt, was die Quelle über ein Ereignis, seine Datierung und seine
+Beteiligten aussagt, ohne diese Angaben unmittelbar als historisch gesicherte Tatsachen
+auszugeben."""@de ,
+        """A source-near claim derived from a citable unit of a source text. A factoid bundles
+what the source asserts about an event, its dating, and its participants, without directly
+treating those statements as historically certain facts."""@en ;
+
+    obo:IAO_0000112
+        """Das Faktoid einer Urkundeneintragung behauptet ein Ereignis, nennt die im Text
+überlieferte Datierung und beschreibt die beteiligten Akteure in ihren jeweiligen Rollen."""@de ,
+        """The factoid of a document entry asserts an event, records the date transmitted in the
+text, and describes the participating actors in their respective roles."""@en ;
+
+    skos:scopeNote
+        """Faktoide bilden die Vermittlungsschicht zwischen Quelltextfragmenten und Ereignissen:
+Ein Fragment hat Faktoide (fco:hasAssertion); ein Faktoid behauptet Ereignisse
+(fco:assertsEvent). Datierungen am Faktoid beschreiben die quellennahe Aussage, während
+Datierungen am Ereignis nur für erschlossene oder konsolidierte historische Datierungen
+verwendet werden sollen."""@de ,
+        """Factoids form the mediating layer between source text fragments and events: a fragment
+has factoids (fco:hasAssertion); a factoid asserts events (fco:assertsEvent). Dates on a
+factoid describe the source-near claim, while dates on an event should be reserved for
+inferred or consolidated historical dating."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#Interpretation
+# ------------------------------------------------------------------------------
+fco:Interpretation
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Assertion ;
+
+    rdfs:label
+        "Interpretation"@de ,
+        "Interpretation"@en ;
+
+    obo:IAO_0000115
+        """Eine durch Hinzunahme nicht-quellenimmanenter Informationen gewonnene Aussage über
+einen Sachverhalt. Interpretationen gehen über den bloßen Textbefund hinaus und werden durch
+einen Agenten verantwortet."""@de ,
+        """An assertion derived from the addition of non-source-immanent information about a
+matter. Interpretations go beyond the bare source text and are attributed to a specific
+agent."""@en ;
+
+    obo:IAO_0000112
+        """Die Identifikation einer in einer Quelle erwähnten Person mit einem historisch
+gesicherten Normdateneintrag; die Zuweisung einer Namensvariante zu einer historischen
+Person."""@de ,
+        """The identification of a person mentioned in a source with an authoritative record
+in a reference file; the attribution of a name variant to a historical person."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#Event
+# ------------------------------------------------------------------------------
+fco:Event
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Ereignis"@de ,
+        "Event"@en ;
+
+    obo:IAO_0000115
+        """Ein Geschehen, das durch ein Faktoid behauptet oder auf dieses bezogen ist. Ereignisse
+können z. B. rechtlicher, administrativer oder biographischer Natur sein. Die quellennahe
+Aussage über ein Ereignis wird am Faktoid dokumentiert; das Ereignis selbst kann für
+konsolidierte oder erschlossene historische Modellierung verwendet werden."""@de ,
+        """An occurrence asserted by or related to a factoid. Events may be legal, administrative,
+or biographical in nature. The source-near claim about an event is documented on the factoid;
+the event itself may be used for consolidated or inferred historical modelling."""@en ;
+
+    obo:IAO_0000112
+        """Die Übergabe eines Amtes; der Abschluss eines Vertrages; die Ordination eines
+Klerikers — jeweils als zentrales Ereignis eines Quelltextfragments."""@de ,
+        """The conferral of an office; the conclusion of a contract; the ordination of a cleric
+— each as the central event of a source text fragment."""@en ;
+
+    skos:scopeNote
+        """Diese Klasse verbindet Faktoide mit Akteuren. Ein Ereignis verweist mit
+fco:hasParticipation auf eine Beteiligung; die Beteiligung verweist mit
+fco:participatingActor auf den Akteur und mit fco:inRole auf die Rolle, die in diesem
+konkreten Ereignis behauptet wird."""@de ,
+        """This class connects factoids to actors. An event points to a participation with
+fco:hasParticipation; the participation points to the actor with fco:participatingActor and
+to the role asserted in this specific event with fco:inRole."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#State
+# ------------------------------------------------------------------------------
+fco:State
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Zustand"@de ,
+        "State"@en ;
+
+    obo:IAO_0000115
+        """Ein Zustand, der durch ein Faktoid behauptet wird. Zustände beschreiben Bedingungen
+oder Situationen, die über einen Zeitraum andauern, im Unterschied zu punktuellen Ereignissen.
+Die quellennahe Aussage über einen Zustand wird am Faktoid dokumentiert."""@de ,
+        """A condition asserted by a factoid. States describe conditions or situations that
+persist over a period of time, as distinct from punctual events. The source-near claim about a
+state is documented on the factoid."""@en ;
+
+    obo:IAO_0000112
+        """Der Besitz eines Amtes durch einen Akteur; die Mitgliedschaft in einer Körperschaft;
+der Status einer Rechtssache als anhängig."""@de ,
+        """The holding of an office by an actor; membership of a corporate body; the status of a
+legal matter as pending."""@en ;
+
+    skos:scopeNote
+        """Diese Klasse verbindet Faktoide mit Akteuren. Ein Zustand verweist mit
+fco:hasParticipation auf eine Beteiligung; die Beteiligung verweist mit
+fco:participatingActor auf den Akteur und mit fco:inRole auf die Rolle, die in diesem
+konkreten Zustand behauptet wird."""@de ,
+        """This class connects factoids to actors. A state points to a participation with
+fco:hasParticipation; the participation points to the actor with fco:participatingActor and
+to the role asserted in this specific state with fco:inRole."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#Participation
+# ------------------------------------------------------------------------------
+fco:Participation
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            [
+                rdf:type owl:Restriction ;
+                owl:onProperty fco:inRole ;
+                owl:someValuesFrom fco:ActorRole
+            ]
+            [
+                rdf:type owl:Restriction ;
+                owl:onProperty fco:participatingActor ;
+                owl:someValuesFrom fco:Actor
+            ]
+        )
+    ] ;
+
+    rdfs:label
+        "Beteiligung"@de ,
+        "Participation"@en ;
+
+    obo:IAO_0000115
+        """Eine ereignisbezogene Beteiligung eines Akteurs in einer bestimmten Rolle.
+Beteiligungen vermitteln zwischen Ereignissen und Akteuren, sodass Rollen im Kontext eines
+konkreten Ereignisses modelliert werden."""@de ,
+        """An event-specific participation of an actor in a particular role. Participations
+mediate between events and actors so that roles are modelled in the context of a particular
+event."""@en ;
+
+    obo:IAO_0000112
+        """fco:Partic_A bezeichnet die Beteiligung von fco:Actor_X als fco:Recipient an
+fco:Event_001; fco:Partic_B bezeichnet die Beteiligung von fco:Actor_Y als fco:Grantor
+an demselben Ereignis."""@de ,
+        """fco:Partic_A denotes the participation of fco:Actor_X as fco:Recipient in
+fco:Event_001; fco:Partic_B denotes the participation of fco:Actor_Y as fco:Grantor in
+the same event."""@en ;
+
+    skos:scopeNote
+        """Die Klasse erlaubt die Modellierung eines Akteurs mit einer bestimmten Rolle in
+einem konkreten Ereignis oder Zustand."""@de ,
+        """This class allows modelling an actor as a participant in a specific role within a
+particular event or state."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#ActorRole
+# ------------------------------------------------------------------------------
+fco:ActorRole
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Akteur-Rolle"@de ,
+        "Actor Role"@en ;
+
+    obo:IAO_0000115
+        """Eine abstrakte, sozial oder institutionell konstituierte Position, die ein Akteur
+einnehmen kann und an die typischerweise Rechte, Pflichten, Tätigkeiten oder Einkünfte
+geknüpft sind. Eine Rolle ist von ihrem Träger und vom Akt ihrer Übernahme zu unterscheiden:
+sie besteht als stabile Entität fort, unabhängig davon, ob sie aktuell besetzt, vakant oder
+anwartschaftlich erwartet wird."""@de ,
+        """An abstract, socially or institutionally constituted position which an actor can
+occupy and to which rights, duties, activities, or revenues are typically attached. A role is
+distinct from its incumbent and from the act of taking it on: it persists as a stable entity
+regardless of whether it is currently held, vacant, or held only as an expectancy."""@en ;
+
+    obo:IAO_0000112
+        """Das Amt eines Richters; die Funktion eines Notars; der Beruf eines Arztes; die
+Rolle als Zeuge bei einer Vertragsunterzeichnung."""@de ,
+        """The office of a judge; the function of a notary; the occupation of a physician; the
+role of witness at a contract signing."""@en ;
+
+    skos:scopeNote
+        """Geplantes Alignment (zukünftige Version): In der CIDOC-CRM-Kernspezifikation existiert
+kein direktes Äquivalent; eine Modellierung über crm:E55_Type oder als eigenständige Klasse
+in einer CRM-Erweiterung ist zu prüfen."""@de ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+# ==============================================================================
+#  Objekt-Properties / Object Properties
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#hasAssertion
+# ------------------------------------------------------------------------------
+fco:hasAssertion
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+
+    rdfs:label
+        "hat Aussage"@de ,
+        "has assertion"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine zitierfähige Quelleinheit mit einer Aussage, die aus ihr gewonnen
+wurde."""@de ,
+        """Links a citable source unit to an assertion derived from its content."""@en ;
+
+    obo:IAO_0000112
+        """fco:Fragment_001 fco:hasAssertion fco:Factoid_001 ."""@de ,
+        """fco:Fragment_001 fco:hasAssertion fco:Factoid_001 ."""@en ;
+
+    rdfs:domain fco:Fragment ;
+    rdfs:range  fco:Assertion ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#asserts
+# ------------------------------------------------------------------------------
+fco:asserts
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "behauptet"@de ,
+        "asserts"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine Aussage mit dem Sachverhalt, den sie behauptet."""@de ,
+        """Links an assertion to the matter it claims to describe."""@en ;
+
+    obo:IAO_0000112
+        """Soll nicht direkt verwendet werden. Für Ereignisse sollte fco:assertsEvent, für
+Zustände fco:assertsState verwendet werden."""@de ,
+        """Should not be used directly. Use fco:assertsEvent for events, fco:assertsState for
+states."""@en ;
+
+    rdfs:domain fco:Assertion ;
+    rdfs:range  owl:Thing ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#assertsEvent
+# ------------------------------------------------------------------------------
+fco:assertsEvent
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:subPropertyOf fco:asserts ;
+
+    rdfs:domain fco:Assertion ;
+    rdfs:range  fco:Event ;
+
+    rdfs:label
+        "behauptet Ereignis"@de ,
+        "asserts event"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine Aussage mit einem Ereignis, das durch sie behauptet oder beschrieben
+wird."""@de ,
+        """Links an assertion to an event asserted or described by it."""@en ;
+
+    obo:IAO_0000112
+        """fco:Factoid_001 fco:assertsEvent fco:Event_001 ."""@de ,
+        """fco:Factoid_001 fco:assertsEvent fco:Event_001 ."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#assertsState
+# ------------------------------------------------------------------------------
+fco:assertsState
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:subPropertyOf fco:asserts ;
+
+    rdfs:domain fco:Assertion ;
+    rdfs:range  fco:State ;
+
+    rdfs:label
+        "behauptet Zustand"@de ,
+        "asserts state"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine Aussage mit einem Zustand, der durch sie behauptet oder beschrieben
+wird."""@de ,
+        """Links an assertion to a state asserted or described by it."""@en ;
+
+    obo:IAO_0000112
+        """fco:Factoid_002 fco:assertsState fco:State_002 ."""@de ,
+        """fco:Factoid_002 fco:assertsState fco:State_002 ."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#hasParticipation
+# ------------------------------------------------------------------------------
+fco:hasParticipation
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "hat Beteiligung"@de ,
+        "has participation"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein Ereignis oder einen Zustand mit einer Beteiligung, die den beteiligten
+Akteur und seine kontextuelle Rolle beschreibt."""@de ,
+        """Links an event or state to a participation that describes the participating actor and
+their contextual role."""@en ;
+
+    obo:IAO_0000112
+        """fco:Event_001 fco:hasParticipation fco:Partic_A , fco:Partic_B ."""@de ,
+        """fco:Event_001 fco:hasParticipation fco:Partic_A , fco:Partic_B ."""@en ;
+
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf ( fco:Event fco:State )
+    ] ;
+    rdfs:range  fco:Participation ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#participatingActor
+# ------------------------------------------------------------------------------
+fco:participatingActor
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "beteiligter Akteur"@de ,
+        "participating actor"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine Beteiligung mit dem Akteur, der in dieser Beteiligung handelt, betroffen
+ist oder in anderer Weise teilnimmt."""@de ,
+        """Links a participation to the actor who acts, is affected, or otherwise participates
+through that participation."""@en ;
+
+    obo:IAO_0000112
+        """fco:Partic_A fco:participatingActor fco:Actor_X ."""@de ,
+        """fco:Partic_A fco:participatingActor fco:Actor_X ."""@en ;
+
+    rdfs:domain fco:Participation ;
+    rdfs:range  fco:Actor ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#hasSource
+# ------------------------------------------------------------------------------
+fco:hasSource
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "hat Quelle"@de ,
+        "has source"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine Aussage mit einem Quellenbeleg, der den dokumentierten Sachverhalt
+belegt oder ergänzt."""@de ,
+        """Links an assertion to a source reference that attests or supplements the documented
+matter."""@en ;
+
+    obo:IAO_0000112
+        """fco:Factoid_001 fco:hasSource fco:Fragment_001 ."""@de ,
+        """fco:Factoid_001 fco:hasSource fco:Fragment_001 ."""@en ;
+
+    rdfs:domain fco:Assertion ;
+    rdfs:range  fco:Fragment ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#inRole
+# ------------------------------------------------------------------------------
+fco:inRole
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "in Rolle"@de ,
+        "in role"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine Beteiligung mit der Rolle, in der der Akteur in diesem konkreten
+Ereignis oder Zustand auftritt. Die Rolle ist damit kontextuell und nicht als globale
+Eigenschaft des Akteurs modelliert."""@de ,
+        """Links a participation to the role in which the actor appears in this specific event
+or state. The role is therefore contextual and is not modelled as a global attribute of the
+actor."""@en ;
+
+    obo:IAO_0000112
+        """fco:Partic_A fco:inRole fco:Recipient .
+fco:Partic_B fco:inRole fco:Grantor ."""@de ,
+        """fco:Partic_A fco:inRole fco:Recipient .
+fco:Partic_B fco:inRole fco:Grantor ."""@en ;
+
+    rdfs:domain fco:Participation ;
+    rdfs:range  fco:ActorRole ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ==============================================================================
+#  Dateneigenschaften / Datatype Properties
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#preferredNameForThePerson
+# ------------------------------------------------------------------------------
+fco:preferredNameForThePerson
+    rdf:type owl:DatatypeProperty ;
+
+    ###  planned: owl:sameAs gndo:preferredNameForThePerson
+
+    rdfs:domain fco:Person ;
+    rdfs:range  xsd:string ;
+
+    rdfs:label
+        "bevorzugter Name"@de ,
+        "preferred name"@en ;
+
+    obo:IAO_0000115
+        """Der bevorzugte oder kanonische Name einer Person, wie er in Forschung oder
+Erschließung festgelegt wird."""@de ,
+        """The preferred or canonical name of a person as established in research or
+cataloguing."""@en ;
+
+    obo:IAO_0000112
+        """fco:Person_X fco:preferredNameForThePerson "Heinrich von Bingen"^^xsd:string ."""@de ,
+        """fco:Person_X fco:preferredNameForThePerson "Heinrich von Bingen"^^xsd:string ."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#variantNameForThePerson
+# ------------------------------------------------------------------------------
+fco:variantNameForThePerson
+    rdf:type owl:DatatypeProperty ;
+
+    ###  planned: owl:sameAs gndo:variantNameForThePerson
+
+    rdfs:domain fco:Person ;
+    rdfs:range  xsd:string ;
+
+    rdfs:label
+        "Namensvariante"@de ,
+        "variant name"@en ;
+
+    obo:IAO_0000115
+        """Eine alternative oder historisch überlieferte Namensform einer Person, die neben dem
+bevorzugten Namen dokumentiert wird."""@de ,
+        """An alternative or historically attested name form of a person, documented alongside
+the preferred name."""@en ;
+
+    obo:IAO_0000112
+        """fco:Person_X fco:variantNameForThePerson "Henricus de Binghen"^^xsd:string ."""@de ,
+        """fco:Person_X fco:variantNameForThePerson "Henricus de Binghen"^^xsd:string ."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+

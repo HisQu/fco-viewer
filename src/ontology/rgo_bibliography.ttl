@@ -16,6 +16,11 @@
 @prefix bibo:    <http://purl.org/ontology/bibo/> .
 @prefix vann:    <http://purl.org/vocab/vann/> .
 @prefix doap:    <http://usefulinc.com/ns/doap#> .
+@prefix fabio:   <http://purl.org/spar/fabio/> .
+@prefix frbr:    <http://purl.org/vocab/frbr/core#> .
+@prefix doco:    <http://purl.org/spar/doco/> .
+@prefix viewsari: <https://viewsari.ise.fiz-karlsruhe.de/ontology/> .
+@prefix fco:     <https://hisqu.de/fco#> .
 
 @base <https://hisqu.de/ontology> .
 
@@ -25,7 +30,7 @@
 # ------------------------------------------------------------------------------
 :CurialUnitOfTransmission
     rdf:type owl:Class ;
-    rdfs:subClassOf :Fragment ;
+    rdfs:subClassOf fco:Fragment ;
 
     rdfs:label
         "Kuriale Überlieferungseinheit"@de ,
@@ -78,7 +83,7 @@ source (e.g. folio, column, line, scan page)."""@en ;
 :RGStructuralElement
     rdf:type owl:Class ;
 
-    rdfs:subClassOf :Fragment ;
+    rdfs:subClassOf fco:Fragment ;
 
     rdfs:label
         "RG-Strukturelement"@de ,
@@ -105,6 +110,18 @@ diocese of Cologne."""@en ;
         """Geplantes Alignment (zukünftige Version): rdfs:subClassOf crm:E73_Information_Object
 oder crm:E31_Document (CIDOC-CRM); Mapping zu nfdicore:Resource und prov:Entity vorgesehen."""@de ;
 
+    skos:scopeNote
+        """Im ViewSari-Vokabular entspricht das RG-Strukturelement der folgenden Hierarchie:
+viewsari:0001000 edition (das Gesamtwerk) → viewsari:0001006 volume (RG-Band)
+→ viewsari:0001008 biography (Petentenvita) → viewsari:0001009 page (Seite) → doco:Paragraph (Regest).
+Einzelne Band-Instanzen werden im A-Box-Bereich als fabio:Expression bzw. fabio:Book klassifiziert
+und über frbr:isPartOf verknüpft."""@de ,
+        """In the ViewSari vocabulary, the RG structural element fits the following hierarchy:
+viewsari:0001000 edition (the whole work) → viewsari:0001006 volume (RG volume)
+→ viewsari:0001008 biography (petitioner vita) → viewsari:0001009 page → doco:Paragraph (regest).
+Individual volume instances are typed as fabio:Expression or fabio:Book in the A-Box and linked
+via frbr:isPartOf."""@en ;
+
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
 
@@ -123,6 +140,8 @@ oder crm:E31_Document (CIDOC-CRM); Mapping zu nfdicore:Resource und prov:Entity 
     obo:IAO_0000115
         """"Sammlung von Regesten für je einen Bittsteller/Gruppe von Bittstellern, incl. dem Kopf der Petentenvita"""@de ,
         """Collection of regesta for each petitioner/group of petitioners, including the head of the petitioner vita"""@en ;
+
+    skos:exactMatch viewsari:0001008 ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
@@ -159,10 +178,12 @@ oder crm:E31_Document (CIDOC-CRM); Mapping zu nfdicore:Resource und prov:Entity 
 
     obo:IAO_0000115
         """Ein abgrenzbares Strukturelement des Repertorium Germanicum, das eine Kompilation
-von Aussagen aus kurialen Überlieferungen, Archiven, Register und dergleichen über einen Bittsteller 
+von Aussagen aus kurialen Überlieferungen, Archiven, Register und dergleichen über einen Bittsteller
 darstellt."""@de ,
-        """A compilation of statements from papal chancery transmissions, archives, registers and 
+        """A compilation of statements from papal chancery transmissions, archives, registers and
 the like about a petitioner."""@en ;
+
+    skos:closeMatch doco:Paragraph ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
@@ -193,10 +214,13 @@ the like about a petitioner."""@en ;
     rdfs:label
         "Kopf der Petentenvita"@de ,
         "head of petitioner vita"@en ;
-        
-    rdfs:subPropertyOf :hasVitaPart ; 
 
-    rdfs:range :PetitionerVitaHead .
+    rdfs:subPropertyOf :hasRGStructuralElement ;
+
+    rdfs:domain :PetitionerVita ;
+    rdfs:range :PetitionerVitaHead ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
 
 # ------------------------------------------------------------------------------
@@ -208,10 +232,13 @@ the like about a petitioner."""@en ;
     rdfs:label
         "hat Regest"@de ,
         "has regest"@en ;
-    
-    rdfs:subPropertyOf :hasVitaPart ; 
-    
-    rdfs:range :Regesta .         
+
+    rdfs:subPropertyOf :hasRGStructuralElement ;
+
+    rdfs:domain :PetitionerVita ;
+    rdfs:range :Regesta ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
 ## Wikibase Instanz von Göttingen konsultieren, für die sturkturellen Informationen über das RG
 ## 

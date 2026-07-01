@@ -1,78 +1,347 @@
 # ==============================================================================
-#  Repertorium Germanicum - Provenance module
+#  Repertorium Germanicum - Provenance module (RG-specific factoid pattern)
 #  Namespace: https://hisqu.de/ontology#
 #  Version:   0.1.0 (Entwurf / Draft)
 # ==============================================================================
 
 @prefix :        <https://hisqu.de/ontology#> .
 @prefix rg:      <https://hisqu.de/ontology#> .
+@prefix fco:     <https://hisqu.de/fco#> .
 @prefix obo:     <http://purl.obolibrary.org/obo/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix bibo:    <http://purl.org/ontology/bibo/> .
-@prefix vann:    <http://purl.org/vocab/vann/> .
-@prefix doap:    <http://usefulinc.com/ns/doap#> .
 
 @base <https://hisqu.de/ontology> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#Factoid
+###  https://hisqu.de/ontology#PersonFactoid
 # ------------------------------------------------------------------------------
-:Factoid
+:PersonFactoid
     rdf:type owl:Class ;
 
-    rdfs:subClassOf :Assertion ;
+    rdfs:subClassOf fco:Factoid ;
 
     rdfs:label
-        "Faktoid"@de ,
-        "Factoid"@en ;
+        "Personen-Faktoid"@de ,
+        "PersonFactoid"@en ;
 
     obo:IAO_0000115
-        """Eine aus einem RG-Strukturelement oder einer zugehörigen Bearbeitung gewonnene
-quellennahe Behauptung über einen Sachverhalt. Ein Faktoid bündelt, was die Quelle bzw. die
-Edition über ein Ereignis, seine Datierung und seine Beteiligten aussagt, ohne diese Angaben
-unmittelbar als historisch gesicherte Tatsachen auszugeben."""@de ,
-        """A source-near claim derived from an RG structural element or associated editorial work.
-A factoid bundles what the source or edition asserts about an event, its dating, and its
-participants, without directly treating those statements as historically certain facts."""@en ;
+        """Ein Faktoid, das eine Person bündelt, die in einem oder mehreren RG-Strukturelementen
+erwähnt wird. Das PersonFactoid ist der zentrale Knotenpunkt für alle quellenbezogenen Aussagen
+über dieselbe Person innerhalb einer Petentenvita: Namensnennungen, Varianten, Teilnahmen an
+Ereignissen."""@de ,
+        """A factoid that aggregates a person mentioned in one or more RG structural elements.
+The PersonFactoid is the central hub for all source-near claims about the same person within
+a petitioner vita: name mentions, variant names, participations in events."""@en ;
 
     obo:IAO_0000112
-        """Das Faktoid eines Provisionseintrags behauptet ein Provisionereignis, nennt die im Text
-überlieferte Datierung und beschreibt die beteiligten Akteure in ihren jeweiligen Rollen."""@de ,
-        """The factoid of a provision entry asserts a provision event, records the date transmitted
-in the text, and describes the participating actors in their respective roles."""@en ;
-
-    skos:scopeNote
-        """Faktoide bilden die Vermittlungsschicht zwischen RG-Strukturelementen und Ereignissen:
-Ein Strukturelement hat Faktoide; ein Faktoid behauptet Ereignisse. Datierungen am Faktoid
-beschreiben die quellennahe Aussage, während Datierungen am Ereignis nur für erschlossene oder
-konsolidierte historische Datierungen verwendet werden sollen."""@de ,
-        """Factoids form the mediating layer between RG structural elements and events: a structural
-element has factoids; a factoid asserts events. Dates on a factoid describe the source-near
-claim, while dates on an event should be reserved for inferred or consolidated historical
-dating."""@en ;
+        """rgi:PersonFactoid_Johannes-de-Lysura_1 als zentraler Knotenpunkt für alle
+Namensnennungen und Varianten des Johannes de Lysura in Band V des RG."""@de ,
+        """rgi:PersonFactoid_Johannes-de-Lysura_1 as the central hub for all name mentions and
+variant names of Johannes de Lysura in RG volume V."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
+
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#Interpretation
+###  https://hisqu.de/ontology#NameMentionedFactoid
 # ------------------------------------------------------------------------------
-:Interpretation
+:NameMentionedFactoid
     rdf:type owl:Class ;
 
-    rdfs:subClassOf :Assertion ;
+    rdfs:subClassOf fco:Factoid ;
 
     rdfs:label
-        "Interpretation"@de ,
-        "Interpretation"@en ;
+        "Namensnennungs-Faktoid"@de ,
+        "NameMentionedFactoid"@en ;
 
     obo:IAO_0000115
-        """Eine durch Hinzunahme nicht-quellenimmanenter Informationen gewonnene Aussage."""@de ,
-        """An interpretation derived from the addition of non-source-specific information."""@en ;
+        """Ein Faktoid, das eine konkrete Namensnennung einer Person in einem RG-Strukturelement
+dokumentiert. Es hält die diplomatisch getreue Namenform aus dem Quelltext fest und verweist
+auf den Textteil, aus dem es gewonnen wurde. Mehrere NameMentionedFactoids können denselben
+Textbereich referenzieren (z.B. diplomatische und editorisch erweiterte Form)."""@de ,
+        """A factoid documenting a concrete name mention of a person in an RG structural element.
+It records the diplomatically faithful name form from the source text and points to the text
+span from which it was extracted. Multiple NameMentionedFactoids may reference the same text
+span (e.g. diplomatic and editorially expanded form)."""@en ;
+
+    obo:IAO_0000112
+        """rgi:NameMentionedFactoid-Johannes-de-Lysura_1 mit dem diplomatischen Namenform
+„Johannes de Lysura", gewonnen aus einem Textstück des Regests RG V 05037."""@de ,
+        """rgi:NameMentionedFactoid-Johannes-de-Lysura_1 with the diplomatic name form
+'Johannes de Lysura', extracted from a text chunk of regest RG V 05037."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#VariantNameMentionedFactoid
+# ------------------------------------------------------------------------------
+:VariantNameMentionedFactoid
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :NameMentionedFactoid ;
+
+    rdfs:label
+        "Namensvariantennennung-Faktoid"@de ,
+        "VariantNameMentionedFactoid"@en ;
+
+    obo:IAO_0000115
+        """Ein Faktoid, das eine Namensvariante einer Person dokumentiert, die im Quelltext in
+Klammern oder als alternativer Name angegeben ist. Das Faktoid hält die quellennahe Form fest;
+ob die Variante tatsächlich der historischen Person zugeordnet wird, wird separat durch eine
+:VariantNameUsageAssertion ausgedrückt."""@de ,
+        """A factoid documenting a variant name form of a person given in the source text
+(typically in parentheses as an alternative spelling). The factoid records the source-near form;
+whether the variant is actually attributed to the historical person is expressed separately
+by a :VariantNameUsageAssertion."""@en ;
+
+    obo:IAO_0000112
+        """rgi:VariantNameMentionedFactoid-Johannes-de-Lysura_Lesura aus dem Textstück
+„(Laysura, Lesura, Lazura)" im Regest RG V 05037."""@de ,
+        """rgi:VariantNameMentionedFactoid-Johannes-de-Lysura_Lesura from the text chunk
+'(Laysura, Lesura, Lazura)' in regest RG V 05037."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#VariantNameUsageAssertion
+# ------------------------------------------------------------------------------
+:VariantNameUsageAssertion
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Interpretation ;
+
+    rdfs:label
+        "Namensvariantenverwendungs-Aussage"@de ,
+        "VariantNameUsageAssertion"@en ;
+
+    obo:IAO_0000115
+        """Eine Interpretation, die eine historische Person mit einer Namensvariante in Verbindung
+bringt, die in einer Quelle für sie verwendet wird. Die Aussage geht über den bloßen Textbefund
+hinaus (sie identifiziert Person und Variante) und wird durch einen Agenten verantwortet."""@de ,
+        """An interpretation associating a historical person with a variant name form attested for
+them in a source. The assertion goes beyond the bare source text (it identifies person and
+variant) and is attributed to a specific agent."""@en ;
+
+    obo:IAO_0000112
+        """rgi:VariantNameUsageAssertion-Johannes-de-Lysura_Lesura behauptet, dass die historische
+Person Johannes de Lysura unter der Variante „Lesura" bekannt war."""@de ,
+        """rgi:VariantNameUsageAssertion-Johannes-de-Lysura_Lesura asserts that the historical
+person Johannes de Lysura was known under the variant form 'Lesura'."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#NamedEntityIdentificationAssertion
+# ------------------------------------------------------------------------------
+:NamedEntityIdentificationAssertion
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Interpretation ;
+
+    rdfs:label
+        "Entitätsidentifikations-Aussage"@de ,
+        "NamedEntityIdentificationAssertion"@en ;
+
+    obo:IAO_0000115
+        """Eine Interpretation, die eine im Quelltext erwähnte Person (repräsentiert durch ein
+PersonFactoid) mit einer historischen Realperson (fco:Person) identifiziert. Da die
+Identifikation Nicht-Quelle-immanente Informationen einbringt, handelt es sich um eine
+Interpretation, nicht um ein Faktoid."""@de ,
+        """An interpretation identifying a person mentioned in a source (represented by a
+PersonFactoid) with a historical real person (fco:Person). Because the identification
+draws on non-source information, it is an interpretation rather than a factoid."""@en ;
+
+    obo:IAO_0000112
+        """rgi:NamedEntityIdentificationAssertion-Johannes-de-Lysura_1 identifiziert das
+PersonFactoid des Johannes de Lysura mit dem historisch gesicherten Eintrag in der
+Normdatei."""@de ,
+        """rgi:NamedEntityIdentificationAssertion-Johannes-de-Lysura_1 identifies the PersonFactoid
+for Johannes de Lysura with the authoritative record in the authority file."""@en ;
+
+    skos:scopeNote
+        """Alignmenthinweis (noch nicht umgesetzt): Diese Klasse könnte mit CRMinf:I4_Proposition_Set
+oder einer geeigneten Argumentationsklasse aus CRMinf (CIDOC-CRM Inference Extension) aligniert
+werden, wenn CRMinf in einer späteren Version importiert wird."""@de ,
+        """Alignment note (not yet implemented): This class could be aligned with
+CRMinf:I4_Proposition_Set or a suitable argumentation class from CRMinf (CIDOC-CRM Inference
+Extension) when CRMinf is imported in a future version."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ==============================================================================
+#  Objekt-Properties / Object Properties
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#refersToPersonFactoid
+# ------------------------------------------------------------------------------
+:refersToPersonFactoid
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "verweist auf Personen-Faktoid"@de ,
+        "refers to person factoid"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein NameMentionedFactoid oder VariantNameMentionedFactoid mit dem
+PersonFactoid, das die erwähnte Person bündelt."""@de ,
+        """Links a NameMentionedFactoid or VariantNameMentionedFactoid to the PersonFactoid
+that aggregates the mentioned person."""@en ;
+
+    obo:IAO_0000112
+        """rgi:NameMentionedFactoid-Johannes-de-Lysura_1 :refersToPersonFactoid
+rgi:PersonFactoid_Johannes-de-Lysura_1 ."""@de ,
+        """rgi:NameMentionedFactoid-Johannes-de-Lysura_1 :refersToPersonFactoid
+rgi:PersonFactoid_Johannes-de-Lysura_1 ."""@en ;
+
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf ( :NameMentionedFactoid :VariantNameMentionedFactoid )
+    ] ;
+    rdfs:range :PersonFactoid ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#nameMentioned
+# ------------------------------------------------------------------------------
+:nameMentioned
+    rdf:type owl:DatatypeProperty ;
+
+    rdfs:label
+        "genannter Name"@de ,
+        "name mentioned"@en ;
+
+    obo:IAO_0000115
+        """Die im Quelltext vorkommende Namenform, wie sie in einem NameMentionedFactoid
+festgehalten wird. Bei editoriell erweiterten Formen (z.B. Ergänzung in eckigen Klammern)
+können mehrere Factoids denselben Textausschnitt referenzieren und unterschiedliche
+Namenformen festhalten."""@de ,
+        """The name form occurring in the source text as recorded in a NameMentionedFactoid.
+For editorially expanded forms (e.g. additions in square brackets), multiple factoids may
+reference the same text span and record different name forms."""@en ;
+
+    obo:IAO_0000112
+        """:NMF_Johannes_1 :nameMentioned "Johannes de Lysura"^^xsd:string ."""@de ,
+        """:NMF_Johannes_1 :nameMentioned "Johannes de Lysura"^^xsd:string ."""@en ;
+
+    rdfs:domain :NameMentionedFactoid ;
+    rdfs:range  xsd:string ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#variantNameUsed
+# ------------------------------------------------------------------------------
+:variantNameUsed
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "verwendete Namensvariante"@de ,
+        "variant name used"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine VariantNameUsageAssertion mit dem VariantNameMentionedFactoid, das die
+Quellenbelege für die verwendete Namensvariante enthält."""@de ,
+        """Links a VariantNameUsageAssertion to the VariantNameMentionedFactoid that holds the
+source evidence for the variant name form."""@en ;
+
+    obo:IAO_0000112
+        """:VNUsageAssertion_Lesura :variantNameUsed :VNMentionedFactoid_Lesura ."""@de ,
+        """:VNUsageAssertion_Lesura :variantNameUsed :VNMentionedFactoid_Lesura ."""@en ;
+
+    rdfs:domain :VariantNameUsageAssertion ;
+    rdfs:range  :VariantNameMentionedFactoid ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#variantNameUsedBy
+# ------------------------------------------------------------------------------
+:variantNameUsedBy
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "Namensvariante verwendet von"@de ,
+        "variant name used by"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine VariantNameUsageAssertion mit der historischen Person, der die
+Namensvariante zugeschrieben wird."""@de ,
+        """Links a VariantNameUsageAssertion to the historical person to whom the variant
+name form is attributed."""@en ;
+
+    obo:IAO_0000112
+        """:VNUsageAssertion_Lesura :variantNameUsedBy :Johannes-de-Lysura ."""@de ,
+        """:VNUsageAssertion_Lesura :variantNameUsedBy :Johannes-de-Lysura ."""@en ;
+
+    rdfs:domain :VariantNameUsageAssertion ;
+    rdfs:range  fco:Person ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#identifiedWith
+# ------------------------------------------------------------------------------
+:identifiedWith
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "identifiziert mit"@de ,
+        "identified with"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine NamedEntityIdentificationAssertion mit der historischen Person (fco:Person),
+mit der die quellennahe Erwähnung identifiziert wird."""@de ,
+        """Links a NamedEntityIdentificationAssertion to the historical person (fco:Person) with
+whom the source-near mention is identified."""@en ;
+
+    obo:IAO_0000112
+        """:NEIAssertion_1 :identifiedWith :Johannes-de-Lysura ."""@de ,
+        """:NEIAssertion_1 :identifiedWith :Johannes-de-Lysura ."""@en ;
+
+    rdfs:domain :NamedEntityIdentificationAssertion ;
+    rdfs:range  fco:Person ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#identifiedFrom
+# ------------------------------------------------------------------------------
+:identifiedFrom
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "identifiziert aus"@de ,
+        "identified from"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft eine NamedEntityIdentificationAssertion mit dem PersonFactoid, aus dem die
+Identifikation hervorgeht — d.h. dem quellennahen Bündel von Aussagen, das zur Identifikation
+herangezogen wurde."""@de ,
+        """Links a NamedEntityIdentificationAssertion to the PersonFactoid from which the
+identification proceeds — i.e. the source-near bundle of claims that was used as the basis
+for identification."""@en ;
+
+    obo:IAO_0000112
+        """:NEIAssertion_1 :identifiedFrom :PersonFactoid_1 ."""@de ,
+        """:NEIAssertion_1 :identifiedFrom :PersonFactoid_1 ."""@en ;
+
+    rdfs:domain :NamedEntityIdentificationAssertion ;
+    rdfs:range  :PersonFactoid ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .

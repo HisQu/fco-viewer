@@ -16,6 +16,7 @@
 @prefix bibo:    <http://purl.org/ontology/bibo/> .
 @prefix vann:    <http://purl.org/vocab/vann/> .
 @prefix doap:    <http://usefulinc.com/ns/doap#> .
+@prefix fco:     <https://hisqu.de/fco#> .
 
 @base <https://hisqu.de/ontology> .
 
@@ -26,7 +27,7 @@
 :Diocesis
     rdf:type owl:Class ;
 
-    rdfs:subClassOf :Place ;
+    rdfs:subClassOf fco:Place ;
 
     rdfs:label
         "Diözese"@de ,
