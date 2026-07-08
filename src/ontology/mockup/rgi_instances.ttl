@@ -29,12 +29,14 @@
 #    S6  EDTF dates and the two separated uncertainties
 #    S7  Edition layer: printed vs. online manifestations (FRBR/Viewsari)
 #
-#  VOCABULARY REUSE (v0.3.0). Text content uses c4o:hasContent (SPAR C4O,
-#  domain frbr:Expression); source derivation uses frbr:summarizationOf,
-#  materialized alongside prov:wasDerivedFrom (reasoner-free queries); the
-#  corpus is a fabio:Work with an edition expression, volume expressions,
-#  and printed vs. online manifestations (frbr:hasEmbodiment), following the
-#  Viewsari bibliographic pattern. The former c4o:hasContent,
+#  VOCABULARY REUSE (v0.3.x). Text content uses c4o:hasContent (SPAR C4O,
+#  domain frbr:Expression). Source derivation is carried by
+#  prov:wasDerivedFrom on all derived fragments (reasoner-free CQ-B2/B9
+#  queries); rgo:hasLocationInArchive is a Fundstelle POINTER, deliberately
+#  not a summarization relation (no frbr:summarizationOf axiom). The corpus
+#  is a fabio:Work with an edition expression, volume expressions, and
+#  printed vs. online manifestations (frbr:hasEmbodiment), following the
+#  Viewsari bibliographic pattern. The former fcx:hasText,
 #  fcx:isDerivedFromSource, and fcx:Corpus are retired.
 #
 #  PROV conventions per prov-o-example.ttl:
@@ -373,12 +375,11 @@ rgi:Head_RG_IX_00109
     rdfs:label "RG IX 00109, Kopf der Petentenvita"@de ,
                "RG IX 00109, head of the petitioner's vita"@en ;
     c4o:hasContent "Albertus dux Saxonie et Anna ux." ;
-    # Simplification for the mockup: the head formula is taken by the RG
-    # editors from the act in L 664 (the vita's only real regest).
-    # frbr:summarizationOf carries the typed FRBR semantics; the parallel
-    # prov:wasDerivedFrom is materialized for reasoner-free CQ-B2/B9 queries.
-    frbr:summarizationOf rgi:RegLat_664_f199r ;
-    prov:wasDerivedFrom  rgi:RegLat_664_f199r ;
+    # The head is compiled by the RG editors and is NOT a summarization of a
+    # single register entry — generic prov:wasDerivedFrom only (simplification
+    # for the mockup: derived from the act in L 664, the vita's only real
+    # regest).
+    prov:wasDerivedFrom rgi:RegLat_664_f199r ;
     fco:hasAssertion
         rgi:NMF_Albertus_1 , rgi:NMF_Anna_1 ,
         rgi:PF_Albertus , rgi:PF_Anna ,
@@ -390,9 +391,11 @@ rgi:Regest_RG_IX_00109_1
     rdf:type rgo:Regesta ;
     rdfs:label "RG IX 00109/1"@de ;
     c4o:hasContent "alt. port. 5. mart. 1468 L 664 199r" ;
+    # hasLocationInArchive is a pointer to the Fundstelle, not a summarization
+    # relation; derivation is carried separately by prov:wasDerivedFrom.
     rgo:hasLocationInArchive rgi:RegLat_664_f199r ;
-    frbr:summarizationOf rgi:RegLat_664_f199r ;
-    prov:wasDerivedFrom  rgi:RegLat_664_f199r ;
+    frbr:isSummarizationOf rgi:RegLat_664_f199r ;
+    prov:wasDerivedFrom rgi:RegLat_664_f199r ;
     fco:hasAssertion rgi:Factoid_Grant_1 .
 
 ###  Regest RG IX 00109/2 (SYNTHETIC fixture): a second act of the same
@@ -403,8 +406,8 @@ rgi:Regest_RG_IX_00109_2
     rdfs:label "RG IX 00109/2 (synthetic fixture)"@en ;
     c4o:hasContent "de indulg. plen. in mortis articulo pro Alberto duce Saxonie et Anna ux. <1466> S 601 12v" ;
     rgo:hasLocationInArchive rgi:RegSuppl_601_f12v ;
-    frbr:summarizationOf rgi:RegSuppl_601_f12v ;
-    prov:wasDerivedFrom  rgi:RegSuppl_601_f12v ;
+    frbr:isSummarizationOf rgi:RegSuppl_601_f12v ;
+    prov:wasDerivedFrom rgi:RegSuppl_601_f12v ;
     fco:hasAssertion rgi:Factoid_Office_2 , rgi:Factoid_Indulgence_1 .
 
 ###  Curial transmission layer: two DISTINCT register series, so the two
@@ -805,7 +808,7 @@ rgi:Factoid_Indulgence_1
     fcx:hasStatus fcx:validated .
 
 rgi:Event_Indulgence_1
-    rdf:type fco:Event ;
+    rdf:type rgo:IndulgenceEvent , fco:Event ;
     rdfs:label "Plenarablass in mortis articulo für Albertus und Anna"@de ,
                "Plenary indulgence in mortis articulo for Albertus and Anna"@en ;
     fco:hasParticipation [

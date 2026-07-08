@@ -1,0 +1,62 @@
+# ==============================================================================
+#  Repertorium Germanicum - Events module
+#  Namespace: https://hisqu.de/ontology#
+#  Version:   0.1.0 (Entwurf / Draft)
+#
+#  Domain-specific event and state types for the RG, as subclasses of
+#  fco:Event / fco:State. Seeded from the event vocabulary of the historian's
+#  draft ontology (rg_ontology.ttl); populated pay-as-you-go as the mockup
+#  and extraction pipeline require typed events (a label alone is not a type).
+# ==============================================================================
+
+@prefix :        <https://hisqu.de/ontology#> .
+@prefix rg:      <https://hisqu.de/ontology#> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix fco:     <https://hisqu.de/fco#> .
+
+@base <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#IndulgenceEvent
+# ------------------------------------------------------------------------------
+:IndulgenceEvent
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Event ;
+
+    rdfs:label
+        "Ablassgewährung"@de ,
+        "grant of indulgence"@en ;
+
+    obo:IAO_0000115
+        """Die Gewährung eines Ablasses durch die päpstliche Kurie an einen oder
+mehrere Petenten, wie sie in einem RG-Strukturelement dokumentiert ist. Umfasst
+Plenarablässe (auch in mortis articulo) ebenso wie partielle Ablässe."""@de ,
+        """The grant of an indulgence by the papal curia to one or more
+petitioners, as documented in an RG structural element. Covers plenary
+indulgences (including in mortis articulo) as well as partial indulgences."""@en ;
+
+    obo:IAO_0000112
+        """rgi:Event_Indulgence_1 — Plenarablass in mortis articulo für Albertus
+dux Saxonie und Anna ux. (Mockup-Fixture RG IX 00109/2)."""@de ,
+        """rgi:Event_Indulgence_1 — plenary indulgence in mortis articulo for
+Albertus dux Saxonie and Anna ux. (mockup fixture RG IX 00109/2)."""@en ;
+
+    skos:scopeNote
+        """Typisierung von Ereignissen erfolgt über Unterklassen von fco:Event
+(nicht über Labels oder Bezeichner-Konventionen). Weitere Ereignistypen aus
+rg_ontology.ttl (z. B. Provision, Expektanz, Dispens, Absolution) werden nach
+Bedarf ergänzt; dies adressiert zugleich die Claim-Typologie-Lücke (CQ-A4) auf
+Ereignisseite."""@de ,
+        """Events are typed via subclasses of fco:Event (not via labels or
+identifier conventions). Further event types from rg_ontology.ttl (e.g.
+provision, expectancy, dispensation, absolution) will be added as needed; this
+also addresses the claim-typology gap (CQ-A4) on the event side."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
