@@ -8,7 +8,7 @@
 |---|---|
 | `../fco.ttl` | Factoid Core Ontology (existing draft, 0.1.0) |
 | `../rgo_core.ttl`, `../rgo_bibliography.ttl`, `../rgo_geo.ttl`, `../rgo_provenance.ttl` | RG domain modules (existing drafts) |
-| `../fco_extraction.ttl` | **New** draft supplement (`fcx:`): status lifecycle, confidence, extraction runs, adjudication, EDTF dates. Candidate for merger into `fco:`. Pattern source: Viewsari ontology. Text content, source derivation, and corpus structure deliberately **reuse** C4O/FRBR/FaBiO instead of minting terms (see reuse note in the file header). |
+| `../fco_extraction.ttl` | **New** draft supplement (`fcx:`): status lifecycle, extraction runs, adjudication, EDTF dates. Candidate for merger into `fco:`. Pattern source: Viewsari ontology. Text content, source derivation, and corpus structure deliberately **reuse** C4O/FRBR/FaBiO instead of minting terms (see reuse note in the file header). |
 | `rgi_instances.ttl` | The mockup instance data (`rgi:`), seven scenarios |
 
 External vocabularies used by instances (resolve or pre-load as needed): Web Annotation (`oa:`), PROV-O (`prov:`), FRBR core (`frbr:`), FaBiO (`fabio:`), C4O (`c4o:hasContent`), Viewsari (`viewsari:` — referenced by IRI, not imported), LOC EDTF datatype (`edtf:EDTF`).
@@ -31,7 +31,7 @@ Every scenario exists because a naive model fails it. Evaluators should check al
 
 **S5 — Proxy → canonical identification (`rgi:NEIA_Albertus_1`).** Identification as a recorded, attributed, *revisable* act at status `candidate` (the attested wife's name conflicts with the known spouse — deliberately unresolved). Anna has **no** identification at all (open-world absence, no null object). Check: can the platform represent "identified, but disputed" distinctly from "identified" and from "not yet attempted"?
 
-**S6 — Two separated uncertainties (`rgi:Factoid_Indulgence_1`).** Source-level uncertainty (editors' `<1466>` → `fcx:sourceMarkedUncertain true`, EDTF `"1466?"`) vs. extraction confidence (`0.72`) — one node, two independent slots. `rgi:Factoid_Marriage_B` is the complementary cell: source-certain but extraction-confidence 0.35. Check: does the platform's UI let these two uncertainties stay visually and semantically distinct (CQ-E1/E2)? Can it display EDTF values (`"../1468-03-05"`, `"1466?"`) meaningfully?
+**S6 — Source-marked uncertainty (`rgi:Factoid_Indulgence_1`).** Source-level uncertainty (editors' `<1466>` → `fcx:sourceMarkedUncertain true`, EDTF `"1466?"`) stays on the claim itself. Check: can the platform's UI display source uncertainty and EDTF values (`"../1468-03-05"`, `"1466?"`) meaningfully?
 
 **S7 — Edition layer: printed vs. online (`rgi:Work_RG`).** The RG as `fabio:Work`, realized by the DHI edition (expression), with all ten printed volumes (`viewsari:volume`/`fabio:Book` + `fabio:PrintObject` manifestations, bibliographic data from the DHI page) and the online edition **RG Online** (`fabio:ManifestationCollection`, https://rg-online.dhi-roma.it/RG/). Volume IX has *two* embodiments — print (Niemeyer 2000) and online — and vita RG IX 00109 links to its own web page (entry URL pattern `/RG/{volume}/{number}`; the team's example entry 9/408 is also instantiated). Check: can the platform represent the work/expression/manifestation split so that a claim can be cited against *either* the printed or the online manifestation without duplicating the vita?
 
@@ -67,11 +67,10 @@ SELECT ?run ?status (COUNT(?a) AS ?n) WHERE {
   ?a fcx:hasStatus ?status ; prov:wasGeneratedBy ?run .
 } GROUP BY ?run ?status
 
-# CQ-E2: source-certain but low-confidence extractions
+# CQ-E2: source-certain rejected assertions
 PREFIX fcx: <https://hisqu.de/fcx#>
-SELECT ?a ?conf WHERE {
-  ?a fcx:sourceMarkedUncertain false ; fcx:extractionConfidence ?conf .
-  FILTER(?conf < 0.5)
+SELECT ?a WHERE {
+  ?a fcx:sourceMarkedUncertain false ; fcx:hasStatus fcx:rejected .
 }
 ```
 

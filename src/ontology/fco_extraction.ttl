@@ -6,8 +6,8 @@
 #  PURPOSE. Draft supplement to the Factoid Core Ontology (fco.ttl) providing
 #  the extraction stratum required by the competency-question catalog
 #  (competency_questions_factoid_core.md): assertion status lifecycle,
-#  extraction confidence, extraction runs, adjudication, and claim/content
-#  dates (EDTF). Text content, source derivation, and corpus structure are
+#  extraction runs, adjudication, and claim/content dates (EDTF). Text
+#  content, source derivation, and corpus structure are
 #  NOT minted here — they reuse c4o:hasContent, frbr:summarizationOf (+
 #  prov:wasDerivedFrom), and fabio:Work/FRBR (see the reuse note below).
 #
@@ -58,15 +58,15 @@
         "FCO Extraction and Adjudication Supplement"@en ;
     dcterms:description
         """Entwurfs-Supplement zur Faktoid-Kern-Ontologie: Status-Lebenszyklus,
-Extraktionskonfidenz, Extraktionsläufe, Adjudikation und EDTF-Datierungen.
-Textinhalt, Quellenderivation und Korpusstruktur werden nicht neu geprägt,
-sondern aus C4O, FRBR und FaBiO nachgenutzt. Erstellt für die
+Extraktionsläufe, Adjudikation und EDTF-Datierungen. Textinhalt,
+Quellenderivation und Korpusstruktur werden nicht neu geprägt, sondern aus
+C4O, FRBR und FaBiO nachgenutzt. Erstellt für die
 Frontend-Machbarkeitsstudie (Wikibase, Wikibase4Research, ResearchSpace);
 Kandidat für die Übernahme in fco."""@de ,
         """Draft supplement to the Factoid Core Ontology: status lifecycle,
-extraction confidence, extraction runs, adjudication, and EDTF dating. Text
-content, source derivation, and corpus structure are not minted but reused
-from C4O, FRBR, and FaBiO. Created for the frontend feasibility study
+extraction runs, adjudication, and EDTF dating. Text content, source
+derivation, and corpus structure are not minted but reused from C4O, FRBR, and
+FaBiO. Created for the frontend feasibility study
 (Wikibase, Wikibase4Research, ResearchSpace); candidate for merger into
 fco."""@en ;
     dcterms:created "2026-07-08"^^xsd:date ;
@@ -274,28 +274,6 @@ and remains in the graph."""@en ;
 #  Datatype properties
 # ==============================================================================
 
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/fcx#extractionConfidence
-# ------------------------------------------------------------------------------
-fcx:extractionConfidence
-    rdf:type owl:DatatypeProperty ;
-    rdfs:domain fco:Assertion ;
-    rdfs:range  xsd:decimal ;
-    rdfs:label "Extraktionskonfidenz"@de , "extraction confidence"@en ;
-    obo:IAO_0000115
-        """Numerische Konfidenz (0.0–1.0) des erzeugenden Extraktionslaufs für
-diese Aussage. Eigenschaft des Extraktionsergebnisses — strikt getrennt von
-der quellenseitigen Unsicherheit (fcx:sourceMarkedUncertain), die Inhalt der
-Aussage ist."""@de ,
-        """Numeric confidence (0.0–1.0) of the generating extraction run for
-this assertion. A property of the extraction result — strictly separate from
-source-level uncertainty (fcx:sourceMarkedUncertain), which is claim
-content."""@en ;
-    rdfs:comment "CQ-D5 (calibration), CQ-E1/E2 (two separated uncertainties)."@en ;
-    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
-
-
-# ------------------------------------------------------------------------------
 ###  https://hisqu.de/fcx#sourceMarkedUncertain
 # ------------------------------------------------------------------------------
 fcx:sourceMarkedUncertain
@@ -307,12 +285,10 @@ fcx:sourceMarkedUncertain
     obo:IAO_0000115
         """Wahr, wenn die Quelle selbst den behaupteten Sachverhalt als
 unsicher oder konjektural kennzeichnet (im RG z. B. editorische Spitzklammern
-und Fragezeichen). Quellenseitige Unsicherheit ist Aussageninhalt und
-unabhängig von der Extraktionskonfidenz."""@de ,
+und Fragezeichen). Quellenseitige Unsicherheit ist Aussageninhalt."""@de ,
         """True if the source itself marks the asserted matter as uncertain or
 conjectural (in the RG e.g. editorial angle brackets and question marks).
-Source-level uncertainty is claim content and independent of extraction
-confidence."""@en ;
+Source-level uncertainty is claim content."""@en ;
     rdfs:comment "CQ-E1, CQ-E2."@en ;
     rdfs:isDefinedBy <https://hisqu.de/fcx#> .
 

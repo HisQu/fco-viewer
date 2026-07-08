@@ -166,7 +166,7 @@ rgi:Activity_Identification_run_1
 #     Printed-volume data from https://dhi-roma.it/index.php?id=rep_germ
 # ==============================================================================
 
-###  The work (replaces the retired fcx:Corpus; cf. viewsari:0001027 le_vite)
+###  The work (cf. viewsari:0001027 le_vite)
 rgi:Work_RG
     rdf:type fabio:Work , prov:Entity ;
     rdfs:label "Repertorium Germanicum"@de ;
@@ -347,8 +347,7 @@ rgi:Vita_RG_IX_00109_online
     frbr:isPartOf rgi:RG_Volume_IX_online ;
     rdfs:seeAlso <https://rg-online.dhi-roma.it/RG/9/109> .
 
-###  The example entry named by the project team: entry 408 of volume 9
-###  (its vita is not otherwise modelled in this mockup)
+###  Another example online entry
 rgi:Vita_RG_IX_00408_online
     rdf:type fabio:WebPage ;
     rdfs:label "RG IX 00408 in RG Online"@de ;
@@ -477,8 +476,7 @@ rgi:PF_Albertus
     fco:hasSource rgi:Head_RG_IX_00109 ;
     prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
-    fcx:hasStatus fcx:validated ;
-    fcx:extractionConfidence 0.97 .
+    fcx:hasStatus fcx:validated .
 
 rgi:PF_Anna
     rdf:type fco:PersonFactoid ;
@@ -487,8 +485,7 @@ rgi:PF_Anna
     fco:hasSource rgi:Head_RG_IX_00109 ;
     prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
-    fcx:hasStatus fcx:validated ;
-    fcx:extractionConfidence 0.94 .
+    fcx:hasStatus fcx:validated .
 
 ###  Name mentions in the vita head, character-anchored
 ###  (head text: "Albertus dux Saxonie et Anna ux.")
@@ -514,8 +511,7 @@ rgi:NMF_Albertus_1
         ]
     ] ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
-    fcx:hasStatus fcx:validated ;
-    fcx:extractionConfidence 0.98 .
+    fcx:hasStatus fcx:validated .
 
 rgi:NMF_Anna_1
     rdf:type fco:NameMentionedFactoid , oa:Annotation , prov:Entity ;
@@ -540,8 +536,7 @@ rgi:NMF_Anna_1
         ]
     ] ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
-    fcx:hasStatus fcx:validated ;
-    fcx:extractionConfidence 0.98 .
+    fcx:hasStatus fcx:validated .
 
 ###  S5: canonical entity + identification as a recorded, revisable act.
 ###  Albertus is presumably well studied (ducal status), which is exactly why
@@ -599,8 +594,7 @@ rgi:Factoid_Office_1
     fcx:contentDate "../1468-03-05"^^edtf:EDTF ;   # terminus ante quem: held by claim date
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
-    fcx:hasStatus fcx:validated ;
-    fcx:extractionConfidence 0.93 .
+    fcx:hasStatus fcx:validated .
 
 rgi:State_Office_1
     rdf:type fco:State ;
@@ -637,8 +631,7 @@ rgi:Factoid_Grant_1
     fcx:contentDate "1468-03-05"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
-    fcx:hasStatus fcx:validated ;
-    fcx:extractionConfidence 0.95 .
+    fcx:hasStatus fcx:validated .
 
 rgi:Event_Grant_1
     rdf:type fco:Event ;
@@ -680,8 +673,7 @@ rgi:Factoid_Marriage_A
     fcx:contentDate "../1468-03-05"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
-    fcx:hasStatus fcx:validated ;
-    fcx:extractionConfidence 0.88 .
+    fcx:hasStatus fcx:validated .
 
 rgi:State_Marriage_A
     rdf:type fco:State ;
@@ -698,8 +690,8 @@ rgi:State_Marriage_A
 
 ###  Reading B (run 2): "ux." refers to an unnamed third party — REJECTED.
 ###  Co-anchored on the SAME span as reading A: this co-anchoring is what makes
-###  the conflict detectable (CQ-D2). Source-certain but low-confidence: the
-###  complementary cell of the two-uncertainties matrix (CQ-E2).
+###  the conflict detectable (CQ-D2). Source-certain but rejected after
+###  adjudication.
 rgi:Factoid_Marriage_B
     rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
     rdfs:label "Reading B: Anna is the wife of an unnamed third party (head of RG IX 00109)"@en ;
@@ -718,8 +710,7 @@ rgi:Factoid_Marriage_B
     fcx:claimDate   "1468-03-05"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_2 ;
-    fcx:hasStatus fcx:rejected ;
-    fcx:extractionConfidence 0.35 .
+    fcx:hasStatus fcx:rejected .
 
 rgi:State_Marriage_B
     rdf:type fco:State ;
@@ -770,8 +761,7 @@ rgi:Factoid_Office_2
     fcx:contentDate "../1466"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
-    fcx:hasStatus fcx:validated ;
-    fcx:extractionConfidence 0.90 .
+    fcx:hasStatus fcx:validated .
 
 rgi:State_Office_2
     rdf:type fco:State ;
@@ -783,8 +773,8 @@ rgi:State_Office_2
     ] .
 
 ###  S6: the editors' angle brackets <1466> are SOURCE-level uncertainty —
-###  claim content — while extraction confidence is a separate slot (CQ-E1/E2).
-###  The date is uncertain in EDTF ("1466?"). Discontinuous evidence again:
+###  claim content (CQ-E1). The date is uncertain in EDTF ("1466?").
+###  Discontinuous evidence again:
 ###  act span + date span.
 rgi:Factoid_Indulgence_1
     rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
@@ -812,8 +802,7 @@ rgi:Factoid_Indulgence_1
     fcx:contentDate "1466?"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain true ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
-    fcx:hasStatus fcx:validated ;
-    fcx:extractionConfidence 0.72 .
+    fcx:hasStatus fcx:validated .
 
 rgi:Event_Indulgence_1
     rdf:type fco:Event ;
