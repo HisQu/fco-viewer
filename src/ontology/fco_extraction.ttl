@@ -1,0 +1,455 @@
+# ==============================================================================
+#  FCO Extraction & Adjudication Supplement (FCX)
+#  Namespace: https://hisqu.de/fcx#
+#  Version:   0.1.0-mockup (Entwurf / Draft)
+#
+#  PURPOSE. Draft supplement to the Factoid Core Ontology (fco.ttl) providing
+#  the extraction stratum required by the competency-question catalog
+#  (competency_questions_factoid_core.md): assertion status lifecycle,
+#  extraction confidence, extraction runs, adjudication, and claim/content
+#  dates (EDTF). Text content, source derivation, and corpus structure are
+#  NOT minted here — they reuse c4o:hasContent, frbr:summarizationOf (+
+#  prov:wasDerivedFrom), and fabio:Work/FRBR (see the reuse note below).
+#
+#  Every term cites the CQ id(s) that motivate it. Terms are candidates for
+#  merger into fco: after the frontend feasibility evaluation.
+#
+#  DESIGN SOURCE. The pattern follows the Viewsari ontology
+#  (https://viewsari.ise.fiz-karlsruhe.de/ontology/): extraction activities as
+#  prov:Activity subclasses, evidence nodes dual-typed oa:Annotation +
+#  prov:Entity, source derivation as an object property. Viewsari terms are
+#  referenced by IRI (rdfs:seeAlso) rather than imported, because viewsari
+#  1.0.0 carries known technical debt (non-standard SKOS namespace
+#  http://www.w3.org/2008/05/skos#, leftover owlapi Error1 superclass).
+# ==============================================================================
+
+@prefix :        <https://hisqu.de/fcx#> .
+@prefix fcx:     <https://hisqu.de/fcx#> .
+@prefix fco:     <https://hisqu.de/fco#> .
+@prefix viewsari: <https://viewsari.ise.fiz-karlsruhe.de/ontology/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix edtf:    <http://id.loc.gov/datatypes/edtf/> .
+
+@base <https://hisqu.de/fcx> .
+
+
+# ==============================================================================
+#  Ontology metadata
+# ==============================================================================
+
+<https://hisqu.de/fcx>
+    rdf:type owl:Ontology ;
+    owl:versionIRI  <https://hisqu.de/fcx/0.1.1> ;
+    owl:versionInfo "0.1.1-mockup" ;
+
+    owl:imports <https://hisqu.de/fco#> ;
+    owl:imports <http://www.w3.org/ns/prov#> ;
+
+    dcterms:title
+        "FCO-Extraktions- und Adjudikations-Supplement"@de ,
+        "FCO Extraction and Adjudication Supplement"@en ;
+    dcterms:description
+        """Entwurfs-Supplement zur Faktoid-Kern-Ontologie: Status-Lebenszyklus,
+Extraktionskonfidenz, Extraktionsläufe, Adjudikation und EDTF-Datierungen.
+Textinhalt, Quellenderivation und Korpusstruktur werden nicht neu geprägt,
+sondern aus C4O, FRBR und FaBiO nachgenutzt. Erstellt für die
+Frontend-Machbarkeitsstudie (Wikibase, Wikibase4Research, ResearchSpace);
+Kandidat für die Übernahme in fco."""@de ,
+        """Draft supplement to the Factoid Core Ontology: status lifecycle,
+extraction confidence, extraction runs, adjudication, and EDTF dating. Text
+content, source derivation, and corpus structure are not minted but reused
+from C4O, FRBR, and FaBiO. Created for the frontend feasibility study
+(Wikibase, Wikibase4Research, ResearchSpace); candidate for merger into
+fco."""@en ;
+    dcterms:created "2026-07-08"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:publisher <https://hisqu.de> ;
+    vann:preferredNamespacePrefix "fcx" ;
+    vann:preferredNamespaceUri    "https://hisqu.de/fcx#" ;
+    rdfs:seeAlso <https://viewsari.ise.fiz-karlsruhe.de/ontology/> ;
+    rdfs:comment
+        """Anchoring convention (CQ-A3): assertions carrying textual evidence
+are additionally typed oa:Annotation and anchored via oa:hasTarget →
+oa:SpecificResource (oa:hasSource = the fco:Fragment; oa:hasSelector =
+oa:TextQuoteSelector oa:refinedBy oa:TextPositionSelector). Multiple
+oa:hasTarget values express discontinuous evidence spans. This follows the
+Viewsari mention pattern (viewsari:0001026) and requires no new terms, hence
+no anchoring classes are declared here.
+
+Date convention (CQ-A5): fcx:claimDate / fcx:contentDate values use the
+Library of Congress EDTF datatype (http://id.loc.gov/datatypes/edtf/EDTF),
+permitting partial, uncertain, and ranged dates.
+
+Reuse decisions (v0.1.1): three terms of v0.1.0 were RETIRED in favour of
+existing vocabulary — fcx:hasText → c4o:hasContent (SPAR C4O, textual content
+of an FRBR expression; cf. viewsari:0001002); fcx:isDerivedFromSource →
+frbr:summarizationOf, materialized alongside prov:wasDerivedFrom so that
+CQ-B2/B9 independence queries remain answerable without a reasoner
+(viewsari:0001030 isBasedOn was rejected: domain/range too narrow —
+translation/edition); fcx:Corpus → fabio:Work + FRBR structure
+(work → edition expression → volume → printed and online manifestations via
+frbr:hasEmbodiment, following the Viewsari bibliographic pattern), which also
+carries the printed-vs-online-edition distinction (CQ-B1 corpus resolution =
+frbr:isPartOf*/frbr:realizationOf path)."""@en .
+
+
+# ==============================================================================
+#  Annotation properties (external, declaration only)
+# ==============================================================================
+
+obo:IAO_0000115 rdf:type owl:AnnotationProperty ;
+    rdfs:label "Definition"@de , "definition"@en .
+
+obo:IAO_0000112 rdf:type owl:AnnotationProperty ;
+    rdfs:label "Verwendungsbeispiel"@de , "example of usage"@en .
+
+
+# ==============================================================================
+#  Classes
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fcx#ExtractionRun
+# ------------------------------------------------------------------------------
+fcx:ExtractionRun
+    rdf:type owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Extraktionslauf"@de , "Extraction Run"@en ;
+    obo:IAO_0000115
+        """Ein einzelner, konfigurationsidentifizierter Lauf einer
+Extraktionspipeline (LLM-Inferenz, NER, Entity Linking oder menschliche
+Annotation), der Aussagen (fco:Assertion) erzeugt. Menschliche und maschinelle
+Assertoren werden einheitlich als Agenten von Extraktionsläufen modelliert."""@de ,
+        """A single, configuration-identified run of an extraction pipeline
+(LLM inference, NER, entity linking, or human annotation) that generates
+assertions (fco:Assertion). Human and machine assertors are modelled uniformly
+as agents of extraction runs."""@en ;
+    rdfs:comment
+        """CQ-D1 (run metadata: model, prompt version, parameters, module
+versions, date), CQ-D6 (run-scoped claim sets for regression diffs), CQ-D7
+(uniform human/machine assertors), CQ-B5 (ingestion record with ontology
+module versions). Every candidate assertion carries prov:wasGeneratedBy
+pointing to exactly one run; the executing agent is linked via
+prov:wasAssociatedWith. Pattern source: viewsari:0001022 (named entity
+recognition) and viewsari:0001023 (entity linking), generalized to a single
+configurable run class."""@en ;
+    rdfs:seeAlso viewsari:0001022 , viewsari:0001023 ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fcx#Adjudication
+# ------------------------------------------------------------------------------
+fcx:Adjudication
+    rdf:type owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Adjudikation"@de , "Adjudication"@en ;
+    obo:IAO_0000115
+        """Eine dokumentierte Entscheidung über konkurrierende Aussagen
+(konkurrierende Lesarten desselben Textbereichs, Mensch-Maschine-Differenzen).
+Adjudikationsknoten werden nur bei Konflikt erzeugt (pay-as-you-go); die
+Entscheidung setzt Status der beteiligten Aussagen (akzeptiert → validiert,
+übrige → verworfen) ohne die unterlegenen Aussagen zu löschen."""@de ,
+        """A documented decision over competing assertions (competing readings
+of the same text span, human–machine disagreement). Adjudication nodes are
+minted only on conflict (pay-as-you-go); the decision sets the status of the
+assertions involved (accepted → validated, others → rejected) without deleting
+the losing assertions."""@en ;
+    rdfs:comment
+        """CQ-D2 (competing candidates over the same span, grouped by an
+adjudication node), CQ-D3 (who adjudicated, when, what was accepted; full
+history reconstructable — monotone graph, no deletion). Agent via
+prov:wasAssociatedWith, time via prov:endedAtTime."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fcx#AssertionStatus
+# ------------------------------------------------------------------------------
+fcx:AssertionStatus
+    rdf:type owl:Class ;
+    rdfs:label "Aussagenstatus"@de , "Assertion Status"@en ;
+    obo:IAO_0000115
+        """Kontrolliertes Vokabular für den Lebenszyklus einer Aussage:
+Kandidat, validiert, verworfen, ersetzt. Als Individuen modelliert, damit der
+Status in Wikibase als Rang bzw. Qualifikatorwert exportierbar ist."""@de ,
+        """Controlled vocabulary for the lifecycle of an assertion: candidate,
+validated, rejected, superseded. Modelled as individuals so that status maps
+to Wikibase ranks or qualifier values on export."""@en ;
+    rdfs:comment
+        """CQ-D3, CQ-D4 (status distribution dashboard), CQ-G1 (status → rank
+mapping: validated → preferred/normal, rejected/superseded → deprecated; only
+validated exports by default)."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ==============================================================================
+#  Object properties
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fcx#hasStatus
+# ------------------------------------------------------------------------------
+fcx:hasStatus
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fco:Assertion ;
+    rdfs:range  fcx:AssertionStatus ;
+    rdfs:label "hat Status"@de , "has status"@en ;
+    obo:IAO_0000115
+        """Verknüpft eine Aussage mit ihrem aktuellen Lebenszyklus-Status.
+Jede Aussage wird als Kandidat geboren; Statusübergänge werden durch
+Adjudikationen oder Validierungsaktivitäten dokumentiert."""@de ,
+        """Links an assertion to its current lifecycle status. Every assertion
+is born a candidate; status transitions are documented by adjudication or
+validation activities."""@en ;
+    rdfs:comment "CQ-D3, CQ-D4, CQ-G1."@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fcx#adjudicates
+# ------------------------------------------------------------------------------
+fcx:adjudicates
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fcx:Adjudication ;
+    rdfs:range  fco:Assertion ;
+    rdfs:label "adjudiziert"@de , "adjudicates"@en ;
+    obo:IAO_0000115
+        """Verknüpft eine Adjudikation mit jeder der konkurrierenden Aussagen,
+über die entschieden wird (mindestens zwei)."""@de ,
+        """Links an adjudication to each of the competing assertions decided
+over (at least two)."""@en ;
+    rdfs:comment "CQ-D2, CQ-D3."@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fcx#accepts
+# ------------------------------------------------------------------------------
+fcx:accepts
+    rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf fcx:adjudicates ;
+    rdfs:domain fcx:Adjudication ;
+    rdfs:range  fco:Assertion ;
+    rdfs:label "akzeptiert"@de , "accepts"@en ;
+    obo:IAO_0000115
+        """Verknüpft eine Adjudikation mit der akzeptierten Aussage. Als
+Unterproperty von fcx:adjudicates zählt die akzeptierte Aussage automatisch zu
+den adjudizierten."""@de ,
+        """Links an adjudication to the accepted assertion. As a subproperty of
+fcx:adjudicates the accepted assertion is automatically among those
+adjudicated."""@en ;
+    rdfs:comment "CQ-D3."@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fcx#supersededBy
+# ------------------------------------------------------------------------------
+fcx:supersededBy
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fco:Assertion ;
+    rdfs:range  fco:Assertion ;
+    rdfs:label "ersetzt durch"@de , "superseded by"@en ;
+    obo:IAO_0000115
+        """Verknüpft eine ersetzte Aussage mit ihrer Nachfolgerin. Ersetzung
+ist Revision ohne Löschung: die alte Aussage erhält den Status
+fcx:superseded und bleibt im Graphen."""@de ,
+        """Links a superseded assertion to its successor. Supersession is
+revision without deletion: the old assertion receives status fcx:superseded
+and remains in the graph."""@en ;
+    rdfs:comment "CQ-C3 (revisable identifications), CQ-D3 (monotone graph)."@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ==============================================================================
+#  Datatype properties
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fcx#extractionConfidence
+# ------------------------------------------------------------------------------
+fcx:extractionConfidence
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fco:Assertion ;
+    rdfs:range  xsd:decimal ;
+    rdfs:label "Extraktionskonfidenz"@de , "extraction confidence"@en ;
+    obo:IAO_0000115
+        """Numerische Konfidenz (0.0–1.0) des erzeugenden Extraktionslaufs für
+diese Aussage. Eigenschaft des Extraktionsergebnisses — strikt getrennt von
+der quellenseitigen Unsicherheit (fcx:sourceMarkedUncertain), die Inhalt der
+Aussage ist."""@de ,
+        """Numeric confidence (0.0–1.0) of the generating extraction run for
+this assertion. A property of the extraction result — strictly separate from
+source-level uncertainty (fcx:sourceMarkedUncertain), which is claim
+content."""@en ;
+    rdfs:comment "CQ-D5 (calibration), CQ-E1/E2 (two separated uncertainties)."@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fcx#sourceMarkedUncertain
+# ------------------------------------------------------------------------------
+fcx:sourceMarkedUncertain
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fco:Assertion ;
+    rdfs:range  xsd:boolean ;
+    rdfs:label "quellenseitig als unsicher markiert"@de ,
+               "marked uncertain by the source"@en ;
+    obo:IAO_0000115
+        """Wahr, wenn die Quelle selbst den behaupteten Sachverhalt als
+unsicher oder konjektural kennzeichnet (im RG z. B. editorische Spitzklammern
+und Fragezeichen). Quellenseitige Unsicherheit ist Aussageninhalt und
+unabhängig von der Extraktionskonfidenz."""@de ,
+        """True if the source itself marks the asserted matter as uncertain or
+conjectural (in the RG e.g. editorial angle brackets and question marks).
+Source-level uncertainty is claim content and independent of extraction
+confidence."""@en ;
+    rdfs:comment "CQ-E1, CQ-E2."@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fcx#claimDate
+# ------------------------------------------------------------------------------
+fcx:claimDate
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fco:Assertion ;
+    rdfs:label "Aussagedatum"@de , "claim date"@en ;
+    obo:IAO_0000115
+        """Das von der Quellenzitation getragene Datum der Aussage (im RG: das
+Fundstellendatum), als EDTF-Literal
+(Datentyp http://id.loc.gov/datatypes/edtf/EDTF). Zu unterscheiden vom
+Inhaltsdatum (fcx:contentDate)."""@de ,
+        """The date carried by the source citation of the claim (in the RG:
+the Fundstellendatum), as an EDTF literal
+(datatype http://id.loc.gov/datatypes/edtf/EDTF). Distinct from the content
+date (fcx:contentDate)."""@en ;
+    rdfs:comment "CQ-A5 (claim date ≠ content date; EDTF for partial/uncertain/ranged dates), CQ-B7 (dossier ordered by claim date), CQ-G1 (date → qualifier)."@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fcx#contentDate
+# ------------------------------------------------------------------------------
+fcx:contentDate
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fco:Assertion ;
+    rdfs:label "Inhaltsdatum"@de , "content date"@en ;
+    obo:IAO_0000115
+        """Das Datum, zu dem der behauptete Sachverhalt bestand oder eintrat,
+als EDTF-Literal. Für undatierte Inhalte erlaubt EDTF offene Intervalle
+(terminus ante/post quem)."""@de ,
+        """The date at which the asserted event or state held or occurred, as
+an EDTF literal. For undated content EDTF permits open intervals (terminus
+ante/post quem)."""@en ;
+    rdfs:comment "CQ-A5."@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ------------------------------------------------------------------------------
+###  Extraction-run configuration metadata (CQ-D1, CQ-B5)
+# ------------------------------------------------------------------------------
+fcx:modelIdentifier
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fcx:ExtractionRun ;
+    rdfs:range  xsd:string ;
+    rdfs:label "Modellbezeichner"@de , "model identifier"@en ;
+    obo:IAO_0000115
+        """Bezeichner des eingesetzten Modells oder Werkzeugs (LLM-Kennung,
+Skriptname); bei menschlicher Annotation entfällt der Wert zugunsten des
+prov:wasAssociatedWith-Agenten."""@de ,
+        """Identifier of the model or tool employed (LLM identifier, script
+name); for human annotation the value is omitted in favour of the
+prov:wasAssociatedWith agent."""@en ;
+    rdfs:comment "CQ-D1."@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+fcx:promptVersion
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fcx:ExtractionRun ;
+    rdfs:range  xsd:string ;
+    rdfs:label "Prompt-Version"@de , "prompt version"@en ;
+    obo:IAO_0000115
+        """Versionsbezeichner der Prompt-Vorlage bzw. Annotationsrichtlinie
+des Laufs."""@de ,
+        """Version identifier of the prompt template or annotation guideline
+of the run."""@en ;
+    rdfs:comment "CQ-D1, CQ-D5 (calibration per prompt version)."@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+fcx:parameterSettings
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fcx:ExtractionRun ;
+    rdfs:range  xsd:string ;
+    rdfs:label "Parametereinstellungen"@de , "parameter settings"@en ;
+    obo:IAO_0000115
+        """Serialisierte Inferenz- bzw. Werkzeugparameter des Laufs
+(z. B. \"temperature=0.0; max_tokens=4096\")."""@de ,
+        """Serialized inference or tool parameters of the run
+(e.g. \"temperature=0.0; max_tokens=4096\")."""@en ;
+    rdfs:comment "CQ-D1."@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+fcx:moduleVersions
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fcx:ExtractionRun ;
+    rdfs:range  xsd:string ;
+    rdfs:label "Modulversionen"@de , "module versions"@en ;
+    obo:IAO_0000115
+        """Die owl:versionIRI-Stände aller Ontologiemodule, unter denen der
+Lauf ingestiert hat — hält Jahre auseinanderliegende Datenbestände
+interpretierbar."""@de ,
+        """The owl:versionIRI states of all ontology modules under which the
+run ingested — keeps datasets built years apart interpretable."""@en ;
+    rdfs:comment "CQ-B5."@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ==============================================================================
+#  Individuals: status vocabulary (CQ-D3, CQ-D4, CQ-G1)
+# ==============================================================================
+
+fcx:candidate
+    rdf:type owl:NamedIndividual , fcx:AssertionStatus ;
+    rdfs:label "Kandidat"@de , "candidate"@en ;
+    rdfs:comment
+        """Birth status of every extracted assertion. Wikibase export: not
+exported by default (CQ-G1)."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+fcx:validated
+    rdf:type owl:NamedIndividual , fcx:AssertionStatus ;
+    rdfs:label "validiert"@de , "validated"@en ;
+    rdfs:comment
+        """Accepted by adjudication or validation. Wikibase export: normal or
+preferred rank (CQ-G1)."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+fcx:rejected
+    rdf:type owl:NamedIndividual , fcx:AssertionStatus ;
+    rdfs:label "verworfen"@de , "rejected"@en ;
+    rdfs:comment
+        """Rejected by adjudication; retained in the graph (monotone history,
+CQ-D3). Wikibase export: not exported, or deprecated rank."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+fcx:superseded
+    rdf:type owl:NamedIndividual , fcx:AssertionStatus ;
+    rdfs:label "ersetzt"@de , "superseded"@en ;
+    rdfs:comment
+        """Replaced by a successor assertion (see fcx:supersededBy); retained
+in the graph. Wikibase export: deprecated rank."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( fcx:candidate fcx:validated fcx:rejected fcx:superseded )
+] .
