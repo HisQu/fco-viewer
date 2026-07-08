@@ -8,8 +8,8 @@
 #  (competency_questions_factoid_core.md): assertion status lifecycle,
 #  extraction runs, adjudication, and claim/content dates (EDTF). Text
 #  content, source derivation, and corpus structure are
-#  NOT minted here — they reuse c4o:hasContent, frbr:summarizationOf (+
-#  prov:wasDerivedFrom), and fabio:Work/FRBR (see the reuse note below).
+#  NOT minted here — they reuse c4o:hasContent, prov:wasDerivedFrom, and
+#  fabio:Work/FRBR (see the reuse note below).
 #
 #  Every term cites the CQ id(s) that motivate it. Terms are candidates for
 #  merger into fco: after the frontend feasibility evaluation.
@@ -84,17 +84,26 @@ oa:hasTarget values express discontinuous evidence spans. This follows the
 Viewsari mention pattern (viewsari:0001026) and requires no new terms, hence
 no anchoring classes are declared here.
 
-Date convention (CQ-A5): fcx:claimDate / fcx:contentDate values use the
-Library of Congress EDTF datatype (http://id.loc.gov/datatypes/edtf/EDTF),
-permitting partial, uncertain, and ranged dates.
+Date convention (CQ-A5): fcx:statedDate (on source units) and fcx:contentDate
+(on assertions) use the Library of Congress EDTF datatype
+(http://id.loc.gov/datatypes/edtf/EDTF), permitting partial, uncertain, and
+ranged dates. Reduced-precision values (e.g. "1447-10" for a regest dated
+only "oct. 1447") assert exactly the stated precision — consumers MUST NOT
+normalize them to the first day of the month or year. EDTF literals are
+calendar-agnostic character data; the applicable calendar (e.g. Julian for
+pre-1582 curial material) is stated via fcx:dateCalendar and dates MUST NOT
+be silently reinterpreted as proleptic Gregorian.
 
 Reuse decisions (v0.1.1): three terms of v0.1.0 were RETIRED in favour of
 existing vocabulary — fcx:hasText → c4o:hasContent (SPAR C4O, textual content
 of an FRBR expression; cf. viewsari:0001002); fcx:isDerivedFromSource →
-frbr:summarizationOf, materialized alongside prov:wasDerivedFrom so that
-CQ-B2/B9 independence queries remain answerable without a reasoner
-(viewsari:0001030 isBasedOn was rejected: domain/range too narrow —
-translation/edition); fcx:Corpus → fabio:Work + FRBR structure
+prov:wasDerivedFrom, materialized on derived fragments so CQ-B2/B9
+independence queries remain answerable without a reasoner. A subproperty
+axiom rgo:hasLocationInArchive ⊑ frbr:summarizationOf was considered and
+REJECTED: a Fundstelle pointer and a summarization relation are very
+different statements (viewsari:0001030 isBasedOn was likewise rejected:
+domain/range too narrow — translation/edition); fcx:Corpus → fabio:Work +
+FRBR structure
 (work → edition expression → volume → printed and online manifestations via
 frbr:hasEmbodiment, following the Viewsari bibliographic pattern), which also
 carries the printed-vs-online-edition distinction (CQ-B1 corpus resolution =
@@ -294,22 +303,31 @@ Source-level uncertainty is claim content."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/fcx#claimDate
+###  https://hisqu.de/fcx#statedDate
 # ------------------------------------------------------------------------------
-fcx:claimDate
+fcx:statedDate
     rdf:type owl:DatatypeProperty ;
-    rdfs:domain fco:Assertion ;
-    rdfs:label "Aussagedatum"@de , "claim date"@en ;
+    rdfs:domain fco:Fragment ;
+    rdfs:label "angegebenes Datum"@de , "stated date"@en ;
     obo:IAO_0000115
-        """Das von der Quellenzitation getragene Datum der Aussage (im RG: das
-Fundstellendatum), als EDTF-Literal
-(Datentyp http://id.loc.gov/datatypes/edtf/EDTF). Zu unterscheiden vom
-Inhaltsdatum (fcx:contentDate)."""@de ,
-        """The date carried by the source citation of the claim (in the RG:
-the Fundstellendatum), as an EDTF literal
-(datatype http://id.loc.gov/datatypes/edtf/EDTF). Distinct from the content
-date (fcx:contentDate)."""@en ;
-    rdfs:comment "CQ-A5 (claim date ≠ content date; EDTF for partial/uncertain/ranged dates), CQ-B7 (dossier ordered by claim date), CQ-G1 (date → qualifier)."@en ;
+        """Das Datum, das eine zitierfähige Quelleneinheit für den von ihr
+dokumentierten Sachverhalt angibt (im RG: das am Ende eines Regests genannte
+Datum des Rechtsakts), als EDTF-Literal
+(Datentyp http://id.loc.gov/datatypes/edtf/EDTF). Aussagen erben dieses Datum
+über ihre Quellenverankerung (fco:hasSource); es wird nicht am Faktoid
+wiederholt."""@de ,
+        """The date a citable source unit states for the matter it documents
+(in the RG: the date given at the end of a regest for the legal act), as an
+EDTF literal (datatype http://id.loc.gov/datatypes/edtf/EDTF). Assertions
+inherit this date through their source anchoring (fco:hasSource); it is not
+repeated on the factoid."""@en ;
+    rdfs:comment
+        """CQ-A5 (the 'claim date' of a factoid is realized as the stated date
+of its source unit, distinct from fcx:contentDate), CQ-B7 (dossier ordered by
+date: join assertion → fco:hasSource → fcx:statedDate), CQ-G1 (date →
+qualifier). Reduced precision is expressed by omitting EDTF components
+("1447-10" = day unknown) and MUST NOT be normalized to the first day of the
+month or year. See fcx:dateCalendar for the calendar context."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/fcx#> .
 
 
@@ -327,7 +345,38 @@ als EDTF-Literal. Für undatierte Inhalte erlaubt EDTF offene Intervalle
         """The date at which the asserted event or state held or occurred, as
 an EDTF literal. For undated content EDTF permits open intervals (terminus
 ante/post quem)."""@en ;
-    rdfs:comment "CQ-A5."@en ;
+    rdfs:comment
+        """CQ-A5. Same conventions as fcx:statedDate: reduced precision is
+never normalized to the first day of a month/year; calendar context via
+fcx:dateCalendar."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fcx#dateCalendar
+# ------------------------------------------------------------------------------
+fcx:dateCalendar
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "Kalender der Datumsangaben"@de , "calendar of dates"@en ;
+    obo:IAO_0000115
+        """Der Kalender, in dem die EDTF-Datumsangaben des Subjekts zu lesen
+sind (z. B. julianisch für kuriale Überlieferung vor 1582). EDTF-Literale sind
+kalenderagnostische Zeichenketten; ohne diese Angabe darf ein Datum NICHT
+stillschweigend als (proleptisch) gregorianisch interpretiert oder
+umgerechnet werden."""@de ,
+        """The calendar in which the subject's EDTF date values are to be read
+(e.g. Julian for curial material before 1582). EDTF literals are
+calendar-agnostic character data; absent this statement a date MUST NOT be
+silently interpreted as (proleptic) Gregorian or converted."""@en ;
+    obo:IAO_0000112
+        """rgi:Regest_RG_IX_00109_1 fcx:dateCalendar
+<http://www.wikidata.org/entity/Q1985786> . (proleptic Julian calendar)"""@en ;
+    rdfs:comment
+        """CQ-A5, CQ-G1 (maps directly to the Wikibase time-value calendar
+model, e.g. wd:Q1985786 proleptic Julian / wd:Q1985727 proleptic Gregorian).
+Scope: applies to all EDTF date values on the subject node; should stated and
+content dates on one node ever require different calendars, escalate to a
+structured date node (pay-as-you-go)."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/fcx#> .
 
 

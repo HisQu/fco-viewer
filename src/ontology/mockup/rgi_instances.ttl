@@ -26,7 +26,8 @@
 #    S3  Competing readings + adjudication (pay-as-you-go conflict handling)
 #    S4  Corroboration across archival sources + derivation/independence
 #    S5  Proxy → canonical identification as a recorded, revisable act
-#    S6  EDTF dates and the two separated uncertainties
+#    S6  Dates: stated at regest level, month precision (day unknown, never
+#        defaulted), source-marked uncertainty, non-Gregorian calendar
 #    S7  Edition layer: printed vs. online manifestations (FRBR/Viewsari)
 #
 #  VOCABULARY REUSE (v0.3.x). Text content uses c4o:hasContent (SPAR C4O,
@@ -391,10 +392,14 @@ rgi:Regest_RG_IX_00109_1
     rdf:type rgo:Regesta ;
     rdfs:label "RG IX 00109/1"@de ;
     c4o:hasContent "alt. port. 5. mart. 1468 L 664 199r" ;
+    # The stated date belongs to the REGEST (the summarised legal act states
+    # its date at the end), not to the individual factoids, which inherit it
+    # via fco:hasSource. Julian calendar (pre-1582 curial material).
+    fcx:statedDate "1468-03-05"^^edtf:EDTF ;
     # hasLocationInArchive is a pointer to the Fundstelle, not a summarization
     # relation; derivation is carried separately by prov:wasDerivedFrom.
     rgo:hasLocationInArchive rgi:RegLat_664_f199r ;
-    frbr:isSummarizationOf rgi:RegLat_664_f199r ;
+    frbr:summarizationOf rgi:RegLat_664_f199r ;
     prov:wasDerivedFrom rgi:RegLat_664_f199r ;
     fco:hasAssertion rgi:Factoid_Grant_1 .
 
@@ -404,9 +409,14 @@ rgi:Regest_RG_IX_00109_1
 rgi:Regest_RG_IX_00109_2
     rdf:type rgo:Regesta ;
     rdfs:label "RG IX 00109/2 (synthetic fixture)"@en ;
-    c4o:hasContent "de indulg. plen. in mortis articulo pro Alberto duce Saxonie et Anna ux. <1466> S 601 12v" ;
+    c4o:hasContent "de indulg. plen. in mortis articulo pro Alberto duce Saxonie et Anna ux. <oct. 1466> S 601 12v" ;
+    # Month-and-year-only date (cf. real RG pattern "l. b. oct. 1447 T 6
+    # 199r."): EDTF "1466-10" asserts exactly month precision — the day is
+    # unknown and MUST NOT default to the first of the month. The "?" carries
+    # the editors' angle-bracket conjecture; Julian calendar.
+    fcx:statedDate "1466-10?"^^edtf:EDTF ;
     rgo:hasLocationInArchive rgi:RegSuppl_601_f12v ;
-    frbr:isSummarizationOf rgi:RegSuppl_601_f12v ;
+    frbr:summarizationOf rgi:RegSuppl_601_f12v ;
     prov:wasDerivedFrom rgi:RegSuppl_601_f12v ;
     fco:hasAssertion rgi:Factoid_Office_2 , rgi:Factoid_Indulgence_1 .
 
@@ -549,7 +559,7 @@ rgi:Person_Albrecht_von_Sachsen
     rdf:type fco:Person , owl:NamedIndividual ;
     fco:preferredNameForThePerson "Albrecht von Sachsen (der Beherzte?)" ;
     rdfs:label "Albrecht von Sachsen (canonical entity)"@en ;
-    rdfs:seeAlso <https://www.wikidata.org/entity/Q57067> ;
+    owl:sameAs <https://www.wikidata.org/wiki/Q477306> ; # did not find a factgrid entity that could be a match
     rdfs:comment "External identifier ILLUSTRATIVE — verify before reuse (mockup fixture)."@en .
 
 rgi:NEIA_Albertus_1
@@ -593,7 +603,6 @@ rgi:Factoid_Office_1
             oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 9 ; oa:end 20 ]
         ]
     ] ;
-    fcx:claimDate   "1468-03-05"^^edtf:EDTF ;
     fcx:contentDate "../1468-03-05"^^edtf:EDTF ;   # terminus ante quem: held by claim date
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -630,7 +639,6 @@ rgi:Factoid_Grant_1
             oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 0 ; oa:end 24 ]
         ]
     ] ;
-    fcx:claimDate   "1468-03-05"^^edtf:EDTF ;
     fcx:contentDate "1468-03-05"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -672,7 +680,6 @@ rgi:Factoid_Marriage_A
             oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 24 ; oa:end 32 ]
         ]
     ] ;
-    fcx:claimDate   "1468-03-05"^^edtf:EDTF ;
     fcx:contentDate "../1468-03-05"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -710,7 +717,6 @@ rgi:Factoid_Marriage_B
             oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 24 ; oa:end 32 ]
         ]
     ] ;
-    fcx:claimDate   "1468-03-05"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_2 ;
     fcx:hasStatus fcx:rejected .
@@ -741,7 +747,7 @@ rgi:Adjudication_1
 #     is derivationally independent of RG IX 00109/1's (Reg. Lat.)
 #     (CQ-B2, CQ-B9, CQ-E1)
 #     (regest text: "de indulg. plen. in mortis articulo pro Alberto duce
-#      Saxonie et Anna ux. <1466> S 601 12v")
+#      Saxonie et Anna ux. <oct. 1466> S 601 12v")
 # ==============================================================================
 
 rgi:Factoid_Office_2
@@ -775,13 +781,13 @@ rgi:State_Office_2
         fco:inRole rgi:Role_DukeOfSaxony
     ] .
 
-###  S6: the editors' angle brackets <1466> are SOURCE-level uncertainty —
-###  claim content (CQ-E1). The date is uncertain in EDTF ("1466?").
-###  Discontinuous evidence again:
-###  act span + date span.
+###  S6: the editors' angle brackets <oct. 1466> are SOURCE-level uncertainty —
+###  claim content (CQ-E1). The date is month-precision AND uncertain in EDTF
+###  ("1466-10?"): day unknown, never defaulted to the Julian or Gregorian calendar. 
+###  Discontinuous evidence again: act span + date span.
 rgi:Factoid_Indulgence_1
     rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
-    rdfs:label "Claim: plenary indulgence in mortis articulo for Albertus and Anna, <1466> (RG IX 00109/2, synthetic)"@en ;
+    rdfs:label "Claim: plenary indulgence in mortis articulo for Albertus and Anna, <oct. 1466> (RG IX 00109/2, synthetic)"@en ;
     fco:assertsEvent rgi:Event_Indulgence_1 ;
     fco:hasSource rgi:Regest_RG_IX_00109_2 ;
     prov:wasDerivedFrom rgi:Regest_RG_IX_00109_2 ;
@@ -798,11 +804,11 @@ rgi:Factoid_Indulgence_1
         oa:hasSource rgi:Regest_RG_IX_00109_2 ;
         oa:hasSelector [
             rdf:type oa:TextQuoteSelector ;
-            oa:exact "<1466>" ;
-            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 73 ; oa:end 79 ]
+            oa:exact "<oct. 1466>" ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 73 ; oa:end 84 ]
         ]
     ] ;
-    fcx:contentDate "1466?"^^edtf:EDTF ;
+    fcx:contentDate "1466-10?"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain true ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
     fcx:hasStatus fcx:validated .
