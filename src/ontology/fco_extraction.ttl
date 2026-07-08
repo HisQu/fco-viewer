@@ -36,6 +36,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix vann:    <http://purl.org/vocab/vann/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix time:    <http://www.w3.org/2006/time#> .
 @prefix edtf:    <http://id.loc.gov/datatypes/edtf/> .
 
 @base <https://hisqu.de/fcx> .
@@ -85,7 +86,8 @@ Viewsari mention pattern (viewsari:0001026) and requires no new terms, hence
 no anchoring classes are declared here.
 
 Date convention (CQ-A5): fcx:statedDate (on source units) and fcx:contentDate
-(on assertions) use the Library of Congress EDTF datatype
+(on assertions; not populated for the RG corpus — see the property comment)
+use the Library of Congress EDTF datatype
 (http://id.loc.gov/datatypes/edtf/EDTF), permitting partial, uncertain, and
 ranged dates. Reduced-precision values (e.g. "1447-10" for a regest dated
 only "oct. 1447") assert exactly the stated precision — consumers MUST NOT
@@ -348,7 +350,12 @@ ante/post quem)."""@en ;
     rdfs:comment
         """CQ-A5. Same conventions as fcx:statedDate: reduced precision is
 never normalized to the first day of a month/year; calendar context via
-fcx:dateCalendar."""@en ;
+fcx:dateCalendar. NOT POPULATED for the RG corpus: the RG transmits only the
+stated date of each regest; a content date could only be established by
+consulting the underlying charters, and even then it would itself be a claim
+(an fco:Interpretation), never extraction output. Retained at core level for
+corpora that do transmit content dating and for interpretation-level
+assertions."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/fcx#> .
 
 
@@ -357,26 +364,47 @@ fcx:dateCalendar."""@en ;
 # ------------------------------------------------------------------------------
 fcx:dateCalendar
     rdf:type owl:ObjectProperty ;
+    rdfs:range time:TRS ;
     rdfs:label "Kalender der Datumsangaben"@de , "calendar of dates"@en ;
     obo:IAO_0000115
-        """Der Kalender, in dem die EDTF-Datumsangaben des Subjekts zu lesen
-sind (z. B. julianisch für kuriale Überlieferung vor 1582). EDTF-Literale sind
-kalenderagnostische Zeichenketten; ohne diese Angabe darf ein Datum NICHT
-stillschweigend als (proleptisch) gregorianisch interpretiert oder
-umgerechnet werden."""@de ,
-        """The calendar in which the subject's EDTF date values are to be read
-(e.g. Julian for curial material before 1582). EDTF literals are
-calendar-agnostic character data; absent this statement a date MUST NOT be
-silently interpreted as (proleptic) Gregorian or converted."""@en ;
+        """Der Kalender (als temporales Referenzsystem, time:TRS aus OWL-Time),
+in dem die EDTF-Datumsangaben des Subjekts zu lesen sind (z. B. julianisch für
+kuriale Überlieferung vor 1582). EDTF-Literale sind kalenderagnostische
+Zeichenketten; ohne diese Angabe darf ein Datum NICHT stillschweigend als
+(proleptisch) gregorianisch interpretiert oder umgerechnet werden."""@de ,
+        """The calendar (as a temporal reference system, time:TRS from
+OWL-Time) in which the subject's EDTF date values are to be read (e.g. Julian
+for curial material before 1582). EDTF literals are calendar-agnostic
+character data; absent this statement a date MUST NOT be silently interpreted
+as (proleptic) Gregorian or converted."""@en ;
     obo:IAO_0000112
-        """rgi:Regest_RG_IX_00109_1 fcx:dateCalendar
-<http://www.wikidata.org/entity/Q1985786> . (proleptic Julian calendar)"""@en ;
+        """rgi:Regest_RG_IX_00109_1 fcx:dateCalendar fcx:julianCalendar ."""@en ;
     rdfs:comment
-        """CQ-A5, CQ-G1 (maps directly to the Wikibase time-value calendar
-model, e.g. wd:Q1985786 proleptic Julian / wd:Q1985727 proleptic Gregorian).
-Scope: applies to all EDTF date values on the subject node; should stated and
-content dates on one node ever require different calendars, escalate to a
-structured date node (pay-as-you-go)."""@en ;
+        """CQ-A5, CQ-G1. Vocabulary reuse: the range is OWL-Time's time:TRS —
+the pattern of time:hasTRS applied to EDTF-literal-bearing nodes; if dates are
+ever reified as time:TemporalPosition structures, time:hasTRS replaces this
+property. Calendar individuals are minted below because only the Gregorian
+TRS has a standard external IRI (OGC ISO-8601 register); the mapping to a
+target platform's calendar model (e.g. Wikibase) is an export-time concern
+and is deliberately not baked into the data. Scope: applies to all EDTF date
+values on the subject node; should stated and content dates on one node ever
+require different calendars, escalate to a structured date node
+(pay-as-you-go)."""@en ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> ;
+    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
+
+
+# ==============================================================================
+#  Individuals: calendars as temporal reference systems (CQ-A5)
+# ==============================================================================
+
+fcx:julianCalendar
+    rdf:type owl:NamedIndividual , time:TRS ;
+    rdfs:label "Julianischer Kalender"@de , "Julian calendar"@en ;
+    rdfs:comment
+        """The calendar in force for curial material before 1582. No standard
+external IRI exists outside Wikidata (deliberately not adopted for now);
+minted locally as a time:TRS individual."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/fcx#> .
 
 
