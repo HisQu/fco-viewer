@@ -64,16 +64,35 @@ Reg. Lat. 234."""@en ;
         "has source in archive"@en ;
 
     obo:IAO_0000115
-        """Verknüpft ein RG-Strukturelement oder einen Quellenbeleg mit einer konkreten Fundstelle
-innerhalb einer Quelle (z. B. Folio, Spalte, Zeile, Scan-Seite)."""@de ,
-        """Links an RG structural element or source reference to a concrete location within a
-source (e.g. folio, column, line, scan page)."""@en ;
+        """Verknüpft ein RG-Strukturelement mit einer konkreten Fundstelle innerhalb einer
+Quelle (z. B. Folio, Spalte, Zeile, Scan-Seite)."""@de ,
+        """Links an RG structural element to a concrete location within a source (e.g. folio,
+column, line, scan page)."""@en ;
 
-    rdfs:domain [
-        rdf:type owl:Class ;
-        owl:unionOf ( :RGStructuralElement :CurialUnitOfTransmission )
-    ] ;
-    rdfs:range :CurialUnitOfTransmission ;
+    skos:scopeNote
+        """Die Fundstellenangabe ist ein Verweis, KEINE Zusammenfassungsbeziehung: eine frühere
+Unterproperty-Beziehung zu frbr:summarizationOf wurde entfernt, da Fundstellenverweis und
+Zusammenfassung sehr verschiedene Aussagen sind. Ableitungsbeziehungen werden separat über
+prov:wasDerivedFrom ausgedrückt. Die Domäne ist bewusst auf RG-Strukturelemente beschränkt;
+Fundstellenverweise zwischen kurialen Überlieferungseinheiten sind für die Zwecke des
+Projekts nicht relevant."""@de ,
+        """The Fundstelle reference is a pointer, NOT a summarization relation: an earlier
+subproperty axiom to frbr:summarizationOf was removed because location reference and
+summarization are very different statements. Derivation is expressed separately via
+prov:wasDerivedFrom. The domain is deliberately restricted to RG structural elements;
+location references between curial units of transmission are not relevant for the project's
+purposes.
+
+Deliberate non-reification (pay-as-you-go): the Fundstelle citation is itself an editorial
+assertion of the RG editors and could in principle be modelled as a factoid. It is asserted
+as a direct triple because it meets none of the reification triggers (no competing readings,
+single authority, no adjudication workflow, register entries largely inaccessible to
+criticism). Editorial responsibility remains recoverable at named-graph level; should a
+specific Fundstelle ever be contested, a factoid contesting that link can be minted and the
+direct triple deprecated — local escalation without schema change."""@en ;
+
+    rdfs:domain :RGStructuralElement ;
+    rdfs:range  :CurialUnitOfTransmission ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
