@@ -1,0 +1,830 @@
+# ==============================================================================
+#  RG Factoid Mockup — Instance data for the frontend feasibility study
+#  Namespace: https://hisqu.de/rgi#
+#  Version:   0.3.0-mockup
+#
+#  PURPOSE. A compact instance dataset ("mockup") expressing the full
+#  complexity of the factoid architecture (fco.ttl + rgo modules +
+#  fco_extraction.ttl supplement), for evaluating whether the model can be
+#  represented and interacted with in Wikibase, Wikibase4Research,
+#  ResearchSpace, and comparable platforms.
+#
+#  RG STRUCTURE (v0.2.0 correction). The number RG IX 00109 designates the
+#  PETITIONER'S VITA: the summary of all legal acts of one petitioner (or a
+#  petitioning combination of persons) for the reign of one pope (≈ one RG
+#  volume). The vita opens with a HEAD stating who petitions to the curia,
+#  followed by one or more REGESTA, each summarising a legal act found in one
+#  or more archival sources of the curia. Regesta are numbered by print order
+#  within the vita: RG IX 00109/1, RG IX 00109/2, … A real person should have
+#  only one vita per volume (barring editorial error); combinations of joint
+#  petitioners — such as Albertus and his wife Anna here — are the exception
+#  that can make a person appear in several vitae.
+#
+#  SCENARIOS (see mockup/README.md for what each one stresses):
+#    S1  Baseline vita RG IX 00109: head + regesta, factoids, participations
+#    S2  Multi-span, character-exact OA anchoring (discontinuous evidence)
+#    S3  Competing readings + adjudication (pay-as-you-go conflict handling)
+#    S4  Corroboration across archival sources + derivation/independence
+#    S5  Proxy → canonical identification as a recorded, revisable act
+#    S6  EDTF dates and the two separated uncertainties
+#    S7  Edition layer: printed vs. online manifestations (FRBR/Viewsari)
+#
+#  VOCABULARY REUSE (v0.3.0). Text content uses c4o:hasContent (SPAR C4O,
+#  domain frbr:Expression); source derivation uses frbr:summarizationOf,
+#  materialized alongside prov:wasDerivedFrom (reasoner-free queries); the
+#  corpus is a fabio:Work with an edition expression, volume expressions,
+#  and printed vs. online manifestations (frbr:hasEmbodiment), following the
+#  Viewsari bibliographic pattern. The former c4o:hasContent,
+#  fcx:isDerivedFromSource, and fcx:Corpus are retired.
+#
+#  PROV conventions per prov-o-example.ttl:
+#   - ontology module versions are prov:Entities that each activity prov:used
+#     (the fcx:moduleVersions literal is kept as a query convenience only);
+#   - executing software agents prov:actedOnBehalfOf the responsible human;
+#   - each activity is prov:wasAssociatedWith both the software agent(s) and
+#     the human;
+#   - every assertion additionally carries prov:wasDerivedFrom to the
+#     structural element it was extracted from.
+#
+#  DATA WARNING. RG IX 00109 with the single act "alt. port. 5. mart. 1468
+#  L 664 199r" is real. Regest RG IX 00109/2, its text, all dates outside
+#  5 March 1468, and all external identifiers are SYNTHETIC/ILLUSTRATIVE
+#  fixtures for the feasibility study — verify before any reuse beyond
+#  evaluation.
+# ==============================================================================
+
+@prefix rgi:     <https://hisqu.de/rgi#> .
+@prefix fco:     <https://hisqu.de/fco#> .
+@prefix fcx:     <https://hisqu.de/fcx#> .
+@prefix rgo:     <https://hisqu.de/ontology#> .
+@prefix viewsari: <https://viewsari.ise.fiz-karlsruhe.de/ontology/> .
+@prefix c4o:     <http://purl.org/spar/c4o/> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix oa:      <http://www.w3.org/ns/oa#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix frbr:    <http://purl.org/vocab/frbr/core#> .
+@prefix fabio:   <http://purl.org/spar/fabio/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix edtf:    <http://id.loc.gov/datatypes/edtf/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ==============================================================================
+#  0. Agents and extraction runs (S1, S3; CQ-D1, CQ-D7, CQ-B5)
+# ==============================================================================
+
+###  Ontology versions used by the runs (prov:used targets, CQ-B5)
+<https://hisqu.de/fco/0.1.0>
+    rdf:type prov:Entity ;
+    rdfs:label "Factoid Core Ontology v0.1.0"@en .
+
+<https://hisqu.de/ontology/0.1.0>
+    rdf:type prov:Entity ;
+    rdfs:label "Repertorium Germanicum Ontology v0.1.0"@en .
+
+<https://hisqu.de/fcx/0.1.0>
+    rdf:type prov:Entity ;
+    rdfs:label "FCO Extraction and Adjudication Supplement v0.1.0"@en .
+
+###  Agents
+rgi:User_Daniel_Motz
+    rdf:type prov:Person ;
+    rdfs:label "Daniel Motz"@en .
+
+<https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz>
+    rdf:type prov:SoftwareAgent ;
+    rdfs:label "Datamodel Workflow v0.1.0"@en ;
+    prov:actedOnBehalfOf rgi:User_Daniel_Motz .
+
+rgi:Agent_LLM_A
+    rdf:type prov:SoftwareAgent ;
+    rdfs:label "Extraction model A (LLM)"@en ;
+    prov:actedOnBehalfOf rgi:User_Daniel_Motz .
+
+rgi:Agent_LLM_B
+    rdf:type prov:SoftwareAgent ;
+    rdfs:label "Extraction model B (LLM)"@en ;
+    prov:actedOnBehalfOf rgi:User_Daniel_Motz .
+
+###  Activities
+rgi:Activity_FactoidExtraction_run_1
+    rdf:type fcx:ExtractionRun , prov:Activity ;
+    rdfs:label "Modelling of factoids from RG IX 00109 using Ontology v0.1.0 and Datamodel Workflow (hash 4e21a17), model A, run 1"@en ;
+    prov:wasAssociatedWith rgi:Agent_LLM_A ;
+    prov:wasAssociatedWith <https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz> ;
+    prov:wasAssociatedWith rgi:User_Daniel_Motz ;
+    prov:used rgi:Vita_RG_IX_00109 ;
+    prov:used <https://hisqu.de/fco/0.1.0> ,
+              <https://hisqu.de/ontology/0.1.0> ,
+              <https://hisqu.de/fcx/0.1.0> ;
+    prov:startedAtTime "2026-06-20T09:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime   "2026-06-20T09:04:12Z"^^xsd:dateTime ;
+    fcx:modelIdentifier   "model-A" ;
+    fcx:promptVersion     "rg-extract v0.4.1" ;
+    fcx:parameterSettings "temperature=0.0; max_tokens=4096" ;
+    fcx:moduleVersions    "fco 0.1.0; rgo 0.1.0; fcx 0.1.0" .
+
+rgi:Activity_FactoidExtraction_run_2
+    rdf:type fcx:ExtractionRun , prov:Activity ;
+    rdfs:label "Modelling of factoids from RG IX 00109 using Ontology v0.1.0 and Datamodel Workflow (hash 4e21a17), model B, run 2 (regression comparison)"@en ;
+    prov:wasAssociatedWith rgi:Agent_LLM_B ;
+    prov:wasAssociatedWith <https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz> ;
+    prov:wasAssociatedWith rgi:User_Daniel_Motz ;
+    prov:used rgi:Vita_RG_IX_00109 ;
+    prov:used <https://hisqu.de/fco/0.1.0> ,
+              <https://hisqu.de/ontology/0.1.0> ,
+              <https://hisqu.de/fcx/0.1.0> ;
+    prov:startedAtTime "2026-06-21T14:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime   "2026-06-21T14:02:40Z"^^xsd:dateTime ;
+    fcx:modelIdentifier   "model-B" ;
+    fcx:promptVersion     "rg-extract v0.4.1" ;
+    fcx:parameterSettings "temperature=0.0" ;
+    fcx:moduleVersions    "fco 0.1.0; rgo 0.1.0; fcx 0.1.0" .
+
+rgi:Activity_Identification_run_1
+    rdf:type fcx:ExtractionRun , prov:Activity ;
+    rdfs:label "Human identification pass over RG IX person factoids, run 1"@en ;
+    rdfs:comment "Human and machine assertors uniformly modelled as extraction runs (CQ-D7); the gold standard uses this same mechanism."@en ;
+    prov:wasAssociatedWith rgi:User_Daniel_Motz ;
+    prov:used rgi:PF_Albertus ;
+    prov:used <https://hisqu.de/fco/0.1.0> ,
+              <https://hisqu.de/ontology/0.1.0> ,
+              <https://hisqu.de/fcx/0.1.0> ;
+    prov:endedAtTime "2026-06-28T11:30:00Z"^^xsd:dateTime ;
+    fcx:promptVersion "annotation guideline v1.0" ;
+    fcx:moduleVersions "fco 0.1.0; rgo 0.1.0; fcx 0.1.0" .
+
+
+# ==============================================================================
+#  1. Bibliographic layer (S7; CQ-B1): FRBR/FaBiO/Viewsari pattern.
+#     Work → edition (expression) → volumes (expressions) → printed and
+#     online manifestations. Corpus resolution for provenance filtering is
+#     the path frbr:isPartOf* / frbr:realizationOf up to the fabio:Work.
+#     Printed-volume data from https://dhi-roma.it/index.php?id=rep_germ
+# ==============================================================================
+
+###  The work (replaces the retired fcx:Corpus; cf. viewsari:0001027 le_vite)
+rgi:Work_RG
+    rdf:type fabio:Work , prov:Entity ;
+    rdfs:label "Repertorium Germanicum"@de ;
+    dcterms:description "Verzeichnis der in den päpstlichen Registern und Kameralakten vorkommenden Personen, Kirchen und Orte des Deutschen Reiches, seiner Diözesen und Territorien (1378–1517)."@de ;
+    frbr:realization rgi:RG_Edition .
+
+###  The scholarly edition as expression (cf. viewsari:0001000 edition)
+rgi:RG_Edition
+    rdf:type viewsari:0001000 , fabio:Expression ;
+    rdfs:label "Repertorium Germanicum, Ausgabe des DHI Rom"@de ,
+               "Repertorium Germanicum, DHI Rome edition"@en ;
+    dc:publisher "Deutsches Historisches Institut in Rom" .
+
+###  Manifestation collections: the printed and the online edition
+###  (cf. viewsari:0001031, the Gutenberg ManifestationCollection)
+rgi:RG_Printed
+    rdf:type fabio:ManifestationCollection ;
+    rdfs:label "Repertorium Germanicum, Druckausgabe"@de ,
+               "Repertorium Germanicum, printed edition"@en .
+
+rgi:RG_Online
+    rdf:type fabio:ManifestationCollection , fabio:WebSite ;
+    rdfs:label "RG Online"@de ;
+    dc:publisher "Deutsches Historisches Institut in Rom" ;
+    rdfs:seeAlso <https://rg-online.dhi-roma.it/RG/> ;
+    rdfs:comment "The online manifestation of the Repertorium Germanicum. Entry URLs follow the pattern https://rg-online.dhi-roma.it/RG/{volume}/{number}, e.g. /RG/9/408 for entry 408 of volume 9."@en .
+
+###  Volume expressions (cf. viewsari:0001006 volume ⊑ fabio:Book) with their
+###  printed manifestations. Approximately one volume per pontificate;
+###  volumes II and III are the multi-pope exceptions.
+rgi:RG_Volume_I
+    rdf:type viewsari:0001006 , fabio:Book ;
+    rdfs:label "RG I: Clemens VII. von Avignon (1378–1394)"@de ;
+    frbr:isPartOf rgi:RG_Edition ;
+    frbr:hasEmbodiment rgi:RG_Volume_I_print .
+
+rgi:RG_Volume_I_print
+    rdf:type fabio:PrintObject ;
+    rdfs:label "RG I, Druck: Berlin 1916 (Nachdruck Hildesheim 1991)"@de ;
+    dc:creator "Emil Göller" ;
+    fabio:hasPublicationYear "1916"^^xsd:gYear ;
+    frbr:isPartOf rgi:RG_Printed .
+
+rgi:RG_Volume_II
+    rdf:type viewsari:0001006 , fabio:Book ;
+    rdfs:label "RG II: Urban VI., Bonifaz IX., Innocenz VII. und Gregor XII. (1378–1415)"@de ;
+    frbr:isPartOf rgi:RG_Edition ;
+    frbr:hasEmbodiment rgi:RG_Volume_II_print .
+
+rgi:RG_Volume_II_print
+    rdf:type fabio:PrintObject ;
+    rdfs:label "RG II, Druck: Berlin 1933–1938 (Nachdruck Hildesheim 2000)"@de ;
+    dc:creator "Gerd Tellenbach" ;
+    fabio:hasPublicationYear "1933"^^xsd:gYear ;
+    rdfs:comment "Part 1: Einleitung und Regesten 1933–38; Part 2: Personenregister 1938; Part 3: Ortsregister (Hermann Diener) 1961."@en ;
+    frbr:isPartOf rgi:RG_Printed .
+
+rgi:RG_Volume_III
+    rdf:type viewsari:0001006 , fabio:Book ;
+    rdfs:label "RG III: Alexander V., Johann XXIII., Konstanzer Konzil (1409–1417)"@de ;
+    frbr:isPartOf rgi:RG_Edition ;
+    frbr:hasEmbodiment rgi:RG_Volume_III_print .
+
+rgi:RG_Volume_III_print
+    rdf:type fabio:PrintObject ;
+    rdfs:label "RG III, Druck: Berlin 1935 (Nachdruck Hildesheim 1991)"@de ;
+    dc:creator "Ulrich Kühne" ;
+    fabio:hasPublicationYear "1935"^^xsd:gYear ;
+    frbr:isPartOf rgi:RG_Printed .
+
+rgi:RG_Volume_IV
+    rdf:type viewsari:0001006 , fabio:Book ;
+    rdfs:label "RG IV: Martin V. (1417–1431)"@de ;
+    frbr:isPartOf rgi:RG_Edition ;
+    frbr:hasEmbodiment rgi:RG_Volume_IV_print .
+
+rgi:RG_Volume_IV_print
+    rdf:type fabio:PrintObject ;
+    rdfs:label "RG IV, Druck: Berlin 1943/1957/1958 (Nachdruck Hildesheim 2000)"@de ;
+    dc:creator "Karl August Fink" ;
+    fabio:hasPublicationYear "1943"^^xsd:gYear ;
+    rdfs:comment "Three text parts (A–H 1943; I, J, Y 1957; L–Z 1958); Personenregister (Sabine Weiss) 1979; Ortsnamen-Indices in preparation."@en ;
+    frbr:isPartOf rgi:RG_Printed .
+
+rgi:RG_Volume_V
+    rdf:type viewsari:0001006 , fabio:Book ;
+    rdfs:label "RG V: Eugen IV. (1431–1447)"@de ;
+    frbr:isPartOf rgi:RG_Edition ;
+    frbr:hasEmbodiment rgi:RG_Volume_V_print .
+
+rgi:RG_Volume_V_print
+    rdf:type fabio:PrintObject ;
+    rdfs:label "RG V, Druck: Tübingen, Niemeyer 2004"@de ;
+    dc:creator "Hermann Diener" , "Brigide Schwarz" , "Christoph Schöner" ;
+    fabio:hasPublicationYear "2004"^^xsd:gYear ;
+    frbr:isPartOf rgi:RG_Printed .
+
+rgi:RG_Volume_VI
+    rdf:type viewsari:0001006 , fabio:Book ;
+    rdfs:label "RG VI: Nikolaus V. (1447–1455)"@de ;
+    frbr:isPartOf rgi:RG_Edition ;
+    frbr:hasEmbodiment rgi:RG_Volume_VI_print .
+
+rgi:RG_Volume_VI_print
+    rdf:type fabio:PrintObject ;
+    rdfs:label "RG VI, Druck: Tübingen, Niemeyer 1985/1989"@de ;
+    dc:creator "Josef Friedrich Abert" , "Walter Deeters" ;
+    fabio:hasPublicationYear "1985"^^xsd:gYear ;
+    rdfs:comment "Part 2: Indices (Michael Reimann) 1989."@en ;
+    frbr:isPartOf rgi:RG_Printed .
+
+rgi:RG_Volume_VII
+    rdf:type viewsari:0001006 , fabio:Book ;
+    rdfs:label "RG VII: Calixt III. (1455–1458)"@de ;
+    frbr:isPartOf rgi:RG_Edition ;
+    frbr:hasEmbodiment rgi:RG_Volume_VII_print .
+
+rgi:RG_Volume_VII_print
+    rdf:type fabio:PrintObject ;
+    rdfs:label "RG VII, Druck: Tübingen, Niemeyer 1989"@de ;
+    dc:creator "Ernst Pitz" ;
+    fabio:hasPublicationYear "1989"^^xsd:gYear ;
+    frbr:isPartOf rgi:RG_Printed .
+
+rgi:RG_Volume_VIII
+    rdf:type viewsari:0001006 , fabio:Book ;
+    rdfs:label "RG VIII: Pius II. (1458–1464)"@de ;
+    frbr:isPartOf rgi:RG_Edition ;
+    frbr:hasEmbodiment rgi:RG_Volume_VIII_print .
+
+rgi:RG_Volume_VIII_print
+    rdf:type fabio:PrintObject ;
+    rdfs:label "RG VIII, Druck: Tübingen, Niemeyer 1993"@de ;
+    dc:creator "Dieter Brosius" , "Ulrich Scheschkewitz" ;
+    fabio:hasPublicationYear "1993"^^xsd:gYear ;
+    rdfs:comment "Part 2: Indices (Karl Borchardt) 1993."@en ;
+    frbr:isPartOf rgi:RG_Printed .
+
+rgi:RG_Volume_IX
+    rdf:type viewsari:0001006 , fabio:Book ;
+    rdfs:label "RG IX: Paul II. (1464–1471)"@de ;
+    frbr:isPartOf rgi:RG_Edition ;
+    frbr:hasEmbodiment rgi:RG_Volume_IX_print , rgi:RG_Volume_IX_online .
+
+rgi:RG_Volume_IX_print
+    rdf:type fabio:PrintObject ;
+    rdfs:label "RG IX, Druck: Tübingen, Niemeyer 2000"@de ;
+    dc:creator "Hubert Höing" , "Heiko Leerhoff" , "Michael Reimann" ;
+    fabio:hasPublicationYear "2000"^^xsd:gYear ;
+    frbr:isPartOf rgi:RG_Printed .
+
+###  Volume 9 in RG Online (cf. viewsari:0001007 volume web representation)
+rgi:RG_Volume_IX_online
+    rdf:type viewsari:0001007 , fabio:WebSite ;
+    rdfs:label "RG IX in RG Online"@de ;
+    frbr:isPartOf rgi:RG_Online ;
+    rdfs:seeAlso <https://rg-online.dhi-roma.it/RG/9> .
+
+rgi:RG_Volume_X
+    rdf:type viewsari:0001006 , fabio:Book ;
+    rdfs:label "RG X: Sixtus IV. (1471–1484)"@de ;
+    frbr:isPartOf rgi:RG_Edition ;
+    frbr:hasEmbodiment rgi:RG_Volume_X_print .
+
+rgi:RG_Volume_X_print
+    rdf:type fabio:PrintObject ;
+    rdfs:label "RG X, Druck: Berlin–Boston, De Gruyter 2018"@de ;
+    dc:creator "Ulrich Schwarz" ;
+    fabio:hasPublicationYear "2018"^^xsd:gYear ;
+    rdfs:comment "Part 1: Text (3 vols., ed. Schwarz, Trede, Brüdermann, Bardelle, Rahn, Höing, Reimann, Mahmens); Part 2: Indices (3 vols., ed. Mahmens, Höing, Maul, Schmugge, Voigt)."@en ;
+    frbr:isPartOf rgi:RG_Printed .
+
+###  Entry-level web pages in RG Online (cf. viewsari:0001010/0001011 pattern)
+###  Web representation of our mockup vita; URL inferred from the /RG/{vol}/{no} pattern
+rgi:Vita_RG_IX_00109_online
+    rdf:type fabio:WebPage ;
+    rdfs:label "RG IX 00109 in RG Online"@de ;
+    frbr:isPartOf rgi:RG_Volume_IX_online ;
+    rdfs:seeAlso <https://rg-online.dhi-roma.it/RG/9/109> .
+
+###  The example entry named by the project team: entry 408 of volume 9
+###  (its vita is not otherwise modelled in this mockup)
+rgi:Vita_RG_IX_00408_online
+    rdf:type fabio:WebPage ;
+    rdfs:label "RG IX 00408 in RG Online"@de ;
+    frbr:isPartOf rgi:RG_Volume_IX_online ;
+    rdfs:seeAlso <https://rg-online.dhi-roma.it/RG/9/408> .
+
+###  The petitioner's vita — the unit that carries the number RG IX 00109.
+###  Albertus and Anna are a petitioning COMBINATION (joint petitioners),
+###  the special case that can put one person into several vitae.
+rgi:Vita_RG_IX_00109
+    rdf:type rgo:PetitionerVita ;
+    rdfs:label "RG IX 00109 — Petentenvita des Albertus dux Saxonie (mit Anna ux.)"@de ,
+               "RG IX 00109 — petitioner's vita of Albertus dux Saxonie (with Anna ux.)"@en ;
+    frbr:isPartOf rgi:RG_Volume_IX ;
+    frbr:hasEmbodiment rgi:Vita_RG_IX_00109_online ;
+    rgo:hasVitaHead rgi:Head_RG_IX_00109 ;
+    rgo:hasRegesta  rgi:Regest_RG_IX_00109_1 , rgi:Regest_RG_IX_00109_2 .
+
+###  The head: who petitions to the curia. Person-level claims (names,
+###  offices, kinship) anchor HERE.
+rgi:Head_RG_IX_00109
+    rdf:type rgo:PetitionerVitaHead ;
+    rdfs:label "RG IX 00109, Kopf der Petentenvita"@de ,
+               "RG IX 00109, head of the petitioner's vita"@en ;
+    c4o:hasContent "Albertus dux Saxonie et Anna ux." ;
+    # Simplification for the mockup: the head formula is taken by the RG
+    # editors from the act in L 664 (the vita's only real regest).
+    # frbr:summarizationOf carries the typed FRBR semantics; the parallel
+    # prov:wasDerivedFrom is materialized for reasoner-free CQ-B2/B9 queries.
+    frbr:summarizationOf rgi:RegLat_664_f199r ;
+    prov:wasDerivedFrom  rgi:RegLat_664_f199r ;
+    fco:hasAssertion
+        rgi:NMF_Albertus_1 , rgi:NMF_Anna_1 ,
+        rgi:PF_Albertus , rgi:PF_Anna ,
+        rgi:Factoid_Office_1 ,
+        rgi:Factoid_Marriage_A , rgi:Factoid_Marriage_B .
+
+###  Regest RG IX 00109/1 (real): the legal act, numbered by print order.
+rgi:Regest_RG_IX_00109_1
+    rdf:type rgo:Regesta ;
+    rdfs:label "RG IX 00109/1"@de ;
+    c4o:hasContent "alt. port. 5. mart. 1468 L 664 199r" ;
+    rgo:hasLocationInArchive rgi:RegLat_664_f199r ;
+    frbr:summarizationOf rgi:RegLat_664_f199r ;
+    prov:wasDerivedFrom  rgi:RegLat_664_f199r ;
+    fco:hasAssertion rgi:Factoid_Grant_1 .
+
+###  Regest RG IX 00109/2 (SYNTHETIC fixture): a second act of the same
+###  petitioners within the same vita — structurally plausible (cf. the
+###  multi-regest vita RG V 05037, Johannes de Lysura), content invented.
+rgi:Regest_RG_IX_00109_2
+    rdf:type rgo:Regesta ;
+    rdfs:label "RG IX 00109/2 (synthetic fixture)"@en ;
+    c4o:hasContent "de indulg. plen. in mortis articulo pro Alberto duce Saxonie et Anna ux. <1466> S 601 12v" ;
+    rgo:hasLocationInArchive rgi:RegSuppl_601_f12v ;
+    frbr:summarizationOf rgi:RegSuppl_601_f12v ;
+    prov:wasDerivedFrom  rgi:RegSuppl_601_f12v ;
+    fco:hasAssertion rgi:Factoid_Office_2 , rgi:Factoid_Indulgence_1 .
+
+###  Curial transmission layer: two DISTINCT register series, so the two
+###  regesta are derivationally independent — corroboration is genuine (CQ-B2).
+rgi:RegLat_664
+    rdf:type rgo:CurialUnitOfTransmission ;
+    rdfs:label "Reg. Lat. 664 (Lateranregister)"@de .
+
+rgi:RegLat_664_f199r
+    rdf:type rgo:CurialUnitOfTransmission ;
+    rdfs:label "Reg. Lat. 664, fol. 199r"@de ;
+    frbr:isPartOf rgi:RegLat_664 .
+
+rgi:RegSuppl_601
+    rdf:type rgo:CurialUnitOfTransmission ;
+    rdfs:label "Reg. Suppl. 601 (Supplikenregister)"@de .
+
+rgi:RegSuppl_601_f12v
+    rdf:type rgo:CurialUnitOfTransmission ;
+    rdfs:label "Reg. Suppl. 601, fol. 12v"@de ;
+    frbr:isPartOf rgi:RegSuppl_601 .
+
+
+# ==============================================================================
+#  2. Roles (fco:ActorRole individuals; office taxonomy as individuals so
+#     they can serve as Wikibase statement values, CQ-G1)
+# ==============================================================================
+
+rgi:Role_DukeOfSaxony
+    rdf:type fco:ActorRole , owl:NamedIndividual ;
+    rdfs:label "Herzog von Sachsen"@de , "Duke of Saxony"@en .
+
+rgi:Role_Husband
+    rdf:type fco:ActorRole , owl:NamedIndividual ;
+    rdfs:label "Ehemann"@de , "husband"@en .
+
+rgi:Role_Wife
+    rdf:type fco:ActorRole , owl:NamedIndividual ;
+    rdfs:label "Ehefrau"@de , "wife"@en .
+
+rgi:Role_Grantee
+    rdf:type fco:ActorRole , owl:NamedIndividual ;
+    rdfs:label "Begünstigter"@de , "grantee"@en .
+
+
+# ==============================================================================
+#  3. Persons: proxies, person factoids, name mentions, canonical entity
+#     (S1, S2, S5; CQ-A6, CQ-C1, CQ-C2)
+# ==============================================================================
+
+###  Per-attestation proxies (source-near persons, scoped to this vita).
+###  One vita per person and volume (barring editorial error), so the proxy
+###  is in effect vita-scoped.
+rgi:Actor_Albertus
+    rdf:type fco:Person ;
+    rdfs:label "Albertus [dux Saxonie] (proxy, as attested in vita RG IX 00109)"@en .
+
+rgi:Actor_Anna
+    rdf:type fco:Person ;
+    rdfs:label "Anna [ux.] (proxy, as attested in vita RG IX 00109)"@en ;
+    rdfs:comment "Individuated purely relationally — no identification, deliberately left unresolved (CQ-A6, CQ-C2: open-world absence instead of a null object)."@en .
+
+###  Person factoids (mention-bundling hubs, one per person and vita)
+rgi:PF_Albertus
+    rdf:type fco:PersonFactoid ;
+    rdfs:label "PersonFactoid: Albertus (vita RG IX 00109)"@en ;
+    fco:asserts rgi:Actor_Albertus ;
+    rdfs:comment "NOTE (gap G-2, see README): fco lacks a dedicated property linking a PersonFactoid to its asserted person proxy; generic fco:asserts is used despite its usage note."@en ;
+    fco:hasSource rgi:Head_RG_IX_00109 ;
+    prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated ;
+    fcx:extractionConfidence 0.97 .
+
+rgi:PF_Anna
+    rdf:type fco:PersonFactoid ;
+    rdfs:label "PersonFactoid: Anna (vita RG IX 00109)"@en ;
+    fco:asserts rgi:Actor_Anna ;
+    fco:hasSource rgi:Head_RG_IX_00109 ;
+    prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated ;
+    fcx:extractionConfidence 0.94 .
+
+###  Name mentions in the vita head, character-anchored
+###  (head text: "Albertus dux Saxonie et Anna ux.")
+rgi:NMF_Albertus_1
+    rdf:type fco:NameMentionedFactoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Name mention \"Albertus\" in the head of RG IX 00109"@en ;
+    fco:nameMentioned "Albertus" ;
+    fco:refersToPersonFactoid rgi:PF_Albertus ;
+    fco:hasSource rgi:Head_RG_IX_00109 ;
+    prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Head_RG_IX_00109 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact  "Albertus" ;
+            oa:suffix " dux Saxonie" ;
+            oa:refinedBy [
+                rdf:type oa:TextPositionSelector ;
+                oa:start 0 ;
+                oa:end   8
+            ]
+        ]
+    ] ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated ;
+    fcx:extractionConfidence 0.98 .
+
+rgi:NMF_Anna_1
+    rdf:type fco:NameMentionedFactoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Name mention \"Anna\" in the head of RG IX 00109"@en ;
+    fco:nameMentioned "Anna" ;
+    fco:refersToPersonFactoid rgi:PF_Anna ;
+    fco:hasSource rgi:Head_RG_IX_00109 ;
+    prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Head_RG_IX_00109 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact  "Anna" ;
+            oa:prefix "et " ;
+            oa:suffix " ux." ;
+            oa:refinedBy [
+                rdf:type oa:TextPositionSelector ;
+                oa:start 24 ;
+                oa:end   28
+            ]
+        ]
+    ] ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated ;
+    fcx:extractionConfidence 0.98 .
+
+###  S5: canonical entity + identification as a recorded, revisable act.
+###  Albertus is presumably well studied (ducal status), which is exactly why
+###  the mismatch documented below must stay visible rather than be resolved
+###  silently.
+rgi:Person_Albrecht_von_Sachsen
+    rdf:type fco:Person , owl:NamedIndividual ;
+    fco:preferredNameForThePerson "Albrecht von Sachsen (der Beherzte?)" ;
+    rdfs:label "Albrecht von Sachsen (canonical entity)"@en ;
+    rdfs:seeAlso <https://www.wikidata.org/entity/Q57067> ;
+    rdfs:comment "External identifier ILLUSTRATIVE — verify before reuse (mockup fixture)."@en .
+
+rgi:NEIA_Albertus_1
+    rdf:type fco:NamedEntityIdentificationAssertion ;
+    rdfs:label "Identification: PF_Albertus = Albrecht von Sachsen (open case)"@en ;
+    fco:identifiedFrom rgi:PF_Albertus ;
+    fco:identifiedWith rgi:Person_Albrecht_von_Sachsen ;
+    prov:wasGeneratedBy rgi:Activity_Identification_run_1 ;
+    prov:wasAttributedTo rgi:User_Daniel_Motz ;
+    fcx:hasStatus fcx:candidate ;
+    rdfs:comment "Deliberately left at status candidate: the attested wife's name (Anna) does not match the documented spouse of Albrecht der Beherzte — the identification is recorded, attributed, and revisable rather than silently asserted (CQ-C1, CQ-C3)."@en .
+
+
+# ==============================================================================
+#  4. S1 + S2: office claim with MULTI-SPAN anchoring in the vita head
+#     (CQ-A3, CQ-A4)
+# ==============================================================================
+
+rgi:Factoid_Office_1
+    rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Claim: Albertus holds the office Duke of Saxony (head of RG IX 00109)"@en ;
+    fco:assertsState rgi:State_Office_1 ;
+    fco:hasSource rgi:Head_RG_IX_00109 ;
+    prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
+    # Discontinuous evidence: person span + office span, two oa:hasTarget values
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Head_RG_IX_00109 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "Albertus" ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 0 ; oa:end 8 ]
+        ]
+    ] , [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Head_RG_IX_00109 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact  "dux Saxonie" ;
+            oa:prefix "Albertus " ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 9 ; oa:end 20 ]
+        ]
+    ] ;
+    fcx:claimDate   "1468-03-05"^^edtf:EDTF ;
+    fcx:contentDate "../1468-03-05"^^edtf:EDTF ;   # terminus ante quem: held by claim date
+    fcx:sourceMarkedUncertain false ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated ;
+    fcx:extractionConfidence 0.93 .
+
+rgi:State_Office_1
+    rdf:type fco:State ;
+    rdfs:label "State: Albertus is Duke of Saxony (as claimed in the head of RG IX 00109)"@en ;
+    fco:hasParticipation [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_Albertus ;
+        fco:inRole rgi:Role_DukeOfSaxony
+    ] .
+
+
+# ==============================================================================
+#  5. S1: the grant event (altare portatile) in regest RG IX 00109/1,
+#     baseline dates (CQ-A5)
+#     (regest text: "alt. port. 5. mart. 1468 L 664 199r")
+# ==============================================================================
+
+rgi:Factoid_Grant_1
+    rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Claim: grant of a portable-altar licence to Albertus and Anna, 5 March 1468 (RG IX 00109/1)"@en ;
+    fco:assertsEvent rgi:Event_Grant_1 ;
+    fco:hasSource rgi:Regest_RG_IX_00109_1 ;
+    prov:wasDerivedFrom rgi:Regest_RG_IX_00109_1 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IX_00109_1 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "alt. port. 5. mart. 1468" ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 0 ; oa:end 24 ]
+        ]
+    ] ;
+    fcx:claimDate   "1468-03-05"^^edtf:EDTF ;
+    fcx:contentDate "1468-03-05"^^edtf:EDTF ;
+    fcx:sourceMarkedUncertain false ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated ;
+    fcx:extractionConfidence 0.95 .
+
+rgi:Event_Grant_1
+    rdf:type fco:Event ;
+    rdfs:label "Gewährung eines Tragaltars (altare portatile) an Albertus und Anna"@de ,
+               "Grant of a portable-altar licence to Albertus and Anna"@en ;
+    fco:hasParticipation [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_Albertus ;
+        fco:inRole rgi:Role_Grantee
+    ] , [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_Anna ;
+        fco:inRole rgi:Role_Grantee
+    ] .
+
+
+# ==============================================================================
+#  6. S3: competing readings of "Anna ux." in the vita head + adjudication
+#     (CQ-D2, CQ-D3)
+# ==============================================================================
+
+###  Reading A (run 1): Anna is Albertus's wife — ACCEPTED
+rgi:Factoid_Marriage_A
+    rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Reading A: Anna is the wife of Albertus (head of RG IX 00109)"@en ;
+    fco:assertsState rgi:State_Marriage_A ;
+    fco:hasSource rgi:Head_RG_IX_00109 ;
+    prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Head_RG_IX_00109 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "Anna ux." ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 24 ; oa:end 32 ]
+        ]
+    ] ;
+    fcx:claimDate   "1468-03-05"^^edtf:EDTF ;
+    fcx:contentDate "../1468-03-05"^^edtf:EDTF ;
+    fcx:sourceMarkedUncertain false ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated ;
+    fcx:extractionConfidence 0.88 .
+
+rgi:State_Marriage_A
+    rdf:type fco:State ;
+    rdfs:label "State: marriage of Albertus and Anna (reading A)"@en ;
+    fco:hasParticipation [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_Albertus ;
+        fco:inRole rgi:Role_Husband
+    ] , [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_Anna ;
+        fco:inRole rgi:Role_Wife
+    ] .
+
+###  Reading B (run 2): "ux." refers to an unnamed third party — REJECTED.
+###  Co-anchored on the SAME span as reading A: this co-anchoring is what makes
+###  the conflict detectable (CQ-D2). Source-certain but low-confidence: the
+###  complementary cell of the two-uncertainties matrix (CQ-E2).
+rgi:Factoid_Marriage_B
+    rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Reading B: Anna is the wife of an unnamed third party (head of RG IX 00109)"@en ;
+    fco:assertsState rgi:State_Marriage_B ;
+    fco:hasSource rgi:Head_RG_IX_00109 ;
+    prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Head_RG_IX_00109 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "Anna ux." ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 24 ; oa:end 32 ]
+        ]
+    ] ;
+    fcx:claimDate   "1468-03-05"^^edtf:EDTF ;
+    fcx:sourceMarkedUncertain false ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_2 ;
+    fcx:hasStatus fcx:rejected ;
+    fcx:extractionConfidence 0.35 .
+
+rgi:State_Marriage_B
+    rdf:type fco:State ;
+    rdfs:label "State: marriage of Anna to an unnamed person (reading B, rejected)"@en ;
+    fco:hasParticipation [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_Anna ;
+        fco:inRole rgi:Role_Wife
+    ] .
+
+###  The adjudication node — minted only because a conflict exists
+rgi:Adjudication_1
+    rdf:type fcx:Adjudication , prov:Activity ;
+    rdfs:label "Adjudication of the competing readings of \"Anna ux.\""@en ;
+    fcx:adjudicates rgi:Factoid_Marriage_B ;
+    fcx:accepts     rgi:Factoid_Marriage_A ;
+    prov:wasAssociatedWith rgi:User_Daniel_Motz ;
+    prov:endedAtTime "2026-06-30T10:15:00Z"^^xsd:dateTime ;
+    rdfs:comment "Rationale: in RG abbreviation practice, \"ux.\" immediately after a name and conjunction refers to the preceding male person; reading A accepted, reading B rejected. Both candidates retained (monotone history, CQ-D3)."@en .
+
+
+# ==============================================================================
+#  7. S4 + S6: corroborating office claim and source-uncertain indulgence
+#     claim from regest RG IX 00109/2, whose archival source (Reg. Suppl.)
+#     is derivationally independent of RG IX 00109/1's (Reg. Lat.)
+#     (CQ-B2, CQ-B9, CQ-E1)
+#     (regest text: "de indulg. plen. in mortis articulo pro Alberto duce
+#      Saxonie et Anna ux. <1466> S 601 12v")
+# ==============================================================================
+
+rgi:Factoid_Office_2
+    rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Claim: Albertus holds the office Duke of Saxony (RG IX 00109/2, synthetic)"@en ;
+    rdfs:comment "Corroborates Factoid_Office_1 (same actor proxy, same role, overlapping validity): the underlying archival sources are different register series, so the corroboration passes the independence test over fcx:isDerivedFromSource (CQ-B2)."@en ;
+    fco:assertsState rgi:State_Office_2 ;
+    fco:hasSource rgi:Regest_RG_IX_00109_2 ;
+    prov:wasDerivedFrom rgi:Regest_RG_IX_00109_2 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IX_00109_2 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact  "Alberto duce Saxonie" ;
+            oa:prefix "pro " ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 40 ; oa:end 60 ]
+        ]
+    ] ;
+    fcx:contentDate "../1466"^^edtf:EDTF ;
+    fcx:sourceMarkedUncertain false ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated ;
+    fcx:extractionConfidence 0.90 .
+
+rgi:State_Office_2
+    rdf:type fco:State ;
+    rdfs:label "State: Albertus is Duke of Saxony (as claimed in RG IX 00109/2)"@en ;
+    fco:hasParticipation [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_Albertus ;
+        fco:inRole rgi:Role_DukeOfSaxony
+    ] .
+
+###  S6: the editors' angle brackets <1466> are SOURCE-level uncertainty —
+###  claim content — while extraction confidence is a separate slot (CQ-E1/E2).
+###  The date is uncertain in EDTF ("1466?"). Discontinuous evidence again:
+###  act span + date span.
+rgi:Factoid_Indulgence_1
+    rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Claim: plenary indulgence in mortis articulo for Albertus and Anna, <1466> (RG IX 00109/2, synthetic)"@en ;
+    fco:assertsEvent rgi:Event_Indulgence_1 ;
+    fco:hasSource rgi:Regest_RG_IX_00109_2 ;
+    prov:wasDerivedFrom rgi:Regest_RG_IX_00109_2 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IX_00109_2 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "indulg. plen. in mortis articulo" ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 3 ; oa:end 35 ]
+        ]
+    ] , [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IX_00109_2 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "<1466>" ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 73 ; oa:end 79 ]
+        ]
+    ] ;
+    fcx:contentDate "1466?"^^edtf:EDTF ;
+    fcx:sourceMarkedUncertain true ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated ;
+    fcx:extractionConfidence 0.72 .
+
+rgi:Event_Indulgence_1
+    rdf:type fco:Event ;
+    rdfs:label "Plenarablass in mortis articulo für Albertus und Anna"@de ,
+               "Plenary indulgence in mortis articulo for Albertus and Anna"@en ;
+    fco:hasParticipation [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_Albertus ;
+        fco:inRole rgi:Role_Grantee
+    ] , [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_Anna ;
+        fco:inRole rgi:Role_Grantee
+    ] .
