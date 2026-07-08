@@ -13,15 +13,22 @@
 - the Date claim should actually not be associated with the factoid, but with the regesta, since it summarises the legal act and at the end it states an associated date. Also, there are claims which look like this `l. b. oct. 1447 T 6 199r.`, meaning, that they only have a month and a year mentioned. It should be possible to represent this, i.e., that the day is unkown. This should explicitly not default to the first of this month. It is also important to say, the date may refer to a different calendar, than the one used today, i.e. gregorian.
 - What is the difference between stated and content date? ✓
 
-- We need Institutions and churches. A role is always associated with a church. Consult the historian ontology and change/revise/introduce vocabulary to express that there is the claim of a benefice, which is a special role, which involves a person and a church.
+- We need Institutions and churches. A role is always associated with a church. Consult the historian ontology and change/revise/introduce vocabulary to express that there is the claim of a benefice, which is a special role, which involves a person and a church. ✓
 
-- The rgi:State_Marriage_A should also carry the date. This should be inferrable, added or whatever. It should be clear, however, that the associated date is always only an indication, that at some point close to this date they have been in this state. This is the case in general, for events and also states. The issue is that the dating of the regestas and also original charters may be artificially changed, i.e. predated in the original charter or conflated by the creators regesta.
+- The rgi:State_Marriage_A should also carry the date. This should be inferrable, added or whatever. It should be clear, however, that the associated date is always only an indication, that at some point close to this date they have been in this state. This is the case in general, for events and also states. The issue is that the dating of the regestas and also original charters may be artificially changed, i.e. predated in the original charter or conflated by the creators regesta. ✓
 
-- Introduce Familienstand and being married appropriately to the ontology.
+- Introduce Familienstand and being married appropriately to the ontology. ✓
+
+
+- Why is the rgi:Role_CanPreb_StSeveri_Erford both a benefice and an actor role? → because a benefice is a role an actor can take. ✓
 
 ## High
 
 - What is the difference between rgo:Marriage , rgo:MaritalStatusState and why is State_Marriage_B both? 
+
+- Generalise PersonFactoid to NamedEntityFactoid or similar and EntityAttestion
+
+- Model a coherence context by defining the concept CoherenceContext and then the domain ontology explicates what a coherence context is.
 
 - We want to enable identification of benefices. A benefice (Pfründe) is an office associated with an institution that only one person can hold at a specific point in time. These benefices are also named entities which makes it a requirement to identify them in the same way as persons and churches.
 - As of now there are several things missing for this to be possible: there are no instances of churches we can talk about
