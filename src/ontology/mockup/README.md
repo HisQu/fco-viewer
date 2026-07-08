@@ -6,10 +6,11 @@
 
 | File | Role |
 |---|---|
-| `../fco.ttl` | Factoid Core Ontology (existing draft, 0.1.0) |
-| `../rgo_core.ttl`, `../rgo_bibliography.ttl`, `../rgo_geo.ttl`, `../rgo_provenance.ttl` | RG domain modules (existing drafts) |
+| `../fco.ttl` | Factoid Core Ontology, **0.2.0**: adds the mention layer — `fco:ExtractedContent` umbrella (≈ viewsari:0001033); `fco:Mention` with disjoint modes `ExplicitMention`/`ImplicitMention`/`CoreferentMention` (+ `hasAntecedent` for anaphora: pronouns, *dictus/d.*, *ut prius*); `fco:EntityAttestation` (+ `attestsEntity`) generalizing `PersonFactoid` to all named entities; identification widened (`identifiedFrom` → any attestation, `identifiedWith` → any entity). Mentions are referential acts, distinct from propositional factoids — but both carry the candidate lifecycle. Coreference (mention-level anaphora) is *not* attestation bundling. |
+| `../rgo_core.ttl`, `../rgo_bibliography.ttl`, `../rgo_geo.ttl`, `../rgo_provenance.ttl` | RG domain modules (existing drafts). `rgo:hasLocationInArchive` is a Fundstelle *pointer* (domain restricted to `rgo:RGStructuralElement`; a considered `⊑ frbr:summarizationOf` axiom was rejected — pointer and summarization are different statements). |
+| `../rgo_events.ttl` | **New** RG events/states module, seeded from `rg_ontology.ttl` and extended pay-as-you-go: event classes (`rgo:IndulgenceEvent`, `rgo:ProvisionEvent`, `rgo:AnnatePaymentEvent`), the marital-status port (`rgo:Marriage`, `rgo:MaritalStatusState`, `rgo:MaritalStatus` with `rgo:married`/`rgo:unmarried` — `Familienstand_unbekannt` deliberately not ported, open-world absence instead), and the materialized shortcut `rgo:hasSpouse` (symmetric, derived-only, CQ-A2). |
 | `../fco_extraction.ttl` | **New** draft supplement (`fcx:`): status lifecycle, extraction runs, adjudication, EDTF dates. Candidate for merger into `fco:`. Pattern source: Viewsari ontology. Text content, source derivation, and corpus structure deliberately **reuse** C4O/FRBR/FaBiO instead of minting terms (see reuse note in the file header). |
-| `rgi_instances.ttl` | The mockup instance data (`rgi:`), seven scenarios |
+| `rgi_instances.ttl` | The mockup instance data (`rgi:`), nine scenarios |
 
 External vocabularies used by instances (resolve or pre-load as needed): Web Annotation (`oa:`), PROV-O (`prov:`), FRBR core (`frbr:`), FaBiO (`fabio:`), C4O (`c4o:hasContent`), Viewsari (`viewsari:` — referenced by IRI, not imported), LOC EDTF datatype (`edtf:EDTF`).
 
@@ -17,7 +18,7 @@ External vocabularies used by instances (resolve or pre-load as needed): Web Ann
 
 **PROV conventions** (per the project's `prov-o-example.ttl`): ontology module versions are `prov:Entity` resources that every activity `prov:used` (the `fcx:moduleVersions` literal is a query convenience, not the normative form); executing software agents (LLMs, the Datamodel Workflow) carry `prov:actedOnBehalfOf` to the responsible human; each activity is `prov:wasAssociatedWith` both the software agent(s) and the human; every assertion carries a direct `prov:wasDerivedFrom` to its source regest in addition to `fco:hasSource`. Evaluators should check whether the platform can display this two-level agency (tool on behalf of person) without collapsing it.
 
-## The six scenarios and what each one stresses
+## The scenarios and what each one stresses
 
 Every scenario exists because a naive model fails it. Evaluators should check all three interaction modes per scenario: *display* (can a user see this coherently?), *edit* (can a user change it without breaking the model?), *query* (can the platform's query facility answer it?).
 
@@ -27,17 +28,29 @@ Every scenario exists because a naive model fails it. Evaluators should check al
 
 **S3 — Conflict + adjudication (`rgi:Factoid_Marriage_A/B`, `rgi:Adjudication_1`).** Two candidate readings co-anchored on the same span (`Anna ux.` 24–32), one validated, one rejected, grouped by an adjudication with agent, timestamp, rationale. Both retained (monotone history). Check: can a reviewer *perform* an adjudication in the UI — flip statuses, record rationale — and is the losing reading still findable afterwards?
 
-**S4 — Corroboration + independence (`rgi:Factoid_Office_2`).** Same office claim attested in the vita head and in regest RG IX 00109/2; the underlying archival sources are *different* register series (Reg. Lat. 664 vs. Reg. Suppl. 601), expressed as `frbr:summarizationOf` with `prov:wasDerivedFrom` materialized in parallel (reasoner-free queries), so corroboration passes the independence test (CQ-B2/B9). Check: can a query distinguish genuine corroboration from two copies of one exemplar?
+**S4 — Corroboration + independence (`rgi:Factoid_Office_2`).** Same office claim attested in the vita head and in regest RG IX 00109/2; the underlying archival sources are *different* register series (Reg. Lat. 664 vs. Reg. Suppl. 601). Derivation is carried uniformly by `prov:wasDerivedFrom` on the derived fragments; `rgo:hasLocationInArchive` is a separate Fundstelle pointer, deliberately not a summarization/derivation relation. Corroboration thus passes the independence test (CQ-B2/B9). Check: can a query distinguish genuine corroboration from two copies of one exemplar?
 
 **S5 — Proxy → canonical identification (`rgi:NEIA_Albertus_1`).** Identification as a recorded, attributed, *revisable* act at status `candidate` (the attested wife's name conflicts with the known spouse — deliberately unresolved). Anna has **no** identification at all (open-world absence, no null object). Check: can the platform represent "identified, but disputed" distinctly from "identified" and from "not yet attempted"?
 
-**S6 — Source-marked uncertainty (`rgi:Factoid_Indulgence_1`).** Source-level uncertainty (editors' `<1466>` → `fcx:sourceMarkedUncertain true`, EDTF `"1466?"`) stays on the claim itself. Check: can the platform's UI display source uncertainty and EDTF values (`"../1468-03-05"`, `"1466?"`) meaningfully?
+**S6 — Dates and source-marked uncertainty (`rgi:Regest_RG_IX_00109_2`, `rgi:Factoid_Indulgence_1`).** Four commitments in one scenario. (a) The *stated date* lives on the **regest** (`fcx:statedDate` — the summarised legal act states its date at the end), not on the factoids, which inherit it via `fco:hasSource`. The RG transmits **only** stated dates: `fcx:contentDate` exists at core level but is deliberately unpopulated here — a content date could only come from the underlying charters and would itself be a claim (an `fco:Interpretation`). Events and states carry **no date of their own**: their temporal indication is *inferred* (`?state ^fco:assertsState/fco:hasSource/fcx:statedDate ?date`), and it means only that the state/event held *around* that date — charters can be predated and regesta dating conflated, so the stated date is an indication, never a start/end/occurrence date. (b) Month-and-year-only dates (real RG pattern: `l. b. oct. 1447 T 6 199r.`) are EDTF reduced precision (`"1466-10"`): the day is unknown and must **never** be displayed or stored as the first of the month. (c) Source-marked uncertainty (editors' `<oct. 1466>` → `fcx:sourceMarkedUncertain true`, EDTF `?`) stays claim content. (d) `fcx:dateCalendar` states the calendar as an OWL-Time temporal reference system (`time:TRS`) — here `fcx:julianCalendar`, a locally minted TRS individual (no Wikidata identifiers; only the Gregorian TRS has a standard external IRI, in the OGC ISO-8601 register). EDTF strings are calendar-agnostic and must not be silently read as Gregorian. Check: does the platform preserve month precision, display the calendar, and keep uncertainty visible?
 
 **S7 — Edition layer: printed vs. online (`rgi:Work_RG`).** The RG as `fabio:Work`, realized by the DHI edition (expression), with all ten printed volumes (`viewsari:volume`/`fabio:Book` + `fabio:PrintObject` manifestations, bibliographic data from the DHI page) and the online edition **RG Online** (`fabio:ManifestationCollection`, https://rg-online.dhi-roma.it/RG/). Volume IX has *two* embodiments — print (Niemeyer 2000) and online — and vita RG IX 00109 links to its own web page (entry URL pattern `/RG/{volume}/{number}`; the team's example entry 9/408 is also instantiated). Check: can the platform represent the work/expression/manifestation split so that a claim can be cited against *either* the printed or the online manifestation without duplicating the vita?
 
+**S8 — Content contradiction *without* adjudication, powered by benefice identification (`rgi:Factoid_Provision_Conradus/_Hermannus`, synthetic).** Two papal provisions for the *same* benefice to different persons — the historically common competing-provision case, built on authentic RG formulas. Benefices are **named entities** (`rgo:Benefice ⊑ fco:ActorRole`: one holder at a time, tied to an institution) and get the full person treatment: each vita yields benefice *mentions* → an *entity attestation* → a *proxy* benefice; participations point at the proxies; and two `NamedEntityIdentificationAssertion`s resolve both proxies to the canonical `rgi:Role_CanPreb_StSeveri_Erford`. **The identifications are the precondition of contradiction detection** — only after both resolve to one canonical does the competing-provision query fire. Both provision factoids are **validated** and **no adjudication exists**: the incompatibility is between source contents, not readings (contrast S3); one-holder exclusivity is historical reality, so it is a SHACL *detection* rule, never an OWL cardinality. The annate obligation is corroborating evidence for one contender; the conclusion "he actually held it" stays out of scope (`fco:Interpretation` territory). Check: unresolved contradiction displayable without resolution pressure; competing-claims query via the identification join (CQ-B3)?
+
+**S9 — Identity split of a merged vita (`rgi:Vita_RG_IV_06680`, real).** RG IV 06680 is known to merge a Utrecht Domherr and a Bremen Domherr of the same name. The vita (source structure) is untouched; the split happens in the identity layer: the vita-scoped `PersonFactoid` — which *is* the editors' implicit same-person claim — is `superseded` by two source-scoped person factoids, each identified with its own canonical person (`NEIA_JdB_Traiect/_Bremen`), the decision recorded as `rgi:Adjudication_2`, nothing deleted. The shared name mention stays on the superseded factoid (it belongs to both persons). Extraction output is never rewritten: participations still point to the original vita-scoped proxy; the partition is expressed by source scoping of the finer person factoids. This is the concrete payoff of proxies-instead-of-owl:sameAs: a sameAs merge would be logically irreversible. Check: can a user *perform* a split in the platform's UI, and afterwards reconstruct both the pre-split and post-split state (CQ-C1/C3)?
+
+## The mention layer (fco 0.2.0)
+
+Mentions are *referential acts* (a surface form referring to an entity), kept distinct from propositional factoids, but both live under `fco:ExtractedContent` and carry the same status/run/adjudication machinery — an NER false positive is a *rejectable mention*. Three concepts that must not be conflated: **mention** (the referring expression, with modes explicit/implicit/**coreferent** — the latter being anaphora: pronouns, *dictus/d.*, *idem*, *ut prius*, linked to their antecedent via `fco:hasAntecedent`; see the real `"d. dioc." → "Osnaburg. dioc."` pair in RG IV 06680/2), **entity attestation** (the revisable claim that mentions introduce one discourse entity — the S9 split unit), and **identification** (attestation → canonical entity). Entity kind lives on the proxy (`fco:Person`, `rgo:Benefice`, `rgo:Diocesis`), so new entity kinds need *zero* new mention/attestation/identification classes — the Osnabrück diocese demo uses the machinery unchanged. Check: can the platform display an anaphor with its antecedent, and keep coreference visually distinct from attestation bundling?
+
+## Three levels of conflict (S3 vs. S8 vs. S9)
+
+The mockup deliberately contains one conflict per level, because platforms tend to conflate them: **extraction conflict** (S3: two readings of one span; resolved by adjudication), **content contradiction** (S8: two sources assert incompatible things; detectable, deliberately *not* resolved — historical truth is out of scope), and **identity error** (S9: the source's own person-bundling is wrong; revised by supersession in the identity layer). An evaluation should verify the platform can keep these three visually and operationally distinct.
+
 ## Wikibase/FactGrid mapping hints (CQ-G1)
 
-Status → rank (`validated` → normal/preferred; `rejected`/`superseded` → deprecated or unexported; `candidate` → unexported by default). Extraction run → reference (model, prompt version as reference properties). `fcx:claimDate`/`fcx:contentDate` → qualifiers (EDTF uncertainty must degrade to Wikibase time precision + `sourcing circumstances`). Adjudication and multi-span anchors have **no** native Wikibase counterpart — the central open question is factoid-as-item vs. factoid-as-statement; this dataset is sized so both variants can be hand-built per scenario.
+Status → rank (`validated` → normal/preferred; `rejected`/`superseded` → deprecated or unexported; `candidate` → unexported by default). Extraction run → reference (model, prompt version as reference properties). `fcx:statedDate` (regest level; `fcx:contentDate` is unpopulated for the RG) → qualifier; EDTF reduced precision maps to Wikibase time precision (month/year) — verify the UI does not render a defaulted day — with `?` degrading to a `sourcing circumstances: circa/presumably` qualifier; `fcx:dateCalendar` (a `time:TRS` individual) maps at export time to the target platform's calendar mechanism — Wikibase time values carry a calendar model natively; the local data deliberately does not use Wikidata identifiers. Adjudication and multi-span anchors have **no** native Wikibase counterpart — the central open question is factoid-as-item vs. factoid-as-statement; this dataset is sized so both variants can be hand-built per scenario.
 
 ## Sample SPARQL probes
 
@@ -72,6 +85,47 @@ PREFIX fcx: <https://hisqu.de/fcx#>
 SELECT ?a WHERE {
   ?a fcx:sourceMarkedUncertain false ; fcx:hasStatus fcx:rejected .
 }
+
+# CQ-A5/B7: temporal indication of a state (dates live ONLY on regesta;
+# result means "held around this date")
+PREFIX fco: <https://hisqu.de/fco#>
+PREFIX fcx: <https://hisqu.de/fcx#>
+SELECT ?state ?date WHERE {
+  ?factoid fco:assertsState ?state ;
+           fco:hasSource ?regest ;
+           fcx:hasStatus fcx:validated .
+  ?regest  fcx:statedDate ?date .
+}
+
+# CQ-B3: competing provisions on the same CANONICAL benefice — note the
+# join through the identification layer (proxies alone never collide)
+PREFIX fco: <https://hisqu.de/fco#>
+PREFIX fcx: <https://hisqu.de/fcx#>
+PREFIX rgo: <https://hisqu.de/ontology#>
+SELECT ?f1 ?f2 ?benefice WHERE {
+  ?f1 fco:assertsEvent/fco:hasParticipation ?pt1 ; fcx:hasStatus fcx:validated .
+  ?f2 fco:assertsEvent/fco:hasParticipation ?pt2 ; fcx:hasStatus fcx:validated .
+  ?pt1 fco:participatingActor ?a1 ; fco:inRole ?proxy1 .
+  ?pt2 fco:participatingActor ?a2 ; fco:inRole ?proxy2 .
+  ?ea1 fco:attestsEntity ?proxy1 . ?ea2 fco:attestsEntity ?proxy2 .
+  ?id1 fco:identifiedFrom ?ea1 ; fco:identifiedWith ?benefice ; fcx:hasStatus fcx:validated .
+  ?id2 fco:identifiedFrom ?ea2 ; fco:identifiedWith ?benefice ; fcx:hasStatus fcx:validated .
+  FILTER(?a1 != ?a2) FILTER(STR(?f1) < STR(?f2))
+}
+
+# CQ-A2/F3: the two-layer commitment — shortcut vs. claim layer must agree
+PREFIX rgo: <https://hisqu.de/ontology#>
+PREFIX fco: <https://hisqu.de/fco#>
+PREFIX fcx: <https://hisqu.de/fcx#>
+SELECT ?p1 ?p2 WHERE {
+  ?p1 rgo:hasSpouse ?p2 .
+  FILTER NOT EXISTS {
+    ?f fco:assertsState ?m ; fcx:hasStatus fcx:validated .
+    ?m a rgo:Marriage ;
+       fco:hasParticipation/fco:participatingActor ?p1 ,
+                                                    ?p2 .
+  }
+}  # must return zero rows: every shortcut edge is claim-backed
 ```
 
 ## Known gaps and defects observed while building (backlog input)
@@ -79,9 +133,10 @@ SELECT ?a WHERE {
 **Fixed in place:** `fco.ttl` was unparseable — the empty prefix (`:NameMentionedFactoid` etc.) was used from ~line 915 without a declaration. `@prefix : <https://hisqu.de/fco#>` has been added.
 
 **Gaps the mockup had to work around:**
-- *G-1 Claim typology (CQ-A4).* No `OfficeClaim`/`KinshipClaim`-style `fco:Factoid` subclasses exist; type-scoped queries must route through role individuals. Decide subclass typology vs. a `claimType` property before platform mapping hardens.
-- *G-2 PersonFactoid → proxy link.* `fco:` has no property linking a `PersonFactoid` to the person proxy it asserts; the mockup uses generic `fco:asserts` against its own usage note.
+- *G-1 Claim typology (CQ-A4).* No `OfficeClaim`/`KinshipClaim`-style `fco:Factoid` subclasses exist; type-scoped queries must route through role individuals. Decide subclass typology vs. a `claimType` property before platform mapping hardens. Partially addressed on the *event* side: `rgo_events.ttl` starts the typed event hierarchy (`rgo:IndulgenceEvent`); the grant event (`rgi:Event_Grant_1`, altare portatile) still awaits its class.
+- *G-2 PersonFactoid → proxy link.* **Resolved in fco 0.2.0:** `fco:attestsEntity` (EntityAttestation → proxy) replaces the generic `fco:asserts` workaround.
 - *G-3 Participation vs. proxies.* `fco:participatingActor` requires `fco:Actor`, so proxies are typed `fco:Person`. Fine, but the proxy/canonical distinction then rests on convention, not class — consider a `ProxyPerson` subclass or an explicit `isProxy` marker.
+- *G-4 Claim-cluster link.* A `PersonFactoid` has no property enumerating the claims it bundles; the S9 split partitions claims by *source scoping* (`fco:hasSource` of the finer person factoids), which works only while whole structural elements belong to one person. A regest mixing claims about two persons would need a dedicated claim-cluster property.
 
 **Defects in existing modules (not fixed, decisions needed):**
 - *D-1 Namespace split-brain.* `rgo_core.ttl` declares `https://hisqu.de/rgo#`, but all rgo content modules mint terms in `https://hisqu.de/ontology#`. The instances follow the content modules. Unify.
@@ -92,4 +147,4 @@ SELECT ?a WHERE {
 
 **Validation status.** Files were reviewed manually; **no reasoner or `robot report` run has been executed** (no ROBOT available in this environment). Before circulating to evaluators, run: `robot reason --input fco_extraction.ttl` (with imports), `robot report --fail-on ERROR`, and a Turtle parse of all six files.
 
-**Data warning.** Vita RG IX 00109 and its act "alt. port. 5. mart. 1468 L 664 199r" are real; regest RG IX 00109/2, its text, all dates outside 5 March 1468, and all external identifiers (including the Wikidata QID) are synthetic/illustrative fixtures. The multi-regest vita structure follows the real pattern of e.g. RG V 05037 (Johannes de Lysura).
+**Data warning.** Real: vita RG IX 00109 with its act "alt. port. 5. mart. 1468 L 664 199r", and vita RG IV 06680 (head + first two regesta encoded; the claim partition between the two canons is illustrative). Synthetic: regest RG IX 00109/2, the double-provision vitae RG IX 01234 / RG IX 04321 with their folios (built on authentic RG formulas from RG V 05037 and RG IV 06680), and all external identifiers (including the Wikidata QID). The multi-regest vita structure follows the real pattern of e.g. RG V 05037 (Johannes de Lysura).
