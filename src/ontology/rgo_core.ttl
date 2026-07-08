@@ -1,11 +1,11 @@
 # ==============================================================================
 #  Repertorium Germanicum - Kernontologie / Core Ontology
-#  Namespace: https://hisqu.de/ontology#
+#  Namespace: https://hisqu.de/rgo#
 #  Version:   0.1.0 (Entwurf / Draft)
 # ==============================================================================
 
-@prefix :        <https://hisqu.de/ontology#> .
-@prefix rg:      <https://hisqu.de/ontology#> .
+@prefix :        <https://hisqu.de/rgo#> .
+@prefix rg:      <https://hisqu.de/rgo#> .
 @prefix obo:     <http://purl.obolibrary.org/obo/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -19,22 +19,22 @@
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix fco:     <https://hisqu.de/fco#> .
 
-@base <https://hisqu.de/ontology> .
+@base <https://hisqu.de/rgo> .
 
 
 # ==============================================================================
 #  Ontologie-Metadaten / Ontology Metadata
 # ==============================================================================
 
-<https://hisqu.de/ontology>
+<https://hisqu.de/rgo>
     rdf:type owl:Ontology ;
 
-    owl:versionIRI     <https://hisqu.de/ontology/0.1.0> ;
+    owl:versionIRI     <https://hisqu.de/rgo/0.1.0> ;
     owl:versionInfo    "0.1.0" ;
 
     owl:imports <http://www.w3.org/ns/prov#> ;
     owl:imports <https://viewsari.ise.fiz-karlsruhe.de/ontology/> ;
-    owl:imports <https://hisqu.de/fco> ;
+    owl:imports <https://hisqu.de/fco#> ;
 
     # Titel
     dcterms:title
@@ -74,7 +74,7 @@ nfdi4culture ontology."""@en ;
 
     # Namespace-Präferenz
     vann:preferredNamespacePrefix "rgo" ;
-    vann:preferredNamespaceUri    "https://hisqu.de/ontology#" ;
+    vann:preferredNamespaceUri    "https://hisqu.de/rgo#" ;
 
     # Status und Label
     bibo:status "Ontology Specification Draft"@en ;
@@ -86,7 +86,7 @@ nfdi4culture ontology."""@en ;
     doap:repository <https://github.com/HisQu/Ontology-Development> ;
 
     # Vorgänger-Version (noch keine)
-    # owl:priorVersion <https://hisqu.de/ontology/0.0.1> ;
+    # owl:priorVersion <https://hisqu.de/rgo/0.0.1> ;
 
     rdfs:comment
         """Diese Ontologie befindet sich in aktiver Entwicklung. Alignments zu CIDOC-CRM, NFDIcore 
