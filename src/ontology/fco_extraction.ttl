@@ -48,8 +48,8 @@
 
 <https://hisqu.de/fcx>
     rdf:type owl:Ontology ;
-    owl:versionIRI  <https://hisqu.de/fcx/0.1.1> ;
-    owl:versionInfo "0.1.1-mockup" ;
+    owl:versionIRI  <https://hisqu.de/fcx/0.1.3> ;
+    owl:versionInfo "0.1.3-mockup" ;
 
     owl:imports <https://hisqu.de/fco#> ;
     owl:imports <http://www.w3.org/ns/prov#> ;
@@ -84,6 +84,15 @@ oa:TextQuoteSelector oa:refinedBy oa:TextPositionSelector). Multiple
 oa:hasTarget values express discontinuous evidence spans. This follows the
 Viewsari mention pattern (viewsari:0001026) and requires no new terms, hence
 no anchoring classes are declared here.
+
+Anchoring independence (decision 2026-07-08): with the fco 0.2.0 mention
+layer in place, assertion anchoring and mention anchoring remain SEPARATE and
+independent. Mentions anchor referential acts; assertions anchor their
+propositional evidence spans, which are not always entity mentions (verb
+phrases, date expressions — "dux Saxonie" carrying an office claim). Routing
+assertion evidence through mentions was considered and REJECTED; an optional
+assertion→mention evidence link may be added later if span-overlap queries
+demand it (pay-as-you-go).
 
 Date convention (CQ-A5): fcx:statedDate (on source units) and fcx:contentDate
 (on assertions; not populated for the RG corpus — see the property comment)
@@ -211,7 +220,21 @@ validated exports by default)."""@en ;
 # ------------------------------------------------------------------------------
 fcx:hasStatus
     rdf:type owl:ObjectProperty ;
-    rdfs:domain fco:Assertion ;
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf ( fco:ExtractedContent fco:Assertion )
+    ] ;
+    # v0.1.3: domain is the union (ExtractedContent ∪ Assertion), NOT
+    # fco:ExtractedContent alone. Since fco 0.3.0 decoupled Assertion from
+    # ExtractedContent (interpretations need not be text-grounded), a bare
+    # ExtractedContent domain would wrongly infer every status-bearing
+    # non-textual assertion (e.g. an identification made by a human or a
+    # probabilistic identification program) to be a hermeneutical text
+    # artefact. The lifecycle is a property of revisable recorded content
+    # regardless of grounding. The same union governs fcx:adjudicates,
+    # fcx:accepts, and fcx:supersededBy.
+    # (v0.1.2: domain had been widened from fco:Assertion to cover the
+    # mention layer.)
     rdfs:range  fcx:AssertionStatus ;
     rdfs:label "hat Status"@de , "has status"@en ;
     obo:IAO_0000115
@@ -231,7 +254,11 @@ validation activities."""@en ;
 fcx:adjudicates
     rdf:type owl:ObjectProperty ;
     rdfs:domain fcx:Adjudication ;
-    rdfs:range  fco:Assertion ;
+    rdfs:range [
+        rdf:type owl:Class ;
+        owl:unionOf ( fco:ExtractedContent fco:Assertion )
+    ] ;
+    # v0.1.3: range = (ExtractedContent ∪ Assertion), see fcx:hasStatus.
     rdfs:label "adjudiziert"@de , "adjudicates"@en ;
     obo:IAO_0000115
         """Verknüpft eine Adjudikation mit jeder der konkurrierenden Aussagen,
@@ -249,7 +276,11 @@ fcx:accepts
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf fcx:adjudicates ;
     rdfs:domain fcx:Adjudication ;
-    rdfs:range  fco:Assertion ;
+    rdfs:range [
+        rdf:type owl:Class ;
+        owl:unionOf ( fco:ExtractedContent fco:Assertion )
+    ] ;
+    # v0.1.3: range = (ExtractedContent ∪ Assertion), see fcx:hasStatus.
     rdfs:label "akzeptiert"@de , "accepts"@en ;
     obo:IAO_0000115
         """Verknüpft eine Adjudikation mit der akzeptierten Aussage. Als
@@ -267,8 +298,16 @@ adjudicated."""@en ;
 # ------------------------------------------------------------------------------
 fcx:supersededBy
     rdf:type owl:ObjectProperty ;
-    rdfs:domain fco:Assertion ;
-    rdfs:range  fco:Assertion ;
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf ( fco:ExtractedContent fco:Assertion )
+    ] ;
+    rdfs:range [
+        rdf:type owl:Class ;
+        owl:unionOf ( fco:ExtractedContent fco:Assertion )
+    ] ;
+    # v0.1.3: domain and range = (ExtractedContent ∪ Assertion), see
+    # fcx:hasStatus.
     rdfs:label "ersetzt durch"@de , "superseded by"@en ;
     obo:IAO_0000115
         """Verknüpft eine ersetzte Aussage mit ihrer Nachfolgerin. Ersetzung

@@ -17,6 +17,8 @@
 @prefix vann:    <http://purl.org/vocab/vann/> .
 @prefix doap:    <http://usefulinc.com/ns/doap#> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix oa:      <http://www.w3.org/ns/oa#> .
+@prefix viewsari: <https://viewsari.ise.fiz-karlsruhe.de/ontology/> .
 
 @base <https://hisqu.de/fco> .
 
@@ -28,10 +30,12 @@
 <https://hisqu.de/fco>
     rdf:type owl:Ontology ;
 
-    owl:versionIRI     <https://hisqu.de/fco/0.1.0> ;
-    owl:versionInfo    "0.1.0" ;
+    owl:versionIRI     <https://hisqu.de/fco/0.3.0> ;
+    owl:versionInfo    "0.3.0" ;
+    dcterms:modified   "2026-07-08"^^xsd:date ;
 
     owl:imports <http://www.w3.org/ns/prov#> ;
+    owl:imports <http://www.w3.org/ns/oa#> ;
 
     # Titel
     dcterms:title
@@ -112,12 +116,69 @@ obo:IAO_0000118
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#ExtractedContent
+# ------------------------------------------------------------------------------
+fco:ExtractedContent
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf prov:Entity ;
+
+    rdfs:label
+        "Extrahierter Inhalt"@de ,
+        "Extracted Content"@en ;
+
+    obo:IAO_0000115
+        """Ein inhaltstragender Knoten, der Artefakt eines hermeneutischen
+Prozesses über einem Quelltext ist — der dokumentierten, interpretierenden
+Gewinnung von Inhalt aus Text, gleichgültig ob durch Mensch, LLM oder
+Algorithmus vollzogen. Definitorisch textgebunden sind Erwähnungen
+(fco:Mention), Faktoide (fco:Factoid) und Entitätsattestationen
+(fco:EntityAttestation)."""@de ,
+        """A content-bearing node that is the artefact of a hermeneutical
+process over a source text — the documented, interpretive derivation of
+content from text, whether performed by a human, an LLM, or an algorithm.
+Definitionally text-bound are mentions (fco:Mention), factoids (fco:Factoid),
+and entity attestations (fco:EntityAttestation)."""@en ;
+
+    skos:scopeNote
+        """v0.3.0-RESTRUKTURIERUNG: Diese Klasse ist NICHT mehr die
+Oberklasse von fco:Assertion. Sie ist für Artefakte hermeneutischer Prozesse
+reserviert; eine fco:Interpretation KANN textgegründet sein, muss es aber
+nicht (z. B. eine Identifikation aus externem prosopographischem Wissen) und
+wird daher nur instanzweise, nie per Klassenaxiom, als ExtractedContent
+klassifiziert. Der Status-/Lauf-/Adjudikationsmechanismus (fcx) ist von der
+Textbindung entkoppelt: sein Geltungsbereich ist
+(ExtractedContent ∪ Assertion), siehe fcx:hasStatus. Die Trennung
+referenziell (Erwähnung) vs. propositional (Aussage) ist orthogonal zur
+Textbindung."""@de ,
+        """v0.3.0 RESTRUCTURING: This class is NO longer the superclass of
+fco:Assertion. It is reserved for artefacts of hermeneutical processes; an
+fco:Interpretation CAN be grounded in a text but need not be (e.g. an
+identification drawn from external prosopographical knowledge) and is
+therefore classified as ExtractedContent only per instance, never by class
+axiom. The status/run/adjudication machinery (fcx) is decoupled from text
+grounding: its scope is (ExtractedContent ∪ Assertion), see fcx:hasStatus.
+The referential (mention) vs. propositional (assertion) split is orthogonal
+to text grounding. Corresponds to viewsari:0001033 (extracted content)."""@en ;
+
+    rdfs:seeAlso viewsari:0001033 ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
 ###  https://hisqu.de/fco#Assertion
 # ------------------------------------------------------------------------------
 fco:Assertion
     rdf:type owl:Class ;
 
     rdfs:subClassOf prov:Entity ;
+    # v0.3.0: subClassOf fco:ExtractedContent REMOVED. Assertions are not
+    # necessarily artefacts of a hermeneutical process over a text: an
+    # fco:Interpretation (e.g. an identification made by a human scholar or a
+    # probabilistic identification program) may rest on non-textual grounds.
+    # Text-bound assertion kinds re-attach to ExtractedContent individually
+    # (fco:Factoid, fco:EntityAttestation). Lifecycle participation is
+    # independent of this split — see fcx:hasStatus.
 
     rdfs:label
         "Aussage"@de ,
@@ -155,6 +216,10 @@ fco:Factoid
     rdf:type owl:Class ;
 
     rdfs:subClassOf fco:Assertion ;
+    rdfs:subClassOf fco:ExtractedContent ;
+    # v0.3.0: factoids are definitionally source-near — won from a citable
+    # unit of a source text — hence always artefacts of a hermeneutical
+    # process (ExtractedContent), unlike assertions in general.
 
     rdfs:label
         "Faktoid"@de ,
@@ -215,6 +280,17 @@ gesicherten Normdateneintrag; die Zuweisung einer Namensvariante zu einer histor
 Person."""@de ,
         """The identification of a person mentioned in a source with an authoritative record
 in a reference file; the attribution of a name variant to a historical person."""@en ;
+
+    skos:scopeNote
+        """v0.3.0: Eine Interpretation KANN in einem Text gegründet sein,
+muss es aber nicht. Textgegründete Interpretationsinstanzen können zusätzlich
+als fco:ExtractedContent typisiert werden (instanzweise Klassifikation); ein
+Klassenaxiom wäre falsch. Die Gründung wird über fco:hasSource bzw.
+prov:wasDerivedFrom ausgewiesen."""@de ,
+        """v0.3.0: An interpretation CAN be grounded in a text but need not
+be. Text-grounded interpretation instances may additionally be typed
+fco:ExtractedContent (per-instance classification); a class axiom would be
+wrong. Grounding is exhibited via fco:hasSource or prov:wasDerivedFrom."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
@@ -845,13 +921,245 @@ the preferred name."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
 
+# ==============================================================================
+#  Erwähnungsschicht / Mention layer (v0.2.0)
+#
+#  Mentions are REFERENTIAL acts (a surface form referring to an entity),
+#  distinct from propositional claims (fco:Factoid). Pattern and terminology
+#  follow the Viewsari ontology (viewsari:0001026 mention and its modes).
+#  NOTE the two distinct concepts often conflated:
+#   - CoreferentMention: an anaphoric referring expression (he, they,
+#     dictus/d., idem, prefatus, ut prius) pointing back to an ANTECEDENT
+#     MENTION within the same discourse unit;
+#   - EntityAttestation: the revisable claim that a set of mentions
+#     introduces ONE discourse entity (the former PersonFactoid role).
+#  Coreference resolution is one INPUT to attestation bundling; they are not
+#  the same thing.
+#
+#  MODE SET (decision 2026-07-08): Viewsari's fourth disjoint mode,
+#  generic_mention (viewsari:0001019, reference to a type rather than an
+#  individual), was considered and deliberately NOT ported (pay-as-you-go).
+#  Revisit on first concrete corpus need — in the RG plausibly the
+#  nonspecific benefice of expectative provisions ("beneficium vacans vel
+#  vacaturum"), which names a benefice type, not an identifiable benefice,
+#  and must NOT be misfiled as ImplicitMention (implicit requires
+#  recoverability of a unique referent).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#Mention
+# ------------------------------------------------------------------------------
+fco:Mention
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:ExtractedContent ;
+    rdfs:subClassOf oa:Annotation ;
+
+    rdfs:label
+        "Erwähnung"@de ,
+        "Mention"@en ;
+
+    obo:IAO_0000115
+        """Eine Oberflächenform in einem Quelltextfragment, die auf eine
+Entität (Person, Pfründe, Kirche, Ort …) referiert. Erwähnungen sind
+doppelt typisiert als oa:Annotation (Verankerung über oa:hasTarget mit
+TextQuote-/TextPositionSelector) und als Extraktionsprodukt (PROV-Provenienz,
+Status-Lebenszyklus). Die Entitätsart ergibt sich aus der Typisierung der
+attestierten Entität, nicht aus Unterklassen der Erwähnung."""@de ,
+        """A surface form in a source text fragment referring to an entity
+(person, benefice, church, place …). Mentions are dual-typed as oa:Annotation
+(anchoring via oa:hasTarget with TextQuote/TextPositionSelector) and as
+extraction products (PROV provenance, status lifecycle). The entity kind
+follows from the typing of the attested entity, not from mention
+subclasses."""@en ;
+
+    rdfs:seeAlso viewsari:0001026 ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#ExplicitMention
+# ------------------------------------------------------------------------------
+fco:ExplicitMention
+    rdf:type owl:Class ;
+    rdfs:subClassOf fco:Mention ;
+    rdfs:label "Explizite Erwähnung"@de , "Explicit Mention"@en ;
+    obo:IAO_0000115
+        """Eine Erwähnung über eine kanonische Oberflächenform: Eigenname,
+etablierter Titel oder anerkannte Bezeichnung (z. B. \"Albertus\",
+\"can. et preb. Bremen.\")."""@de ,
+        """A mention via a canonical surface form: proper name, established
+title, or recognized designation (e.g. \"Albertus\",
+\"can. et preb. Bremen.\")."""@en ;
+    rdfs:seeAlso viewsari:0001017 ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#ImplicitMention
+# ------------------------------------------------------------------------------
+fco:ImplicitMention
+    rdf:type owl:Class ;
+    rdfs:subClassOf fco:Mention ;
+    rdfs:label "Implizite Erwähnung"@de , "Implicit Mention"@en ;
+    obo:IAO_0000115
+        """Eine Erwähnung, die eine bestimmte, prinzipiell identifizierbare
+Entität beschreibend oder relational referenziert, ohne sie zu benennen —
+im RG z. B. der Ehemann in \"Anna ux.\": rein relational individuiert
+(CQ-A6)."""@de ,
+        """A mention referring to a specific, in-principle identifiable entity
+descriptively or relationally, without naming it — in the RG e.g. the husband
+in \"Anna ux.\": individuated purely relationally (CQ-A6)."""@en ;
+    rdfs:seeAlso viewsari:0001016 ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#CoreferentMention
+# ------------------------------------------------------------------------------
+fco:CoreferentMention
+    rdf:type owl:Class ;
+    rdfs:subClassOf fco:Mention ;
+    rdfs:label "Koreferente Erwähnung"@de , "Coreferent Mention"@en ;
+    obo:IAO_0000115
+        """Ein rückverweisender referierender Ausdruck — Personalpronomen
+(er, sie), Demonstrativa oder abgekürzte Formen wie dictus/d., idem,
+prefatus, ut prius/ut supra —, der auf eine Antezedens-Erwähnung innerhalb
+derselben Diskurseinheit (im RG: derselben Petentenvita) zurückverweist.
+Der Antezedens wird über fco:hasAntecedent angegeben."""@de ,
+        """A back-referring expression — personal pronouns (he, they),
+demonstratives, or abbreviated forms such as dictus/d., idem, prefatus,
+ut prius/ut supra — pointing back to an antecedent mention within the same
+discourse unit (in the RG: the same petitioner's vita). The antecedent is
+given via fco:hasAntecedent."""@en ;
+    skos:scopeNote
+        """Koreferenz ist ein Erwähnungsphänomen und strikt zu unterscheiden
+von der Entitätsattestation (fco:EntityAttestation), die Erwähnungen zu einer
+Diskursentität bündelt. Koreferenzauflösung ist ein Input der Bündelung, nicht
+dasselbe Konzept."""@de ,
+        """Coreference is a mention-level phenomenon, strictly distinct from
+entity attestation (fco:EntityAttestation), which bundles mentions into a
+discourse entity. Coreference resolution is an input to bundling, not the
+same concept."""@en ;
+    rdfs:seeAlso viewsari:0001018 ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( fco:ExplicitMention fco:ImplicitMention fco:CoreferentMention )
+] .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#hasAntecedent
+# ------------------------------------------------------------------------------
+fco:hasAntecedent
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fco:CoreferentMention ;
+    rdfs:range  fco:Mention ;
+    rdfs:label "hat Antezedens"@de , "has antecedent"@en ;
+    obo:IAO_0000115
+        """Verknüpft eine koreferente Erwähnung mit der Antezedens-Erwähnung,
+auf die sie innerhalb derselben Diskurseinheit zurückverweist."""@de ,
+        """Links a coreferent mention to the antecedent mention to which it
+refers back within the same discourse unit."""@en ;
+    rdfs:seeAlso viewsari:0001035 ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#surfaceForm
+# ------------------------------------------------------------------------------
+fco:surfaceForm
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fco:Mention ;
+    rdfs:range  xsd:string ;
+    rdfs:label "Oberflächenform"@de , "surface form"@en ;
+    obo:IAO_0000115
+        """Die im Quelltext vorkommende Zeichenkette der Erwähnung, diplomatisch
+getreu."""@de ,
+        """The character string of the mention as occurring in the source
+text, diplomatically faithful."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#EntityAttestation
+# ------------------------------------------------------------------------------
+fco:EntityAttestation
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Assertion ;
+    rdfs:subClassOf fco:ExtractedContent ;
+    # v0.3.0: attestations bundle mentions and are thereby definitionally
+    # text-bound (ExtractedContent), unlike assertions in general.
+
+    rdfs:label
+        "Entitätsattestation"@de ,
+        "Entity Attestation"@en ;
+
+    obo:IAO_0000115
+        """Die revidierbare Behauptung, dass eine Menge von Erwähnungen ein
+und dieselbe Diskursentität einführt. Die Attestation behauptet eine
+quellennahe Proxy-Entität (fco:attestsEntity), deren Typisierung (fco:Person,
+Pfründe, Kirche …) die Entitätsart trägt. Attestationen sind die Einheit der
+Identifikation (fco:identifiedFrom) und der Zusammenführungs-/
+Aufspaltungsrevision (fcx:supersededBy)."""@de ,
+        """The revisable claim that a set of mentions introduces one and the
+same discourse entity. The attestation asserts a source-near proxy entity
+(fco:attestsEntity) whose typing (fco:Person, benefice, church …) carries the
+entity kind. Attestations are the unit of identification
+(fco:identifiedFrom) and of merge/split revision (fcx:supersededBy)."""@en ;
+
+    skos:scopeNote
+        """Generalisiert fco:PersonFactoid auf beliebige benannte Entitäten;
+NICHT mit Koreferenz (fco:CoreferentMention) zu verwechseln."""@de ,
+        """Generalizes fco:PersonFactoid to arbitrary named entities; NOT to
+be confused with coreference (fco:CoreferentMention)."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#attestsEntity
+# ------------------------------------------------------------------------------
+fco:attestsEntity
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fco:EntityAttestation ;
+    rdfs:label "attestiert Entität"@de , "attests entity"@en ;
+    obo:IAO_0000115
+        """Verknüpft eine Entitätsattestation mit der quellennahen
+Proxy-Entität, die sie einführt. Ersetzt die frühere Verwendung des
+generischen fco:asserts für diesen Zweck."""@de ,
+        """Links an entity attestation to the source-near proxy entity it
+introduces. Replaces the earlier use of generic fco:asserts for this
+purpose."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#refersToEntityAttestation
+# ------------------------------------------------------------------------------
+fco:refersToEntityAttestation
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fco:Mention ;
+    rdfs:range  fco:EntityAttestation ;
+    rdfs:label "verweist auf Entitätsattestation"@de ,
+               "refers to entity attestation"@en ;
+    obo:IAO_0000115
+        """Verknüpft eine Erwähnung mit der Entitätsattestation, die sie
+bündelt."""@de ,
+        """Links a mention to the entity attestation that bundles it."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#PersonFactoid
 # ------------------------------------------------------------------------------
 fco:PersonFactoid
     rdf:type owl:Class ;
 
-    rdfs:subClassOf fco:Factoid ;
+    rdfs:subClassOf fco:EntityAttestation ;
 
     rdfs:label
         "Personen-Faktoid"@de ,
@@ -881,7 +1189,7 @@ variant names of Johannes de Lysura in RG volume V."""@en ;
 fco:NameMentionedFactoid
     rdf:type owl:Class ;
 
-    rdfs:subClassOf fco:Factoid ;
+    rdfs:subClassOf fco:ExplicitMention ;
 
     rdfs:label
         "Namensnennungs-Faktoid"@de ,
@@ -1002,6 +1310,16 @@ werden, wenn CRMinf in einer späteren Version importiert wird."""@de ,
 CRMinf:I4_Proposition_Set or a suitable argumentation class from CRMinf (CIDOC-CRM Inference
 Extension) when CRMinf is imported in a future version."""@en ;
 
+    skos:scopeNote
+        """v0.2.0: generalisiert — identifiziert eine Entitätsattestation
+(fco:EntityAttestation) beliebiger Entitätsart (Person, Pfründe, Kirche …)
+mit einer kanonischen Entität. Die Definitionstexte oben nennen historisch
+den Personenfall."""@de ,
+        """v0.2.0: generalized — identifies an entity attestation
+(fco:EntityAttestation) of any entity kind (person, benefice, church …) with
+a canonical entity. The definition texts above historically describe the
+person case."""@en ;
+
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
 
@@ -1014,6 +1332,8 @@ Extension) when CRMinf is imported in a future version."""@en ;
 # ------------------------------------------------------------------------------
 fco:refersToPersonFactoid
     rdf:type owl:ObjectProperty ;
+
+    rdfs:subPropertyOf fco:refersToEntityAttestation ;
 
     rdfs:label
         "verweist auf Personen-Faktoid"@de ,
@@ -1045,6 +1365,8 @@ rgi:PersonFactoid_Johannes-de-Lysura_1 ."""@en ;
 # ------------------------------------------------------------------------------
 fco:nameMentioned
     rdf:type owl:DatatypeProperty ;
+
+    rdfs:subPropertyOf fco:surfaceForm ;
 
     rdfs:label
         "genannter Name"@de ,
@@ -1142,7 +1464,9 @@ whom the source-near mention is identified."""@en ;
         """:NEIAssertion_1 :identifiedWith :Johannes-de-Lysura ."""@en ;
 
     rdfs:domain :NamedEntityIdentificationAssertion ;
-    rdfs:range  fco:Person ;
+    # v0.2.0: range deliberately unrestricted (was fco:Person) — canonical
+    # targets may be persons, benefices, churches, places …; the entity kind
+    # is carried by the target's own typing.
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
@@ -1170,6 +1494,8 @@ for identification."""@en ;
         """:NEIAssertion_1 :identifiedFrom :PersonFactoid_1 ."""@en ;
 
     rdfs:domain :NamedEntityIdentificationAssertion ;
-    rdfs:range  :PersonFactoid ;
+    rdfs:range  fco:EntityAttestation ;
+    # v0.2.0: range widened from :PersonFactoid — identification is one
+    # mechanism for all named entities (persons, benefices, churches …).
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
