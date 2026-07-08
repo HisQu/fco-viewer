@@ -325,6 +325,61 @@ derived from validated marriage states (CQ-A2)."""@en ;
 
 
 # ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#Benefice
+# ------------------------------------------------------------------------------
+:Benefice
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:ActorRole ;
+
+    rdfs:label
+        "Pfründe"@de ,
+        "benefice"@en ;
+
+    obo:IAO_0000115
+        """Ein kirchliches Amt mit zugehörigen Einkünften, das an eine
+Institution gebunden ist und zu einem gegebenen Zeitpunkt nur von einer Person
+gehalten werden kann (z. B. Kanonikat und Präbende, Propstei, Vikarie,
+Pfarrkirche). Pfründen sind benannte Entitäten: sie werden wie Personen und
+Kirchen über Erwähnungen, Entitätsattestationen (fco:EntityAttestation) und
+Identifikationsaussagen (fco:NamedEntityIdentificationAssertion)
+identifiziert — quellennahe Proxy-Pfründen pro Attestationskontext,
+kanonische Pfründen als Identifikationsziele."""@de ,
+        """An ecclesiastical office with attached revenues, tied to an
+institution, which only one person can hold at any given time (e.g. canonry
+and prebend, provostship, vicarage, parish church). Benefices are named
+entities: like persons and churches they are identified via mentions, entity
+attestations (fco:EntityAttestation), and identification assertions
+(fco:NamedEntityIdentificationAssertion) — source-near proxy benefices per
+attestation context, canonical benefices as identification targets."""@en ;
+
+    obo:IAO_0000112
+        """\"can. et preb. eccl. s. Severi Erford.\"; \"prepos. eccl. b. Marie
+Traiect.\"; \"vicar. aepisc. nunc. in eccl. Magunt.\" (RG V 05037)."""@la ;
+
+    skos:scopeNote
+        """Die Ein-Inhaber-Exklusivität ist eine Aussage über die historische
+Realität und wird NICHT als OWL-Kardinalität axiomatisiert — konkurrierende
+Provisions- und Besitzbehauptungen müssen nebeneinander repräsentierbar
+bleiben (CQ-B3; Szenario S8). Operationalisierung als SHACL-Erkennungsregel:
+überlappende validierte Besitzzustände derselben kanonischen Pfründe werden
+als Widerspruchsdossier gemeldet, nicht verboten. Die Pfründenidentifikation
+ist zugleich Voraussetzung der Widerspruchserkennung: erst wenn zwei
+Attestationen auf dieselbe kanonische Pfründe identifiziert sind, wird die
+Konkurrenz abfragbar."""@de ,
+        """One-holder exclusivity is a statement about historical reality and
+is NOT axiomatized as an OWL cardinality — competing provision and possession
+claims must remain representable side by side (CQ-B3; scenario S8).
+Operationalized as a SHACL detection rule: overlapping validated holding
+states of the same canonical benefice are reported as a contradiction
+dossier, not forbidden. Benefice identification is also the precondition of
+contradiction detection: only once two attestations are identified with the
+same canonical benefice does the competition become queryable."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#hasSpouse
 # ------------------------------------------------------------------------------
 :hasSpouse
