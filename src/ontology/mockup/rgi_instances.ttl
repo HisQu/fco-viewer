@@ -396,6 +396,7 @@ rgi:Regest_RG_IX_00109_1
     # its date at the end), not to the individual factoids, which inherit it
     # via fco:hasSource. Julian calendar (pre-1582 curial material).
     fcx:statedDate "1468-03-05"^^edtf:EDTF ;
+    fcx:dateCalendar fcx:julianCalendar ;
     # hasLocationInArchive is a pointer to the Fundstelle, not a summarization
     # relation; derivation is carried separately by prov:wasDerivedFrom.
     rgo:hasLocationInArchive rgi:RegLat_664_f199r ;
@@ -415,6 +416,7 @@ rgi:Regest_RG_IX_00109_2
     # unknown and MUST NOT default to the first of the month. The "?" carries
     # the editors' angle-bracket conjecture; Julian calendar.
     fcx:statedDate "1466-10?"^^edtf:EDTF ;
+    fcx:dateCalendar fcx:julianCalendar ;
     rgo:hasLocationInArchive rgi:RegSuppl_601_f12v ;
     frbr:summarizationOf rgi:RegSuppl_601_f12v ;
     prov:wasDerivedFrom rgi:RegSuppl_601_f12v ;
@@ -603,7 +605,6 @@ rgi:Factoid_Office_1
             oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 9 ; oa:end 20 ]
         ]
     ] ;
-    fcx:contentDate "../1468-03-05"^^edtf:EDTF ;   # terminus ante quem: held by claim date
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
     fcx:hasStatus fcx:validated .
@@ -639,7 +640,6 @@ rgi:Factoid_Grant_1
             oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 0 ; oa:end 24 ]
         ]
     ] ;
-    fcx:contentDate "1468-03-05"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
     fcx:hasStatus fcx:validated .
@@ -680,7 +680,6 @@ rgi:Factoid_Marriage_A
             oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 24 ; oa:end 32 ]
         ]
     ] ;
-    fcx:contentDate "../1468-03-05"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
     fcx:hasStatus fcx:validated .
@@ -767,7 +766,6 @@ rgi:Factoid_Office_2
             oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 40 ; oa:end 60 ]
         ]
     ] ;
-    fcx:contentDate "../1466"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain false ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
     fcx:hasStatus fcx:validated .
@@ -808,7 +806,6 @@ rgi:Factoid_Indulgence_1
             oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 73 ; oa:end 84 ]
         ]
     ] ;
-    fcx:contentDate "1466-10?"^^edtf:EDTF ;
     fcx:sourceMarkedUncertain true ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
     fcx:hasStatus fcx:validated .
