@@ -1,7 +1,7 @@
 # ==============================================================================
 #  RG Factoid Mockup — Instance data for the frontend feasibility study
 #  Namespace: https://hisqu.de/rgi#
-#  Version:   0.3.0-mockup
+#  Version:   0.4.0-mockup (fco 0.2.0 mention layer)
 #
 #  PURPOSE. A compact instance dataset ("mockup") expressing the full
 #  complexity of the factoid architecture (fco.ttl + rgo modules +
@@ -158,10 +158,10 @@ rgi:Activity_FactoidExtraction_run_2
 
 rgi:Activity_Identification_run_1
     rdf:type fcx:ExtractionRun , prov:Activity ;
-    rdfs:label "Human identification pass over RG IX person factoids, run 1"@en ;
+    rdfs:label "Human identification pass over RG IX person and benefice attestations, run 1"@en ;
     rdfs:comment "Human and machine assertors uniformly modelled as extraction runs (CQ-D7); the gold standard uses this same mechanism."@en ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
-    prov:used rgi:PF_Albertus ;
+    prov:used rgi:PF_Albertus , rgi:EA_Benefice_VitaA , rgi:EA_Benefice_VitaB ;
     prov:used <https://hisqu.de/fco/0.1.0> ,
               <https://hisqu.de/ontology/0.1.0> ,
               <https://hisqu.de/fcx/0.1.0> ;
@@ -508,8 +508,8 @@ rgi:Actor_Anna
 rgi:PF_Albertus
     rdf:type fco:PersonFactoid ;
     rdfs:label "PersonFactoid: Albertus (vita RG IX 00109)"@en ;
-    fco:asserts rgi:Actor_Albertus ;
-    rdfs:comment "NOTE (gap G-2, see README): fco lacks a dedicated property linking a PersonFactoid to its asserted person proxy; generic fco:asserts is used despite its usage note."@en ;
+    fco:attestsEntity rgi:Actor_Albertus ;
+    rdfs:comment "Gap G-2 closed in fco 0.2.0: fco:attestsEntity is the dedicated attestation→proxy link (formerly worked around with generic fco:asserts)."@en ;
     fco:hasSource rgi:Head_RG_IX_00109 ;
     prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -518,7 +518,7 @@ rgi:PF_Albertus
 rgi:PF_Anna
     rdf:type fco:PersonFactoid ;
     rdfs:label "PersonFactoid: Anna (vita RG IX 00109)"@en ;
-    fco:asserts rgi:Actor_Anna ;
+    fco:attestsEntity rgi:Actor_Anna ;
     fco:hasSource rgi:Head_RG_IX_00109 ;
     prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -527,7 +527,7 @@ rgi:PF_Anna
 ###  Name mentions in the vita head, character-anchored
 ###  (head text: "Albertus dux Saxonie et Anna ux.")
 rgi:NMF_Albertus_1
-    rdf:type fco:NameMentionedFactoid , oa:Annotation , prov:Entity ;
+    rdf:type fco:NameMentionedFactoid , fco:ExplicitMention , oa:Annotation , prov:Entity ;
     rdfs:label "Name mention \"Albertus\" in the head of RG IX 00109"@en ;
     fco:nameMentioned "Albertus" ;
     fco:refersToPersonFactoid rgi:PF_Albertus ;
@@ -551,7 +551,7 @@ rgi:NMF_Albertus_1
     fcx:hasStatus fcx:validated .
 
 rgi:NMF_Anna_1
-    rdf:type fco:NameMentionedFactoid , oa:Annotation , prov:Entity ;
+    rdf:type fco:NameMentionedFactoid , fco:ExplicitMention , oa:Annotation , prov:Entity ;
     rdfs:label "Name mention \"Anna\" in the head of RG IX 00109"@en ;
     fco:nameMentioned "Anna" ;
     fco:refersToPersonFactoid rgi:PF_Anna ;
@@ -879,11 +879,113 @@ rgi:Event_Indulgence_1
 #     fco:Interpretation authored by a historian, never extraction output.
 # ==============================================================================
 
-###  The contested benefice as a role individual
+###  The contested benefice: CANONICAL entity (identification target).
+###  Extraction never touches this node directly — each vita yields its own
+###  proxy benefice (below), and only identification connects them here.
 rgi:Role_CanPreb_StSeveri_Erford
-    rdf:type fco:ActorRole , owl:NamedIndividual ;
-    rdfs:label "Kanonikat und Präbende an St. Severi, Erfurt"@de ,
-               "canonry and prebend at St Severus, Erfurt"@en .
+    rdf:type rgo:Benefice , fco:ActorRole , owl:NamedIndividual ;
+    rdfs:label "Kanonikat und Präbende an St. Severi, Erfurt (canonical benefice)"@de ,
+               "canonry and prebend at St Severus, Erfurt (canonical benefice)"@en .
+
+###  Proxy benefices (source-near, one per attesting vita) and their
+###  attestations + identifications — benefices are named entities and get
+###  exactly the person treatment (mention → attestation → identification).
+rgi:Benefice_StSeveri_att_VitaA
+    rdf:type rgo:Benefice , fco:ActorRole ;
+    rdfs:label "can. et preb. eccl. s. Severi Erford. (proxy, vita RG IX 01234)"@en .
+
+rgi:Benefice_StSeveri_att_VitaB
+    rdf:type rgo:Benefice , fco:ActorRole ;
+    rdfs:label "can. et preb. eccl. s. Severi Erford. (proxy, vita RG IX 04321)"@en .
+
+rgi:Mention_Benefice_A1
+    rdf:type fco:ExplicitMention , oa:Annotation , prov:Entity ;
+    rdfs:label "Benefice mention in RG IX 01234/1"@en ;
+    fco:surfaceForm "can. et preb. eccl. s. Severi Erford." ;
+    fco:refersToEntityAttestation rgi:EA_Benefice_VitaA ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IX_01234_1 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "can. et preb. eccl. s. Severi Erford." ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 12 ; oa:end 49 ]
+        ]
+    ] ;
+    prov:wasDerivedFrom rgi:Regest_RG_IX_01234_1 ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:Mention_Benefice_A2
+    rdf:type fco:ExplicitMention , oa:Annotation , prov:Entity ;
+    rdfs:label "Benefice mention in RG IX 01234/2 (annate regest)"@en ;
+    fco:surfaceForm "can. et preb. eccl. s. Severi Erford." ;
+    fco:refersToEntityAttestation rgi:EA_Benefice_VitaA ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IX_01234_2 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "can. et preb. eccl. s. Severi Erford." ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 22 ; oa:end 59 ]
+        ]
+    ] ;
+    prov:wasDerivedFrom rgi:Regest_RG_IX_01234_2 ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:Mention_Benefice_B1
+    rdf:type fco:ExplicitMention , oa:Annotation , prov:Entity ;
+    rdfs:label "Benefice mention in RG IX 04321/1"@en ;
+    fco:surfaceForm "can. et preb. eccl. s. Severi Erford." ;
+    fco:refersToEntityAttestation rgi:EA_Benefice_VitaB ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IX_04321_1 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "can. et preb. eccl. s. Severi Erford." ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 12 ; oa:end 49 ]
+        ]
+    ] ;
+    prov:wasDerivedFrom rgi:Regest_RG_IX_04321_1 ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:EA_Benefice_VitaA
+    rdf:type fco:EntityAttestation ;
+    rdfs:label "Entity attestation: the benefice as attested in vita RG IX 01234"@en ;
+    fco:attestsEntity rgi:Benefice_StSeveri_att_VitaA ;
+    fco:hasSource rgi:Regest_RG_IX_01234_1 , rgi:Regest_RG_IX_01234_2 ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:EA_Benefice_VitaB
+    rdf:type fco:EntityAttestation ;
+    rdfs:label "Entity attestation: the benefice as attested in vita RG IX 04321"@en ;
+    fco:attestsEntity rgi:Benefice_StSeveri_att_VitaB ;
+    fco:hasSource rgi:Regest_RG_IX_04321_1 ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:NEIA_Benefice_VitaA
+    rdf:type fco:NamedEntityIdentificationAssertion ;
+    rdfs:label "Identification: benefice attestation (vita 01234) = canonical St Severus canonry"@en ;
+    fco:identifiedFrom rgi:EA_Benefice_VitaA ;
+    fco:identifiedWith rgi:Role_CanPreb_StSeveri_Erford ;
+    prov:wasGeneratedBy rgi:Activity_Identification_run_1 ;
+    prov:wasAttributedTo rgi:User_Daniel_Motz ;
+    fcx:hasStatus fcx:validated .
+
+rgi:NEIA_Benefice_VitaB
+    rdf:type fco:NamedEntityIdentificationAssertion ;
+    rdfs:label "Identification: benefice attestation (vita 04321) = canonical St Severus canonry"@en ;
+    rdfs:comment "These two benefice identifications are the PRECONDITION of the S8 contradiction detection: only once both proxies resolve to the same canonical benefice does the competing-provision query fire (CQ-B3)."@en ;
+    fco:identifiedFrom rgi:EA_Benefice_VitaB ;
+    fco:identifiedWith rgi:Role_CanPreb_StSeveri_Erford ;
+    prov:wasGeneratedBy rgi:Activity_Identification_run_1 ;
+    prov:wasAttributedTo rgi:User_Daniel_Motz ;
+    fcx:hasStatus fcx:validated .
 
 ###  Vita of the first contender (SYNTHETIC)
 rgi:Vita_RG_IX_01234
@@ -984,7 +1086,7 @@ rgi:Actor_Hermannus
 rgi:PF_Conradus
     rdf:type fco:PersonFactoid ;
     rdfs:label "PersonFactoid: Conradus de Monte"@en ;
-    fco:asserts rgi:Actor_Conradus ;
+    fco:attestsEntity rgi:Actor_Conradus ;
     fco:hasSource rgi:Head_RG_IX_01234 ;
     prov:wasDerivedFrom rgi:Head_RG_IX_01234 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -993,7 +1095,7 @@ rgi:PF_Conradus
 rgi:PF_Hermannus
     rdf:type fco:PersonFactoid ;
     rdfs:label "PersonFactoid: Hermannus Textoris"@en ;
-    fco:asserts rgi:Actor_Hermannus ;
+    fco:attestsEntity rgi:Actor_Hermannus ;
     fco:hasSource rgi:Head_RG_IX_04321 ;
     prov:wasDerivedFrom rgi:Head_RG_IX_04321 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -1025,7 +1127,7 @@ rgi:Event_Provision_Conradus
     fco:hasParticipation [
         rdf:type fco:Participation ;
         fco:participatingActor rgi:Actor_Conradus ;
-        fco:inRole rgi:Role_CanPreb_StSeveri_Erford
+        fco:inRole rgi:Benefice_StSeveri_att_VitaA
     ] .
 
 rgi:Factoid_Provision_Hermannus
@@ -1054,7 +1156,7 @@ rgi:Event_Provision_Hermannus
     fco:hasParticipation [
         rdf:type fco:Participation ;
         fco:participatingActor rgi:Actor_Hermannus ;
-        fco:inRole rgi:Role_CanPreb_StSeveri_Erford
+        fco:inRole rgi:Benefice_StSeveri_att_VitaB
     ] .
 
 ###  The annate obligation: strong corroborating evidence that Conradus
@@ -1088,7 +1190,7 @@ rgi:Event_Annates_Conradus
     fco:hasParticipation [
         rdf:type fco:Participation ;
         fco:participatingActor rgi:Actor_Conradus ;
-        fco:inRole rgi:Role_CanPreb_StSeveri_Erford
+        fco:inRole rgi:Benefice_StSeveri_att_VitaA
     ] .
 
 
@@ -1104,14 +1206,15 @@ rgi:Event_Annates_Conradus
 #     (regest 1 → Utrecht, regest 2 → Bremen) is illustrative.
 # ==============================================================================
 
-###  Roles
+###  Benefices (used directly as canonical entities here — a simplification;
+###  the full proxy→attestation→identification chain is demonstrated in S8)
 rgi:Role_Prepos_BMariae_Traiect
-    rdf:type fco:ActorRole , owl:NamedIndividual ;
+    rdf:type rgo:Benefice , fco:ActorRole , owl:NamedIndividual ;
     rdfs:label "Propstei St. Marien, Utrecht"@de ,
                "provostship of St Mary's, Utrecht"@en .
 
 rgi:Role_CanPreb_Bremen
-    rdf:type fco:ActorRole , owl:NamedIndividual ;
+    rdf:type rgo:Benefice , fco:ActorRole , owl:NamedIndividual ;
     rdfs:label "Kanonikat und Präbende am Dom zu Bremen"@de ,
                "canonry and prebend at Bremen cathedral"@en .
 
@@ -1175,7 +1278,7 @@ rgi:PF_JohannesDeBuren
     rdf:type fco:PersonFactoid ;
     rdfs:label "PersonFactoid: Johannes de Buren (the editors' implicit same-person claim)"@en ;
     rdfs:comment "A PersonFactoid IS a same-person claim over its mentions. Here it is wrong: the vita merges a Utrecht and a Bremen canon of the same name. Superseded by the two finer person factoids — retained, never deleted (CQ-C3)."@en ;
-    fco:asserts rgi:Actor_JohannesDeBuren ;
+    fco:attestsEntity rgi:Actor_JohannesDeBuren ;
     fco:hasSource rgi:Head_RG_IV_06680 ;
     prov:wasDerivedFrom rgi:Head_RG_IV_06680 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -1183,7 +1286,7 @@ rgi:PF_JohannesDeBuren
     fcx:supersededBy rgi:PF_JdB_Traiect , rgi:PF_JdB_Bremen .
 
 rgi:NMF_JohannesDeBuren
-    rdf:type fco:NameMentionedFactoid , oa:Annotation , prov:Entity ;
+    rdf:type fco:NameMentionedFactoid , fco:ExplicitMention , oa:Annotation , prov:Entity ;
     rdfs:label "Name mention \"Johannes de Buren\" in the head of RG IV 06680"@en ;
     rdfs:comment "The shared name is the CAUSE of the merge; the mention itself remains attached to the superseded person factoid — it belongs to both real persons and cannot be partitioned."@en ;
     fco:nameMentioned "Johannes de Buren" ;
@@ -1204,7 +1307,7 @@ rgi:NMF_JohannesDeBuren
     fcx:hasStatus fcx:validated .
 
 rgi:VNMF_Bueren
-    rdf:type fco:VariantNameMentionedFactoid , oa:Annotation , prov:Entity ;
+    rdf:type fco:VariantNameMentionedFactoid , fco:ExplicitMention , oa:Annotation , prov:Entity ;
     rdfs:label "Variant name mention \"Bueren\" in the head of RG IV 06680"@en ;
     fco:nameMentioned "Bueren" ;
     fco:refersToPersonFactoid rgi:PF_JohannesDeBuren ;
@@ -1220,6 +1323,62 @@ rgi:VNMF_Bueren
             oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 18 ; oa:end 24 ]
         ]
     ] ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+###  Mention-layer demo (fco 0.2.0): anaphoric coreference in RG IV 06680/2.
+###  "d. dioc." (dicte diocesis) is a COREFERENT MENTION — an abbreviated
+###  back-referring expression — whose antecedent is the explicit mention
+###  "Osnaburg. dioc." earlier in the same regest. Both bundle into one
+###  entity attestation whose proxy is a rgo:Diocesis: the generic machinery
+###  covers non-person entities without any new classes.
+rgi:Mention_OsnabDioc_1
+    rdf:type fco:ExplicitMention , oa:Annotation , prov:Entity ;
+    rdfs:label "Explicit mention \"Osnaburg. dioc.\" in RG IV 06680/2"@en ;
+    fco:surfaceForm "Osnaburg. dioc." ;
+    fco:refersToEntityAttestation rgi:EA_Diocese_Osnabrueck ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IV_06680_2 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "Osnaburg. dioc." ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 146 ; oa:end 161 ]
+        ]
+    ] ;
+    prov:wasDerivedFrom rgi:Regest_RG_IV_06680_2 ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:Mention_DDioc_1
+    rdf:type fco:CoreferentMention , oa:Annotation , prov:Entity ;
+    rdfs:label "Coreferent mention \"d. dioc.\" in RG IV 06680/2"@en ;
+    fco:surfaceForm "d. dioc." ;
+    fco:hasAntecedent rgi:Mention_OsnabDioc_1 ;
+    fco:refersToEntityAttestation rgi:EA_Diocese_Osnabrueck ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IV_06680_2 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact  "d. dioc." ;
+            oa:prefix "castro Yborch " ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 199 ; oa:end 207 ]
+        ]
+    ] ;
+    prov:wasDerivedFrom rgi:Regest_RG_IV_06680_2 ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:Diocese_Osnabrueck_att
+    rdf:type rgo:Diocesis ;
+    rdfs:label "Diözese Osnabrück (proxy, as attested in RG IV 06680)"@de .
+
+rgi:EA_Diocese_Osnabrueck
+    rdf:type fco:EntityAttestation ;
+    rdfs:label "Entity attestation: the diocese of Osnabrück in RG IV 06680/2"@en ;
+    fco:attestsEntity rgi:Diocese_Osnabrueck_att ;
+    fco:hasSource rgi:Regest_RG_IV_06680_2 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
     fcx:hasStatus fcx:validated .
 
@@ -1297,7 +1456,7 @@ rgi:PF_JdB_Traiect
     rdf:type fco:PersonFactoid ;
     rdfs:label "PersonFactoid: Johannes de Buren (Utrecht cluster)"@en ;
     rdfs:comment "The claim partition is expressed by source scoping: this person factoid covers the head and regest /1. Claims belonging to this person = assertions whose fco:hasSource is among these sources. A dedicated claim-cluster property is a known gap (G-4, see README)."@en ;
-    fco:asserts rgi:Actor_JdB_Traiect ;
+    fco:attestsEntity rgi:Actor_JdB_Traiect ;
     fco:hasSource rgi:Head_RG_IV_06680 , rgi:Regest_RG_IV_06680_1 ;
     prov:wasGeneratedBy rgi:Activity_Identification_run_2 ;
     fcx:hasStatus fcx:validated .
@@ -1305,7 +1464,7 @@ rgi:PF_JdB_Traiect
 rgi:PF_JdB_Bremen
     rdf:type fco:PersonFactoid ;
     rdfs:label "PersonFactoid: Johannes de Buren (Bremen cluster)"@en ;
-    fco:asserts rgi:Actor_JdB_Bremen ;
+    fco:attestsEntity rgi:Actor_JdB_Bremen ;
     fco:hasSource rgi:Regest_RG_IV_06680_2 ;
     prov:wasGeneratedBy rgi:Activity_Identification_run_2 ;
     fcx:hasStatus fcx:validated .
