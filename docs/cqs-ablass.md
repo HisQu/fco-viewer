@@ -46,3 +46,5 @@ Es kostet Geld an den Papst zu supplizieren.
 - Abllassprivileg ist keine gute Bezeichnung, denn es handelt sich eigentlich um eine passive Eigenschaft der Institution Ablässe verteilen zu können und nicht um etwas, dass sie aktiv tun muss.
 - Wie hieß die Beispiel ad-instar-Kirche?
 - Was machen wir, wenn der eigentliche Petent nicht im Kopf der Petentenvita steht? RG9/408
+    - Waren die im Kopf der Petentenvita genannten Personen die tatsächlichen Petenten oder wurde aus sie aus dem Inhalt des Regests rekonstruiert?
+    - Wer war der tatsächliche Petent 
