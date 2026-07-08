@@ -29,6 +29,11 @@
 #    S6  Dates: stated at regest level, month precision (day unknown, never
 #        defaulted), source-marked uncertainty, non-Gregorian calendar
 #    S7  Edition layer: printed vs. online manifestations (FRBR/Viewsari)
+#    S8  Content-level contradiction WITHOUT adjudication: competing papal
+#        provisions for the same benefice, annate payment as corroborating
+#        evidence — historical truth deliberately not asserted (CQ-B3)
+#    S9  Identity split: RG IV 06680, editors merged a Utrecht and a Bremen
+#        canon of the same name; historian splits by supersession (CQ-C3)
 #
 #  VOCABULARY REUSE (v0.3.x). Text content uses c4o:hasContent (SPAR C4O,
 #  domain frbr:Expression). Source derivation is carried by
@@ -50,10 +55,13 @@
 #     structural element it was extracted from.
 #
 #  DATA WARNING. RG IX 00109 with the single act "alt. port. 5. mart. 1468
-#  L 664 199r" is real. Regest RG IX 00109/2, its text, all dates outside
-#  5 March 1468, and all external identifiers are SYNTHETIC/ILLUSTRATIVE
-#  fixtures for the feasibility study — verify before any reuse beyond
-#  evaluation.
+#  L 664 199r" is real, as is vita RG IV 06680 (the known merged-person case;
+#  only its head and first two regesta are encoded here). Regest RG IX
+#  00109/2, the vitae RG IX 01234 and RG IX 04321 (double-provision fixture,
+#  built on the authentic formulas "de prov. …" / "oblig. sup. annat. …"),
+#  and all external identifiers are SYNTHETIC/ILLUSTRATIVE — verify before
+#  any reuse beyond evaluation. The historical partition of RG IV 06680's
+#  claims between the two canons is likewise illustrative.
 # ==============================================================================
 
 @prefix rgi:     <https://hisqu.de/rgi#> .
@@ -119,7 +127,8 @@ rgi:Activity_FactoidExtraction_run_1
     prov:wasAssociatedWith rgi:Agent_LLM_A ;
     prov:wasAssociatedWith <https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz> ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
-    prov:used rgi:Vita_RG_IX_00109 ;
+    prov:used rgi:Vita_RG_IX_00109 , rgi:Vita_RG_IX_01234 ,
+              rgi:Vita_RG_IX_04321 , rgi:Vita_RG_IV_06680 ;
     prov:used <https://hisqu.de/fco/0.1.0> ,
               <https://hisqu.de/ontology/0.1.0> ,
               <https://hisqu.de/fcx/0.1.0> ;
@@ -157,6 +166,19 @@ rgi:Activity_Identification_run_1
               <https://hisqu.de/ontology/0.1.0> ,
               <https://hisqu.de/fcx/0.1.0> ;
     prov:endedAtTime "2026-06-28T11:30:00Z"^^xsd:dateTime ;
+    fcx:promptVersion "annotation guideline v1.0" ;
+    fcx:moduleVersions "fco 0.1.0; rgo 0.1.0; fcx 0.1.0" .
+
+rgi:Activity_Identification_run_2
+    rdf:type fcx:ExtractionRun , prov:Activity ;
+    rdfs:label "Human identification pass 2: split of the merged vita RG IV 06680"@en ;
+    rdfs:comment "Human-generated person factoids and identifications use the same run mechanism as machine extraction (CQ-D7)."@en ;
+    prov:wasAssociatedWith rgi:User_Daniel_Motz ;
+    prov:used rgi:PF_JohannesDeBuren ;
+    prov:used <https://hisqu.de/fco/0.1.0> ,
+              <https://hisqu.de/ontology/0.1.0> ,
+              <https://hisqu.de/fcx/0.1.0> ;
+    prov:endedAtTime "2026-07-05T15:00:00Z"^^xsd:dateTime ;
     fcx:promptVersion "annotation guideline v1.0" ;
     fcx:moduleVersions "fco 0.1.0; rgo 0.1.0; fcx 0.1.0" .
 
@@ -685,8 +707,16 @@ rgi:Factoid_Marriage_A
     fcx:hasStatus fcx:validated .
 
 rgi:State_Marriage_A
-    rdf:type fco:State ;
+    rdf:type rgo:Marriage , rgo:MaritalStatusState , fco:State ;
     rdfs:label "State: marriage of Albertus and Anna (reading A)"@en ;
+    # Materialized from the rgo:Marriage hasValue restriction (reasoner-free):
+    rgo:maritalStatus rgo:married ;
+    # DATING: states and events carry NO date of their own. Their temporal
+    # indication is inferable from the stated date of the source unit(s) of
+    # the asserting factoid(s):
+    #   ?state ^fco:assertsState/fco:hasSource/fcx:statedDate ?date
+    # and it means only that the state held AROUND that date — regesta and
+    # charters may be predated or their dating conflated (see fcx:statedDate).
     fco:hasParticipation [
         rdf:type fco:Participation ;
         fco:participatingActor rgi:Actor_Albertus ;
@@ -721,13 +751,21 @@ rgi:Factoid_Marriage_B
     fcx:hasStatus fcx:rejected .
 
 rgi:State_Marriage_B
-    rdf:type fco:State ;
+    rdf:type rgo:Marriage , rgo:MaritalStatusState , fco:State ;
     rdfs:label "State: marriage of Anna to an unnamed person (reading B, rejected)"@en ;
+    rgo:maritalStatus rgo:married ;
     fco:hasParticipation [
         rdf:type fco:Participation ;
         fco:participatingActor rgi:Actor_Anna ;
         fco:inRole rgi:Role_Wife
     ] .
+
+###  Shortcut layer (CQ-A2): rgo:hasSpouse is MATERIALIZED from the validated
+###  marriage state (reading A) — never asserted directly. Rejected reading B
+###  contributes nothing to the shortcut layer. Both directions asserted for
+###  reasoner-free queries (rgo:hasSpouse is symmetric).
+rgi:Actor_Albertus rgo:hasSpouse rgi:Actor_Anna .
+rgi:Actor_Anna     rgo:hasSpouse rgi:Actor_Albertus .
 
 ###  The adjudication node — minted only because a conflict exists
 rgi:Adjudication_1
@@ -823,3 +861,490 @@ rgi:Event_Indulgence_1
         fco:participatingActor rgi:Actor_Anna ;
         fco:inRole rgi:Role_Grantee
     ] .
+
+
+# ==============================================================================
+#  8. S8: content-level contradiction WITHOUT adjudication (CQ-B3) —
+#     competing papal provisions for the same benefice, annate payment as
+#     corroborating evidence. SYNTHETIC vitae RG IX 01234 / RG IX 04321,
+#     built on the authentic RG formulas ("de prov. …", "oblig. sup.
+#     annat. …", cf. RG V 05037 and RG IV 06680).
+#
+#     Both provision factoids are correctly extracted and correctly reflect
+#     their source: both are fcx:validated, and NO fcx:Adjudication exists —
+#     the incompatibility is between the CONTENTS of two sources, not between
+#     readings of one span. Which provision prevailed ("historical reality")
+#     is deliberately out of scope; the annate obligation is recorded as
+#     evidence, and any conclusion drawn from it would be an
+#     fco:Interpretation authored by a historian, never extraction output.
+# ==============================================================================
+
+###  The contested benefice as a role individual
+rgi:Role_CanPreb_StSeveri_Erford
+    rdf:type fco:ActorRole , owl:NamedIndividual ;
+    rdfs:label "Kanonikat und Präbende an St. Severi, Erfurt"@de ,
+               "canonry and prebend at St Severus, Erfurt"@en .
+
+###  Vita of the first contender (SYNTHETIC)
+rgi:Vita_RG_IX_01234
+    rdf:type rgo:PetitionerVita ;
+    rdfs:label "RG IX 01234 — Petentenvita des Conradus de Monte (synthetic)"@en ;
+    frbr:isPartOf rgi:RG_Volume_IX ;
+    rgo:hasVitaHead rgi:Head_RG_IX_01234 ;
+    rgo:hasRegesta  rgi:Regest_RG_IX_01234_1 , rgi:Regest_RG_IX_01234_2 .
+
+rgi:Head_RG_IX_01234
+    rdf:type rgo:PetitionerVitaHead ;
+    rdfs:label "RG IX 01234, Kopf der Petentenvita (synthetic)"@en ;
+    c4o:hasContent "Conradus de Monte cler. Magunt. dioc." ;
+    prov:wasDerivedFrom rgi:RegSuppl_601_f88r ;
+    fco:hasAssertion rgi:PF_Conradus .
+
+rgi:Regest_RG_IX_01234_1
+    rdf:type rgo:Regesta ;
+    rdfs:label "RG IX 01234/1 (synthetic)"@en ;
+    c4o:hasContent "de prov. de can. et preb. eccl. s. Severi Erford. vac. p. o. Henrici Fabri 10. iun. 1466 S 601 88r" ;
+    fcx:statedDate "1466-06-10"^^edtf:EDTF ;
+    fcx:dateCalendar fcx:julianCalendar ;
+    rgo:hasLocationInArchive rgi:RegSuppl_601_f88r ;
+    frbr:summarizationOf rgi:RegSuppl_601_f88r ;
+    prov:wasDerivedFrom rgi:RegSuppl_601_f88r ;
+    fco:hasAssertion rgi:Factoid_Provision_Conradus .
+
+rgi:Regest_RG_IX_01234_2
+    rdf:type rgo:Regesta ;
+    rdfs:label "RG IX 01234/2 (synthetic): annate obligation"@en ;
+    c4o:hasContent "oblig. sup. annat. p. can. et preb. eccl. s. Severi Erford. 3. febr. 1468 A 9 55v" ;
+    fcx:statedDate "1468-02-03"^^edtf:EDTF ;
+    fcx:dateCalendar fcx:julianCalendar ;
+    rgo:hasLocationInArchive rgi:AnnReg_A9_f55v ;
+    frbr:summarizationOf rgi:AnnReg_A9_f55v ;
+    prov:wasDerivedFrom rgi:AnnReg_A9_f55v ;
+    fco:hasAssertion rgi:Factoid_Annates_Conradus .
+
+###  Vita of the second contender (SYNTHETIC)
+rgi:Vita_RG_IX_04321
+    rdf:type rgo:PetitionerVita ;
+    rdfs:label "RG IX 04321 — Petentenvita des Hermannus Textoris (synthetic)"@en ;
+    frbr:isPartOf rgi:RG_Volume_IX ;
+    rgo:hasVitaHead rgi:Head_RG_IX_04321 ;
+    rgo:hasRegesta  rgi:Regest_RG_IX_04321_1 .
+
+rgi:Head_RG_IX_04321
+    rdf:type rgo:PetitionerVitaHead ;
+    rdfs:label "RG IX 04321, Kopf der Petentenvita (synthetic)"@en ;
+    c4o:hasContent "Hermannus Textoris presb. Magunt. dioc." ;
+    prov:wasDerivedFrom rgi:RegLat_660_f143r ;
+    fco:hasAssertion rgi:PF_Hermannus .
+
+rgi:Regest_RG_IX_04321_1
+    rdf:type rgo:Regesta ;
+    rdfs:label "RG IX 04321/1 (synthetic)"@en ;
+    c4o:hasContent "de prov. de can. et preb. eccl. s. Severi Erford. vac. p. o. Henrici Fabri 22. iul. 1466 L 660 143r" ;
+    fcx:statedDate "1466-07-22"^^edtf:EDTF ;
+    fcx:dateCalendar fcx:julianCalendar ;
+    rgo:hasLocationInArchive rgi:RegLat_660_f143r ;
+    frbr:summarizationOf rgi:RegLat_660_f143r ;
+    prov:wasDerivedFrom rgi:RegLat_660_f143r ;
+    fco:hasAssertion rgi:Factoid_Provision_Hermannus .
+
+###  Curial units (synthetic folios; "A" series = Annatenregister)
+rgi:RegSuppl_601_f88r
+    rdf:type rgo:CurialUnitOfTransmission ;
+    rdfs:label "Reg. Suppl. 601, fol. 88r"@de ;
+    frbr:isPartOf rgi:RegSuppl_601 .
+
+rgi:RegLat_660
+    rdf:type rgo:CurialUnitOfTransmission ;
+    rdfs:label "Reg. Lat. 660 (Lateranregister)"@de .
+
+rgi:RegLat_660_f143r
+    rdf:type rgo:CurialUnitOfTransmission ;
+    rdfs:label "Reg. Lat. 660, fol. 143r"@de ;
+    frbr:isPartOf rgi:RegLat_660 .
+
+rgi:AnnReg_A9
+    rdf:type rgo:CurialUnitOfTransmission ;
+    rdfs:label "Annatenregister A 9"@de .
+
+rgi:AnnReg_A9_f55v
+    rdf:type rgo:CurialUnitOfTransmission ;
+    rdfs:label "Annatenregister A 9, fol. 55v"@de ;
+    frbr:isPartOf rgi:AnnReg_A9 .
+
+###  Persons (proxies + person factoids)
+rgi:Actor_Conradus
+    rdf:type fco:Person ;
+    rdfs:label "Conradus de Monte (proxy, vita RG IX 01234)"@en .
+
+rgi:Actor_Hermannus
+    rdf:type fco:Person ;
+    rdfs:label "Hermannus Textoris (proxy, vita RG IX 04321)"@en .
+
+rgi:PF_Conradus
+    rdf:type fco:PersonFactoid ;
+    rdfs:label "PersonFactoid: Conradus de Monte"@en ;
+    fco:asserts rgi:Actor_Conradus ;
+    fco:hasSource rgi:Head_RG_IX_01234 ;
+    prov:wasDerivedFrom rgi:Head_RG_IX_01234 ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:PF_Hermannus
+    rdf:type fco:PersonFactoid ;
+    rdfs:label "PersonFactoid: Hermannus Textoris"@en ;
+    fco:asserts rgi:Actor_Hermannus ;
+    fco:hasSource rgi:Head_RG_IX_04321 ;
+    prov:wasDerivedFrom rgi:Head_RG_IX_04321 ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+###  The two competing provision claims — BOTH validated, NO adjudication
+rgi:Factoid_Provision_Conradus
+    rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Claim: provision of Conradus to the canonry and prebend of St Severus, Erfurt (RG IX 01234/1, synthetic)"@en ;
+    fco:assertsEvent rgi:Event_Provision_Conradus ;
+    fco:hasSource rgi:Regest_RG_IX_01234_1 ;
+    prov:wasDerivedFrom rgi:Regest_RG_IX_01234_1 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IX_01234_1 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "de prov. de can. et preb. eccl. s. Severi Erford." ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 0 ; oa:end 49 ]
+        ]
+    ] ;
+    fcx:sourceMarkedUncertain false ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:Event_Provision_Conradus
+    rdf:type rgo:ProvisionEvent , fco:Event ;
+    rdfs:label "Provision des Conradus de Monte auf Kanonikat und Präbende St. Severi, Erfurt"@de ;
+    fco:hasParticipation [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_Conradus ;
+        fco:inRole rgi:Role_CanPreb_StSeveri_Erford
+    ] .
+
+rgi:Factoid_Provision_Hermannus
+    rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Claim: provision of Hermannus to the SAME canonry and prebend of St Severus, Erfurt (RG IX 04321/1, synthetic)"@en ;
+    rdfs:comment "Content-level contradiction with rgi:Factoid_Provision_Conradus: same benefice (same role individual), same vacancy (p. o. Henrici Fabri), different persons. BOTH factoids are validated and NO adjudication node exists — each source really makes its claim; the incompatibility is historical, not extractional (CQ-B3: contradictions representable side by side, detectable by query, not resolved)."@en ;
+    fco:assertsEvent rgi:Event_Provision_Hermannus ;
+    fco:hasSource rgi:Regest_RG_IX_04321_1 ;
+    prov:wasDerivedFrom rgi:Regest_RG_IX_04321_1 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IX_04321_1 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "de prov. de can. et preb. eccl. s. Severi Erford." ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 0 ; oa:end 49 ]
+        ]
+    ] ;
+    fcx:sourceMarkedUncertain false ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:Event_Provision_Hermannus
+    rdf:type rgo:ProvisionEvent , fco:Event ;
+    rdfs:label "Provision des Hermannus Textoris auf Kanonikat und Präbende St. Severi, Erfurt"@de ;
+    fco:hasParticipation [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_Hermannus ;
+        fco:inRole rgi:Role_CanPreb_StSeveri_Erford
+    ] .
+
+###  The annate obligation: strong corroborating evidence that Conradus
+###  actually obtained the benefice — recorded as a claim like any other.
+###  The conclusion itself ("Conradus really held it") is historical reality,
+###  out of scope; if a historian wants to record it, it enters as an
+###  fco:Interpretation citing this factoid — never as extraction output.
+rgi:Factoid_Annates_Conradus
+    rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Claim: Conradus obliged for the annates of the canonry and prebend of St Severus, Erfurt (RG IX 01234/2, synthetic)"@en ;
+    fco:assertsEvent rgi:Event_Annates_Conradus ;
+    fco:hasSource rgi:Regest_RG_IX_01234_2 ;
+    prov:wasDerivedFrom rgi:Regest_RG_IX_01234_2 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IX_01234_2 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "oblig. sup. annat." ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 0 ; oa:end 18 ]
+        ]
+    ] ;
+    fcx:sourceMarkedUncertain false ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:Event_Annates_Conradus
+    rdf:type rgo:AnnatePaymentEvent , fco:Event ;
+    rdfs:label "Annatenverpflichtung des Conradus für Kanonikat und Präbende St. Severi, Erfurt"@de ;
+    rdfs:comment "The participation reuses the benefice role individual: Conradus is obliged for annates AS (incoming) holder of this benefice — which is what makes the annate evidence queryable against the competing provisions (same role, CQ-B3 dossier)."@en ;
+    fco:hasParticipation [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_Conradus ;
+        fco:inRole rgi:Role_CanPreb_StSeveri_Erford
+    ] .
+
+
+# ==============================================================================
+#  9. S9: identity split of a merged vita (CQ-C1/C3) — RG IV 06680 (REAL).
+#     The RG editors merged a Utrecht canon and a Bremen canon of the same
+#     name into one vita. The vita (source structure) is inviolable; the
+#     split happens in the identity layer: the vita-scoped PersonFactoid —
+#     which IS the editors' implicit same-person claim — is superseded by two
+#     finer, source-scoped PersonFactoids, each identified with its own
+#     canonical person. Recorded by adjudication; nothing deleted.
+#     Only the head and the first two regesta are encoded; the partition
+#     (regest 1 → Utrecht, regest 2 → Bremen) is illustrative.
+# ==============================================================================
+
+###  Roles
+rgi:Role_Prepos_BMariae_Traiect
+    rdf:type fco:ActorRole , owl:NamedIndividual ;
+    rdfs:label "Propstei St. Marien, Utrecht"@de ,
+               "provostship of St Mary's, Utrecht"@en .
+
+rgi:Role_CanPreb_Bremen
+    rdf:type fco:ActorRole , owl:NamedIndividual ;
+    rdfs:label "Kanonikat und Präbende am Dom zu Bremen"@de ,
+               "canonry and prebend at Bremen cathedral"@en .
+
+###  Vita structure (REAL text)
+rgi:Vita_RG_IV_06680
+    rdf:type rgo:PetitionerVita ;
+    rdfs:label "RG IV 06680 — Petentenvita des Johannes de Buren (merged-person case)"@en ;
+    frbr:isPartOf rgi:RG_Volume_IV ;
+    rgo:hasVitaHead rgi:Head_RG_IV_06680 ;
+    rgo:hasRegesta  rgi:Regest_RG_IV_06680_1 , rgi:Regest_RG_IV_06680_2 .
+
+rgi:Head_RG_IV_06680
+    rdf:type rgo:PetitionerVitaHead ;
+    rdfs:label "RG IV 06680, Kopf der Petentenvita"@de ;
+    c4o:hasContent "Johannes de Buren Bueren can. Traiect. studens Parisiis in iure can. de bar. gen." ;
+    fco:hasAssertion rgi:NMF_JohannesDeBuren , rgi:VNMF_Bueren , rgi:PF_JohannesDeBuren .
+
+rgi:Regest_RG_IV_06680_1
+    rdf:type rgo:Regesta ;
+    rdfs:label "RG IV 06680/1"@de ;
+    c4o:hasContent "de prov. si neutri de prepos. eccl. b. Marie Traiect. vac. p. o. Theoderici de Bentem sup. qua litig. contra Georgium de Pala script. et Petrum card. Camerac., n. o. lite sup. prepos. eccl. Elsten. 29 nov. 1417 S 105 48." ;
+    fcx:statedDate "1417-11-29"^^edtf:EDTF ;
+    fcx:dateCalendar fcx:julianCalendar ;
+    rgo:hasLocationInArchive rgi:RegSuppl_105_f48 ;
+    frbr:summarizationOf rgi:RegSuppl_105_f48 ;
+    prov:wasDerivedFrom rgi:RegSuppl_105_f48 ;
+    fco:hasAssertion rgi:Factoid_Provision_Buren_Traiect .
+
+rgi:Regest_RG_IV_06680_2
+    rdf:type rgo:Regesta ;
+    rdfs:label "RG IV 06680/2"@de ;
+    c4o:hasContent "de prov. si neutri de can. et preb. Bremen. vac. p. o. Johannis Gastrow aud. sup. quibus litig. contra Ortgist Spaden, n. o. par. eccl. in Meppen Osnaburg. dioc., capella s. Nicolai in castro Yborch d. dioc. 5 dec. 1417 S 105 290." ;
+    fcx:statedDate "1417-12-05"^^edtf:EDTF ;
+    fcx:dateCalendar fcx:julianCalendar ;
+    rgo:hasLocationInArchive rgi:RegSuppl_105_f290 ;
+    frbr:summarizationOf rgi:RegSuppl_105_f290 ;
+    prov:wasDerivedFrom rgi:RegSuppl_105_f290 ;
+    fco:hasAssertion rgi:Factoid_Provision_Buren_Bremen .
+
+rgi:RegSuppl_105
+    rdf:type rgo:CurialUnitOfTransmission ;
+    rdfs:label "Reg. Suppl. 105 (Supplikenregister)"@de .
+
+rgi:RegSuppl_105_f48
+    rdf:type rgo:CurialUnitOfTransmission ;
+    rdfs:label "Reg. Suppl. 105, fol. 48"@de ;
+    frbr:isPartOf rgi:RegSuppl_105 .
+
+rgi:RegSuppl_105_f290
+    rdf:type rgo:CurialUnitOfTransmission ;
+    rdfs:label "Reg. Suppl. 105, fol. 290"@de ;
+    frbr:isPartOf rgi:RegSuppl_105 .
+
+###  Extraction stratum: vita-scoped proxy, person factoid, name mentions
+###  (what run 1 produced BEFORE the split)
+rgi:Actor_JohannesDeBuren
+    rdf:type fco:Person ;
+    rdfs:label "Johannes de Buren (vita-scoped proxy, RG IV 06680 — in reality two persons)"@en .
+
+rgi:PF_JohannesDeBuren
+    rdf:type fco:PersonFactoid ;
+    rdfs:label "PersonFactoid: Johannes de Buren (the editors' implicit same-person claim)"@en ;
+    rdfs:comment "A PersonFactoid IS a same-person claim over its mentions. Here it is wrong: the vita merges a Utrecht and a Bremen canon of the same name. Superseded by the two finer person factoids — retained, never deleted (CQ-C3)."@en ;
+    fco:asserts rgi:Actor_JohannesDeBuren ;
+    fco:hasSource rgi:Head_RG_IV_06680 ;
+    prov:wasDerivedFrom rgi:Head_RG_IV_06680 ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:superseded ;
+    fcx:supersededBy rgi:PF_JdB_Traiect , rgi:PF_JdB_Bremen .
+
+rgi:NMF_JohannesDeBuren
+    rdf:type fco:NameMentionedFactoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Name mention \"Johannes de Buren\" in the head of RG IV 06680"@en ;
+    rdfs:comment "The shared name is the CAUSE of the merge; the mention itself remains attached to the superseded person factoid — it belongs to both real persons and cannot be partitioned."@en ;
+    fco:nameMentioned "Johannes de Buren" ;
+    fco:refersToPersonFactoid rgi:PF_JohannesDeBuren ;
+    fco:hasSource rgi:Head_RG_IV_06680 ;
+    prov:wasDerivedFrom rgi:Head_RG_IV_06680 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Head_RG_IV_06680 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact  "Johannes de Buren" ;
+            oa:suffix " Bueren" ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 0 ; oa:end 17 ]
+        ]
+    ] ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:VNMF_Bueren
+    rdf:type fco:VariantNameMentionedFactoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Variant name mention \"Bueren\" in the head of RG IV 06680"@en ;
+    fco:nameMentioned "Bueren" ;
+    fco:refersToPersonFactoid rgi:PF_JohannesDeBuren ;
+    fco:hasSource rgi:Head_RG_IV_06680 ;
+    prov:wasDerivedFrom rgi:Head_RG_IV_06680 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Head_RG_IV_06680 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact  "Bueren" ;
+            oa:prefix "Johannes de Buren " ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 18 ; oa:end 24 ]
+        ]
+    ] ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+###  The two provision claims (extraction output; participations point to the
+###  ORIGINAL vita-scoped proxy — extraction history is never rewritten; the
+###  partition lives in the identity layer below via source scoping)
+rgi:Factoid_Provision_Buren_Traiect
+    rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Claim: provision (si neutri) to the provostship of St Mary's, Utrecht (RG IV 06680/1)"@en ;
+    fco:assertsEvent rgi:Event_Provision_Buren_Traiect ;
+    fco:hasSource rgi:Regest_RG_IV_06680_1 ;
+    prov:wasDerivedFrom rgi:Regest_RG_IV_06680_1 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IV_06680_1 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "de prov. si neutri de prepos. eccl. b. Marie Traiect." ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 0 ; oa:end 53 ]
+        ]
+    ] ;
+    fcx:sourceMarkedUncertain false ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:Event_Provision_Buren_Traiect
+    rdf:type rgo:ProvisionEvent , fco:Event ;
+    rdfs:label "Provision (si neutri) auf die Propstei St. Marien, Utrecht"@de ;
+    fco:hasParticipation [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_JohannesDeBuren ;
+        fco:inRole rgi:Role_Prepos_BMariae_Traiect
+    ] .
+
+rgi:Factoid_Provision_Buren_Bremen
+    rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
+    rdfs:label "Claim: provision (si neutri) to the canonry and prebend at Bremen (RG IV 06680/2)"@en ;
+    fco:assertsEvent rgi:Event_Provision_Buren_Bremen ;
+    fco:hasSource rgi:Regest_RG_IV_06680_2 ;
+    prov:wasDerivedFrom rgi:Regest_RG_IV_06680_2 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_IV_06680_2 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact "de prov. si neutri de can. et preb. Bremen." ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 0 ; oa:end 43 ]
+        ]
+    ] ;
+    fcx:sourceMarkedUncertain false ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:Event_Provision_Buren_Bremen
+    rdf:type rgo:ProvisionEvent , fco:Event ;
+    rdfs:label "Provision (si neutri) auf Kanonikat und Präbende am Dom zu Bremen"@de ;
+    fco:hasParticipation [
+        rdf:type fco:Participation ;
+        fco:participatingActor rgi:Actor_JohannesDeBuren ;
+        fco:inRole rgi:Role_CanPreb_Bremen
+    ] .
+
+###  Identity layer: the historian's split (human run 2). Finer person
+###  factoids, source-scoped to their attestation clusters — each IS a
+###  same-person claim over a SUBSET of the vita.
+rgi:Actor_JdB_Traiect
+    rdf:type fco:Person ;
+    rdfs:label "Johannes de Buren, Domherr zu Utrecht (split proxy)"@en .
+
+rgi:Actor_JdB_Bremen
+    rdf:type fco:Person ;
+    rdfs:label "Johannes de Buren, Domherr zu Bremen (split proxy)"@en .
+
+rgi:PF_JdB_Traiect
+    rdf:type fco:PersonFactoid ;
+    rdfs:label "PersonFactoid: Johannes de Buren (Utrecht cluster)"@en ;
+    rdfs:comment "The claim partition is expressed by source scoping: this person factoid covers the head and regest /1. Claims belonging to this person = assertions whose fco:hasSource is among these sources. A dedicated claim-cluster property is a known gap (G-4, see README)."@en ;
+    fco:asserts rgi:Actor_JdB_Traiect ;
+    fco:hasSource rgi:Head_RG_IV_06680 , rgi:Regest_RG_IV_06680_1 ;
+    prov:wasGeneratedBy rgi:Activity_Identification_run_2 ;
+    fcx:hasStatus fcx:validated .
+
+rgi:PF_JdB_Bremen
+    rdf:type fco:PersonFactoid ;
+    rdfs:label "PersonFactoid: Johannes de Buren (Bremen cluster)"@en ;
+    fco:asserts rgi:Actor_JdB_Bremen ;
+    fco:hasSource rgi:Regest_RG_IV_06680_2 ;
+    prov:wasGeneratedBy rgi:Activity_Identification_run_2 ;
+    fcx:hasStatus fcx:validated .
+
+###  Canonical persons and their identifications
+rgi:Person_JdB_Utrecht
+    rdf:type fco:Person , owl:NamedIndividual ;
+    fco:preferredNameForThePerson "Johannes de Buren (Domherr zu Utrecht)" ;
+    rdfs:label "Johannes de Buren, canon of Utrecht (canonical entity)"@en .
+
+rgi:Person_JdB_Bremen
+    rdf:type fco:Person , owl:NamedIndividual ;
+    fco:preferredNameForThePerson "Johannes de Buren (Domherr zu Bremen)" ;
+    rdfs:label "Johannes de Buren, canon of Bremen (canonical entity)"@en .
+
+rgi:NEIA_JdB_Traiect
+    rdf:type fco:NamedEntityIdentificationAssertion ;
+    rdfs:label "Identification: Utrecht cluster = Johannes de Buren, canon of Utrecht"@en ;
+    fco:identifiedFrom rgi:PF_JdB_Traiect ;
+    fco:identifiedWith rgi:Person_JdB_Utrecht ;
+    prov:wasGeneratedBy rgi:Activity_Identification_run_2 ;
+    prov:wasAttributedTo rgi:User_Daniel_Motz ;
+    fcx:hasStatus fcx:validated .
+
+rgi:NEIA_JdB_Bremen
+    rdf:type fco:NamedEntityIdentificationAssertion ;
+    rdfs:label "Identification: Bremen cluster = Johannes de Buren, canon of Bremen"@en ;
+    fco:identifiedFrom rgi:PF_JdB_Bremen ;
+    fco:identifiedWith rgi:Person_JdB_Bremen ;
+    prov:wasGeneratedBy rgi:Activity_Identification_run_2 ;
+    prov:wasAttributedTo rgi:User_Daniel_Motz ;
+    fcx:hasStatus fcx:validated .
+
+###  The split decision, recorded (CQ-D3 machinery reused at identity level)
+rgi:Adjudication_2
+    rdf:type fcx:Adjudication , prov:Activity ;
+    rdfs:label "Adjudication: split of the merged vita RG IV 06680"@en ;
+    fcx:adjudicates rgi:PF_JohannesDeBuren ;
+    fcx:accepts     rgi:PF_JdB_Traiect , rgi:PF_JdB_Bremen ;
+    prov:wasAssociatedWith rgi:User_Daniel_Motz ;
+    prov:endedAtTime "2026-07-05T15:00:00Z"^^xsd:dateTime ;
+    rdfs:comment "Rationale: RG IV 06680 is known to merge a Utrecht Domherr and a Bremen Domherr of the same name. The editors' same-person claim (the vita-scoped PersonFactoid) is superseded — not deleted — by two source-scoped person factoids, each identified with its own canonical person. The vita itself is untouched: source structure is inviolable; identity is revisable."@en .
