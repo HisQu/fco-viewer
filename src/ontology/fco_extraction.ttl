@@ -329,7 +329,18 @@ of its source unit, distinct from fcx:contentDate), CQ-B7 (dossier ordered by
 date: join assertion → fco:hasSource → fcx:statedDate), CQ-G1 (date →
 qualifier). Reduced precision is expressed by omitting EDTF components
 ("1447-10" = day unknown) and MUST NOT be normalized to the first day of the
-month or year. See fcx:dateCalendar for the calendar context."""@en ;
+month or year. See fcx:dateCalendar for the calendar context.
+
+INDICATION SEMANTICS. The stated date indicates only that the events and
+states asserted by the source unit held AROUND that date — never a start,
+end, or exact occurrence date of the asserted content. Dating in the
+transmission may be artificially altered: charters can be predated, and the
+regesta creators may have conflated dates. For this reason the date is
+deliberately kept ONLY on the source unit and is never materialized onto
+events or states; the temporal indication of an event or state is obtained by
+inference over the claim layer:
+  ?event ^fco:assertsEvent/fco:hasSource/fcx:statedDate ?date
+  ?state ^fco:assertsState/fco:hasSource/fcx:statedDate ?date"""@en ;
     rdfs:isDefinedBy <https://hisqu.de/fcx#> .
 
 
