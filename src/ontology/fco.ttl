@@ -30,9 +30,9 @@
 <https://hisqu.de/fco>
     rdf:type owl:Ontology ;
 
-    owl:versionIRI     <https://hisqu.de/fco/0.3.0> ;
-    owl:versionInfo    "0.3.0" ;
-    dcterms:modified   "2026-07-08"^^xsd:date ;
+    owl:versionIRI     <https://hisqu.de/fco/0.4.0> ;
+    owl:versionInfo    "0.4.0" ;
+    dcterms:modified   "2026-07-09"^^xsd:date ;
 
     owl:imports <http://www.w3.org/ns/prov#> ;
     owl:imports <http://www.w3.org/ns/oa#> ;
@@ -242,12 +242,12 @@ text, and describes the participating actors in their respective roles."""@en ;
 
     skos:scopeNote
         """Faktoide bilden die Vermittlungsschicht zwischen Quelltextfragmenten und Ereignissen:
-Ein Fragment hat Faktoide (fco:hasAssertion); ein Faktoid behauptet Ereignisse
+Ein Fragment hat Aussagen (fco:hasAssertion); ein Faktoid behauptet Ereignisse
 (fco:assertsEvent). Datierungen am Faktoid beschreiben die quellennahe Aussage, während
 Datierungen am Ereignis nur für erschlossene oder konsolidierte historische Datierungen
 verwendet werden sollen."""@de ,
         """Factoids form the mediating layer between source text fragments and events: a fragment
-has factoids (fco:hasAssertion); a factoid asserts events (fco:assertsEvent). Dates on a
+has assertions (fco:hasAssertion); a factoid asserts events (fco:assertsEvent). Dates on a
 factoid describe the source-near claim, while dates on an event should be reserved for
 inferred or consolidated historical dating."""@en ;
 
@@ -932,7 +932,9 @@ the preferred name."""@en ;
 #     dictus/d., idem, prefatus, ut prius) pointing back to an ANTECEDENT
 #     MENTION within the same discourse unit;
 #   - EntityAttestation: the revisable claim that a set of mentions
-#     introduces ONE discourse entity (the former PersonFactoid role).
+#     introduces ONE discourse entity inside a coherent text fragment.
+#   - EntityEvidenceSet: a cross-fragment evidence cluster used for identity
+#     interpretation and external authority matching.
 #  Coreference resolution is one INPUT to attestation bundling; they are not
 #  the same thing.
 #
@@ -1100,22 +1102,95 @@ fco:EntityAttestation
 
     obo:IAO_0000115
         """Die revidierbare Behauptung, dass eine Menge von Erwähnungen ein
-und dieselbe Diskursentität einführt. Die Attestation behauptet eine
-quellennahe Proxy-Entität (fco:attestsEntity), deren Typisierung (fco:Person,
-Pfründe, Kirche …) die Entitätsart trägt. Attestationen sind die Einheit der
-Identifikation (fco:identifiedFrom) und der Zusammenführungs-/
-Aufspaltungsrevision (fcx:supersededBy)."""@de ,
+und dieselbe Diskursentität innerhalb eines kohärenten Textfragments
+einführt oder auf sie verweist. Die Attestation behauptet eine quellennah
+interpretierte Proxy-Entität (fco:attestsEntity), deren Typisierung
+(fco:Person, Pfründe, Kirche …) die Entitätsart trägt."""@de ,
         """The revisable claim that a set of mentions introduces one and the
-same discourse entity. The attestation asserts a source-near proxy entity
-(fco:attestsEntity) whose typing (fco:Person, benefice, church …) carries the
-entity kind. Attestations are the unit of identification
-(fco:identifiedFrom) and of merge/split revision (fcx:supersededBy)."""@en ;
+same discourse entity within a coherent text fragment or refers to it. The
+attestation asserts a source-near interpreted proxy entity (fco:attestsEntity)
+whose typing (fco:Person, benefice, church …) carries the entity kind."""@en ;
 
     skos:scopeNote
-        """Generalisiert fco:PersonFactoid auf beliebige benannte Entitäten;
-NICHT mit Koreferenz (fco:CoreferentMention) zu verwechseln."""@de ,
-        """Generalizes fco:PersonFactoid to arbitrary named entities; NOT to
-be confused with coreference (fco:CoreferentMention)."""@en ;
+        """v0.4.0: Entitätsattestationen bleiben lokal textgebunden. Die
+übergreifende Bündelung mehrerer Attestationen für Identifikation und
+Normdatenabgleich erfolgt über fco:EntityEvidenceSet; sie ist NICHT Teil der
+Faktoid-Hierarchie. NICHT mit Koreferenz (fco:CoreferentMention) zu
+verwechseln."""@de ,
+        """v0.4.0: Entity attestations remain locally text-bound. Cross-fragment
+bundling of multiple attestations for identification and authority matching is
+handled by fco:EntityEvidenceSet; it is NOT part of the factoid hierarchy. NOT
+to be confused with coreference (fco:CoreferentMention)."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#EntityEvidenceSet
+# ------------------------------------------------------------------------------
+fco:EntityEvidenceSet
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Assertion ;
+    # v0.4.0: evidence sets are assertion-like identity/evidence clusters, not
+    # propositional factoids and not text-grounded ExtractedContent by class
+    # axiom. Individual extraction-produced clusters MAY be additionally typed
+    # fco:ExtractedContent when warranted.
+
+    rdfs:label
+        "Entitätsevidenzmenge"@de ,
+        "Entity Evidence Set"@en ;
+
+    obo:IAO_0000115
+        """Ein revidierbares Evidenzbündel, das eine oder mehrere
+Entitätsattestationen als Evidenz für eine mutmaßliche quellennahe Entität
+zusammenführt, auch über mehrere Fragmente oder Regesten hinweg. Die
+Entitätsart wird an der durch fco:evidencesEntity verknüpften Entität
+typisiert, nicht durch Unterklassen der Evidenzmenge."""@de ,
+        """A revisable evidence cluster grouping one or more entity
+attestations as evidence for one putative source-near entity, including across
+multiple fragments or regesta. The entity kind is carried by the entity linked
+via fco:evidencesEntity, not by subclasses of the evidence set."""@en ;
+
+    skos:scopeNote
+        """Trennt benannte Entitäten von propositionalen Faktoiden: Eine
+EntityEvidenceSet ist Grundlage für Identifikation und Revision von
+Entitätsclustern, aber keine Behauptung wie 'Person hält Pfründe'."""@de ,
+        """Separates named entities from propositional factoids: an
+EntityEvidenceSet is the basis for identification and revision of entity
+clusters, but is not a claim such as 'person holds benefice'."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#EntityIdentificationAssertion
+# ------------------------------------------------------------------------------
+fco:EntityIdentificationAssertion
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Interpretation ;
+
+    rdfs:label
+        "Entitätsidentifikations-Aussage"@de ,
+        "Entity Identification Assertion"@en ;
+
+    obo:IAO_0000115
+        """Eine reifizierte Interpretation, die eine EntityEvidenceSet mit
+einer kanonischen oder externen Entität (z. B. lokaler Normdatensatz,
+FactGrid, GND, Wikidata) identifiziert. Die Identifikation ist selbst
+provenienz- und statusfähig und darf nicht durch owl:sameAs an der
+Evidenzmenge ersetzt werden."""@de ,
+        """A reified interpretation identifying an EntityEvidenceSet with a
+canonical or external entity (e.g. local authority record, FactGrid, GND,
+Wikidata). The identification itself carries provenance and lifecycle status
+and must not be replaced by owl:sameAs on the evidence set."""@en ;
+
+    skos:scopeNote
+        """Die Ziel-Entität trägt ihre eigene Typisierung; fco:identifiedWith
+hat deshalb bewusst keine feste Range."""@de ,
+        """The target entity carries its own typing; therefore fco:identifiedWith
+deliberately has no fixed range."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
@@ -1138,6 +1213,59 @@ purpose."""@en ;
 
 
 # ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#hasEvidenceAttestation
+# ------------------------------------------------------------------------------
+fco:hasEvidenceAttestation
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fco:EntityEvidenceSet ;
+    rdfs:range  fco:EntityAttestation ;
+    rdfs:label "hat Evidenzattestation"@de ,
+               "has evidence attestation"@en ;
+    obo:IAO_0000115
+        """Verknüpft eine EntityEvidenceSet mit einer lokalen
+Entitätsattestation, die als Evidenz für den Entitätscluster dient."""@de ,
+        """Links an EntityEvidenceSet to a local EntityAttestation that serves
+as evidence for the entity cluster."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#evidencesEntity
+# ------------------------------------------------------------------------------
+fco:evidencesEntity
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fco:EntityEvidenceSet ;
+    rdfs:label "belegt Entität"@de , "evidences entity"@en ;
+    obo:IAO_0000115
+        """Verknüpft eine EntityEvidenceSet mit der quellennahen Entität, die
+durch das Evidenzbündel belegt wird. Keine Range-Angabe: die Entitätsart wird
+an der Zielentität selbst typisiert."""@de ,
+        """Links an EntityEvidenceSet to the source-near entity evidenced by
+the cluster. No range is stated: the entity kind is typed on the target entity
+itself."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#usesEntityEvidenceSet
+# ------------------------------------------------------------------------------
+fco:usesEntityEvidenceSet
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fco:Assertion ;
+    rdfs:range  fco:EntityEvidenceSet ;
+    rdfs:label "verwendet Entitätsevidenzmenge"@de ,
+               "uses entity evidence set"@en ;
+    obo:IAO_0000115
+        """Verknüpft eine Aussage, insbesondere ein propositionaler
+Faktoid-Knoten, mit einer EntityEvidenceSet, deren quellennahe Entität in der
+behaupteten Ereignis- oder Zustandsstruktur verwendet wird."""@de ,
+        """Links an assertion, especially a propositional factoid node, to an
+EntityEvidenceSet whose source-near entity is used in the asserted event or
+state structure."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
 ###  https://hisqu.de/fco#refersToEntityAttestation
 # ------------------------------------------------------------------------------
 fco:refersToEntityAttestation
@@ -1151,99 +1279,6 @@ fco:refersToEntityAttestation
 bündelt."""@de ,
         """Links a mention to the entity attestation that bundles it."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
-
-
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#PersonFactoid
-# ------------------------------------------------------------------------------
-fco:PersonFactoid
-    rdf:type owl:Class ;
-
-    rdfs:subClassOf fco:EntityAttestation ;
-
-    rdfs:label
-        "Personen-Faktoid"@de ,
-        "PersonFactoid"@en ;
-
-    obo:IAO_0000115
-        """Ein Faktoid, das eine Person bündelt, die in einem oder mehreren RG-Strukturelementen
-erwähnt wird. Das PersonFactoid ist der zentrale Knotenpunkt für alle quellenbezogenen Aussagen
-über dieselbe Person innerhalb einer Petentenvita: Namensnennungen, Varianten, Teilnahmen an
-Ereignissen."""@de ,
-        """A factoid that aggregates a person mentioned in one or more RG structural elements.
-The PersonFactoid is the central hub for all source-near claims about the same person within
-a petitioner vita: name mentions, variant names, participations in events."""@en ;
-
-    obo:IAO_0000112
-        """rgi:PersonFactoid_Johannes-de-Lysura_1 als zentraler Knotenpunkt für alle
-Namensnennungen und Varianten des Johannes de Lysura in Band V des RG."""@de ,
-        """rgi:PersonFactoid_Johannes-de-Lysura_1 as the central hub for all name mentions and
-variant names of Johannes de Lysura in RG volume V."""@en ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#NameMentionedFactoid
-# ------------------------------------------------------------------------------
-fco:NameMentionedFactoid
-    rdf:type owl:Class ;
-
-    rdfs:subClassOf fco:ExplicitMention ;
-
-    rdfs:label
-        "Namensnennungs-Faktoid"@de ,
-        "NameMentionedFactoid"@en ;
-
-    obo:IAO_0000115
-        """Ein Faktoid, das eine konkrete Namensnennung einer Person in einem RG-Strukturelement
-dokumentiert. Es hält die diplomatisch getreue Namenform aus dem Quelltext fest und verweist
-auf den Textteil, aus dem es gewonnen wurde. Mehrere NameMentionedFactoids können denselben
-Textbereich referenzieren (z.B. diplomatische und editorisch erweiterte Form)."""@de ,
-        """A factoid documenting a concrete name mention of a person in an RG structural element.
-It records the diplomatically faithful name form from the source text and points to the text
-span from which it was extracted. Multiple NameMentionedFactoids may reference the same text
-span (e.g. diplomatic and editorially expanded form)."""@en ;
-
-    obo:IAO_0000112
-        """rgi:NameMentionedFactoid-Johannes-de-Lysura_1 mit dem diplomatischen Namenform
-„Johannes de Lysura", gewonnen aus einem Textstück des Regests RG V 05037."""@de ,
-        """rgi:NameMentionedFactoid-Johannes-de-Lysura_1 with the diplomatic name form
-'Johannes de Lysura', extracted from a text chunk of regest RG V 05037."""@en ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#VariantNameMentionedFactoid
-# ------------------------------------------------------------------------------
-fco:VariantNameMentionedFactoid
-    rdf:type owl:Class ;
-
-    rdfs:subClassOf :NameMentionedFactoid ;
-
-    rdfs:label
-        "Namensvariantennennung-Faktoid"@de ,
-        "VariantNameMentionedFactoid"@en ;
-
-    obo:IAO_0000115
-        """Ein Faktoid, das eine Namensvariante einer Person dokumentiert, die im Quelltext in
-Klammern oder als alternativer Name angegeben ist. Das Faktoid hält die quellennahe Form fest;
-ob die Variante tatsächlich der historischen Person zugeordnet wird, wird separat durch eine
-:VariantNameUsageAssertion ausgedrückt."""@de ,
-        """A factoid documenting a variant name form of a person given in the source text
-(typically in parentheses as an alternative spelling). The factoid records the source-near form;
-whether the variant is actually attributed to the historical person is expressed separately
-by a :VariantNameUsageAssertion."""@en ;
-
-    obo:IAO_0000112
-        """rgi:VariantNameMentionedFactoid-Johannes-de-Lysura_Lesura aus dem Textstück
-„(Laysura, Lesura, Lazura)" im Regest RG V 05037."""@de ,
-        """rgi:VariantNameMentionedFactoid-Johannes-de-Lysura_Lesura from the text chunk
-'(Laysura, Lesura, Lazura)' in regest RG V 05037."""@en ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
 
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#VariantNameUsageAssertion
@@ -1274,91 +1309,9 @@ person Johannes de Lysura was known under the variant form 'Lesura'."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
 
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#NamedEntityIdentificationAssertion
-# ------------------------------------------------------------------------------
-fco:NamedEntityIdentificationAssertion
-    rdf:type owl:Class ;
-
-    rdfs:subClassOf fco:Interpretation ;
-
-    rdfs:label
-        "Entitätsidentifikations-Aussage"@de ,
-        "NamedEntityIdentificationAssertion"@en ;
-
-    obo:IAO_0000115
-        """Eine Interpretation, die eine im Quelltext erwähnte Person (repräsentiert durch ein
-PersonFactoid) mit einer historischen Realperson (fco:Person) identifiziert. Da die
-Identifikation Nicht-Quelle-immanente Informationen einbringt, handelt es sich um eine
-Interpretation, nicht um ein Faktoid."""@de ,
-        """An interpretation identifying a person mentioned in a source (represented by a
-PersonFactoid) with a historical real person (fco:Person). Because the identification
-draws on non-source information, it is an interpretation rather than a factoid."""@en ;
-
-    obo:IAO_0000112
-        """rgi:NamedEntityIdentificationAssertion-Johannes-de-Lysura_1 identifiziert das
-PersonFactoid des Johannes de Lysura mit dem historisch gesicherten Eintrag in der
-Normdatei."""@de ,
-        """rgi:NamedEntityIdentificationAssertion-Johannes-de-Lysura_1 identifies the PersonFactoid
-for Johannes de Lysura with the authoritative record in the authority file."""@en ;
-
-    skos:scopeNote
-        """Alignmenthinweis (noch nicht umgesetzt): Diese Klasse könnte mit CRMinf:I4_Proposition_Set
-oder einer geeigneten Argumentationsklasse aus CRMinf (CIDOC-CRM Inference Extension) aligniert
-werden, wenn CRMinf in einer späteren Version importiert wird."""@de ,
-        """Alignment note (not yet implemented): This class could be aligned with
-CRMinf:I4_Proposition_Set or a suitable argumentation class from CRMinf (CIDOC-CRM Inference
-Extension) when CRMinf is imported in a future version."""@en ;
-
-    skos:scopeNote
-        """v0.2.0: generalisiert — identifiziert eine Entitätsattestation
-(fco:EntityAttestation) beliebiger Entitätsart (Person, Pfründe, Kirche …)
-mit einer kanonischen Entität. Die Definitionstexte oben nennen historisch
-den Personenfall."""@de ,
-        """v0.2.0: generalized — identifies an entity attestation
-(fco:EntityAttestation) of any entity kind (person, benefice, church …) with
-a canonical entity. The definition texts above historically describe the
-person case."""@en ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
-
 # ==============================================================================
 #  Objekt-Properties / Object Properties
 # ==============================================================================
-
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#refersToPersonFactoid
-# ------------------------------------------------------------------------------
-fco:refersToPersonFactoid
-    rdf:type owl:ObjectProperty ;
-
-    rdfs:subPropertyOf fco:refersToEntityAttestation ;
-
-    rdfs:label
-        "verweist auf Personen-Faktoid"@de ,
-        "refers to person factoid"@en ;
-
-    obo:IAO_0000115
-        """Verknüpft ein NameMentionedFactoid oder VariantNameMentionedFactoid mit dem
-PersonFactoid, das die erwähnte Person bündelt."""@de ,
-        """Links a NameMentionedFactoid or VariantNameMentionedFactoid to the PersonFactoid
-that aggregates the mentioned person."""@en ;
-
-    obo:IAO_0000112
-        """rgi:NameMentionedFactoid-Johannes-de-Lysura_1 :refersToPersonFactoid
-rgi:PersonFactoid_Johannes-de-Lysura_1 ."""@de ,
-        """rgi:NameMentionedFactoid-Johannes-de-Lysura_1 :refersToPersonFactoid
-rgi:PersonFactoid_Johannes-de-Lysura_1 ."""@en ;
-
-    rdfs:domain [
-        rdf:type owl:Class ;
-        owl:unionOf ( :NameMentionedFactoid :VariantNameMentionedFactoid )
-    ] ;
-    rdfs:range :PersonFactoid ;
-
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
-
 
 # ------------------------------------------------------------------------------
 ###  https://hisqu.de/ontology#nameMentioned
@@ -1373,22 +1326,21 @@ fco:nameMentioned
         "name mentioned"@en ;
 
     obo:IAO_0000115
-        """Die im Quelltext vorkommende Namenform, wie sie in einem NameMentionedFactoid
-festgehalten wird. Bei editoriell erweiterten Formen (z.B. Ergänzung in eckigen Klammern)
-können mehrere Factoids denselben Textausschnitt referenzieren und unterschiedliche
-Namenformen festhalten."""@de ,
-        """The name form occurring in the source text as recorded in a NameMentionedFactoid.
-For editorially expanded forms (e.g. additions in square brackets), multiple factoids may
-reference the same text span and record different name forms."""@en ;
+        """Die im Quelltext vorkommende Namenform einer expliziten Erwähnung.
+Diese Property bleibt als Spezialisierung von fco:surfaceForm für
+personennamensbezogene Altdaten erhalten."""@de ,
+        """The name form occurring in the source text in an explicit mention.
+This property remains as a specialization of fco:surfaceForm for legacy
+person-name data."""@en ;
 
     obo:IAO_0000112
         """:NMF_Johannes_1 :nameMentioned "Johannes de Lysura"^^xsd:string ."""@de ,
         """:NMF_Johannes_1 :nameMentioned "Johannes de Lysura"^^xsd:string ."""@en ;
 
-    rdfs:domain :NameMentionedFactoid ;
+    rdfs:domain fco:ExplicitMention ;
     rdfs:range  xsd:string ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
 
 # ------------------------------------------------------------------------------
@@ -1402,19 +1354,19 @@ fco:variantNameUsed
         "variant name used"@en ;
 
     obo:IAO_0000115
-        """Verknüpft eine VariantNameUsageAssertion mit dem VariantNameMentionedFactoid, das die
-Quellenbelege für die verwendete Namensvariante enthält."""@de ,
-        """Links a VariantNameUsageAssertion to the VariantNameMentionedFactoid that holds the
-source evidence for the variant name form."""@en ;
+        """Verknüpft eine VariantNameUsageAssertion mit der expliziten
+Erwähnung, die die Quellenbelege für die verwendete Namensvariante enthält."""@de ,
+        """Links a VariantNameUsageAssertion to the explicit mention that
+holds the source evidence for the variant name form."""@en ;
 
     obo:IAO_0000112
-        """:VNUsageAssertion_Lesura :variantNameUsed :VNMentionedFactoid_Lesura ."""@de ,
-        """:VNUsageAssertion_Lesura :variantNameUsed :VNMentionedFactoid_Lesura ."""@en ;
+        """:VNUsageAssertion_Lesura :variantNameUsed :Mention_Lesura ."""@de ,
+        """:VNUsageAssertion_Lesura :variantNameUsed :Mention_Lesura ."""@en ;
 
     rdfs:domain :VariantNameUsageAssertion ;
-    rdfs:range  :VariantNameMentionedFactoid ;
+    rdfs:range  fco:ExplicitMention ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
 
 # ------------------------------------------------------------------------------
@@ -1454,21 +1406,21 @@ fco:identifiedWith
         "identified with"@en ;
 
     obo:IAO_0000115
-        """Verknüpft eine NamedEntityIdentificationAssertion mit der historischen Person (fco:Person),
-mit der die quellennahe Erwähnung identifiziert wird."""@de ,
-        """Links a NamedEntityIdentificationAssertion to the historical person (fco:Person) with
-whom the source-near mention is identified."""@en ;
+        """Verknüpft eine EntityIdentificationAssertion mit der kanonischen
+oder externen Entität, mit der das Evidenzbündel identifiziert wird."""@de ,
+        """Links an EntityIdentificationAssertion to the canonical or external
+entity with which the evidence set is identified."""@en ;
 
     obo:IAO_0000112
         """:NEIAssertion_1 :identifiedWith :Johannes-de-Lysura ."""@de ,
         """:NEIAssertion_1 :identifiedWith :Johannes-de-Lysura ."""@en ;
 
-    rdfs:domain :NamedEntityIdentificationAssertion ;
-    # v0.2.0: range deliberately unrestricted (was fco:Person) — canonical
-    # targets may be persons, benefices, churches, places …; the entity kind
-    # is carried by the target's own typing.
+    rdfs:domain fco:EntityIdentificationAssertion ;
+    # Range deliberately unrestricted: targets may be local canonical entities
+    # or external authority records. The entity kind is carried by the target's
+    # own typing.
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
 
 # ------------------------------------------------------------------------------
@@ -1482,20 +1434,16 @@ fco:identifiedFrom
         "identified from"@en ;
 
     obo:IAO_0000115
-        """Verknüpft eine NamedEntityIdentificationAssertion mit dem PersonFactoid, aus dem die
-Identifikation hervorgeht — d.h. dem quellennahen Bündel von Aussagen, das zur Identifikation
-herangezogen wurde."""@de ,
-        """Links a NamedEntityIdentificationAssertion to the PersonFactoid from which the
-identification proceeds — i.e. the source-near bundle of claims that was used as the basis
-for identification."""@en ;
+        """Verknüpft eine EntityIdentificationAssertion mit der
+EntityEvidenceSet, aus der die Identifikation hervorgeht."""@de ,
+        """Links an EntityIdentificationAssertion to the EntityEvidenceSet
+from which the identification proceeds."""@en ;
 
     obo:IAO_0000112
-        """:NEIAssertion_1 :identifiedFrom :PersonFactoid_1 ."""@de ,
-        """:NEIAssertion_1 :identifiedFrom :PersonFactoid_1 ."""@en ;
+        """:EntityIdentification_1 :identifiedFrom :EntityEvidenceSet_1 ."""@de ,
+        """:EntityIdentification_1 :identifiedFrom :EntityEvidenceSet_1 ."""@en ;
 
-    rdfs:domain :NamedEntityIdentificationAssertion ;
-    rdfs:range  fco:EntityAttestation ;
-    # v0.2.0: range widened from :PersonFactoid — identification is one
-    # mechanism for all named entities (persons, benefices, churches …).
+    rdfs:domain fco:EntityIdentificationAssertion ;
+    rdfs:range  fco:EntityEvidenceSet ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
