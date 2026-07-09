@@ -46,9 +46,16 @@
 #  fcx:isDerivedFromSource, and fcx:Corpus are retired.
 #
 #  PROV conventions per prov-o-example.ttl:
-#   - ontology module versions are prov:Entities that each activity prov:used
-#     (the fcx:moduleVersions literal is kept as a query convenience only);
-#   - executing software agents prov:actedOnBehalfOf the responsible human;
+#   - ontology module versions are referenced by their real owl:versionIRI,
+#     typed owl:Ontology + prov:Entity; each activity prov:used them (the run
+#     was informed by the modules) and additionally dcterms:conformsTo them
+#     (its output conforms to those module versions). The former packed
+#     fcx:moduleVersions literal is retired (deprecated in fcx 0.1.4);
+#   - the extraction model is identified by the agent IRI itself (local name
+#     = model identifier) plus rdfs:label; fcx:modelIdentifier is retired
+#     (deprecated in fcx 0.1.4);
+#   - delegation chain: LLM agent prov:actedOnBehalfOf the Datamodel Workflow
+#     agent, which prov:actedOnBehalfOf the responsible human;
 #   - each activity is prov:wasAssociatedWith both the software agent(s) and
 #     the human;
 #   - every assertion additionally carries prov:wasDerivedFrom to the
@@ -87,18 +94,23 @@
 #  0. Agents and extraction runs (S1, S3; CQ-D1, CQ-D7, CQ-B5)
 # ==============================================================================
 
-###  Ontology versions used by the runs (prov:used targets, CQ-B5)
-<https://hisqu.de/fco/0.1.0>
-    rdf:type prov:Entity ;
-    rdfs:label "Factoid Core Ontology v0.1.0"@en .
+###  Ontology module versions used by the runs (CQ-B5). The IRIs are the
+###  real owl:versionIRI values of the modules; runs point here via both
+###  prov:used and dcterms:conformsTo.
+<https://hisqu.de/fco/0.4.0>
+    rdf:type owl:Ontology , prov:Entity ;
+    owl:versionInfo "0.4.0" ;
+    rdfs:label "Factoid Core Ontology v0.4.0"@en .
 
-<https://hisqu.de/ontology/0.1.0>
-    rdf:type prov:Entity ;
+<https://hisqu.de/rgo/0.1.0>
+    rdf:type owl:Ontology , prov:Entity ;
+    owl:versionInfo "0.1.0" ;
     rdfs:label "Repertorium Germanicum Ontology v0.1.0"@en .
 
-<https://hisqu.de/fcx/0.1.0>
-    rdf:type prov:Entity ;
-    rdfs:label "FCO Extraction and Adjudication Supplement v0.1.0"@en .
+<https://hisqu.de/fcx/0.1.4>
+    rdf:type owl:Ontology , prov:Entity ;
+    owl:versionInfo "0.1.4" ;
+    rdfs:label "FCO Extraction and Adjudication Supplement v0.1.4"@en .
 
 ###  Agents
 rgi:User_Daniel_Motz
@@ -110,51 +122,55 @@ rgi:User_Daniel_Motz
     rdfs:label "Datamodel Workflow v0.1.0"@en ;
     prov:actedOnBehalfOf rgi:User_Daniel_Motz .
 
-rgi:Agent_LLM_A
+# LLM agents: the IRI local name IS the model identifier (fcx:modelIdentifier
+# retired). Delegation chain: model -> Datamodel Workflow -> human.
+rgi:Agent_LLM_sonnet-4.6-thinking
     rdf:type prov:SoftwareAgent ;
-    rdfs:label "Extraction model A (LLM)"@en ;
-    prov:actedOnBehalfOf rgi:User_Daniel_Motz .
+    rdfs:label "sonnet-4.6-thinking (extraction model A)"@en ;
+    prov:actedOnBehalfOf <https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz> .
 
-rgi:Agent_LLM_B
+rgi:Agent_LLM_sonnet-4.6
     rdf:type prov:SoftwareAgent ;
-    rdfs:label "Extraction model B (LLM)"@en ;
-    prov:actedOnBehalfOf rgi:User_Daniel_Motz .
+    rdfs:label "sonnet-4.6, non-thinking (extraction model B, regression comparison)"@en ;
+    prov:actedOnBehalfOf <https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz> .
 
 ###  Activities
 rgi:Activity_FactoidExtraction_run_1
     rdf:type fcx:ExtractionRun , prov:Activity ;
-    rdfs:label "Modelling of factoids from RG IX 00109 using Ontology v0.1.0 and Datamodel Workflow (hash 4e21a17), model A, run 1"@en ;
-    prov:wasAssociatedWith rgi:Agent_LLM_A ;
+    rdfs:label "Modelling of factoids from RG IX 00109 using Datamodel Workflow (hash 4e21a17), sonnet-4.6-thinking, run 1"@en ;
+    prov:wasAssociatedWith rgi:Agent_LLM_sonnet-4.6-thinking ;
     prov:wasAssociatedWith <https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz> ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
     prov:used rgi:Vita_RG_IX_00109 , rgi:Vita_RG_IX_01234 ,
               rgi:Vita_RG_IX_04321 , rgi:Vita_RG_IV_06680 ;
-    prov:used <https://hisqu.de/fco/0.1.0> ,
-              <https://hisqu.de/ontology/0.1.0> ,
-              <https://hisqu.de/fcx/0.1.0> ;
+    prov:used <https://hisqu.de/fco/0.4.0> ,
+              <https://hisqu.de/rgo/0.1.0> ,
+              <https://hisqu.de/fcx/0.1.4> ;
+    dcterms:conformsTo <https://hisqu.de/fco/0.4.0> ,
+                       <https://hisqu.de/rgo/0.1.0> ,
+                       <https://hisqu.de/fcx/0.1.4> ;
     prov:startedAtTime "2026-06-20T09:00:00Z"^^xsd:dateTime ;
     prov:endedAtTime   "2026-06-20T09:04:12Z"^^xsd:dateTime ;
-    fcx:modelIdentifier   "model-A" ;
     fcx:promptVersion     "rg-extract v0.4.1" ;
-    fcx:parameterSettings "temperature=0.0; max_tokens=4096" ;
-    fcx:moduleVersions    "fco 0.1.0; rgo 0.1.0; fcx 0.1.0" .
+    fcx:parameterSettings "temperature=0.0; max_tokens=4096" .
 
 rgi:Activity_FactoidExtraction_run_2
     rdf:type fcx:ExtractionRun , prov:Activity ;
-    rdfs:label "Modelling of factoids from RG IX 00109 using Ontology v0.1.0 and Datamodel Workflow (hash 4e21a17), model B, run 2 (regression comparison)"@en ;
-    prov:wasAssociatedWith rgi:Agent_LLM_B ;
+    rdfs:label "Modelling of factoids from RG IX 00109 using Datamodel Workflow (hash 4e21a17), sonnet-4.6, run 2 (regression comparison)"@en ;
+    prov:wasAssociatedWith rgi:Agent_LLM_sonnet-4.6 ;
     prov:wasAssociatedWith <https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz> ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
     prov:used rgi:Vita_RG_IX_00109 ;
-    prov:used <https://hisqu.de/fco/0.1.0> ,
-              <https://hisqu.de/ontology/0.1.0> ,
-              <https://hisqu.de/fcx/0.1.0> ;
+    prov:used <https://hisqu.de/fco/0.4.0> ,
+              <https://hisqu.de/rgo/0.1.0> ,
+              <https://hisqu.de/fcx/0.1.4> ;
+    dcterms:conformsTo <https://hisqu.de/fco/0.4.0> ,
+                       <https://hisqu.de/rgo/0.1.0> ,
+                       <https://hisqu.de/fcx/0.1.4> ;
     prov:startedAtTime "2026-06-21T14:00:00Z"^^xsd:dateTime ;
     prov:endedAtTime   "2026-06-21T14:02:40Z"^^xsd:dateTime ;
-    fcx:modelIdentifier   "model-B" ;
     fcx:promptVersion     "rg-extract v0.4.1" ;
-    fcx:parameterSettings "temperature=0.0" ;
-    fcx:moduleVersions    "fco 0.1.0; rgo 0.1.0; fcx 0.1.0" .
+    fcx:parameterSettings "temperature=0.0" .
 
 rgi:Activity_Identification_run_1
     rdf:type fcx:ExtractionRun , prov:Activity ;
@@ -162,12 +178,14 @@ rgi:Activity_Identification_run_1
     rdfs:comment "Human and machine assertors uniformly modelled as extraction runs (CQ-D7); the gold standard uses this same mechanism."@en ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
     prov:used rgi:EES_Albertus , rgi:EES_Benefice_VitaA , rgi:EES_Benefice_VitaB ;
-    prov:used <https://hisqu.de/fco/0.1.0> ,
-              <https://hisqu.de/ontology/0.1.0> ,
-              <https://hisqu.de/fcx/0.1.0> ;
+    prov:used <https://hisqu.de/fco/0.4.0> ,
+              <https://hisqu.de/rgo/0.1.0> ,
+              <https://hisqu.de/fcx/0.1.4> ;
+    dcterms:conformsTo <https://hisqu.de/fco/0.4.0> ,
+                       <https://hisqu.de/rgo/0.1.0> ,
+                       <https://hisqu.de/fcx/0.1.4> ;
     prov:endedAtTime "2026-06-28T11:30:00Z"^^xsd:dateTime ;
-    fcx:promptVersion "annotation guideline v1.0" ;
-    fcx:moduleVersions "fco 0.1.0; rgo 0.1.0; fcx 0.1.0" .
+    fcx:promptVersion "annotation guideline v1.0" .
 
 rgi:Activity_Identification_run_2
     rdf:type fcx:ExtractionRun , prov:Activity ;
@@ -175,12 +193,14 @@ rgi:Activity_Identification_run_2
     rdfs:comment "Human-generated entity evidence sets and identifications use the same run mechanism as machine extraction (CQ-D7)."@en ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
     prov:used rgi:EES_JohannesDeBuren ;
-    prov:used <https://hisqu.de/fco/0.1.0> ,
-              <https://hisqu.de/ontology/0.1.0> ,
-              <https://hisqu.de/fcx/0.1.0> ;
+    prov:used <https://hisqu.de/fco/0.4.0> ,
+              <https://hisqu.de/rgo/0.1.0> ,
+              <https://hisqu.de/fcx/0.1.4> ;
+    dcterms:conformsTo <https://hisqu.de/fco/0.4.0> ,
+                       <https://hisqu.de/rgo/0.1.0> ,
+                       <https://hisqu.de/fcx/0.1.4> ;
     prov:endedAtTime "2026-07-05T15:00:00Z"^^xsd:dateTime ;
-    fcx:promptVersion "annotation guideline v1.0" ;
-    fcx:moduleVersions "fco 0.1.0; rgo 0.1.0; fcx 0.1.0" .
+    fcx:promptVersion "annotation guideline v1.0" .
 
 
 # ==============================================================================

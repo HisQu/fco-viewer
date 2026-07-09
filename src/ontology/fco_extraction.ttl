@@ -1,7 +1,7 @@
 # ==============================================================================
 #  FCO Extraction & Adjudication Supplement (FCX)
 #  Namespace: https://hisqu.de/fcx#
-#  Version:   0.1.0-mockup (Entwurf / Draft)
+#  Version:   0.1.4-mockup (Entwurf / Draft)
 #
 #  PURPOSE. Draft supplement to the Factoid Core Ontology (fco.ttl) providing
 #  the extraction stratum required by the competency-question catalog
@@ -48,8 +48,8 @@
 
 <https://hisqu.de/fcx>
     rdf:type owl:Ontology ;
-    owl:versionIRI  <https://hisqu.de/fcx/0.1.3> ;
-    owl:versionInfo "0.1.3-mockup" ;
+    owl:versionIRI  <https://hisqu.de/fcx/0.1.4> ;
+    owl:versionInfo "0.1.4-mockup" ;
 
     owl:imports <https://hisqu.de/fco#> ;
     owl:imports <http://www.w3.org/ns/prov#> ;
@@ -457,25 +457,6 @@ external IRI exists outside Wikidata (deliberately not adopted for now);
 minted locally as a time:TRS individual."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/fcx#> .
 
-
-# ------------------------------------------------------------------------------
-###  Extraction-run configuration metadata (CQ-D1, CQ-B5)
-# ------------------------------------------------------------------------------
-fcx:modelIdentifier
-    rdf:type owl:DatatypeProperty ;
-    rdfs:domain fcx:ExtractionRun ;
-    rdfs:range  xsd:string ;
-    rdfs:label "Modellbezeichner"@de , "model identifier"@en ;
-    obo:IAO_0000115
-        """Bezeichner des eingesetzten Modells oder Werkzeugs (LLM-Kennung,
-Skriptname); bei menschlicher Annotation entfällt der Wert zugunsten des
-prov:wasAssociatedWith-Agenten."""@de ,
-        """Identifier of the model or tool employed (LLM identifier, script
-name); for human annotation the value is omitted in favour of the
-prov:wasAssociatedWith agent."""@en ;
-    rdfs:comment "CQ-D1."@en ;
-    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
-
 fcx:promptVersion
     rdf:type owl:DatatypeProperty ;
     rdfs:domain fcx:ExtractionRun ;
@@ -500,20 +481,6 @@ fcx:parameterSettings
         """Serialized inference or tool parameters of the run
 (e.g. \"temperature=0.0; max_tokens=4096\")."""@en ;
     rdfs:comment "CQ-D1."@en ;
-    rdfs:isDefinedBy <https://hisqu.de/fcx#> .
-
-fcx:moduleVersions
-    rdf:type owl:DatatypeProperty ;
-    rdfs:domain fcx:ExtractionRun ;
-    rdfs:range  xsd:string ;
-    rdfs:label "Modulversionen"@de , "module versions"@en ;
-    obo:IAO_0000115
-        """Die owl:versionIRI-Stände aller Ontologiemodule, unter denen der
-Lauf ingestiert hat — hält Jahre auseinanderliegende Datenbestände
-interpretierbar."""@de ,
-        """The owl:versionIRI states of all ontology modules under which the
-run ingested — keeps datasets built years apart interpretable."""@en ;
-    rdfs:comment "CQ-B5."@en ;
     rdfs:isDefinedBy <https://hisqu.de/fcx#> .
 
 
