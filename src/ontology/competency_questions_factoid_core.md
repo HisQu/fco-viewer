@@ -3,9 +3,10 @@
 **Project:** Ontology-guided LLM extraction — domain-independent factoid core + pluggable domain modules (first instance: Repertorium Germanicum)
 **Status:** Draft for discussion
 **Revision 2026-07-08:** Group M (mention structure) added for the fco 0.2.0 mention layer; A3, A6, D2, D4, D7 revised — "claim" widened to "extracted content" where mentions and attestations now participate. Group M is provisional pending cross-check against the Viewsari CQ catalog (re-upload outstanding).
+**Revision 2026-07-09:** Named-entity clustering separated from propositional factoids: identity now routes through `fco:EntityEvidenceSet` and `fco:EntityIdentificationAssertion`; `fco:Factoid` keeps the narrow propositional meaning.
 **Purpose of this catalog:** Each competency question (CQ) is a requirement the ontology must satisfy: if the ontology cannot support a SPARQL query answering the CQ, the design is incomplete. The catalog doubles as the seed of the evaluation framework — every CQ is paired with a worked instantiation (mostly RG IX 00109: *Albertus dux Saxonie et Anna ux. alt. port. 5. mart. 1468 L 664 199r*) so that each CQ can later be turned into an executable competency test (SPARQL query + expected bindings over the regression dataset) and run in CI.
 
-**Conventions.** Each CQ is stated at the **core level** (domain-neutral, parameterized over entity *E*, source unit *S*, corpus *C*, claim *F*, claim type *T*, mention *M*, attestation *A*). An **RG instantiation** shows what the question looks like for the first domain module. **Motivates** names the core ontology commitment the CQ forces. A CQ that only the domain module can answer is marked *(domain)* — the core requirement is then that domain vocabulary *composes* with the core claim machinery.
+**Conventions.** Each CQ is stated at the **core level** (domain-neutral, parameterized over entity *E*, source unit *S*, corpus *C*, claim *F*, claim type *T*, mention *M*, attestation *A*, evidence set *ES*). An **RG instantiation** shows what the question looks like for the first domain module. **Motivates** names the core ontology commitment the CQ forces. A CQ that only the domain module can answer is marked *(domain)* — the core requirement is then that domain vocabulary *composes* with the core claim machinery.
 
 ---
 
@@ -35,7 +36,7 @@
 
 **CQ-A6.** Which entities are mentioned in *S* only implicitly or relationally (no name in the text)?
 – RG: Anna appears only as *"et Anna ux."* — a person individuated purely through a kinship claim; the husband in *"ux."* is himself an implicit, purely relational mention.
-– Motivates: *(rev. 2026-07-08)* the answer path is the mention layer: `fco:ImplicitMention` → `fco:EntityAttestation` → proxy entity. Per-attestation entity proxies can exist without a name claim; the name itself is a factoid (`Namenszuschreibung`), not an identifier requirement. It is the mention modes, not the proxy convention alone, that make this CQ answerable.
+– Motivates: *(rev. 2026-07-09)* the answer path is the mention layer: `fco:ImplicitMention` → `fco:EntityAttestation` → proxy entity. Per-attestation entity proxies can exist without a name claim; the name itself is a surface form on a mention, not a propositional factoid. It is the mention modes, not the proxy convention alone, that make this CQ answerable.
 
 ---
 
@@ -57,7 +58,7 @@
 
 **CQ-M4.** Which surface forms are attested for canonical entity *E* across the corpus (the diplomatic-variant inventory)?
 – RG: All forms for Johannes de Lysura: *"Johannes de Lysura"*, *"Laysura"*, *"Lesura"*, *"Lazura"*.
-– Motivates: the four-step join mention → attestation → identification (`identifiedFrom`/`identifiedWith`) → canonical entity; `fco:surfaceForm` at mention level rather than name strings on entities.
+– Motivates: the five-step join mention → attestation → evidence set → identification (`identifiedFrom`/`identifiedWith`) → canonical entity; `fco:surfaceForm` at mention level rather than name strings on entities.
 
 **CQ-M5.** Which mentions are bundled by no attestation (orphan mentions)?
 – RG: Mentions from a run whose bundling step failed or was never executed — the mention-level analog of the C2 disambiguation worklist.
@@ -113,17 +114,17 @@
 
 ## Group C — Identity and reconciliation
 
-**CQ-C1.** Which attestations (proxies) have been identified with canonical entity *E* — by whom, when, on what basis, and with what confidence?
+**CQ-C1.** Which entity evidence sets have been identified with canonical entity *E* — by whom, when, on what basis, and with what confidence?
 – RG: Which regest-persons are identified as Albert III of Saxony, and does the identification come from the RG editors' indices, a human annotator, or an entity-linking run?
-– Motivates: identification as a recorded act (agent + basis + status), not a bare link; identification links participate in the same status lifecycle as factoids. *(Since fco 0.3.0 this is explicit: identifications are assertions that need not be text-grounded, yet the lifecycle covers them — its scope is ExtractedContent ∪ Assertion.)* "On what basis" includes the bundled mentions as evidence.
+– Motivates: identification as a recorded act (agent + basis + status), not a bare link; identification links participate in the same status lifecycle as factoids. *(Since fco 0.3.0 this is explicit: identifications are assertions that need not be text-grounded, yet the lifecycle covers them — its scope is ExtractedContent ∪ Assertion.)* "On what basis" is an `EntityEvidenceSet` that groups local attestations.
 
-**CQ-C2.** Which attestations remain unidentified, and which are the highest-value open cases (most claims attached)?
+**CQ-C2.** Which entity evidence sets remain unidentified, and which are the highest-value open cases (most claims attached)?
 – RG: Unidentified supplicants ranked by claim count — the disambiguation worklist.
-– Motivates: proxies as durable resources independent of identification success; replaces the "Information fehlt" convention with genuine open-world absence.
+– Motivates: evidence sets as durable resources independent of identification success; replaces the "Information fehlt" convention with genuine open-world absence.
 
 **CQ-C3.** Which identifications are merge or split candidates — distinct canonical entities sharing improbably similar claim profiles, or one canonical entity with internally contradictory claims?
 – RG: Two "Johannes de Erfordia" canonicals with overlapping benefice claims.
-– Motivates: identifications must be revisable (supersession without deletion); claim profiles must be comparable across canonicals — again requires the uniform claim typology.
+– Motivates: entity evidence sets and identifications must be revisable (supersession without deletion); claim profiles must be comparable across canonicals — again requires the uniform claim typology.
 
 ---
 
@@ -139,7 +140,7 @@
 **CQ-D3.** For a resolved conflict: who adjudicated, when, what was accepted, what superseded, and is the full history reconstructable?
 – Motivates: status transitions as recorded activities; monotone graph (rejected/superseded candidates are retained, never deleted).
 
-**CQ-D4.** What is the current status distribution (candidate / validated / rejected / superseded) per corpus, per content kind (mention / attestation / claim type), per run? *(rev. 2026-07-08)*
+**CQ-D4.** What is the current status distribution (candidate / validated / rejected / superseded) per corpus, per content kind (mention / attestation / evidence set / claim type), per run? *(rev. 2026-07-09)*
 – Motivates: status as a controlled vocabulary at core level; this is the project's operational dashboard query.
 
 **CQ-D5.** How well is model confidence **calibrated** — P(validated | stated confidence) per model, prompt version, and claim type?
@@ -180,8 +181,8 @@
 **CQ-G1.** For canonical entity *E*, which claims export to FactGrid/Wikibase — with which statement values, qualifiers (dates), references (source citations), and ranks (from status)?
 – Motivates: the core-to-Wikibase mapping as part of the ontology documentation: status → rank, run/adjudication → reference provenance, claim date → qualifier; only `validated` exports by default.
 
-**CQ-G2.** Round-trip identification: given a FactGrid item, retrieve all local proxies, candidate claims, and unexported (rejected/competing) material behind it.
-– Motivates: stable external-identifier links on canonical entities; the local graph as the richer superset of the export.
+**CQ-G2.** Round-trip identification: given a FactGrid/Wikidata/GND item, retrieve all local evidence sets, proxies, candidate claims, and unexported (rejected/competing) material behind it.
+– Motivates: reified `EntityIdentificationAssertion` links to canonical/external entities; the local graph as the richer superset of the export.
 
 ---
 
@@ -190,12 +191,13 @@
 | Core commitment | Forced by |
 |---|---|
 | `Factoid` node with type hierarchy; no bare entity–attribute triples | A1–A4, B2–B3, C3 |
-| Mention layer: three disjoint modes, `hasAntecedent`, `surfaceForm`, bundling via `EntityAttestation` | A6, M1–M6 |
+| Mention layer: three disjoint modes, `hasAntecedent`, `surfaceForm`, local bundling via `EntityAttestation` | A6, M1–M6 |
+| Named-entity evidence layer: `EntityEvidenceSet`, `hasEvidenceAttestation`, `evidencesEntity`, `EntityIdentificationAssertion` | M4, C1–C3, G2 |
 | Lifecycle scope = ExtractedContent ∪ Assertion (grounding-independent) | C1, M6, D2–D4 |
 | Core-level `SourceUnit`/`Corpus` above domain source classes | A1, B1, B4, B8 |
 | OA anchoring, multi-span, quote + position selectors; mention and assertion anchoring independent | A3, M1, D2, F1 |
 | Claim date ≠ content date; EDTF dates | A5, B7 |
-| Proxy vs. canonical entities; identification as recorded, revisable act | A6, B6, C1–C3 |
+| Proxy vs. canonical entities; entity evidence sets; identification as recorded, revisable act | A6, B6, C1–C3 |
 | Source-derivation relation | B2, B9 |
 | `ExtractionRun` metadata incl. module versions; uniform assertors | B5, D1, D7 |
 | Status vocabulary + adjudication node (pay-as-you-go escalation) | D2–D4, M6, G1 |
