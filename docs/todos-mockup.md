@@ -28,16 +28,20 @@
 
 - The agents don't make sense as of now. Currently, there is duplication, because there is an agent rgi:Agent_LLM_A and there is a fcx:modelIdentifier, which carries the same information. These concepts would make sense if I were able to express, that the Datamodel Workflow used LLM A in the activity. Also, I would expect that I can reference the moduleVersions in a different way than just putting a string there, i.e., that I can reference the real IRI of fco, rgo and fcx. ✓
 
-## High
+- We want to enable identification of benefices. A benefice (Pfründe) is an office associated with an institution that only one person can hold at a specific point in time. These benefices are also named entities which makes it a requirement to identify them in the same way as persons and churches. ✓
 
+## Semi resolved
 - What is the difference between rgo:Marriage , rgo:MaritalStatusState and why is State_Marriage_B both? → rgo:Marriage is for the case that it is positive.
     - This only makes sense, if people ask for this kind of stuff. Seems overkill for the RG.
 
 - What is the purpose of surfaceForm? → should contain a diplomatic summary of the content. 
 
+## High
+
 - Model a coherence context by defining the concept CoherenceContext and then the domain ontology explicates what a coherence context is.
 
-- We want to enable identification of benefices. A benefice (Pfründe) is an office associated with an institution that only one person can hold at a specific point in time. These benefices are also named entities which makes it a requirement to identify them in the same way as persons and churches.
+- The church StSeveri should be explicit. What do we need to introduce to get this?
+
 - As of now there are several things missing for this to be possible: there are no instances of churches we can talk about
 
 - For historical real Person: rdfs:seeAlso is not what I want to do. This should be owl:sameAs, just like Viewsari.
