@@ -342,15 +342,17 @@ Institution gebunden ist und zu einem gegebenen Zeitpunkt nur von einer Person
 gehalten werden kann (z. B. Kanonikat und Präbende, Propstei, Vikarie,
 Pfarrkirche). Pfründen sind benannte Entitäten: sie werden wie Personen und
 Kirchen über Erwähnungen, Entitätsattestationen (fco:EntityAttestation) und
-Identifikationsaussagen (fco:NamedEntityIdentificationAssertion)
-identifiziert — quellennahe Proxy-Pfründen pro Attestationskontext,
-kanonische Pfründen als Identifikationsziele."""@de ,
+Entitätsevidenzmengen (fco:EntityEvidenceSet) sowie reifizierte
+Identifikationsaussagen (fco:EntityIdentificationAssertion) identifiziert —
+quellennahe Proxy-Pfründen pro Attestationskontext, kanonische Pfründen als
+Identifikationsziele."""@de ,
         """An ecclesiastical office with attached revenues, tied to an
 institution, which only one person can hold at any given time (e.g. canonry
 and prebend, provostship, vicarage, parish church). Benefices are named
 entities: like persons and churches they are identified via mentions, entity
-attestations (fco:EntityAttestation), and identification assertions
-(fco:NamedEntityIdentificationAssertion) — source-near proxy benefices per
+attestations (fco:EntityAttestation), entity evidence sets
+(fco:EntityEvidenceSet), and reified identification assertions
+(fco:EntityIdentificationAssertion) — source-near proxy benefices per
 attestation context, canonical benefices as identification targets."""@en ;
 
     obo:IAO_0000112
