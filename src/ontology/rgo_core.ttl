@@ -124,4 +124,84 @@ obo:IAO_0000118
         "alternative label"@en .
 
 
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#EcclesiasticalInstitution
+# ------------------------------------------------------------------------------
+:EcclesiasticalInstitution
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Institution ;
+
+    rdfs:label
+        "Kirchliche Institution"@de ,
+        "Ecclesiastical Institution"@en ;
+
+    obo:IAO_0000115
+        """Eine Institution innerhalb der christlichen Kirche, die einem
+geistlichen Zweck dient — Stift, Domkapitel, Kloster, Pfarrkirche als
+Körperschaft. Als fco:Institution ist sie ein Akteur, nicht ein Gebäude
+oder Ort."""@de ,
+        """An institution within the Christian church serving a spiritual
+purpose — collegiate church, cathedral chapter, monastery, parish church as
+a corporate body. As an fco:Institution it is an actor, not a building or
+place."""@en ;
+
+    obo:IAO_0000112
+        """Das Stift St. Severi in Erfurt, an das das Kanonikat
+\"can. et preb. eccl. s. Severi Erford.\" gebunden ist."""@de ,
+        """The collegiate church of St Severus, Erfurt, to which the canonry
+\"can. et preb. eccl. s. Severi Erford.\" is attached."""@en ;
+
+    skos:scopeNote
+        """Spiegelt Kirchliche_Institution der Historiker-Ontologie.
+Bewusst NOCH NICHT übernommen (pay-as-you-go): hat_Patrozinium — das
+Patrozinium (\"s. Severi\") ist streng genommen eine eigene Entität, nicht
+mit der Institution zu verwechseln — und hat_Ort (Erfurt als Ort). Beide
+sind bei Bedarf je eine Klasse + Property entfernt."""@de ,
+        """Mirrors Kirchliche_Institution of the historians' ontology.
+Deliberately NOT yet adopted (pay-as-you-go): hat_Patrozinium — the
+patrocinium (\"s. Severi\") is strictly its own entity, not to be conflated
+with the institution — and hat_Ort (Erfurt as place). Each is one class +
+property away when needed."""@en ;
+
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Kirchliche_Institution> ,
+                 <http://hisqu.de/rg_ontology/ontology/hat_Patrozinium> ,
+                 <http://hisqu.de/rg_ontology/ontology/hat_Ort> ;
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#attachedToInstitution
+# ------------------------------------------------------------------------------
+:attachedToInstitution
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:domain :Benefice ;
+    rdfs:range  :EcclesiasticalInstitution ;
+
+    rdfs:label
+        "gebunden an Institution"@de ,
+        "attached to institution"@en ;
+
+    obo:IAO_0000115
+        """Weist einer Pfründe die kirchliche Institution zu, an die sie
+gebunden ist. Spiegelt bezieht_sich_auf_kirchliche_Institution der
+Historiker-Ontologie."""@de ,
+        """Assigns to a benefice the ecclesiastical institution to which it
+is attached. Mirrors bezieht_sich_auf_kirchliche_Institution of the
+historians' ontology."""@en ;
+
+    skos:scopeNote
+        """Konvention: Die Zuweisung erfolgt an der KANONISCHEN Pfründe.
+Quellennahe Proxy-Pfründen bleiben unverknüpft; ihre Institutionsbindung
+ergibt sich über die Identifikationsschicht
+(EntityIdentificationAssertion)."""@de ,
+        """Convention: the link is asserted on the CANONICAL benefice.
+Source-near proxy benefices stay unlinked; their institutional attachment
+follows through the identification layer
+(EntityIdentificationAssertion)."""@en ;
+
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/bezieht_sich_auf_kirchliche_Institution> ;
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
 

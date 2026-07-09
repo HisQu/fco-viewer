@@ -937,7 +937,15 @@ rgi:Event_Indulgence_1
 rgi:Role_CanPreb_StSeveri_Erford
     rdf:type rgo:Benefice , fco:ActorRole , owl:NamedIndividual ;
     rdfs:label "Kanonikat und Präbende an St. Severi, Erfurt (canonical benefice)"@de ,
-               "canonry and prebend at St Severus, Erfurt (canonical benefice)"@en .
+               "canonry and prebend at St Severus, Erfurt (canonical benefice)"@en ;
+    rgo:attachedToInstitution rgi:Institution_StSeveri_Erford .
+
+###  The church made explicit: the institution the benefice is attached to
+###  (canonical level only — proxy benefices attach via identification).
+rgi:Institution_StSeveri_Erford
+    rdf:type rgo:EcclesiasticalInstitution , owl:NamedIndividual ;
+    rdfs:label "Stift St. Severi, Erfurt"@de ,
+               "collegiate church of St Severus, Erfurt"@en .
 
 ###  Proxy benefices (source-near, one per attesting vita) and their
 ###  attestations + identifications — benefices are named entities and get
