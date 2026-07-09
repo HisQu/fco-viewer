@@ -61,6 +61,18 @@
 #   - every assertion additionally carries prov:wasDerivedFrom to the
 #     structural element it was extracted from.
 #
+#  COHERENCE CONTEXTS (fco 0.5.0 / rgo 0.2.0). Mentions and entity
+#  attestations carry fco:hasCoherenceContext pointing at their vita
+#  (rgo:PetitionerVita is a fco:CoherenceContext). These triples are
+#  MATERIALIZED rule output, derivable from the property chain
+#  fco:hasSource ∘ rgo:belongsToVita ⊑ fco:hasCoherenceContext declared in
+#  rgo_bibliography.ttl (reasoner-free equivalent:
+#  fco:hasSource/^rgo:hasRGStructuralElement) — every mention/attestation
+#  therefore also carries fco:hasSource. Evidence sets carry NO direct
+#  context — they may group attestations across vitae; their contexts derive
+#  via fco:hasEvidenceAttestation. hasAntecedent locality (same context on
+#  both ends) is a SHACL/QC check, not an OWL axiom.
+#
 #  DATA WARNING. RG IX 00109 with the single act "alt. port. 5. mart. 1468
 #  L 664 199r" is real, as is vita RG IV 06680 (the known merged-person case;
 #  only its head and first two regesta are encoded here). Regest RG IX
@@ -97,15 +109,15 @@
 ###  Ontology module versions used by the runs (CQ-B5). The IRIs are the
 ###  real owl:versionIRI values of the modules; runs point here via both
 ###  prov:used and dcterms:conformsTo.
-<https://hisqu.de/fco/0.4.0>
+<https://hisqu.de/fco/0.5.0>
     rdf:type owl:Ontology , prov:Entity ;
-    owl:versionInfo "0.4.0" ;
-    rdfs:label "Factoid Core Ontology v0.4.0"@en .
+    owl:versionInfo "0.5.0" ;
+    rdfs:label "Factoid Core Ontology v0.5.0"@en .
 
-<https://hisqu.de/rgo/0.1.0>
+<https://hisqu.de/rgo/0.2.0>
     rdf:type owl:Ontology , prov:Entity ;
-    owl:versionInfo "0.1.0" ;
-    rdfs:label "Repertorium Germanicum Ontology v0.1.0"@en .
+    owl:versionInfo "0.2.0" ;
+    rdfs:label "Repertorium Germanicum Ontology v0.2.0"@en .
 
 <https://hisqu.de/fcx/0.1.4>
     rdf:type owl:Ontology , prov:Entity ;
@@ -143,11 +155,11 @@ rgi:Activity_FactoidExtraction_run_1
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
     prov:used rgi:Vita_RG_IX_00109 , rgi:Vita_RG_IX_01234 ,
               rgi:Vita_RG_IX_04321 , rgi:Vita_RG_IV_06680 ;
-    prov:used <https://hisqu.de/fco/0.4.0> ,
-              <https://hisqu.de/rgo/0.1.0> ,
+    prov:used <https://hisqu.de/fco/0.5.0> ,
+              <https://hisqu.de/rgo/0.2.0> ,
               <https://hisqu.de/fcx/0.1.4> ;
-    dcterms:conformsTo <https://hisqu.de/fco/0.4.0> ,
-                       <https://hisqu.de/rgo/0.1.0> ,
+    dcterms:conformsTo <https://hisqu.de/fco/0.5.0> ,
+                       <https://hisqu.de/rgo/0.2.0> ,
                        <https://hisqu.de/fcx/0.1.4> ;
     prov:startedAtTime "2026-06-20T09:00:00Z"^^xsd:dateTime ;
     prov:endedAtTime   "2026-06-20T09:04:12Z"^^xsd:dateTime ;
@@ -161,11 +173,11 @@ rgi:Activity_FactoidExtraction_run_2
     prov:wasAssociatedWith <https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz> ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
     prov:used rgi:Vita_RG_IX_00109 ;
-    prov:used <https://hisqu.de/fco/0.4.0> ,
-              <https://hisqu.de/rgo/0.1.0> ,
+    prov:used <https://hisqu.de/fco/0.5.0> ,
+              <https://hisqu.de/rgo/0.2.0> ,
               <https://hisqu.de/fcx/0.1.4> ;
-    dcterms:conformsTo <https://hisqu.de/fco/0.4.0> ,
-                       <https://hisqu.de/rgo/0.1.0> ,
+    dcterms:conformsTo <https://hisqu.de/fco/0.5.0> ,
+                       <https://hisqu.de/rgo/0.2.0> ,
                        <https://hisqu.de/fcx/0.1.4> ;
     prov:startedAtTime "2026-06-21T14:00:00Z"^^xsd:dateTime ;
     prov:endedAtTime   "2026-06-21T14:02:40Z"^^xsd:dateTime ;
@@ -178,11 +190,11 @@ rgi:Activity_Identification_run_1
     rdfs:comment "Human and machine assertors uniformly modelled as extraction runs (CQ-D7); the gold standard uses this same mechanism."@en ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
     prov:used rgi:EES_Albertus , rgi:EES_Benefice_VitaA , rgi:EES_Benefice_VitaB ;
-    prov:used <https://hisqu.de/fco/0.4.0> ,
-              <https://hisqu.de/rgo/0.1.0> ,
+    prov:used <https://hisqu.de/fco/0.5.0> ,
+              <https://hisqu.de/rgo/0.2.0> ,
               <https://hisqu.de/fcx/0.1.4> ;
-    dcterms:conformsTo <https://hisqu.de/fco/0.4.0> ,
-                       <https://hisqu.de/rgo/0.1.0> ,
+    dcterms:conformsTo <https://hisqu.de/fco/0.5.0> ,
+                       <https://hisqu.de/rgo/0.2.0> ,
                        <https://hisqu.de/fcx/0.1.4> ;
     prov:endedAtTime "2026-06-28T11:30:00Z"^^xsd:dateTime ;
     fcx:promptVersion "annotation guideline v1.0" .
@@ -193,11 +205,11 @@ rgi:Activity_Identification_run_2
     rdfs:comment "Human-generated entity evidence sets and identifications use the same run mechanism as machine extraction (CQ-D7)."@en ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
     prov:used rgi:EES_JohannesDeBuren ;
-    prov:used <https://hisqu.de/fco/0.4.0> ,
-              <https://hisqu.de/rgo/0.1.0> ,
+    prov:used <https://hisqu.de/fco/0.5.0> ,
+              <https://hisqu.de/rgo/0.2.0> ,
               <https://hisqu.de/fcx/0.1.4> ;
-    dcterms:conformsTo <https://hisqu.de/fco/0.4.0> ,
-                       <https://hisqu.de/rgo/0.1.0> ,
+    dcterms:conformsTo <https://hisqu.de/fco/0.5.0> ,
+                       <https://hisqu.de/rgo/0.2.0> ,
                        <https://hisqu.de/fcx/0.1.4> ;
     prov:endedAtTime "2026-07-05T15:00:00Z"^^xsd:dateTime ;
     fcx:promptVersion "annotation guideline v1.0" .
@@ -530,6 +542,7 @@ rgi:EA_Albertus_Head
     rdf:type fco:EntityAttestation ;
     rdfs:label "Entity attestation: Albertus in the head of RG IX 00109"@en ;
     fco:attestsEntity rgi:Actor_Albertus ;
+    fco:hasCoherenceContext rgi:Vita_RG_IX_00109 ;
     fco:hasSource rgi:Head_RG_IX_00109 ;
     prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -547,6 +560,7 @@ rgi:EA_Anna_Head
     rdf:type fco:EntityAttestation ;
     rdfs:label "Entity attestation: Anna in the head of RG IX 00109"@en ;
     fco:attestsEntity rgi:Actor_Anna ;
+    fco:hasCoherenceContext rgi:Vita_RG_IX_00109 ;
     fco:hasSource rgi:Head_RG_IX_00109 ;
     prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -567,6 +581,7 @@ rgi:Mention_Albertus_1
     rdfs:label "Name mention \"Albertus\" in the head of RG IX 00109"@en ;
     fco:surfaceForm "Albertus" ;
     fco:refersToEntityAttestation rgi:EA_Albertus_Head ;
+    fco:hasCoherenceContext rgi:Vita_RG_IX_00109 ;
     fco:hasSource rgi:Head_RG_IX_00109 ;
     prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
     oa:hasTarget [
@@ -591,6 +606,7 @@ rgi:Mention_Anna_1
     rdfs:label "Name mention \"Anna\" in the head of RG IX 00109"@en ;
     fco:surfaceForm "Anna" ;
     fco:refersToEntityAttestation rgi:EA_Anna_Head ;
+    fco:hasCoherenceContext rgi:Vita_RG_IX_00109 ;
     fco:hasSource rgi:Head_RG_IX_00109 ;
     prov:wasDerivedFrom rgi:Head_RG_IX_00109 ;
     oa:hasTarget [
@@ -939,6 +955,8 @@ rgi:Mention_Benefice_A1
     rdfs:label "Benefice mention in RG IX 01234/1"@en ;
     fco:surfaceForm "can. et preb. eccl. s. Severi Erford." ;
     fco:refersToEntityAttestation rgi:EA_Benefice_VitaA ;
+    fco:hasCoherenceContext rgi:Vita_RG_IX_01234 ;
+    fco:hasSource rgi:Regest_RG_IX_01234_1 ;
     oa:hasTarget [
         rdf:type oa:SpecificResource ;
         oa:hasSource rgi:Regest_RG_IX_01234_1 ;
@@ -957,6 +975,8 @@ rgi:Mention_Benefice_A2
     rdfs:label "Benefice mention in RG IX 01234/2 (annate regest)"@en ;
     fco:surfaceForm "can. et preb. eccl. s. Severi Erford." ;
     fco:refersToEntityAttestation rgi:EA_Benefice_VitaA ;
+    fco:hasCoherenceContext rgi:Vita_RG_IX_01234 ;
+    fco:hasSource rgi:Regest_RG_IX_01234_2 ;
     oa:hasTarget [
         rdf:type oa:SpecificResource ;
         oa:hasSource rgi:Regest_RG_IX_01234_2 ;
@@ -975,6 +995,8 @@ rgi:Mention_Benefice_B1
     rdfs:label "Benefice mention in RG IX 04321/1"@en ;
     fco:surfaceForm "can. et preb. eccl. s. Severi Erford." ;
     fco:refersToEntityAttestation rgi:EA_Benefice_VitaB ;
+    fco:hasCoherenceContext rgi:Vita_RG_IX_04321 ;
+    fco:hasSource rgi:Regest_RG_IX_04321_1 ;
     oa:hasTarget [
         rdf:type oa:SpecificResource ;
         oa:hasSource rgi:Regest_RG_IX_04321_1 ;
@@ -992,6 +1014,7 @@ rgi:EA_Benefice_VitaA
     rdf:type fco:EntityAttestation ;
     rdfs:label "Entity attestation: the benefice as attested in vita RG IX 01234"@en ;
     fco:attestsEntity rgi:Benefice_StSeveri_att_VitaA ;
+    fco:hasCoherenceContext rgi:Vita_RG_IX_01234 ;
     fco:hasSource rgi:Regest_RG_IX_01234_1 , rgi:Regest_RG_IX_01234_2 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
     fcx:hasStatus fcx:validated .
@@ -1008,6 +1031,7 @@ rgi:EA_Benefice_VitaB
     rdf:type fco:EntityAttestation ;
     rdfs:label "Entity attestation: the benefice as attested in vita RG IX 04321"@en ;
     fco:attestsEntity rgi:Benefice_StSeveri_att_VitaB ;
+    fco:hasCoherenceContext rgi:Vita_RG_IX_04321 ;
     fco:hasSource rgi:Regest_RG_IX_04321_1 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
     fcx:hasStatus fcx:validated .
@@ -1139,6 +1163,7 @@ rgi:EA_Conradus_Head
     rdf:type fco:EntityAttestation ;
     rdfs:label "Entity attestation: Conradus de Monte"@en ;
     fco:attestsEntity rgi:Actor_Conradus ;
+    fco:hasCoherenceContext rgi:Vita_RG_IX_01234 ;
     fco:hasSource rgi:Head_RG_IX_01234 ;
     prov:wasDerivedFrom rgi:Head_RG_IX_01234 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -1156,6 +1181,7 @@ rgi:EA_Hermannus_Head
     rdf:type fco:EntityAttestation ;
     rdfs:label "Entity attestation: Hermannus Textoris"@en ;
     fco:attestsEntity rgi:Actor_Hermannus ;
+    fco:hasCoherenceContext rgi:Vita_RG_IX_04321 ;
     fco:hasSource rgi:Head_RG_IX_04321 ;
     prov:wasDerivedFrom rgi:Head_RG_IX_04321 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -1351,6 +1377,7 @@ rgi:EA_JohannesDeBuren_Head
     rdf:type fco:EntityAttestation ;
     rdfs:label "Entity attestation: Johannes de Buren in the head of RG IV 06680"@en ;
     fco:attestsEntity rgi:Actor_JohannesDeBuren ;
+    fco:hasCoherenceContext rgi:Vita_RG_IV_06680 ;
     fco:hasSource rgi:Head_RG_IV_06680 ;
     prov:wasDerivedFrom rgi:Head_RG_IV_06680 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
@@ -1372,6 +1399,7 @@ rgi:Mention_JohannesDeBuren
     rdfs:comment "The shared name is the CAUSE of the merge; the mention itself remains attached to the local attestation behind the superseded evidence set — it belongs to both real persons and cannot be partitioned."@en ;
     fco:surfaceForm "Johannes de Buren" ;
     fco:refersToEntityAttestation rgi:EA_JohannesDeBuren_Head ;
+    fco:hasCoherenceContext rgi:Vita_RG_IV_06680 ;
     fco:hasSource rgi:Head_RG_IV_06680 ;
     prov:wasDerivedFrom rgi:Head_RG_IV_06680 ;
     oa:hasTarget [
@@ -1392,6 +1420,7 @@ rgi:Mention_Bueren
     rdfs:label "Variant name mention \"Bueren\" in the head of RG IV 06680"@en ;
     fco:surfaceForm "Bueren" ;
     fco:refersToEntityAttestation rgi:EA_JohannesDeBuren_Head ;
+    fco:hasCoherenceContext rgi:Vita_RG_IV_06680 ;
     fco:hasSource rgi:Head_RG_IV_06680 ;
     prov:wasDerivedFrom rgi:Head_RG_IV_06680 ;
     oa:hasTarget [
@@ -1418,6 +1447,8 @@ rgi:Mention_OsnabDioc_1
     rdfs:label "Explicit mention \"Osnaburg. dioc.\" in RG IV 06680/2"@en ;
     fco:surfaceForm "Osnaburg. dioc." ;
     fco:refersToEntityAttestation rgi:EA_Diocese_Osnabrueck ;
+    fco:hasCoherenceContext rgi:Vita_RG_IV_06680 ;
+    fco:hasSource rgi:Regest_RG_IV_06680_2 ;
     oa:hasTarget [
         rdf:type oa:SpecificResource ;
         oa:hasSource rgi:Regest_RG_IV_06680_2 ;
@@ -1437,6 +1468,8 @@ rgi:Mention_DDioc_1
     fco:surfaceForm "d. dioc." ;
     fco:hasAntecedent rgi:Mention_OsnabDioc_1 ;
     fco:refersToEntityAttestation rgi:EA_Diocese_Osnabrueck ;
+    fco:hasCoherenceContext rgi:Vita_RG_IV_06680 ;
+    fco:hasSource rgi:Regest_RG_IV_06680_2 ;
     oa:hasTarget [
         rdf:type oa:SpecificResource ;
         oa:hasSource rgi:Regest_RG_IV_06680_2 ;
@@ -1459,6 +1492,7 @@ rgi:EA_Diocese_Osnabrueck
     rdf:type fco:EntityAttestation ;
     rdfs:label "Entity attestation: the diocese of Osnabrück in RG IV 06680/2"@en ;
     fco:attestsEntity rgi:Diocese_Osnabrueck_att ;
+    fco:hasCoherenceContext rgi:Vita_RG_IV_06680 ;
     fco:hasSource rgi:Regest_RG_IV_06680_2 ;
     prov:wasGeneratedBy rgi:Activity_FactoidExtraction_run_1 ;
     fcx:hasStatus fcx:validated .
@@ -1539,6 +1573,7 @@ rgi:EA_JdB_Traiect
     rdf:type fco:EntityAttestation ;
     rdfs:label "Entity attestation: Johannes de Buren (Utrecht cluster)"@en ;
     fco:attestsEntity rgi:Actor_JdB_Traiect ;
+    fco:hasCoherenceContext rgi:Vita_RG_IV_06680 ;
     fco:hasSource rgi:Head_RG_IV_06680 , rgi:Regest_RG_IV_06680_1 ;
     prov:wasGeneratedBy rgi:Activity_Identification_run_2 ;
     fcx:hasStatus fcx:validated .
@@ -1556,6 +1591,7 @@ rgi:EA_JdB_Bremen
     rdf:type fco:EntityAttestation ;
     rdfs:label "Entity attestation: Johannes de Buren (Bremen cluster)"@en ;
     fco:attestsEntity rgi:Actor_JdB_Bremen ;
+    fco:hasCoherenceContext rgi:Vita_RG_IV_06680 ;
     fco:hasSource rgi:Regest_RG_IV_06680_2 ;
     prov:wasGeneratedBy rgi:Activity_Identification_run_2 ;
     fcx:hasStatus fcx:validated .

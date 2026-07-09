@@ -262,5 +262,52 @@ the like about a petitioner."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/ontology#belongsToVita
+# ------------------------------------------------------------------------------
+:belongsToVita
+    rdf:type owl:ObjectProperty ;
+
+    owl:inverseOf :hasRGStructuralElement ;
+
+    rdfs:label
+        "gehört zu Vita"@de ,
+        "belongs to vita"@en ;
+
+    rdfs:domain :RGStructuralElement ;
+    rdfs:range :PetitionerVita ;
+
+    obo:IAO_0000115
+        """Verknüpft ein Strukturelement (Kopf, Regest) mit der Petentenvita,
+deren Teil es ist. Inverse von rgo:hasRGStructuralElement; zweites Glied der
+Kohärenzkontext-Ableitungskette (siehe unten)."""@de ,
+        """Links a structural element (head, regest) to the petitioner vita it
+is part of. Inverse of rgo:hasRGStructuralElement; second leg of the
+coherence-context derivation chain (below)."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ------------------------------------------------------------------------------
+###  Coherence-context derivation (rgo 0.2.0, decision 2026-07-09)
+#
+#  Anything whose fco:hasSource is a structural element of a vita has that
+#  vita as its coherence context:
+#
+#      fco:hasSource ∘ rgo:belongsToVita  ⊑  fco:hasCoherenceContext
+#
+#  The axiom lives HERE, not in fco: only the domain module knows that the
+#  vita is the discourse unit. Under a reasoner, asserted
+#  fco:hasCoherenceContext triples become redundant; reasoner-free datasets
+#  materialize them (SPARQL path equivalent:
+#  fco:hasSource/^rgo:hasRGStructuralElement). Consequence: the chain makes
+#  fco:hasCoherenceContext non-simple — it must not appear in OWL cardinality
+#  restrictions, which is consistent with the SHACL-not-OWL rule for its
+#  locality checks (see the fco:CoherenceContext scope note).
+# ------------------------------------------------------------------------------
+fco:hasCoherenceContext
+    owl:propertyChainAxiom ( fco:hasSource :belongsToVita ) .
+
 ## Wikibase Instanz von Göttingen konsultieren, für die sturkturellen Informationen über das RG
 ## 

@@ -1116,26 +1116,36 @@ Domain ontologies specialize this class to their concrete discourse units
 
     skos:scopeNote
         """Bewusst leichtgewichtig axiomatisiert (Entscheidung 2026-07-09):
-KEINE OWL-Kardinalitäts- oder Property-Chain-Restriktionen. Eine
-owl:FunctionalProperty- oder qualifizierte Kardinalitätsaxiomatik würde bei
-fehlerhaften Daten Kontextgleichheit INFERIEREN statt den Datenfehler zu
-melden (Open World). Lokalitätsregeln sind stattdessen SHACL-/QC-Prüfungen:
+KEINE OWL-Kardinalitätsrestriktionen. Eine owl:FunctionalProperty- oder
+qualifizierte Kardinalitätsaxiomatik würde bei fehlerhaften Daten
+Kontextgleichheit INFERIEREN statt den Datenfehler zu melden (Open World).
+Lokalitätsregeln sind stattdessen SHACL-/QC-Prüfungen:
 (1) jede fco:Mention hat genau einen Kohärenzkontext; (2) eine
 fco:EntityAttestation ist lokal zu genau einem Kohärenzkontext, und ihre
 gebündelten Erwähnungen teilen diesen; (3) fco:hasAntecedent verbindet nur
 Erwähnungen desselben Kohärenzkontexts; (4) ein fco:EntityEvidenceSet trägt
 KEINEN direkten Kontext — es darf Attestationen mehrerer Kontexte gruppieren,
-seine Kontexte ergeben sich über fco:hasEvidenceAttestation."""@de ,
+seine Kontexte ergeben sich über fco:hasEvidenceAttestation.
+ABLEITUNG dagegen ist erwünscht: Domänenmodule deklarieren eine
+Property-Chain, die den Kontext aus der Quellenangabe herleitet (rgo:
+fco:hasSource ∘ rgo:belongsToVita ⊑ fco:hasCoherenceContext). Meldet die
+SHACL-Prüfung (2) zwei Kontexte an einer Attestation, sind deren Quellen
+über Kontextgrenzen verstreut — genau der zu meldende Datenfehler."""@de ,
         """Deliberately lightly axiomatized (decision 2026-07-09): NO OWL
-cardinality or property-chain restrictions. Functional-property or qualified
-cardinality axioms would, on faulty data, INFER context equality instead of
-reporting the data error (open world). Locality rules are SHACL/QC checks
-instead: (1) every fco:Mention has exactly one coherence context; (2) an
+cardinality restrictions. Functional-property or qualified cardinality
+axioms would, on faulty data, INFER context equality instead of reporting
+the data error (open world). Locality rules are SHACL/QC checks instead:
+(1) every fco:Mention has exactly one coherence context; (2) an
 fco:EntityAttestation is local to exactly one coherence context, shared by
 the mentions it bundles; (3) fco:hasAntecedent only links mentions of the
 same coherence context; (4) an fco:EntityEvidenceSet carries NO direct
 context — it may group attestations across contexts; its contexts derive
-via fco:hasEvidenceAttestation."""@en ;
+via fco:hasEvidenceAttestation.
+DERIVATION, by contrast, is welcome: domain modules declare a property
+chain deriving the context from the source pointer (rgo:
+fco:hasSource ∘ rgo:belongsToVita ⊑ fco:hasCoherenceContext). If SHACL
+check (2) reports two contexts on one attestation, its sources straddle a
+context boundary — exactly the data error to be reported."""@en ;
 
     # SHACL planned as of now.
 
@@ -1166,6 +1176,21 @@ left open (pay-as-you-go); intended subjects are fco:Mention and
 fco:EntityAttestation. The context is coarser than the source pointer:
 fco:hasSource points at the fragment (head, regest), hasCoherenceContext at
 the enclosing discourse unit (in the RG: the vita)."""@en ;
+
+    skos:scopeNote
+        """In der Regel ABGELEITET, nicht von Hand gesetzt: Domänenmodule
+deklarieren eine Property-Chain aus fco:hasSource und ihrer strukturellen
+Teilhaberelation (rgo:belongsToVita). Direkt behauptete Tripel in
+reasoner-freien Datenbeständen sind Materialisierungen dieser Regel. Durch
+die Chain ist die Property nicht-simpel: keine Verwendung in
+OWL-Kardinalitätsrestriktionen (ohnehin SHACL-Sache, siehe
+fco:CoherenceContext)."""@de ,
+        """Normally DERIVED, not hand-asserted: domain modules declare a
+property chain from fco:hasSource and their structural parthood relation
+(rgo:belongsToVita). Directly asserted triples in reasoner-free datasets are
+materializations of that rule. The chain makes the property non-simple: no
+use in OWL cardinality restrictions (a SHACL concern anyway, see
+fco:CoherenceContext)."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
