@@ -151,6 +151,9 @@ via frbr:isPartOf."""@en ;
     rdf:type owl:Class ;
 
     rdfs:subClassOf :RGStructuralElement ;
+    # The vita is the RG's discourse unit: anaphora (dictus, idem, d. dioc.)
+    # and mention bundling are reliable only within it (fco 0.5.0).
+    rdfs:subClassOf fco:CoherenceContext ;
 
     rdfs:label
         "Petentenvita"@de ,

@@ -30,8 +30,8 @@
 <https://hisqu.de/fco>
     rdf:type owl:Ontology ;
 
-    owl:versionIRI     <https://hisqu.de/fco/0.4.0> ;
-    owl:versionInfo    "0.4.0" ;
+    owl:versionIRI     <https://hisqu.de/fco/0.5.0> ;
+    owl:versionInfo    "0.5.0" ;
     dcterms:modified   "2026-07-09"^^xsd:date ;
 
     owl:imports <http://www.w3.org/ns/prov#> ;
@@ -1065,6 +1065,13 @@ fco:hasAntecedent
 auf die sie innerhalb derselben Diskurseinheit zurückverweist."""@de ,
         """Links a coreferent mention to the antecedent mention to which it
 refers back within the same discourse unit."""@en ;
+    skos:scopeNote
+        """Antezedens und koreferente Erwähnung müssen denselben
+fco:hasCoherenceContext tragen — SHACL-/QC-Prüfung, kein OWL-Axiom (siehe
+Scope Note von fco:CoherenceContext)."""@de ,
+        """Antecedent and coreferent mention must carry the same
+fco:hasCoherenceContext — a SHACL/QC check, not an OWL axiom (see the
+fco:CoherenceContext scope note)."""@en ;
     rdfs:seeAlso viewsari:0001035 ;
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
@@ -1082,6 +1089,84 @@ fco:surfaceForm
 getreu."""@de ,
         """The character string of the mention as occurring in the source
 text, diplomatically faithful."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#CoherenceContext
+# ------------------------------------------------------------------------------
+fco:CoherenceContext
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Kohärenzkontext"@de ,
+        "Coherence Context"@en ;
+
+    obo:IAO_0000115
+        """Eine Diskurseinheit, innerhalb derer referentielle
+Kohärenzmechanismen verlässlich funktionieren — Anaphern, Kurzformen
+(dictus/d., idem, prefatus, ut supra) und die lokale Bündelung von
+Erwähnungen zu einer Diskursentität. Domänenontologien spezialisieren diese
+Klasse auf ihre konkreten Diskurseinheiten (im RG: die Petentenvita)."""@de ,
+        """A discourse unit within which referential coherence devices operate
+reliably — anaphora, abbreviated back-references (dictus/d., idem, prefatus,
+ut supra), and the local bundling of mentions into a discourse entity.
+Domain ontologies specialize this class to their concrete discourse units
+(in the RG: the petitioner's vita)."""@en ;
+
+    skos:scopeNote
+        """Bewusst leichtgewichtig axiomatisiert (Entscheidung 2026-07-09):
+KEINE OWL-Kardinalitäts- oder Property-Chain-Restriktionen. Eine
+owl:FunctionalProperty- oder qualifizierte Kardinalitätsaxiomatik würde bei
+fehlerhaften Daten Kontextgleichheit INFERIEREN statt den Datenfehler zu
+melden (Open World). Lokalitätsregeln sind stattdessen SHACL-/QC-Prüfungen:
+(1) jede fco:Mention hat genau einen Kohärenzkontext; (2) eine
+fco:EntityAttestation ist lokal zu genau einem Kohärenzkontext, und ihre
+gebündelten Erwähnungen teilen diesen; (3) fco:hasAntecedent verbindet nur
+Erwähnungen desselben Kohärenzkontexts; (4) ein fco:EntityEvidenceSet trägt
+KEINEN direkten Kontext — es darf Attestationen mehrerer Kontexte gruppieren,
+seine Kontexte ergeben sich über fco:hasEvidenceAttestation."""@de ,
+        """Deliberately lightly axiomatized (decision 2026-07-09): NO OWL
+cardinality or property-chain restrictions. Functional-property or qualified
+cardinality axioms would, on faulty data, INFER context equality instead of
+reporting the data error (open world). Locality rules are SHACL/QC checks
+instead: (1) every fco:Mention has exactly one coherence context; (2) an
+fco:EntityAttestation is local to exactly one coherence context, shared by
+the mentions it bundles; (3) fco:hasAntecedent only links mentions of the
+same coherence context; (4) an fco:EntityEvidenceSet carries NO direct
+context — it may group attestations across contexts; its contexts derive
+via fco:hasEvidenceAttestation."""@en ;
+
+    # SHACL planned as of now.
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#hasCoherenceContext
+# ------------------------------------------------------------------------------
+fco:hasCoherenceContext
+    rdf:type owl:ObjectProperty ;
+    rdfs:range fco:CoherenceContext ;
+
+    rdfs:label
+        "hat Kohärenzkontext"@de ,
+        "has coherence context"@en ;
+
+    obo:IAO_0000115
+        """Verortet eine Erwähnung oder Entitätsattestation in der
+Diskurseinheit, innerhalb derer ihre referentielle Kohärenz gilt. Die Domäne
+bleibt bewusst offen (pay-as-you-go); vorgesehene Subjekte sind fco:Mention
+und fco:EntityAttestation. Der Kontext ist gröber als die Quellenangabe:
+fco:hasSource zeigt auf das Fragment (Kopf, Regest), hasCoherenceContext auf
+die umfassende Diskurseinheit (im RG: die Vita)."""@de ,
+        """Locates a mention or entity attestation in the discourse unit
+within which its referential coherence holds. The domain is deliberately
+left open (pay-as-you-go); intended subjects are fco:Mention and
+fco:EntityAttestation. The context is coarser than the source pointer:
+fco:hasSource points at the fragment (head, regest), hasCoherenceContext at
+the enclosing discourse unit (in the RG: the vita)."""@en ;
+
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
 
