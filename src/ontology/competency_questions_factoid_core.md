@@ -4,6 +4,7 @@
 **Status:** Draft for discussion
 **Revision 2026-07-08:** Group M (mention structure) added for the fco 0.2.0 mention layer; A3, A6, D2, D4, D7 revised — "claim" widened to "extracted content" where mentions and attestations now participate. Group M is provisional pending cross-check against the Viewsari CQ catalog (re-upload outstanding).
 **Revision 2026-07-09:** Named-entity clustering separated from propositional factoids: identity now routes through `fco:EntityEvidenceSet` and `fco:EntityIdentificationAssertion`; `fco:Factoid` keeps the narrow propositional meaning.
+Revision 2026-07-18: M7–M8 added (mention-granular claim grounding; attestation revision as supersede-and-split). A3, M3, M5, D2 revised. M7 refines, and does not reverse, the 2026-07-08 anchoring-independence decision.
 **Purpose of this catalog:** Each competency question (CQ) is a requirement the ontology must satisfy: if the ontology cannot support a SPARQL query answering the CQ, the design is incomplete. The catalog doubles as the seed of the evaluation framework — every CQ is paired with a worked instantiation (mostly RG IX 00109: *Albertus dux Saxonie et Anna ux. alt. port. 5. mart. 1468 L 664 199r*) so that each CQ can later be turned into an executable competency test (SPARQL query + expected bindings over the regression dataset) and run in CI.
 
 **Conventions.** Each CQ is stated at the **core level** (domain-neutral, parameterized over entity *E*, source unit *S*, corpus *C*, claim *F*, claim type *T*, mention *M*, attestation *A*, evidence set *ES*). An **RG instantiation** shows what the question looks like for the first domain module. **Motivates** names the core ontology commitment the CQ forces. A CQ that only the domain module can answer is marked *(domain)* — the core requirement is then that domain vocabulary *composes* with the core claim machinery.
@@ -24,7 +25,7 @@
 
 **CQ-A3.** Where exactly in the source text is claim or mention *F* anchored — which character span(s), and what is the quoted surface form? *(rev. 2026-07-08)*
 – RG: Which characters of the regest text carry the office claim (*"dux Saxonie"*)? Which span carries the mention *"Albertus"*?
-– Motivates: OA anchoring per factoid **and per mention** (`oa:hasTarget` with combined `TextQuoteSelector` + `TextPositionSelector`); support for **multiple, possibly discontinuous spans** per claim (evidence for one claim is often scattered). Assertion anchoring and mention anchoring are **separate and independent** (decision 2026-07-08): claim evidence spans are not always entity mentions (verb phrases, date expressions), so assertion evidence is *not* routed through the mention layer.
+– Motivates: OA anchoring per factoid **and per mention** (`oa:hasTarget` with combined `TextQuoteSelector` + `TextPositionSelector`); support for **multiple, possibly discontinuous spans** per claim (evidence for one claim is often scattered). Assertion anchoring and mention anchoring are **separate and independent** (decision 2026-07-08): claim evidence spans are not always entity mentions (verb phrases, date expressions), so assertion evidence is *not* routed through the mention layer. Span anchoring is independent of the mention layer as anchoring; the separate question of which referential reading a claim depends on is M7's grounding link. The two relations are distinct and may disagree (evidence span ≠ grounding mention's span).
 
 **CQ-A4.** Which claims of type *T* exist about *E* across the whole dataset?
 – RG: All office claims about Albert; all kinship claims about Anna.
@@ -54,7 +55,7 @@
 
 **CQ-M3.** For a coreferent mention, what is the full antecedent chain — and does every chain terminate, acyclically, in a non-coreferent mention within the same discourse unit?
 – RG: *"d. dioc."* → *"Osnaburg. dioc."* (single hop); longer *idem/prefatus/ut prius* chains within one petitioner vita.
-– Motivates: `fco:hasAntecedent` as a traversable property (`hasAntecedent+` in SPARQL); QC competency test for dangling and circular anaphora; discourse-unit boundedness (vita) as a SHACL check, not an OWL axiom.
+– Motivates: `fco:hasAntecedent` as a traversable property (`hasAntecedent+` in SPARQL); QC competency test for dangling and circular anaphora; discourse-unit boundedness (vita) as a SHACL check, not an OWL axiom. An unterminated chain is a worklist item, not an inconsistency: a coreferent mention with unresolved antecedent may be bundled into a singleton attestation whose proxy already carries claims (cf. C2, M5) — no cardinality axiom on hasAntecedent forbids this.
 
 **CQ-M4.** Which surface forms are attested for canonical entity *E* across the corpus (the diplomatic-variant inventory)?
 – RG: All forms for Johannes de Lysura: *"Johannes de Lysura"*, *"Laysura"*, *"Lesura"*, *"Lazura"*.
@@ -67,6 +68,15 @@
 **CQ-M6.** Where do two extraction runs disagree at the mention level — same span, different mode, or different antecedent?
 – RG: Run 1 reads *"Anna ux."* as introducing a wife-of-Albert; run 2 as an unrelated second Anna (mockup S3), disagreeing already at mention mode and bundling.
 – Motivates: mentions participate in the full run/status/adjudication machinery (`fcx:hasStatus`, `fcx:adjudicates` over the (ExtractedContent ∪ Assertion) union); mention-level competition feeds D2 and D7.
+
+**CQ-M7.** Which claims about the entity of attestation A depend on which of A's bundled mentions — and, inversely, which claims depend on a mention whose membership in A is in doubt?
+– RG: In RG IX 00109, the marriage claim depends on "ux."; the license claim on the reading of "Albertus". If only the bundling of "ux." is doubted, only the marriage claim may be flagged; claims grounded solely in the undoubted explicit mention must be provably unaffected.
+– Motivates: a grounding link from participation/factoid to specific mention(s), so the unit of doubt (bundle membership) is never coarser than the unit of claiming; distinct from A3's span anchoring (see A3 note). Without it, membership revision over-invalidates by construction.
+
+
+**CQ-M8.** After a membership revision — mention removed from attestation A, or A split — which downstream content (proxy, participations, factoids) must be re-examined, which is unaffected, and how does the successor attestation relate to its predecessor?
+– RG: {"Albertus", "d. dux"} split when the back-reference is re-read as a different duke; claims grounded in "d. dux" migrate, claims grounded in "Albertus" keep status untouched.
+– Motivates: supersede-and-split (prov:wasRevisionOf, monotone graph — the attestation-level analog of C3's revisability); a selective SHACL/SPARQL propagation rule walking M7's grounding links rather than invalidating per attestation.
 
 ---
 
@@ -135,7 +145,7 @@
 
 **CQ-D2.** Which candidate **extracted-content nodes** (assertions, mentions, attestations) compete over the same span or the same putative source assertion (different readings)? *(rev. 2026-07-08)*
 – RG: One run reads *"ux."* as wife-of-Albert, another as a second, unrelated Anna — the competition begins at mention mode and bundling, not only at the claim (see M6).
-– Motivates: co-anchoring must be queryable; the **adjudication node** grouping competing candidates — minted only on conflict (the pay-as-you-go escalation rule made concrete).
+– Motivates: co-anchoring must be queryable; the **adjudication node** grouping competing candidates — minted only on conflict (the pay-as-you-go escalation rule made concrete). Competition granularity includes a single membership link within an otherwise agreed bundle; the adjudication node must be mintable over that link alone, with the membership assertion reified only in that conflict case (pay-as-you-go, cf. M7/M8).
 
 **CQ-D3.** For a resolved conflict: who adjudicated, when, what was accepted, what superseded, and is the full history reconstructable?
 – Motivates: status transitions as recorded activities; monotone graph (rejected/superseded candidates are retained, never deleted).
@@ -205,6 +215,7 @@
 | Materialized shortcut layer, derived from claims | A2, F1–F3 |
 | Named graph per corpus (data architecture, not semantics) | B1, B8 |
 | Wikibase mapping in ontology documentation | G1–G2 |
+| Mention-granular claim grounding; supersede-and-split attestation revision; selective propagation; conflict-minted membership reification | M7–M8, D2, C3 |
 
 ## From catalog to evaluation framework
 
