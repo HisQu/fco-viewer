@@ -12,3 +12,6 @@ https://marilenadaquino.github.io/hico/
 ## TEI/XML & CEI
 - What is CEI?
 - In what sense it is relevant to the data model? (Both CEI and TEI/XML)
+
+## CITO
+- Can I reuse `cito:` for agreement and disagreement?
