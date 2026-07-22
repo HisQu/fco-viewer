@@ -1,4 +1,4 @@
-# Todos Ontology Abgrenzung / Reuse
+# Todos Ontology Abgrenzung / Reuse & Interoperability
 
 ## Historical Context Ontology (HiCO)
 https://marilenadaquino.github.io/hico/
