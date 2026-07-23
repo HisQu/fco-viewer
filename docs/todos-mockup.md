@@ -38,6 +38,12 @@
 
 ## High
 
+- There is a large inconsistency in regards to `ExtractedContent` and `Factoid`. ExtractedContent is just an interpretation, like Factoids are. ExtractedContent is therefore also always an interpretation. And a factoid is also interpretation. And an assertion could be seen as not being an interpretation, because it does not interpret anything else, but what would it then be grounded in? Would it be arbitrary if it were not an interpretation?
+
+- Is there some ontology which I can reuse to model `fcx:Corpus`?
+
+- Should I make the FRBR/Bibliography part explicit in `fcx`?
+
 - Model a coherence context by defining the concept CoherenceContext and then the domain ontology explicates what a coherence context is.
 
 - The church StSeveri should be explicit. What do we need to introduce to get this?
@@ -46,6 +52,9 @@
 
 - For historical real Person: rdfs:seeAlso is not what I want to do. This should be owl:sameAs, just like Viewsari.
     - this will now be done with an explicit identification assertion which allows for the use of external identifiers of e.g. authoritative sources, like the GND. (Johannes Lysura is for example https://d-nb.info/gnd/136317022)
+
+
+- Could the Events/States refer to participatingActors not as Entities/Actors, but as Entity attestations? E.g., what happens to the claims about a person when an actor disbelieves a single named entity attestation, which is related to events or states? For example, should the state assertion refer to the coreferent "he"?
 
 - Find a good vocabulary for LLM parameters and prompts
 
