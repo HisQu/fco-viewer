@@ -27,6 +27,8 @@
 @prefix fcx:     <https://hisqu.de/fcx#> .
 @prefix fco:     <https://hisqu.de/fco#> .
 @prefix viewsari: <https://viewsari.ise.fiz-karlsruhe.de/ontology/> .
+@prefix hico:    <http://purl.org/emmedi/hico/> .
+@prefix cito:    <http://purl.org/spar/cito/> .
 @prefix obo:     <http://purl.obolibrary.org/obo/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -53,6 +55,13 @@
 
     owl:imports <https://hisqu.de/fco#> ;
     owl:imports <http://www.w3.org/ns/prov#> ;
+    owl:imports <http://purl.org/emmedi/hico> ;
+    # HiCO v2.0 (version IRI http://purl.org/emmedi/hico/2020-03-31), CC-BY
+    # 4.0. Imported because fcx:ExtractionRun is
+    # subclassed under hico:InterpretationAct and Group H CQs reason over
+    # HiCO's domain/range axioms. HiCO declares the CiTO discourse properties
+    # (cito:agreesWith, cito:disagreesWith, cito:refutes, cito:citesAsEvidence)
+    # it reuses, so CiTO itself is not imported.
 
     dcterms:title
         "FCO-Extraktions- und Adjudikations-Supplement"@de ,
@@ -142,6 +151,15 @@ obo:IAO_0000112 rdf:type owl:AnnotationProperty ;
 fcx:ExtractionRun
     rdf:type owl:Class ;
     rdfs:subClassOf prov:Activity ;
+    rdfs:subClassOf hico:InterpretationAct ;
+    # HiCO alignment (2026-07-23, CQ-H1..H5): a run IS a coarse-grained
+    # hermeneutic activity — the documented, interpretive derivation of
+    # content, whether performed by a human or a software agent (prov:Agent
+    # covers both). Consequence of HiCO's class restrictions: a reasoner
+    # infers for every run an isExtractedFrom some frbr:Expression (satisfied
+    # by naming the source fragments — fco:Fragment ⊑ fabio:Excerpt ⊑
+    # frbr:Expression) and some interpretation type/criterion (supplied from
+    # the rgo scheme, see rgo_core.ttl).
     rdfs:label "Extraktionslauf"@de , "Extraction Run"@en ;
     obo:IAO_0000115
         """Ein einzelner, konfigurationsidentifizierter Lauf einer
@@ -161,6 +179,19 @@ pointing to exactly one run; the executing agent is linked via
 prov:wasAssociatedWith. Pattern source: viewsari:0001022 (named entity
 recognition) and viewsari:0001023 (entity linking), generalized to a single
 configurable run class."""@en ;
+    skos:scopeNote
+        """Granularitätskonvention (2026-07-23): Der Lauf ist der
+Standard-Interpretationsakt (Batch-Granularität). Feingranulare Akte pro
+Einzelbehauptung werden NICHT vorgeräumt (pay-as-you-go); CQ-D1s
+Ein-Lauf-Invariante (genau ein prov:wasGeneratedBy pro Kandidat) bleibt
+unberührt. Diskursrelationen (cito:agreesWith/disagreesWith) zwischen Läufen
+sind entsprechend lauf-grob zu lesen."""@de ,
+        """Granularity convention (2026-07-23): the run is the default
+interpretation act (batch granularity). Fine-grained per-claim acts are NOT
+minted in advance (pay-as-you-go); CQ-D1's one-run invariant (exactly one
+prov:wasGeneratedBy per candidate) is untouched. Discourse relations
+(cito:agreesWith/disagreesWith) between runs are accordingly read at run
+granularity."""@en ;
     rdfs:seeAlso viewsari:0001022 , viewsari:0001023 ;
     rdfs:isDefinedBy <https://hisqu.de/fcx#> .
 
@@ -188,6 +219,23 @@ the losing assertions."""@en ;
 adjudication node), CQ-D3 (who adjudicated, when, what was accepted; full
 history reconstructable — monotone graph, no deletion). Agent via
 prov:wasAssociatedWith, time via prov:endedAtTime."""@en ;
+    skos:scopeNote
+        """BEWUSST NICHT hico:InterpretationAct per Klassenaxiom (Entscheidung
+2026-07-23): Eine Adjudikation ist primär eine Workflow-Entscheidung (setzt
+Status), kein hermeneutischer Akt; viele Adjudikationen sind reine
+Qualitätssicherung über unbestrittenem Maschinenoutput. WO die Entscheidung
+selbst hermeneutisch begründet ist, wird die Instanz zusätzlich als
+hico:InterpretationAct typisiert und kann per cito:agreesWith der
+akzeptierten Position beitreten (CQ-H3; instanzweise Typisierung analog
+fco:Interpretation/ExtractedContent)."""@de ,
+        """DELIBERATELY NOT hico:InterpretationAct by class axiom (decision
+2026-07-23): an adjudication is primarily a workflow decision (sets
+statuses), not a hermeneutic act; many adjudications are pure QC over
+uncontested machine output. WHERE the decision itself is hermeneutically
+grounded, the instance is additionally typed hico:InterpretationAct and may
+join the discourse layer via cito:agreesWith with the accepted position
+(CQ-H3; per-instance typing analogous to
+fco:Interpretation/ExtractedContent)."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/fcx#> .
 
 
