@@ -695,8 +695,6 @@ in einer CRM-Erweiterung ist zu prüfen."""@de ;
 fco:hasAssertion
     rdf:type owl:ObjectProperty ;
 
-    rdfs:subPropertyOf prov:wasDerivedFrom ;
-
     rdfs:label
         "hat Aussage"@de ,
         "has assertion"@en ;
@@ -856,6 +854,8 @@ through that participation."""@en ;
 # ------------------------------------------------------------------------------
 fco:hasSource
     rdf:type owl:ObjectProperty ;
+
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
 
     rdfs:label
         "hat Quelle"@de ,
