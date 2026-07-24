@@ -10,6 +10,8 @@ https://marilenadaquino.github.io/hico/
 
 - *Ich denke aber auch, dass ich unsere Extraction Runs falsch modelliert habe. Deswegen ist es vielleicht eigentlich dasselbe.* Der DMW analysiert nämlich eigentlich immer genau einen Zusammenhangskontext, also eine Petentenvita inkl. aller Regesten. Dann wäre InterpretationAct sehr nah an `fcx:ExtractionRun`, was natürlich fraglich macht, ob man an ExtractionRun festhalten sollte.
 
+- Was ist der Unterschied zwischen `fco:hasSource` and `cito:cites`? Ist es ein Unterschied "derived" zu sein oder "cited"? Zitiert ein Factoid die Passage, aus der er extrahiert wurde?
+
 ## Historical Micro Knowledge and Ontology (HIMIKO)
 - himiko:EntityInContext might be the very same thing as fco:EntityAttestation
 - Same for himiko:Entity and fco:EntityAttestationCluster
