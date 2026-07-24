@@ -5,6 +5,7 @@
 **Revision 2026-07-08:** Group M (mention structure) added for the fco 0.2.0 mention layer; A3, A6, D2, D4, D7 revised — "claim" widened to "extracted content" where mentions and attestations now participate. Group M is provisional pending cross-check against the Viewsari CQ catalog (re-upload outstanding).
 **Revision 2026-07-09:** Named-entity clustering separated from propositional factoids: identity now routes through `fco:EntityEvidenceSet` and `fco:EntityIdentificationAssertion`; `fco:Factoid` keeps the narrow propositional meaning.
 Revision 2026-07-18: M7–M8 added (mention-granular claim grounding; attestation revision as supersede-and-split). A3, M3, M5, D2 revised. M7 refines, and does not reverse, the 2026-07-08 anchoring-independence decision.
+**Revision 2026-07-23:** Group H added (interpretation context — HiCO/CiTO reuse). The alignment is IMPLEMENTED (same date): `fcx:ExtractionRun rdfs:subClassOf hico:InterpretationAct` + HiCO v2.0 import (fco_extraction.ttl), `fco:Fragment rdfs:subClassOf fabio:Excerpt` (⊑ `frbr:Expression` via MIREOT re-assertion, satisfying HiCO's extraction existential with named individuals; fco.ttl), interpretation type/criterion SKOS scheme (rgo_core.ttl), and a HiCO-layer fixture extension with per-CQ expectations (mockup/rgi_instances.ttl; CQ-H2 expected empty pending a positive-hit scenario). Group H queries are formalized in `src/evaluation/queries/CQ-H*.rq`. `fcx:Adjudication` is deliberately NOT subclassed under `hico:InterpretationAct` — instance typing only (see its scope note).
 **Purpose of this catalog:** Each competency question (CQ) is a requirement the ontology must satisfy: if the ontology cannot support a SPARQL query answering the CQ, the design is incomplete. The catalog doubles as the seed of the evaluation framework — every CQ is paired with a worked instantiation (mostly RG IX 00109: *Albertus dux Saxonie et Anna ux. alt. port. 5. mart. 1468 L 664 199r*) so that each CQ can later be turned into an executable competency test (SPARQL query + expected bindings over the regression dataset) and run in CI.
 
 **Conventions.** Each CQ is stated at the **core level** (domain-neutral, parameterized over entity *E*, source unit *S*, corpus *C*, claim *F*, claim type *T*, mention *M*, attestation *A*, evidence set *ES*). An **RG instantiation** shows what the question looks like for the first domain module. **Motivates** names the core ontology commitment the CQ forces. A CQ that only the domain module can answer is marked *(domain)* — the core requirement is then that domain vocabulary *composes* with the core claim machinery.
@@ -196,6 +197,32 @@ Revision 2026-07-18: M7–M8 added (mention-granular claim grounding; attestatio
 
 ---
 
+## Group H — Interpretation context (HiCO/CiTO layer) *(added 2026-07-23; presupposes the planned HiCO alignment module)*
+
+*These CQs motivate the reuse of HiCO and CiTO: hermeneutic acts as first-class activities carrying typed grounds (`hico:hasInterpretationType`, `hico:hasInterpretationCriterion`), concrete cited evidence (`cito:citesAsEvidence`), and scholarly discourse relations (`cito:agreesWith`/`disagreesWith`) that are strictly orthogonal to the fcx workflow lifecycle. Additional parameters: interpretation act **I**, interpretation criterion **c**, assertor/agent **G**.*
+
+**CQ-H1.** Which interpretation act *I* generated assertion *F*, and what are its interpretation type, criterion, responsible agent, and time?
+– RG: On what basis was the *"Albertus dux Saxonie"* evidence set identified with Albert III of Saxony — prosopographical inference from the RG editors' indices, or an entity-linking run?
+– Motivates: `prov:wasGeneratedBy` from assertion to `hico:InterpretationAct`; `hico:hasInterpretationType`/`hico:hasInterpretationCriterion` ranging over project-minted SKOS individuals (dual-typed `hico:InterpretationType`/`hico:InterpretationCriterion` + `skos:Concept`); agent via `prov:wasAssociatedWith`, time via `prov:startedAtTime`. This makes C1's "on what basis" concrete: the evidence set (`identifiedFrom`) supplies the material basis, the criterion the *type* of grounds.
+
+**CQ-H2.** Which assertions rest **solely** on criterion *c* and are not yet adjudicated?
+– RG: Identifications whose generating act carries only `rgo:algorithmic-extraction`, status `fcx:candidate`, no `fcx:Adjudication` — the human-review worklist, ranked before export (G1 exports only validated).
+– Motivates: criteria enumerable per act so that "solely" is a SPARQL `FILTER NOT EXISTS`, never an OWL closure axiom (open world); the join of hermeneutic context (hico) with lifecycle (fcx) across the assertion node. An empty criterion set is a QC finding, not an inconsistency.
+
+**CQ-H3.** Which interpretation acts agree or disagree with which over the same matter — and, independently, has that conflict been adjudicated?
+– RG: The index-based identification of Anna and the entity-linking reading of *"Anna ux."* as an unrelated second Anna (mockup S3): the two acts `cito:disagreesWith` each other, whether or not an `fcx:Adjudication` exists yet.
+– Motivates: `cito:agreesWith`/`cito:disagreesWith`/`cito:refutes` between interpretation acts as a *discourse* layer — a symmetric relation between peer positions with no lifecycle effect — kept orthogonal to `fcx:adjudicates` (a reified third-party *decision* that sets statuses). D2/M6 competition feeds this layer, but discourse relations persist unchanged after adjudication; the adjudicating decision may itself be an act that `cito:agreesWith` the accepted position.
+
+**CQ-H4.** Which accepted assertions were generated by an act citing no concrete evidence?
+– RG: An accepted identification whose act names a criterion but cites neither a bibliographic source nor a GND record via `cito:citesAsEvidence`.
+– Motivates: the division of labor between criterion (*type* of grounds, controlled vocabulary) and `cito:citesAsEvidence` (*instance* of evidence: the specific record, edition, or fragment); audit-by-query discipline — open-world absence surfaces as a worklist row, not a reasoner error.
+
+**CQ-H5.** What did assertor *G* assert across the corpus — each assertion with interpretation type, criterion, time, and extraction source (the assertor dossier)?
+– RG: Everything asserted by entity-linking run v2 versus everything asserted by the RG editors through their indices, side by side.
+– Motivates: D7's uniform human/machine assertors enriched with hermeneutic context; `hico:isExtractedFrom` targeting `fco:Fragment` (via the `fabio:Excerpt` alignment) so extraction sources stay citable at fragment granularity; B7's dossier pattern rotated from entity to agent.
+
+---
+
 ## Traceability: what the CQ groups force in the core
 
 | Core commitment | Forced by |
@@ -216,10 +243,11 @@ Revision 2026-07-18: M7–M8 added (mention-granular claim grounding; attestatio
 | Named graph per corpus (data architecture, not semantics) | B1, B8 |
 | Wikibase mapping in ontology documentation | G1–G2 |
 | Mention-granular claim grounding; supersede-and-split attestation revision; selective propagation; conflict-minted membership reification | M7–M8, D2, C3 |
+| HiCO/CiTO interpretation-context layer: acts typed with criterion/type SKOS scheme; `cito:citesAsEvidence` for concrete evidence; discourse relations orthogonal to adjudication; `Fragment ⊑ fabio:Excerpt` alignment | H1–H5, C1, D2, M6 |
 
 ## From catalog to evaluation framework
 
-1. **Formalize:** each CQ becomes a SPARQL query over the core + RG module (SPARQL 1.1; named-graph-aware for Group B).
+1. **Formalize:** each CQ becomes a SPARQL query over the core + RG module (SPARQL 1.1; named-graph-aware for Group B). Formalized queries live in `src/evaluation/queries/`, one `.rq` file per CQ (Group H is formalized there as of 2026-07-23).
 2. **Fixture:** encode RG IX 00109 (and 2–3 further regests, including one genuine conflict case for D2/D3 and one editorial-uncertainty case for E1) as the regression dataset, with expected bindings per CQ.
 3. **Automate:** run the query suite in CI on every ontology change (alongside `robot reason` / `robot report` / SHACL validation). A failing CQ is a broken requirement.
 4. **Transfer test:** when the second domain module arrives, Groups A–E, G, **and M** must pass **unchanged**; only Group F queries are rewritten. That pass/fail is the measurable definition of "transferable methodology."
