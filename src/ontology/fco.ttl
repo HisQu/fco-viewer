@@ -19,6 +19,8 @@
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix oa:      <http://www.w3.org/ns/oa#> .
 @prefix viewsari: <https://viewsari.ise.fiz-karlsruhe.de/ontology/> .
+@prefix frbr:    <http://purl.org/vocab/frbr/core#> .
+@prefix fabio:   <http://purl.org/spar/fabio/> .
 
 @base <https://hisqu.de/fco> .
 
@@ -32,7 +34,7 @@
 
     owl:versionIRI     <https://hisqu.de/fco/0.5.0> ;
     owl:versionInfo    "0.5.0" ;
-    dcterms:modified   "2026-07-09"^^xsd:date ;
+    dcterms:modified   "2026-07-23"^^xsd:date ;
 
     owl:imports <http://www.w3.org/ns/prov#> ;
     owl:imports <http://www.w3.org/ns/oa#> ;
@@ -301,7 +303,7 @@ wrong. Grounding is exhibited via fco:hasSource or prov:wasDerivedFrom."""@en ;
 fco:Fragment
     rdf:type owl:Class ;
 
-    rdfs:subClassOf prov:Entity ;
+    rdfs:subClassOf prov:Entity , fabio:Excerpt ;
 
     rdfs:label
         "Fragment"@de ,
@@ -321,7 +323,51 @@ source text."""@en ;
         """Ein einzelner Eintrag in einem Register; ein Absatz in einer gedruckten Edition; eine Passage, das einen Namen enthält."""@de ,
         """A single entry in a register; a paragraph in a printed edition; a text span containing a name."""@en ;
 
+    skos:scopeNote
+        """HiCO-Alignment (2026-07-23): Fragmente sind fabio:Excerpt
+(⊑ frbr:Expression) per Klassenaxiom; hico:isExtractedFrom kann damit auf ein
+benanntes fco:Fragment zeigen und erfüllt HiCOs Existenzrestriktion
+(isExtractedFrom some frbr:Expression) mit einem benannten Individuum.
+GRENZFALL: Die Definition erlaubt Fragmente, die ganze Dokumente umfassen —
+für diese ist die Excerpt-Lesart (Passage aus einem größeren Werk) gedehnt.
+In der RG-Praxis sind Fragmente Strukturelemente INNERHALB eines Bandes, der
+Grenzfall bleibt theoretisch; tritt er ein, ist das Axiom auf
+frbr:Expression abzuschwächen und Excerpt instanzweise zu vergeben."""@de ,
+        """HiCO alignment (2026-07-23): fragments are fabio:Excerpt
+(⊑ frbr:Expression) by class axiom; hico:isExtractedFrom can thus point at a
+named fco:Fragment, satisfying HiCO's existential
+(isExtractedFrom some frbr:Expression) with a named individual.
+EDGE CASE: the definition permits fragments comprising entire documents, for
+which the Excerpt reading (passage from a larger work) is stretched. In RG
+practice fragments are structural elements WITHIN a volume, so the edge case
+remains theoretical; should it materialize, weaken the axiom to
+frbr:Expression and assign Excerpt per instance."""@en ;
+
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  External declarations for the HiCO alignment (MIREOT-style, no import)
+#
+#  FRBR core and FaBiO are NOT imported (FaBiO is large; frbr core is old and
+#  minimal). The two terms the Fragment alignment relies on are declared here
+#  with their single relevant axiom re-asserted, following the pay-as-you-go
+#  reuse discipline. HiCO itself is imported by the fcx module
+#  (fco_extraction.ttl), which carries the activity-side alignment.
+# ------------------------------------------------------------------------------
+frbr:Expression
+    rdf:type owl:Class ;
+    rdfs:label "Expression (FRBR)"@en ;
+    rdfs:isDefinedBy <http://purl.org/vocab/frbr/core> .
+
+fabio:Excerpt
+    rdf:type owl:Class ;
+    rdfs:subClassOf frbr:Expression ;
+    # Axiom re-asserted from FaBiO (verify against the FaBiO release on
+    # first reasoner run); carries fco:Fragment up to frbr:Expression so
+    # HiCO's extraction existential is satisfied (see fco:Fragment scope note).
+    rdfs:label "Excerpt (FaBiO)"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> .
 
 
 # ------------------------------------------------------------------------------
