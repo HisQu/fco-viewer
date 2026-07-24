@@ -1,5 +1,21 @@
 # Inspiration
 
+## Scholar Opinions
+`SEBI`: Where SEBI assesses the authenticity of claims,
+Viewsari tracks the provenance and traceability of claims made by LLMs. SEBI separates claims
+into three subcategories and includes a document authenticity layer that classifies documents as
+sebi:Forgery, sebi:Authenticity, sebi:FormalForgery, or sebi:ContentForgery.
+To represent conflicting claims, these are wrapped in RDF-star-quoted triples that can be
+linked to a specific scholarly act. The interpretation-act layer wraps these quoted triples in
+a hico:InterpretationAct, attributed to a prov:Agent and supported by one or more
+evidence nodes. Figure 5.6 shows this structure in action for Lorenzo Valla’s fifteenth-century
+interpretation of the Donation of Constantine, where Valla’s negative evaluation of the document’s
+philological features supports classification as a sebi:Forgery.
+
+- Interesting: The kinds of arguments that are introduced by `sebi` are relevant to the HisQu frontend,
+  where a click-and-build explanation-UI is promised.
+  
+
 ## CRMinf
 https://cidoc-crm.org/crminf
 
