@@ -48,3 +48,32 @@ Es kostet Geld an den Papst zu supplizieren.
 - Was machen wir, wenn der eigentliche Petent nicht im Kopf der Petentenvita steht? RG9/408
     - Waren die im Kopf der Petentenvita genannten Personen die tatsächlichen Petenten oder wurde aus sie aus dem Inhalt des Regests rekonstruiert?
     - Wer war der tatsächliche Petent 
+
+
+
+
+# Meeting 15.07.2026
+- Indulg. iubilei:
+    - Sind immer Plenarablässe
+    - Welche Dauer hat der Jubiläumsablass?
+    - Welche Dauer hat der Ablass auf den sich der Jubiläumsablass bezieht?
+    - Welche Höhe hat der Jubiläumsablass? → immer Plenarablass
+    - Welche Dauer hat der sich auf den Jubiläumsablass bezogene Ablass?
+    - Wer verhängt den Jubiläumsablass? (nicht im Scope)
+    - Worauf bezieht sich der Jubiläumsablass? → Der in Rom bezieht sich auf alle in Rom
+    - Für wen wird der Jubiläumsablass verliehen? → Für eine Kirche aber auch eine ganze Stadt
+    - Der Vergleichsablass für den ad instar Ablass bezieht sich auf eine spezielle Kirche, aber nicht die Stadt Rom
+
+    - Bei ad instar Ablässen kann eine Dauer genannt sein.
+
+- rem. plen. (in der Historiker-Ontologie eine Vermischung, die Falsch ist. Es handelt sich nicht um einen Ablass (lateinisch "Indulgenz"), sondern eigentlich um einen Beichtbrief, der zu einem beliebigen Zeitpunkt eingesetzt werden kann, etwa kurz vor dem Tod. Er entfaltet dann dieselbe Wirkung wie eine abgenommene Beichte.)
+    - Was ist der Unterschied zwischen einem Sündenablass (eine Vergebung der Sünden) und einem Plenarablass?
+    - Wie wird ein Sündenablass im Regest angeführt? "rem.plen."
+    - Ist ein Sündenablass (eine Vergebung der Sünden) eine Ablassart? → Nein, es ist ein Gnadenerweis.
+    - Was erhält der Empfänger eines Sündenablasses? → Der Beichtbrief ist ein Gutschein, der die gleiche Wirkung wie eine Beichte hat. Er kann eingelöst werden und ersetzt damit eine Beichte. Zum Beispiel in der Todesstunde.
+
+- indulg. festivitatis ...
+    - Zusätzliche Bedingung genannt, also, dass die Ablassqualität der Kirche nur zum Zeitpunkt der Geburt der Jungfrau Maria gültig ist, für 7 Jahre.
+
+- de indulto transferendi indulg.
+    - Bitte die Bedingungen (den Tag der Gültigkeit) zu ändern. (RG 10/166)
