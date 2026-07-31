@@ -1,7 +1,6 @@
 # ==============================================================================
-#  Repertorium Germanicum - Geography module
+#  Repertorium Germanicum - Geography
 #  Namespace: https://hisqu.de/ontology#
-#  Version:   0.1.0 (Entwurf / Draft)
 # ==============================================================================
 
 @prefix :        <https://hisqu.de/ontology#> .

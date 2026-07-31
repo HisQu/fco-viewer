@@ -1,7 +1,6 @@
 # ==============================================================================
-#  Repertorium Germanicum - Events module
+#  Repertorium Germanicum - Events
 #  Namespace: https://hisqu.de/ontology#
-#  Version:   0.1.0 (Entwurf / Draft)
 #
 #  Domain-specific event and state types for the RG, as subclasses of
 #  fco:Event / fco:State. Seeded from the event vocabulary of the historian's
