@@ -1,7 +1,7 @@
 # ==============================================================================
 #  FCO Extraction & Adjudication Supplement (FCX)
 #  Namespace: https://hisqu.de/fcx#
-#  Version:   0.1.4-mockup (Entwurf / Draft)
+#  Version:   0.1.4-mockup (Draft)
 #
 #  PURPOSE. Draft supplement to the Factoid Core Ontology (fco.ttl) providing
 #  the extraction stratum required by the competency-question catalog
