@@ -1,7 +1,7 @@
 # ==============================================================================
-#  Repertorium Germanicum - Kernontologie / Core Ontology
+#  Repertorium Germanicum Core Ontology
 #  Namespace: https://hisqu.de/rgo#
-#  Version:   0.1.0 (Entwurf / Draft)
+#  Version:   0.2.0 (Draft)
 # ==============================================================================
 
 @prefix :        <https://hisqu.de/rgo#> .
@@ -18,12 +18,12 @@
 @prefix doap:    <http://usefulinc.com/ns/doap#> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix fco:     <https://hisqu.de/fco#> .
+@prefix hico:    <http://purl.org/emmedi/hico/> .
 
 @base <https://hisqu.de/rgo> .
 
-
 # ==============================================================================
-#  Ontologie-Metadaten / Ontology Metadata
+#  Meta
 # ==============================================================================
 
 <https://hisqu.de/rgo>
@@ -36,12 +36,10 @@
     owl:imports <https://viewsari.ise.fiz-karlsruhe.de/ontology/> ;
     owl:imports <https://hisqu.de/fco#> ;
 
-    # Titel
     dcterms:title
         "Repertorium Germanicum - Kernontologie"@de ,
         "Repertorium Germanicum - Core Ontology"@en ;
 
-    # Beschreibung
     dcterms:description
         """Die Kernontologie des Repertorium Germanicum modelliert die grundlegenden Strukturelemente
 päpstlicher Kanzleiregister des 14. und 15. Jahrhunderts: Strukturelemente, Faktoide, Personen,
@@ -58,34 +56,27 @@ foundation for the digital edition and computational indexing of the RG volumes.
 Future versions will include formal alignments to CIDOC-CRM, the NFDIcore ontology, and the
 nfdi4culture ontology."""@en ;
 
-    # Erstellung / Lizenz
     dcterms:created   "2026-05-17"^^xsd:date ;
-    dcterms:modified  "2026-05-27"^^xsd:date ;
+    dcterms:modified  "2026-07-23"^^xsd:date ;
     dcterms:license   <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:language
         <http://id.loc.gov/vocabulary/iso639-1/de> ,
         <http://id.loc.gov/vocabulary/iso639-1/en> ;
 
-    # Urheber / Creator
     dcterms:creator <https://orcid.org/0009-0005-5380-5464> ;
 
-    # Herausgeber / Publisher
     dcterms:publisher <https://hisqu.de> ;
 
-    # Namespace-Präferenz
     vann:preferredNamespacePrefix "rgo" ;
     vann:preferredNamespaceUri    "https://hisqu.de/rgo#" ;
 
-    # Status und Label
     bibo:status "Ontology Specification Draft"@en ;
     rdfs:label
         "Repertorium Germanicum Kernontologie"@de ,
         "Repertorium Germanicum Core Ontology"@en ;
 
-    # Quellcode-Repository
     doap:repository <https://github.com/HisQu/Ontology-Development> ;
 
-    # Vorgänger-Version (noch keine)
     # owl:priorVersion <https://hisqu.de/rgo/0.0.1> ;
 
     rdfs:comment
@@ -98,25 +89,24 @@ nfdi4culture are planned for a future release. The corresponding mapping propert
 
 
 # ==============================================================================
-#  Annotationseigenschaften (extern, nur deklariert)
-#  Annotation Properties (external, declaration only)
+#  Annotation Properties (declaration)
 # ==============================================================================
 
-###  http://purl.obolibrary.org/obo/IAO_0000115  -  definition / Definition
+###  http://purl.obolibrary.org/obo/IAO_0000115
 obo:IAO_0000115
     rdf:type owl:AnnotationProperty ;
     rdfs:label
         "Definition"@de ,
         "definition"@en .
 
-###  http://purl.obolibrary.org/obo/IAO_0000112  -  Verwendungsbeispiel / example of usage
+###  http://purl.obolibrary.org/obo/IAO_0000112
 obo:IAO_0000112
     rdf:type owl:AnnotationProperty ;
     rdfs:label
         "Verwendungsbeispiel"@de ,
         "example of usage"@en .
 
-###  http://purl.obolibrary.org/obo/IAO_0000118  -  alternatives Label / alternative label
+###  http://purl.obolibrary.org/obo/IAO_0000118
 obo:IAO_0000118
     rdf:type owl:AnnotationProperty ;
     rdfs:label
@@ -202,6 +192,130 @@ follows through the identification layer
 (EntityIdentificationAssertion)."""@en ;
 
     rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/bezieht_sich_auf_kirchliche_Institution> ;
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+# ==============================================================================
+#  Interpretation types and criteria (HiCO reuse, CQ-H1..H5)
+#
+#  SKOS-Individuen, doppelt typisiert als hico:InterpretationType /
+#  hico:InterpretationCriterion und skos:Concept. Die HiCO-Klassen kommen über
+#  den Import in fco_extraction.ttl in den Geltungsbereich; rgo selbst
+#  importiert HiCO nicht (Arbeitsteilung: fcx trägt die Aktivitätsseite, rgo
+#  nur das kontrollierte Vokabular). Kriterium = TYP der Begründung; die
+#  konkrete Evidenzinstanz (etwa Quellenfragment) wird per cito:citesAsEvidence 
+#  am Akt zitiert (CQ-H4). Up for discussion, ob man das so machen sollte! (todo)
+# ==============================================================================
+
+:interpretation-types
+    rdf:type owl:NamedIndividual , skos:ConceptScheme ;
+    rdfs:label
+        "RG-Interpretationstypen"@de ,
+        "RG interpretation types"@en ;
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+:interpretation-criteria
+    rdf:type owl:NamedIndividual , skos:ConceptScheme ;
+    rdfs:label
+        "RG-Interpretationskriterien"@de ,
+        "RG interpretation criteria"@en ;
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+###  Types
+
+:content-extraction
+    rdf:type owl:NamedIndividual , hico:InterpretationType , skos:Concept ;
+    skos:inScheme :interpretation-types ;
+    rdfs:label
+        "Inhaltsextraktion"@de ,
+        "content extraction"@en ;
+    obo:IAO_0000115
+        """Interpretationstyp: Gewinnung von Erwähnungen, Attestationen und
+Faktoiden aus Quelltextfragmenten (fco:ExtractedContent-Artefakte)."""@de ,
+        """Interpretation type: derivation of mentions, attestations, and
+factoids from source text fragments (fco:ExtractedContent artefacts)."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+:entity-identification
+    rdf:type owl:NamedIndividual , hico:InterpretationType , skos:Concept ;
+    skos:inScheme :interpretation-types ;
+    rdfs:label
+        "Entitätsidentifikation"@de ,
+        "entity identification"@en ;
+    obo:IAO_0000115
+        """Interpretationstyp: Identifikation einer Entitätsevidenzmenge mit
+einer kanonischen oder externen Entität
+(fco:EntityIdentificationAssertion)."""@de ,
+        """Interpretation type: identification of an entity evidence set with
+a canonical or external entity (fco:EntityIdentificationAssertion)."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+
+### Criteria
+
+:algorithmic-extraction
+    rdf:type owl:NamedIndividual , hico:InterpretationCriterion , skos:Concept ;
+    skos:inScheme :interpretation-criteria ;
+    rdfs:label
+        "algorithmische Extraktion"@de ,
+        "algorithmic extraction"@en ;
+    obo:IAO_0000115
+        """Begründungstyp: Output eines LLM- oder regelbasierten
+Extraktionslaufs. Modell-, Prompt- und Parameterdetails liegen als
+Laufmetadaten am fcx:ExtractionRun, nicht am Kriterium (CQ-H2:
+Review-Worklist = Aussagen, die AUSSCHLIESSLICH hierauf beruhen)."""@de ,
+        """Criterion: output of an LLM-based or rule-based extraction run.
+Model, prompt, and parameter detail lives as run metadata on the
+fcx:ExtractionRun, not on the criterion (CQ-H2: review worklist = assertions
+resting SOLELY on this)."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+:prosopographical-inference
+    rdf:type owl:NamedIndividual , hico:InterpretationCriterion , skos:Concept ;
+    skos:inScheme :interpretation-criteria ;
+    rdfs:label
+        "prosopographischer Schluss"@de ,
+        "prosopographical inference"@en ;
+    obo:IAO_0000115
+        """Begründungstyp: Schluss aus externem prosopographischem Wissen
+(Ämterlaufbahnen, Normdaten, Forschungsliteratur) — die typische Begründung
+nicht-textgegründeter Interpretationen (CQ-H1)."""@de ,
+        """Criterion: inference from external prosopographical knowledge
+(career patterns, authority files, scholarship) — the typical grounds of
+non-text-grounded interpretations (CQ-H1)."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+:editors-index
+    rdf:type owl:NamedIndividual , hico:InterpretationCriterion , skos:Concept ;
+    skos:inScheme :interpretation-criteria ;
+    rdfs:label
+        "Herausgeber-Index"@de ,
+        "editors' index"@en ;
+    obo:IAO_0000115
+        """Begründungstyp: Übernahme einer Zuordnung aus den Registern und
+Indizes der RG-Herausgeber (CQ-H1: Identifikation qua editorischem
+Index, unterschieden vom eigenen prosopographischen Schluss)."""@de ,
+        """Criterion: adoption of an assignment from the RG editors'
+registers and indices (CQ-H1: identification via the editorial index, as
+distinct from one's own prosopographical inference)."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+
+:editorial-convention
+    rdf:type owl:NamedIndividual , hico:InterpretationCriterion , skos:Concept ;
+    skos:inScheme :interpretation-criteria ;
+    rdfs:label
+        "editorische Konvention"@de ,
+        "editorial convention"@en ;
+    obo:IAO_0000115
+        """Begründungstyp: Schluss aus den formelhaften Abkürzungs- und
+Darstellungskonventionen der Edition (im RG z. B.: \"ux.\" unmittelbar nach
+Name und Konjunktion referiert auf die vorangehende männliche Person) —
+die typische Begründung hermeneutisch fundierter Adjudikationen (CQ-H3)."""@de ,
+        """Criterion: inference from the edition's formulaic abbreviation and
+presentation conventions (in the RG e.g.: \"ux.\" immediately after a name
+and conjunction refers to the preceding male person) — the typical grounds
+of hermeneutically founded adjudications (CQ-H3)."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/ontology> .
 
 
