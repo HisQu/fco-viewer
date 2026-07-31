@@ -26,7 +26,7 @@
 
 
 # ==============================================================================
-#  Ontologie-Metadaten / Ontology Metadata
+#  Meta
 # ==============================================================================
 
 <https://hisqu.de/fco>
@@ -39,12 +39,10 @@
     owl:imports <http://www.w3.org/ns/prov#> ;
     owl:imports <http://www.w3.org/ns/oa#> ;
 
-    # Titel
     dcterms:title
         "Faktoid-Kern-Ontologie"@de ,
         "Factoid Core Ontology"@en ;
 
-    # Beschreibung
     dcterms:description
         """Eine domänenagnostische Kernontologie zur Modellierung quellenbasierter Behauptungen
 (Faktoide) und ihrer Beziehungen zu Ereignissen, Akteuren und Rollen. Die Ontologie folgt
@@ -55,30 +53,24 @@ their relationships to events, actors, and roles. The ontology follows the facto
 prosopography approach of Bradley and Pasin (King's College London) and is designed as a
 reusable foundation for digital humanities projects."""@en ;
 
-    # Erstellung / Lizenz
     dcterms:created   "2026-07-01"^^xsd:date ;
     dcterms:license   <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:language
         <http://id.loc.gov/vocabulary/iso639-1/de> ,
         <http://id.loc.gov/vocabulary/iso639-1/en> ;
 
-    # Urheber / Creator
     dcterms:creator <https://orcid.org/0009-0005-5380-5464> ;
 
-    # Herausgeber / Publisher
     dcterms:publisher <https://hisqu.de> ;
 
-    # Namespace-Präferenz
     vann:preferredNamespacePrefix "fco" ;
     vann:preferredNamespaceUri    "https://hisqu.de/fco#" ;
 
-    # Status und Label
     bibo:status "Ontology Specification Draft"@en ;
     rdfs:label
         "Faktoid-Kern-Ontologie"@de ,
         "Factoid Core Ontology"@en ;
 
-    # Quellcode-Repository
     doap:repository <https://github.com/HisQu/Ontology-Development> ;
 
     rdfs:comment
@@ -87,8 +79,7 @@ reusable foundation for digital humanities projects."""@en ;
 
 
 # ==============================================================================
-#  Annotationseigenschaften (extern, nur deklariert)
-#  Annotation Properties (external, declaration only)
+#  Annotation Properties (declaration)
 # ==============================================================================
 
 ###  http://purl.obolibrary.org/obo/IAO_0000115  -  definition / Definition
@@ -114,7 +105,7 @@ obo:IAO_0000118
 
 
 # ==============================================================================
-#  Klassen / Classes
+#  Classes
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -177,10 +168,13 @@ fco:Assertion
     # v0.3.0: subClassOf fco:ExtractedContent REMOVED. Assertions are not
     # necessarily artefacts of a hermeneutical process over a text: an
     # fco:Interpretation (e.g. an identification made by a human scholar or a
-    # probabilistic identification program) may rest on non-textual grounds.
+    # probabilistic identification program) may rest on non-textual grounds, or
+    # no grounds at all. Technically, we should discuss whether we want to use
+    # hermeneutics only in the sense of textual interpretation, because it is
+    # widely accepted to be used in a broader sense, e.g. Heidegger and Gadamer.
     # Text-bound assertion kinds re-attach to ExtractedContent individually
     # (fco:Factoid, fco:EntityAttestation). Lifecycle participation is
-    # independent of this split — see fcx:hasStatus.
+    # independent of this split. See fcx:hasStatus.
 
     rdfs:label
         "Aussage"@de ,
@@ -347,7 +341,7 @@ frbr:Expression and assign Excerpt per instance."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  External declarations for the HiCO alignment (MIREOT-style, no import)
+###  External declarations for the HiCO alignment (MIREOT)
 #
 #  FRBR core and FaBiO are NOT imported (FaBiO is large; frbr core is old and
 #  minimal). The two terms the Fragment alignment relies on are declared here
