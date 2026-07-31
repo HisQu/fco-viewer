@@ -1,7 +1,10 @@
 # ==============================================================================
-#  Repertorium Germanicum - Bibliography module
+#  Repertorium Germanicum - Bibliographical aspects
 #  Namespace: https://hisqu.de/ontology#
-#  Version:   0.1.0 (Entwurf / Draft)
+#
+#  i.e. how the RG is structured, and how it relates to other resources 
+#  (e.g. archival documents, printed editions, secondary literature) in a 
+#  bibliographical sense.
 # ==============================================================================
 
 @prefix :        <https://hisqu.de/ontology#> .
