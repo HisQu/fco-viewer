@@ -32,9 +32,9 @@
 <https://hisqu.de/fco>
     rdf:type owl:Ontology ;
 
-    owl:versionIRI     <https://hisqu.de/fco/0.5.0> ;
-    owl:versionInfo    "0.5.0" ;
-    dcterms:modified   "2026-07-23"^^xsd:date ;
+    owl:versionIRI     <https://hisqu.de/fco/0.6.0> ;
+    owl:versionInfo    "0.6.0" ;
+    dcterms:modified   "2026-08-01"^^xsd:date ;
 
     owl:imports <http://www.w3.org/ns/prov#> ;
     owl:imports <http://www.w3.org/ns/oa#> ;
@@ -136,23 +136,24 @@ and entity attestations (fco:EntityAttestation)."""@en ;
     skos:scopeNote
         """v0.3.0-RESTRUKTURIERUNG: Diese Klasse ist NICHT mehr die
 Oberklasse von fco:Assertion. Sie ist für Artefakte hermeneutischer Prozesse
-reserviert; eine fco:Interpretation KANN textgegründet sein, muss es aber
-nicht (z. B. eine Identifikation aus externem prosopographischem Wissen) und
-wird daher nur instanzweise, nie per Klassenaxiom, als ExtractedContent
-klassifiziert. Der Status-/Lauf-/Adjudikationsmechanismus (fcx) ist von der
-Textbindung entkoppelt: sein Geltungsbereich ist
-(ExtractedContent ∪ Assertion), siehe fcx:hasStatus. Die Trennung
-referenziell (Erwähnung) vs. propositional (Aussage) ist orthogonal zur
-Textbindung."""@de ,
+reserviert; eine Aussage (z. B. fco:EntityIdentificationAssertion) KANN
+textgegründet sein, muss es aber nicht (z. B. eine Identifikation aus
+externem prosopographischem Wissen) und wird daher nur instanzweise, nie per
+Klassenaxiom, als ExtractedContent klassifiziert. Der
+Status-/Lauf-/Adjudikationsmechanismus (fcx) ist von der Textbindung
+entkoppelt: sein Geltungsbereich ist (ExtractedContent ∪ Assertion), siehe
+fcx:hasStatus. Die Trennung referenziell (Erwähnung) vs. propositional
+(Aussage) ist orthogonal zur Textbindung."""@de ,
         """v0.3.0 RESTRUCTURING: This class is NO longer the superclass of
 fco:Assertion. It is reserved for artefacts of hermeneutical processes; an
-fco:Interpretation CAN be grounded in a text but need not be (e.g. an
-identification drawn from external prosopographical knowledge) and is
-therefore classified as ExtractedContent only per instance, never by class
-axiom. The status/run/adjudication machinery (fcx) is decoupled from text
-grounding: its scope is (ExtractedContent ∪ Assertion), see fcx:hasStatus.
-The referential (mention) vs. propositional (assertion) split is orthogonal
-to text grounding. Corresponds to viewsari:0001033 (extracted content)."""@en ;
+assertion (e.g. fco:EntityIdentificationAssertion) CAN be grounded in a text
+but need not be (e.g. an identification drawn from external prosopographical
+knowledge) and is therefore classified as ExtractedContent only per
+instance, never by class axiom. The status/run/adjudication machinery (fcx)
+is decoupled from text grounding: its scope is (ExtractedContent ∪
+Assertion), see fcx:hasStatus. The referential (mention) vs. propositional
+(assertion) split is orthogonal to text grounding. Corresponds to
+viewsari:0001033 (extracted content)."""@en ;
 
     rdfs:seeAlso viewsari:0001033 ;
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
@@ -166,15 +167,27 @@ fco:Assertion
 
     rdfs:subClassOf prov:Entity ;
     # v0.3.0: subClassOf fco:ExtractedContent REMOVED. Assertions are not
-    # necessarily artefacts of a hermeneutical process over a text: an
-    # fco:Interpretation (e.g. an identification made by a human scholar or a
-    # probabilistic identification program) may rest on non-textual grounds, or
-    # no grounds at all. Technically, we should discuss whether we want to use
-    # hermeneutics only in the sense of textual interpretation, because it is
-    # widely accepted to be used in a broader sense, e.g. Heidegger and Gadamer.
-    # Text-bound assertion kinds re-attach to ExtractedContent individually
-    # (fco:Factoid, fco:EntityAttestation). Lifecycle participation is
-    # independent of this split. See fcx:hasStatus.
+    # necessarily artefacts of a hermeneutical process over a text: some
+    # (e.g. an identification made by a human scholar or a probabilistic
+    # identification program) may rest on non-textual grounds, or no grounds
+    # at all. Text-bound assertion kinds re-attach to ExtractedContent
+    # individually (fco:Factoid, fco:EntityAttestation). Lifecycle
+    # participation is independent of this split. See fcx:hasStatus.
+    #
+    # v0.6.0: fco:Interpretation (the intermediate Assertion -> Interpretation
+    # -> {Factoid, EntityIdentificationAssertion, VariantNameUsageAssertion}
+    # layer) REMOVED. It carried no formal content (no property had it as
+    # domain/range, no restriction was attached) and its stated differentia —
+    # "adds information beyond the bare text" — was already contradicted by
+    # its own principal subclass: fco:Factoid is itself defined as always an
+    # artefact of a hermeneutical process. There is no presuppositionless,
+    # non-interpretive baseline reading for "interpretation" to be added on
+    # top of (cf. Gadamer's critique of presuppositionless understanding) —
+    # so a class boundary keyed to that gradient is not tenable. Its three
+    # former subclasses now attach directly to fco:Assertion; the genuinely
+    # cross-cutting fact that assertion production is a hermeneutic act lives
+    # at the act level, via hico:InterpretationAct on fcx:ExtractionRun and
+    # the hico:InterpretationType individuals in rgo_core.ttl.
 
     rdfs:label
         "Aussage"@de ,
@@ -216,6 +229,8 @@ fco:Factoid
     # v0.3.0: factoids are definitionally source-near — won from a citable
     # unit of a source text — hence always artefacts of a hermeneutical
     # process (ExtractedContent), unlike assertions in general.
+    # v0.6.0: formerly subClassOf fco:Interpretation, now removed — see the
+    # v0.6.0 note on fco:Assertion.
 
     rdfs:label
         "Faktoid"@de ,
@@ -223,12 +238,14 @@ fco:Factoid
 
     obo:IAO_0000115
         """Eine quellennahe Aussage, die aus einer zitierfähigen Einheit eines Quelltexts gewonnen
-wurde. Ein Faktoid bündelt, was die Quelle über ein Ereignis, seine Datierung und seine
-Beteiligten aussagt, ohne diese Angaben unmittelbar als historisch gesicherte Tatsachen
-auszugeben."""@de ,
+wurde. Ein Faktoid bündelt, was die Quelle über einen Sachverhalt aussagt — etwa ein Ereignis,
+seine Datierung und seine Beteiligten, oder die Einführung bzw. Wiederaufnahme einer
+Diskursentität durch eine Menge von Erwähnungen (fco:EntityAttestation) — ohne diese Angaben
+unmittelbar als historisch gesicherte Tatsachen auszugeben."""@de ,
         """A source-near claim derived from a citable unit of a source text. A factoid bundles
-what the source asserts about an event, its dating, and its participants, without directly
-treating those statements as historically certain facts."""@en ;
+what the source asserts about a matter — an event, its dating, and its participants, or the
+introduction or resumption of a discourse entity by a set of mentions (fco:EntityAttestation) —
+without directly treating those statements as historically certain facts."""@en ;
 
     obo:IAO_0000112
         """Das Faktoid einer Urkundeneintragung behauptet ein Ereignis, nennt die im Text
@@ -246,47 +263,6 @@ verwendet werden sollen."""@de ,
 has assertions (fco:hasAssertion); a factoid asserts events (fco:assertsEvent). Dates on a
 factoid describe the source-near claim, while dates on an event should be reserved for
 inferred or consolidated historical dating."""@en ;
-
-    rdfs:isDefinedBy <https://hisqu.de/fco#> .
-
-
-# ------------------------------------------------------------------------------
-###  https://hisqu.de/fco#Interpretation
-# ------------------------------------------------------------------------------
-fco:Interpretation
-    rdf:type owl:Class ;
-
-    rdfs:subClassOf fco:Assertion ;
-
-    rdfs:label
-        "Interpretation"@de ,
-        "Interpretation"@en ;
-
-    obo:IAO_0000115
-        """Eine durch Hinzunahme nicht-quellenimmanenter Informationen gewonnene Aussage über
-einen Sachverhalt. Interpretationen gehen über den bloßen Textbefund hinaus und werden durch
-einen Agenten verantwortet."""@de ,
-        """An assertion derived from the addition of non-source-immanent information about a
-matter. Interpretations go beyond the bare source text and are attributed to a specific
-agent."""@en ;
-
-    obo:IAO_0000112
-        """Die Identifikation einer in einer Quelle erwähnten Person mit einem historisch
-gesicherten Normdateneintrag; die Zuweisung einer Namensvariante zu einer historischen
-Person."""@de ,
-        """The identification of a person mentioned in a source with an authoritative record
-in a reference file; the attribution of a name variant to a historical person."""@en ;
-
-    skos:scopeNote
-        """v0.3.0: Eine Interpretation KANN in einem Text gegründet sein,
-muss es aber nicht. Textgegründete Interpretationsinstanzen können zusätzlich
-als fco:ExtractedContent typisiert werden (instanzweise Klassifikation); ein
-Klassenaxiom wäre falsch. Die Gründung wird über fco:hasSource bzw.
-prov:wasDerivedFrom ausgewiesen."""@de ,
-        """v0.3.0: An interpretation CAN be grounded in a text but need not
-be. Text-grounded interpretation instances may additionally be typed
-fco:ExtractedContent (per-instance classification); a class axiom would be
-wrong. Grounding is exhibited via fco:hasSource or prov:wasDerivedFrom."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
@@ -703,7 +679,7 @@ wurde."""@de ,
         """fco:Fragment_001 fco:hasAssertion fco:Factoid_001 ."""@en ;
 
     rdfs:domain fco:Fragment ;
-    rdfs:range  fco:Assertion ;
+    rdfs:range  fco:Factoid ;
 
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
@@ -865,7 +841,7 @@ matter."""@en ;
         """fco:Factoid_001 fco:hasSource fco:Fragment_001 ."""@de ,
         """fco:Factoid_001 fco:hasSource fco:Fragment_001 ."""@en ;
 
-    rdfs:domain fco:Assertion ;
+    rdfs:domain fco:Factoid ;
     rdfs:range  fco:Fragment ;
 
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
@@ -1241,10 +1217,18 @@ fco:CoherenceContext)."""@en ;
 fco:EntityAttestation
     rdf:type owl:Class ;
 
-    rdfs:subClassOf fco:Assertion ;
-    rdfs:subClassOf fco:ExtractedContent ;
+    rdfs:subClassOf fco:Factoid ;
     # v0.3.0: attestations bundle mentions and are thereby definitionally
-    # text-bound (ExtractedContent), unlike assertions in general.
+    # text-bound.
+    # v0.6.0: now subClassOf fco:Factoid directly (was fco:Assertion +
+    # fco:ExtractedContent) — bundling a set of mentions into one discourse
+    # entity is itself a source-near claim won from a citable text fragment,
+    # exactly like an event/state factoid; ExtractedContent membership is
+    # inherited via Factoid, so the separate axiom is dropped as redundant.
+    # This aligns the class hierarchy with the act-type layer, which already
+    # groups mention/attestation/factoid derivation under one
+    # hico:InterpretationType (:content-extraction, rgo_core.ttl), distinct
+    # from identification (:entity-identification).
 
     rdfs:label
         "Entitätsattestation"@de ,
@@ -1264,13 +1248,14 @@ whose typing (fco:Person, benefice, church …) carries the entity kind."""@en ;
     skos:scopeNote
         """v0.4.0: Entitätsattestationen bleiben lokal textgebunden. Die
 übergreifende Bündelung mehrerer Attestationen für Identifikation und
-Normdatenabgleich erfolgt über fco:EntityEvidenceSet; sie ist NICHT Teil der
-Faktoid-Hierarchie. NICHT mit Koreferenz (fco:CoreferentMention) zu
-verwechseln."""@de ,
+Normdatenabgleich erfolgt über fco:EntityEvidenceSet, welches — anders als
+die Attestation selbst — NICHT Teil der Faktoid-Hierarchie ist. NICHT mit
+Koreferenz (fco:CoreferentMention) zu verwechseln."""@de ,
         """v0.4.0: Entity attestations remain locally text-bound. Cross-fragment
 bundling of multiple attestations for identification and authority matching is
-handled by fco:EntityEvidenceSet; it is NOT part of the factoid hierarchy. NOT
-to be confused with coreference (fco:CoreferentMention)."""@en ;
+handled by fco:EntityEvidenceSet, which — unlike the attestation itself — is
+NOT part of the factoid hierarchy. NOT to be confused with coreference
+(fco:CoreferentMention)."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
@@ -1283,9 +1268,13 @@ fco:EntityEvidenceSet
 
     rdfs:subClassOf fco:Assertion ;
     # v0.4.0: evidence sets are assertion-like identity/evidence clusters, not
-    # propositional factoids and not text-grounded ExtractedContent by class
-    # axiom. Individual extraction-produced clusters MAY be additionally typed
+    # text-grounded ExtractedContent by class axiom. Individual
+    # extraction-produced clusters MAY be additionally typed
     # fco:ExtractedContent when warranted.
+    # v0.6.0: NOT subClassOf fco:Factoid, unlike fco:EntityAttestation — an
+    # evidence set aggregates attestations across multiple fragments/regesta,
+    # so it is not itself "won from a citable unit of a source text" the way
+    # a single-fragment factoid is.
 
     rdfs:label
         "Entitätsevidenzmenge"@de ,
@@ -1303,12 +1292,16 @@ multiple fragments or regesta. The entity kind is carried by the entity linked
 via fco:evidencesEntity, not by subclasses of the evidence set."""@en ;
 
     skos:scopeNote
-        """Trennt benannte Entitäten von propositionalen Faktoiden: Eine
-EntityEvidenceSet ist Grundlage für Identifikation und Revision von
-Entitätsclustern, aber keine Behauptung wie 'Person hält Pfründe'."""@de ,
-        """Separates named entities from propositional factoids: an
+        """Trennt die fragmentlokale Faktoid-Ebene (inkl. fco:EntityAttestation)
+von der fragmentübergreifenden Evidenzbündelung: Eine EntityEvidenceSet ist
+Grundlage für Identifikation und Revision von Entitätsclustern über mehrere
+Fragmente hinweg, aber keine Behauptung wie 'Person hält Pfründe' und keine
+Attestation innerhalb eines einzelnen Fragments."""@de ,
+        """Separates the fragment-local factoid layer (including
+fco:EntityAttestation) from cross-fragment evidence bundling: an
 EntityEvidenceSet is the basis for identification and revision of entity
-clusters, but is not a claim such as 'person holds benefice'."""@en ;
+clusters across multiple fragments, but is not a claim such as 'person holds
+benefice' and not an attestation within a single fragment."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
@@ -1319,7 +1312,9 @@ clusters, but is not a claim such as 'person holds benefice'."""@en ;
 fco:EntityIdentificationAssertion
     rdf:type owl:Class ;
 
-    rdfs:subClassOf fco:Interpretation ;
+    rdfs:subClassOf fco:Assertion ;
+    # v0.6.0: formerly subClassOf fco:Interpretation, now removed — see the
+    # v0.6.0 note on fco:Assertion.
 
     rdfs:label
         "Entitätsidentifikations-Aussage"@de ,
@@ -1436,7 +1431,9 @@ bündelt."""@de ,
 fco:VariantNameUsageAssertion
     rdf:type owl:Class ;
 
-    rdfs:subClassOf fco:Interpretation ;
+    rdfs:subClassOf fco:Assertion ;
+    # v0.6.0: formerly subClassOf fco:Interpretation, now removed — see the
+    # v0.6.0 note on fco:Assertion.
 
     rdfs:label
         "Namensvariantenverwendungs-Aussage"@de ,

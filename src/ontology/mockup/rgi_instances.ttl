@@ -985,8 +985,8 @@ rgi:Event_Indulgence_1
 #     the incompatibility is between the CONTENTS of two sources, not between
 #     readings of one span. Which provision prevailed ("historical reality")
 #     is deliberately out of scope; the annate obligation is recorded as
-#     evidence, and any conclusion drawn from it would be an
-#     fco:Interpretation authored by a historian, never extraction output.
+#     evidence, and any conclusion drawn from it would be a further
+#     fco:Assertion authored by a historian, never extraction output.
 # ==============================================================================
 
 ###  The contested benefice: CANONICAL entity (identification target).
@@ -1324,8 +1324,8 @@ rgi:Event_Provision_Hermannus
 ###  The annate obligation: strong corroborating evidence that Conradus
 ###  actually obtained the benefice — recorded as a claim like any other.
 ###  The conclusion itself ("Conradus really held it") is historical reality,
-###  out of scope; if a historian wants to record it, it enters as an
-###  fco:Interpretation citing this factoid — never as extraction output.
+###  out of scope; if a historian wants to record it, it enters as a further
+###  fco:Assertion citing this factoid — never as extraction output.
 rgi:Factoid_Annates_Conradus
     rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
     rdfs:label "Claim: Conradus obliged for the annates of the canonry and prebend of St Severus, Erfurt (RG IX 01234/2, synthetic)"@en ;

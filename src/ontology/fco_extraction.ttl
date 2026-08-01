@@ -227,7 +227,7 @@ Qualitätssicherung über unbestrittenem Maschinenoutput. WO die Entscheidung
 selbst hermeneutisch begründet ist, wird die Instanz zusätzlich als
 hico:InterpretationAct typisiert und kann per cito:agreesWith der
 akzeptierten Position beitreten (CQ-H3; instanzweise Typisierung analog
-fco:Interpretation/ExtractedContent)."""@de ,
+fco:EntityIdentificationAssertion/ExtractedContent)."""@de ,
         """DELIBERATELY NOT hico:InterpretationAct by class axiom (decision
 2026-07-23): an adjudication is primarily a workflow decision (sets
 statuses), not a hermeneutic act; many adjudications are pure QC over
@@ -235,7 +235,7 @@ uncontested machine output. WHERE the decision itself is hermeneutically
 grounded, the instance is additionally typed hico:InterpretationAct and may
 join the discourse layer via cito:agreesWith with the accepted position
 (CQ-H3; per-instance typing analogous to
-fco:Interpretation/ExtractedContent)."""@en ;
+fco:EntityIdentificationAssertion/ExtractedContent)."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/fcx#> .
 
 
@@ -450,8 +450,8 @@ ante/post quem)."""@en ;
 never normalized to the first day of a month/year; calendar context via
 fcx:dateCalendar. NOT POPULATED for the RG corpus: the RG transmits only the
 stated date of each regest; a content date could only be established by
-consulting the underlying charters, and even then it would itself be a claim
-(an fco:Interpretation), never extraction output. Retained at core level for
+consulting the underlying charters, and even then it would itself be a
+further fco:Assertion, not extraction output. Retained at core level for
 corpora that do transmit content dating and for interpretation-level
 assertions."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/fcx#> .
