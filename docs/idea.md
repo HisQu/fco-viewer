@@ -20,9 +20,10 @@ rgi:LocAttr_00109_1_old  a rgo:LocationAttribution ;
     fcx:supersededBy rgi:LocAttr_00109_1_new ;
     rdfs:comment "Reading of the RG edition (print and online)." .
 
-# 2. The contesting claim — an fco:Interpretation, not a Factoid:
+# 2. The contesting claim — not derived from RG IX 00109_1 itself:
 #    it rests on non-source-immanent knowledge (e.g. autopsy of the register)
-rgi:Contest_Loc_00109_1  a fco:Interpretation ;
+#    [fco:Interpretation removed 2026-08-01; this is now a plain fco:Assertion]
+rgi:Contest_Loc_00109_1  a fco:Assertion ;
     fco:asserts rgi:LocAttr_00109_1_new ;
     prov:wasGeneratedBy rgi:Activity_Revision_run_n ;   # human, per prov-o-example
     fcx:hasStatus fcx:validated .
