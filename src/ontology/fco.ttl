@@ -1,7 +1,7 @@
 # ==============================================================================
 #  Factoid Core Ontology (FCO)
 #  Namespace: https://hisqu.de/fco#
-#  Version:   0.1.0 (Entwurf / Draft)
+#  Version:   0.6.0 (Draft)
 # ==============================================================================
 
 @prefix :        <https://hisqu.de/fco#> .
