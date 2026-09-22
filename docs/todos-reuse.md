@@ -28,3 +28,7 @@ https://marilenadaquino.github.io/hico/
 - Viel über natürlichsprachliche Beschreibungen gelöst, soweit wir das sehen konnten. Im Schaubild war das zumindest so der Fall
 - Das könnte man prüfen
 - Prinzipiell ist das Modell aber mit Factoids kompatibel, d.h. die FCO auch. Man kann den Teil der FCO also vielleicht droppen und aus CRMinf wiederverwenden. Adjudication ist mit CRMinf wahrscheinlich auch möglich.
+
+## Multi-Perspectival Representation of Historical Reality
+- Ingo Frank
+- Vielleicht kann man daraus etwas lernen
