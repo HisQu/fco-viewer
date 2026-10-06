@@ -86,8 +86,8 @@ def main():
             created = session(q["as"]).post(f"/questions/by_group/{q['group_id']}", q["body"])
             state["questions"][q["key"]] = created["id"]; save()
 
-    for i, c in enumerate(plan["comments"]):
-        key = f"{c['as']}:{c['cq_id']}:{i}"
+    for c in plan["comments"]:
+        key = f"{c['as']}:{c['cq_id']}"  # one comment per reviewer and question
         if not wanted(c["as"]) or key in state["comments"]:
             continue
         qid = state["questions"].get(c["question"], c["question"]) if c["question"].startswith("new:") else c["question"]

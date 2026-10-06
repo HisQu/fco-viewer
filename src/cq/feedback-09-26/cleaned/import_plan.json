@@ -1949,6 +1949,818 @@
    "cq_id": "S15",
    "vote_inferred": false,
    "body": "Haben wir diese Daten im knowledge graph?\n\n(CQ-Katalog v1.0, Frage S15)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "94bb969f-fb41-4bf5-a3e1-97ec9bbd4aa6",
+   "cq_id": "1.01",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n„das gegebene Person“ setzt allerdings Identifizierung voraus, ist also komplexer (siehe Komm. zu 1.10)\n\n(CQ-Katalog v1.0, Frage 1.01)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "942aed7a-88a0-4de5-848e-363b3416da56",
+   "cq_id": "1.02",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nsiehe 1.01 und 1.10, auch hier Herausforderung der identifizierenden Merkmale (wie auch das Textstellen-Bsp. zeigt)\n\n(CQ-Katalog v1.0, Frage 1.02)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:1.03",
+   "cq_id": "1.03",
+   "vote_inferred": false,
+   "body": "[umformulieren] [NE!]\n\nwäre analog zu 1.01, besser nach Namensbestandteilen fragen, also Vornamen, Nachnamen, Herkunftsnamen, auch Gruppenabfragen: Nenne alle Personen aus Herkunftsort X (in mehreren Schreibvarianten, ggf. auch verknüpft mit Herkunftsdiözese, oder auch: alle Personen mit Nachnamen Y aus Diöz. Z oder dgl.)\n\n(CQ-Katalog v1.0, Frage 1.03)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "4baafc14-ecf9-4df9-890d-9c0fbb1a9324",
+   "cq_id": "1.04",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 1.04)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "8fbb23d5-8348-45ea-bf36-7aee668a8844",
+   "cq_id": "1.05",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 1.05)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "8fbb23d5-8348-45ea-bf36-7aee668a8844",
+   "cq_id": "1.06",
+   "vote_inferred": false,
+   "body": "[verstehe ich nicht] [NE!]\n\nanalog zu 1.05, besser vlt. allgemeiner: … treten in bestimmten Rollen auf, z.B. als Exekutor, jemand, der Rechtsakt vornimmt [„coram“ …]\n\n(CQ-Katalog v1.0, Frage 1.06)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "56e48db6-74d3-49ef-95b6-c3c4b39f5620",
+   "cq_id": "1.07",
+   "vote_inferred": false,
+   "body": "[umformulieren] [NE!]\n\nsiehe Komm. zu 1.06, dort allgemeiner, man könnte hier aber z.B. fragen, wie der vollständige Name eines Bischofs lautet [z.B. Gerhard ep./el. Nuemburg. = Gerhard de Goch], und in welcher Zeitspanne er erwähnt wird\n\n(CQ-Katalog v1.0, Frage 1.07)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "ef0b40ea-33b1-490c-a05b-e9b7df2090f6",
+   "cq_id": "1.08",
+   "vote_inferred": false,
+   "body": "[nein] [NE!]\n\nredundant zu anderen Fragen\n\n(CQ-Katalog v1.0, Frage 1.08)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:1.09",
+   "cq_id": "1.09",
+   "vote_inferred": false,
+   "body": "[verstehe ich nicht] Bin mir nicht sicher, wie man das greifen will, außer über Umwege (etwa wenn vom einer „uxor“/Ehefrau die Rede ist), wenn Frage möglich erscheint (Nico: Beispiele?), dann vlt. auch prüfen, ob Aussage möglich, in welchem inhaltlichen Zusammenhang die wbl. Person erwähnt wird; noch weit problematischer wird es natürlich bei „diversen“ Personen – vlt. lässt sich aus einem geschilderten Sachverhalt was erschließen (etwa: Männer, die Frauenkleidung tragen, aber das kann und muss wohl auch nicht abfragbar sein)\n\nFormulierungsvorschlag: In welchen Regesten wird das (biologische) Geschlecht explizit erwähnt?\n\n(CQ-Katalog v1.0, Frage 1.09)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:1.10",
+   "cq_id": "1.10",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nSelbstverständlich sehr zentral, aber im Kern identisch zu 1.01 und 1.03, zudem i.d.R. nur lösbar über identifizierende Kennzeichen der Person (Zeitraum der Nennung, Herkunftsraum, vlt. konkrete Pfründen oder Ämter usw.)\n\n(CQ-Katalog v1.0, Frage 1.10)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:1.11",
+   "cq_id": "1.11",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nsiehe oben zu 1.09\n\n(CQ-Katalog v1.0, Frage 1.11)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:1.12",
+   "cq_id": "1.12",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 1.12)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "b32bdf98-d1c2-44e4-b439-2490aeb2bdff",
+   "cq_id": "1.13",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nähnlich zu 1.10\n\n(CQ-Katalog v1.0, Frage 1.13)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "09007ec2-69b9-40d7-8874-2888454ad153",
+   "cq_id": "1.14",
+   "vote_inferred": false,
+   "body": "[umformulieren] [NE!]\n\nin dieser Form analog zu 1.10, besser man fragt gleich nach den Rollen, in denen eine Person auftritt, analog zu 1.06, aber eben nicht nur für Bischöfe, sondern alle Personen (wenn so allgemein formuliert, wäre auch 1.06 als bloßer Spezialfall überflüssig\n\n(CQ-Katalog v1.0, Frage 1.14)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "f03c51c2-653a-4e1d-a8ad-664f0a061080",
+   "cq_id": "1.15",
+   "vote_inferred": false,
+   "body": "[umformulieren] [NE!]\n\nGrundsätzlich gut, aber als Abfrage wohl zu allgemein, besser: kann man sich (für bestimmten Zeitraum oder auch geogr. Raum) auszählen/anzeigen lassen, wieviel (z.B.) unterschiedliche Kleriker, Laien, Adlige mit Geburtsdefekt (z.B. unehelich) Behaftete usw. auftauchen? (Vlt. auch als eine Art Vorschlagsliste: dass man mögliche demografische Gruppen in einem Auswahlmenü sieht und dann „ankreuzt“, wen man sehen möchte.)\n\n(CQ-Katalog v1.0, Frage 1.15)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:7.14",
+   "cq_id": "7.14",
+   "vote_inferred": false,
+   "body": "[ja] man darf aber nicht nur Dispense zählen, sondern muss auch prüfen, ob mehrmals dieselbe Person gemeint!\n\n(CQ-Katalog v1.0, Frage 7.14)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "a40456e5-6149-4fe2-9434-b18b60eb475e",
+   "cq_id": "2.01",
+   "vote_inferred": false,
+   "body": "[ja]\n\n(CQ-Katalog v1.0, Frage 2.01)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "4057f9d8-a258-4eef-b54e-ae53c0afca44",
+   "cq_id": "7.15",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nanalog zu 2.01\n\n(CQ-Katalog v1.0, Frage 7.15)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "be346ad9-07e6-4b2d-834c-4a48e76f7d22",
+   "cq_id": "7.16",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 7.16)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:7.17",
+   "cq_id": "7.17",
+   "vote_inferred": false,
+   "body": "[ja] [NE!] – man darf nicht nur Dispense zählen, sondern muss prüfen, ob mehrmals dieselbe Person gemeint!\n\nman darf aber nicht nur Dispense zählen, sondern muss auch prüfen, ob mehrmals dieselbe Person gemeint!\n\n(CQ-Katalog v1.0, Frage 7.17)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:2.02",
+   "cq_id": "2.02",
+   "vote_inferred": false,
+   "body": "[ja]\n\n(CQ-Katalog v1.0, Frage 2.02)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:2.03",
+   "cq_id": "2.03",
+   "vote_inferred": false,
+   "body": "[ja] [NE!] – auch hier kommt es darauf an, doppelte Nenungen der gleichen Person auszuschließen!\n\nauch hier kommt es darauf an, doppelte Nenungen der gleichen Person auszuschließen!\n\n(CQ-Katalog v1.0, Frage 2.03)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "3614072d-9f8b-4ac4-bd4b-f6e39d8903c1",
+   "cq_id": "2.04",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 2.04)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "aa40bc11-8a5a-40e3-b07e-2634b14c1aaa",
+   "cq_id": "7.18",
+   "vote_inferred": false,
+   "body": "[ja]\n\n(CQ-Katalog v1.0, Frage 7.18)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "fe719283-93a2-4b7a-b557-48e936a96359",
+   "cq_id": "3.01",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\ngenerell Nähe zum Bereich ##6 (kirchliche Institutionen) da Pfründen ja konkrete Ämter an konkreten kirchlichen Institutionen sind\n\n(CQ-Katalog v1.0, Frage 3.01)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "3a9d5da3-a3ed-40cb-bb91-b15702406009",
+   "cq_id": "3.02",
+   "vote_inferred": false,
+   "body": "[ja]\n\n(CQ-Katalog v1.0, Frage 3.02)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:3.03",
+   "cq_id": "3.03",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nenger Bezug zur Identifikations-Problematik, den Identifikation von Personen läuft häufig über ihren Pfründenbesitz!\n\n(CQ-Katalog v1.0, Frage 3.03)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:3.04",
+   "cq_id": "3.04",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nSehr globale Frage und im Grunde eine mehrfache Kumulation der Frage 3.01 (man fragt für ALLE Diözesen des RG die Zahlen ab und ermittelt dann die Zahlen für konkrete Diözesen wie Kulm oder Riga – wobei letztere nur am Rande erwähnt, da nicht Gegenstand systematischer Sammeltätigkeit im RG)\n\n(CQ-Katalog v1.0, Frage 3.04)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:3.05",
+   "cq_id": "3.05",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 3.05)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:3.06",
+   "cq_id": "3.06",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 3.06)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "9e9f7915-cbb3-42b4-be13-fdc33f864e52",
+   "cq_id": "3.07",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 3.07)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "285d5d7f-b303-436e-b03a-927867c2550c",
+   "cq_id": "3.08",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 3.08)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "99fc0a09-baf8-4d04-b049-004fa6213021",
+   "cq_id": "3.09",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 3.09)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:3.10",
+   "cq_id": "3.10",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 3.10)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:3.11",
+   "cq_id": "3.11",
+   "vote_inferred": false,
+   "body": "[ja]\n\n(CQ-Katalog v1.0, Frage 3.11)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "a6fc0ed9-741a-4f2c-bf4b-69a10d842631",
+   "cq_id": "3.12",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 3.12)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "73c3a2c4-9289-480b-ac46-c8f64fc040c6",
+   "cq_id": "4.01",
+   "vote_inferred": false,
+   "body": "[ja]\n\n(CQ-Katalog v1.0, Frage 4.01)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:4.02",
+   "cq_id": "4.02",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 4.02)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "4d7a72de-1d23-4f15-a5c5-8c54f77f63b5",
+   "cq_id": "4.03",
+   "vote_inferred": false,
+   "body": "[ja]\n\n(CQ-Katalog v1.0, Frage 4.03)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "5e90ffd3-44a6-4fab-b2d0-34c1171e0db8",
+   "cq_id": "4.04",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 4.04)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "e9dfb1b4-021b-45dd-9108-9cd06c03e622",
+   "cq_id": "4.05",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 4.05)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:4.06",
+   "cq_id": "4.06",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 4.06)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:4.07",
+   "cq_id": "4.07",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nFormulierungsvorschlag: Welche Kleriker gehörten zur Familia (fam.) von Papst XY?\n\n(CQ-Katalog v1.0, Frage 4.07)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:4.08",
+   "cq_id": "4.08",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nHier sollte als String jeweils der konkrete Wirkungsbereich dokumentiert werden, z.B. „in regno Polonie“ (RG VI 00191) oder „in prov. ac civit. et dioc. Magunt., Colon., Trever., Magdeburg., Salzeburg., Bremen. et Prag. necnon in civit. et dioc. Bamberg., Camin. et Misnen.“ (RG VI 00261, was dann tatsächlich eine ziemlich vollständige Beschreibung des nordalpinen HRR darstellt\n\n(CQ-Katalog v1.0, Frage 4.08)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "85d89681-1519-4ad4-bd4f-c8ff1ae3191e",
+   "cq_id": "4.09",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 4.09)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "de56c971-3cd7-4ee8-8735-5fb3ea6a7a23",
+   "cq_id": "5.01",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nGrundsätzlich gut – allerdings unterscheiden, inwieweit diese Infos aus dem RG selbst oder (wie im o.g. Fall) aus universitären Quellen (Matrikel usw.) zu ermitteln.  Ich würde vorschlagen, dass wir unsere Ontologie hier mehr ausbauen als es das RG selbst erfordert/bietet, da wir die Infos aus universitären Quellen, insbes. Matrikeln auf lange Sicht mit in die Wissensbasis integrieren sollten. STRATEGIEENTSCHEIDUNG, die wir z.B. auf dem Workshop im Nov. besprechen sollten.\n\n(CQ-Katalog v1.0, Frage 5.01)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:5.02",
+   "cq_id": "5.02",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(siehe 5.01)\n\n(CQ-Katalog v1.0, Frage 5.02)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:5.03",
+   "cq_id": "5.03",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nHier würde es tatsächlich primär um die RG-Belege gehen, also wäre die Frage: „alle Artistenmgr., die … im RG gen.“ vs. „alle Artistenmgr., die zwischen 1400-10 promoviert wurden (was sich nur anhand universitärer Quellen ermitteln ließe, die wir evtl. mit aufnehmen in die Wissensbasis)!\n\n(CQ-Katalog v1.0, Frage 5.03)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:5.04",
+   "cq_id": "5.04",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 5.04)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:5.05",
+   "cq_id": "5.05",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nUnd insbes. auflisten, um welche konkreten Pfründen oder Pfründenkategorien es geht, denn tatsächlich erfolgten solche Nennungen mit Blick auf konkrete Stellen, wo entsprechende Qualifikationsanforderungen.\n\n(CQ-Katalog v1.0, Frage 5.05)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "c4cdddb4-b473-4a17-9943-f30e96890998",
+   "cq_id": "5.06",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nDies ließe sich definitiv nur beantworten, wenn wir Infos aus universitären Quellen möglichst systematisch in die Wissensbasis aufnehmen (siehe 5.01) – zumindest für die Univ. Erfurt für 1392-1470 möglich, da entsprechende Aufarbeitung der Matrikel.\n\n(CQ-Katalog v1.0, Frage 5.06)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:5.07",
+   "cq_id": "5.07",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(völlig analog zu 5.03)\n\n(CQ-Katalog v1.0, Frage 5.07)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:5.08",
+   "cq_id": "5.08",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 5.08)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "41f9f3f5-5a95-43bb-bb43-f8571016f0c3",
+   "cq_id": "5.09",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nSiehe 5.01. Angaben zu italien. Studienorten im RG recht häufig, aber der Promotionsort wird kaum explizit genannt.\n\n(CQ-Katalog v1.0, Frage 5.09)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:5.10",
+   "cq_id": "5.10",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(analog zu 4.02) – zu diskutieren ist auch, was „Karriereweg“ meint – m.E. wäre dies zu übersetzen als „Liste alle RG-Belege (und ggf. Studienbelege aus univ. Quellen oder gar Belege aus externen Ressourcen) zu Person XY auf“.\n\n(CQ-Katalog v1.0, Frage 5.10)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:5.11",
+   "cq_id": "5.11",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 5.11)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.01",
+   "cq_id": "6.01",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.01)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.02",
+   "cq_id": "6.02",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.02)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "85804683-d7e8-4b77-ab01-5986497a8dd7",
+   "cq_id": "6.04",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.04)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "8d19cd32-b622-4a78-a793-1f1145a5c774",
+   "cq_id": "6.05",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.05)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "48ae20d7-f933-4219-a4b8-797bd4e67e6f",
+   "cq_id": "6.06",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.06)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.07",
+   "cq_id": "6.07",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.07)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.08",
+   "cq_id": "6.08",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.08)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.10",
+   "cq_id": "6.10",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.10)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.11",
+   "cq_id": "6.11",
+   "vote_inferred": false,
+   "body": "[verstehe ich nicht] [NE!]\n\nMacht so m.E. keinen Sinn, da anachronistisch (wir sind ja vor der Reformation). Grundsätzlich zu überlegen wäre es, inwieweit wir territoriale Einheiten jenseits der Diözese (welche allein i.d. RG-Regesten meist erwähnt wird) auch mit Geodaten modellieren wollen, also nicht nur explizite Angaben gem. RG („in regno Polonie“ o.ä.), sondern auch in der Form, dass wir z.B. das „Kgr. Polen“ mit Geodaten so modellieren, dass alle im RG genannten Orte, die in diesem Raum liegen (was natürlich dann eine vollständige Ortsidentifikation mit Lokalisierung erfordert), auch direkt adressierbar sind. Dann könnte ein interessierter Nutzer bsp.-weise auch das „Gebiet der ev.-luth. Landeskirche Hannovers“ mit Geodaten-Grenzen modellieren und als Abfrage ins System einspeisen – doch sollten wir dies nicht selber tun, da, wie gesagt, unwahrscheinliche, anachronistische Abfrage.\n\n(CQ-Katalog v1.0, Frage 6.11)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.12",
+   "cq_id": "6.12",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.12)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.13",
+   "cq_id": "6.13",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.13)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.14",
+   "cq_id": "6.14",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.14)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "2ca963c7-60e1-4a6c-9062-a42753dcbc54",
+   "cq_id": "6.15",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.15)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "f626fc17-594c-46aa-951e-9790b2697713",
+   "cq_id": "6.16",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.16)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.17",
+   "cq_id": "6.17",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.17)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.18",
+   "cq_id": "6.18",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.18)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.19",
+   "cq_id": "6.19",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.19)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.21",
+   "cq_id": "6.21",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.21)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.22",
+   "cq_id": "6.22",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.22)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "bd0ed06a-6152-46d4-a3d9-5da67a211687",
+   "cq_id": "6.24",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.24)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.25",
+   "cq_id": "6.25",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.25)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.26",
+   "cq_id": "6.26",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.26)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.27",
+   "cq_id": "6.27",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.27)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:6.28",
+   "cq_id": "6.28",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 6.28)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "5767e79a-fe47-4e39-9cec-a412b6455fe9",
+   "cq_id": "7.02",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 7.02)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "281f5e99-3eb6-412f-bcca-112dcb0fada3",
+   "cq_id": "7.03",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 7.03)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "477b4651-929b-4605-b594-e0dd6f515867",
+   "cq_id": "7.04",
+   "vote_inferred": false,
+   "body": "[verstehe ich nicht] [NE!]\n\nM.E. nicht aus dem RG entscheidbar. Vlt. gibt es mal Freitext, der solche Fragen antriggert, aber das würde ich nicht standardmäßig modellieren.\n\n(CQ-Katalog v1.0, Frage 7.04)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "68f8c408-2759-4ef6-a58e-ee51db0f609e",
+   "cq_id": "7.09",
+   "vote_inferred": false,
+   "body": "Formulierungsvorschlag: Welchen Typ haben Entitäten, die Ablassprivilegien erhalten?\n\n(CQ-Katalog v1.0, Frage 7.09)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "76ccd39d-e446-40d6-8809-7e0a23973869",
+   "cq_id": "7.11",
+   "vote_inferred": false,
+   "body": "Formulierungsvorschlag: Wie kommt es zu den Unterschieden zwischen dem beantragten und dem bewilligten Ablass?\n\n(CQ-Katalog v1.0, Frage 7.11)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "08d1468d-67d2-4af7-a60e-c4325257f615",
+   "cq_id": "8.01",
+   "vote_inferred": false,
+   "body": "[ja] Sehr spannende und wichtige Frage, aber wahrscheinlich durchaus anspruchsvoll: Man müsste systematisch prüfen, inwieweit bestimmte Vokabeln im RG direkt auf einen Beziehungstyp referieren (bei einigen ist das natürlich der Fall, etwa Prozessgegnern) oder ob zuweilen eher komplexere Argumentationsgänge nötig sind!\n\n(CQ-Katalog v1.0, Frage 8.01)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "4fe56702-0550-4bbc-9f2a-4b7973d7fc12",
+   "cq_id": "8.02",
+   "vote_inferred": false,
+   "body": "[ja]\n\n(CQ-Katalog v1.0, Frage 8.02)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "7f83c9ec-1ce5-4d1c-ab96-b8a48dad9845",
+   "cq_id": "8.03",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 8.03)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "0f243afc-30c1-4704-82a5-ca9db528ef3c",
+   "cq_id": "8.04",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 8.04)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "d3a878a6-622d-4d24-84f8-1d6aa7644317",
+   "cq_id": "8.05",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\nAnalog zu 8.04\n\n(CQ-Katalog v1.0, Frage 8.05)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "c318833c-ac51-4357-8ba7-9a7e8ed4a8db",
+   "cq_id": "8.06",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 8.06)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "dfa657c8-e42d-48e2-b167-07458f0b073c",
+   "cq_id": "8.07",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 8.07)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "b7542709-afe8-4800-bcfe-2db02c429400",
+   "cq_id": "8.08",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(siehe oben Abschnitt #5: aus dem RG meist nicht zu beantworten oder nur wenige Zufallsfunde – wäre aber sinnvoll, sofern wir univ. Quellen miterfassen)\n\n(CQ-Katalog v1.0, Frage 8.08)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "6f1cfd33-fa70-4574-b355-7df23914864a",
+   "cq_id": "8.09",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(analogi zu 8.05 u.a.)\n\n(CQ-Katalog v1.0, Frage 8.09)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "bf80e1c4-c054-41e8-8645-2feee930cefa",
+   "cq_id": "8.10",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 8.10)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "d0178e58-aa57-46b3-ab5a-e94f5c771cd2",
+   "cq_id": "8.11",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 8.11)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "f688ba28-2a56-41ee-9c28-889f952ff9ed",
+   "cq_id": "8.12",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 8.12)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "5e2c41b5-9fff-47dc-a6d1-bf2df8df5e7a",
+   "cq_id": "8.13",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(CQ-Katalog v1.0, Frage 8.13)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "c9a55027-5e8f-4c23-8b05-32dc27147838",
+   "cq_id": "8.14",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(analog zu 8.13)\n\n(CQ-Katalog v1.0, Frage 8.14)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:8.15",
+   "cq_id": "8.15",
+   "vote_inferred": false,
+   "body": "[ja] [NE!]\n\n(analog zu 8.05)\n\n(CQ-Katalog v1.0, Frage 8.15)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:8.16",
+   "cq_id": "8.16",
+   "vote_inferred": false,
+   "body": "[umformulieren] [NE!]\n\nHat so wahrscheinlich keinen Sinn, da völlig unklar ist, was mit „Netzwerk“ hier gemeint ist. Einfach alle Kontaktpersonen? Oder solche, die mit Urdemann erkennbar enger verbunden sind, etwa weil in mehreren unabhängigen (!) Angelegenheiten genannt, oder auch weil mit Urdemann UND untereinander vernetzt.\n\n(CQ-Katalog v1.0, Frage 8.16)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "bbf8fd9b-241b-4db4-947d-aa0972b49882",
+   "cq_id": "9.01",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 9.01)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:9.03",
+   "cq_id": "9.03",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 9.03)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "fafc050e-a01c-465d-b131-ba614a3ec566",
+   "cq_id": "9.05",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 9.05)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "caf8a74c-61ef-47bf-bff6-99e927176e95",
+   "cq_id": "9.07",
+   "vote_inferred": false,
+   "body": "[NE!]\n\nFormulierungsvorschlag: Welche Personen supplizieren am bzw. um den 4. Mai 1474 an den Papst?\n\n(CQ-Katalog v1.0, Frage 9.07)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "c9d72625-f6d8-43d6-8648-d6cc200733c5",
+   "cq_id": "9.08",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 9.08)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "c804b816-149d-40e0-b76b-144ab53f32ad",
+   "cq_id": "9.09",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 9.09)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:9.10",
+   "cq_id": "9.10",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 9.10)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:9.11",
+   "cq_id": "9.11",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 9.11)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:9.12",
+   "cq_id": "9.12",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 9.12)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "0423b12e-9a80-4919-937f-456a8a0cd0d6",
+   "cq_id": "9.13",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 9.13)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "e9a31918-a65b-4d1c-9fb6-e03a94a8e7fa",
+   "cq_id": "9.14",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 9.14)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "a6d5d587-1c66-4b70-a1c7-ee50d6d4df82",
+   "cq_id": "10.01",
+   "vote_inferred": false,
+   "body": "[NE!] – da Aussagen i.d.R. immer auf Entitäten bezogen, wäre nur so weitere Prüfung möglich\n\n(CQ-Katalog v1.0, Frage 10.01)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:10.03",
+   "cq_id": "10.03",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 10.03)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "new:10.04",
+   "cq_id": "10.04",
+   "vote_inferred": false,
+   "body": "[NE!]\n\n(CQ-Katalog v1.0, Frage 10.04)"
+  },
+  {
+   "as": "Robert Gramsch-Stehfest",
+   "question": "397cf0aa-ec97-4622-9f44-dcf39cba2801",
+   "cq_id": "10.07",
+   "vote_inferred": false,
+   "body": "Formulierungsvorschlag: Welche Aussagen und Folgerungen müssten nach Finden einer falschen Datierung eines Regestes ebenfalls in Frage gestellt werden?\n\n(CQ-Katalog v1.0, Frage 10.07)"
   }
  ],
  "problems": []

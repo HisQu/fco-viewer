@@ -149,7 +149,9 @@ def main():
             plan["problems"].append(f"{r['cq_id']} ({r['reviewer']}): no target question")
             continue
         tag = f"[{r['votes'][0]}] " if r["votes"] else ""
-        text = (tag + r["comment"]).strip() or None
+        # A reviewer who edited the question in place proposes that wording.
+        proposal = f"Formulierungsvorschlag: {r['question']}" if "master_question" in r else ""
+        text = (tag + "\n\n".join(x for x in [r["comment"], proposal] if x)).strip() or None
         if not text:
             continue
         plan["comments"].append({"as": r["reviewer"], "question": dest, "cq_id": r["cq_id"],

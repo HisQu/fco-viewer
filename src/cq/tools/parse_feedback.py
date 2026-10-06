@@ -122,6 +122,18 @@ def parse(path: Path):
         yield r
 
 
+def match_master(r, master):
+    """Find the master entry for a reviewer's question: UUID, then wording, then number."""
+    if r["uuid"]:
+        hit = next((m for m in master.values() if m["uuid"] == r["uuid"]), None)
+        if hit:
+            return hit
+    best = max(master.values(), key=lambda m: difflib.SequenceMatcher(None, m["question"], r["question"]).ratio())
+    if difflib.SequenceMatcher(None, best["question"], r["question"]).ratio() >= 0.85:
+        return best
+    return master.get(r["cq_id"])
+
+
 def main():
     if len(sys.argv) < 4:
         sys.exit(__doc__)
@@ -136,10 +148,14 @@ def main():
         parsed = list(parse(path))
         questions = [r for r in parsed if r["kind"] == "question"]
         kept, multi, no_box, changed, unknown = 0, [], [], [], []
+        renumbered = []
         for r in parsed:
             r["reviewer"], r["source_file"] = reviewer, path.name
             if r["kind"] == "question":
-                ref = master.get(r["cq_id"])
+                ref = match_master(r, master)
+                if ref is not None and ref["cq_id"] != r["cq_id"]:
+                    renumbered.append(f"{r['cq_id']}→{ref['cq_id']}")
+                    r["file_cq_id"], r["cq_id"] = r["cq_id"], ref["cq_id"]
                 if ref is None:
                     # Not in the master catalogue: a question the reviewer proposed.
                     r["kind"] = "new_question"
@@ -165,6 +181,7 @@ def main():
                    f"- non-empty 'Was fehlt?' blocks: {len(missing)} (areas {[r['area'] for r in missing]})",
                    f"- records kept: {kept}",
                    f"- vote inferred from prose: {inferred or '—'}",
+                   f"- renumbered to master IDs (older catalogue version): {renumbered or '—'}",
                    f"- question text differs from master: {changed or '—'}",
                    f"- new questions (IDs not in master): {unknown or '—'}",
                    f"- several boxes ticked: {multi or '—'}",
