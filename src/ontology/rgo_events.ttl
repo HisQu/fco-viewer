@@ -138,11 +138,12 @@ the payer actually obtained the benefice."""@en ;
 eine spätere Aufspaltung in zwei Unterklassen ist möglich. Die Schlussfolgerung
 aus einer Annatenzahlung auf den tatsächlichen Pfründenbesitz ist historische
 Realität und liegt außerhalb des Geltungsbereichs der Faktoid-Ontologie; sie
-wäre als fco:Interpretation zu modellieren."""@de ,
+wäre als eigene fco:Assertion-Unterklasse zu modellieren."""@de ,
         """Currently covers both obligation (obligatio) and payment (solutio);
 a later split into two subclasses is possible. Concluding actual possession of
 the benefice from an annate payment is historical reality and out of scope for
-the factoid ontology; it would be modelled as an fco:Interpretation."""@en ;
+the factoid ontology; it would be modelled as its own fco:Assertion
+subclass."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
