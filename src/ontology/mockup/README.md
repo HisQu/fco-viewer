@@ -59,7 +59,7 @@ Status → rank (`validated` → normal/preferred; `rejected`/`superseded` → d
 ```sparql
 # CQ-A1: what does vita RG IX 00109 claim (head and all regesta)?
 PREFIX fco: <https://hisqu.de/fco#>
-PREFIX rgo: <https://hisqu.de/ontology#>
+PREFIX rgo: <https://hisqu.de/rgo#>
 SELECT ?element ?assertion WHERE {
   <https://hisqu.de/rgi#Vita_RG_IX_00109> (rgo:hasVitaHead|rgo:hasRegesta) ?element .
   ?element fco:hasAssertion ?assertion .
@@ -103,7 +103,7 @@ SELECT ?state ?date WHERE {
 # join through the identification layer (proxies alone never collide)
 PREFIX fco: <https://hisqu.de/fco#>
 PREFIX fcx: <https://hisqu.de/fcx#>
-PREFIX rgo: <https://hisqu.de/ontology#>
+PREFIX rgo: <https://hisqu.de/rgo#>
 SELECT ?f1 ?f2 ?benefice WHERE {
   ?f1 fco:assertsEvent/fco:hasParticipation ?pt1 ; fcx:hasStatus fcx:validated .
   ?f2 fco:assertsEvent/fco:hasParticipation ?pt2 ; fcx:hasStatus fcx:validated .
@@ -117,7 +117,7 @@ SELECT ?f1 ?f2 ?benefice WHERE {
 }
 
 # CQ-A2/F3: the two-layer commitment — shortcut vs. claim layer must agree
-PREFIX rgo: <https://hisqu.de/ontology#>
+PREFIX rgo: <https://hisqu.de/rgo#>
 PREFIX fco: <https://hisqu.de/fco#>
 PREFIX fcx: <https://hisqu.de/fcx#>
 SELECT ?p1 ?p2 WHERE {
@@ -142,7 +142,7 @@ SELECT ?p1 ?p2 WHERE {
 - *G-4 Claim-cluster link.* Partially addressed by `fco:usesEntityEvidenceSet`, which lets proposition factoids point to the relevant entity evidence set without making the evidence set a factoid.
 
 **Defects in existing modules (not fixed, decisions needed):**
-- *D-1 Namespace split-brain.* `rgo_core.ttl` declares `https://hisqu.de/rgo#`, but all rgo content modules mint terms in `https://hisqu.de/ontology#`. The instances follow the content modules. Unify.
+- *D-1 Namespace split-brain.* **Resolved (rgo 0.3.0):** all RGO modules, including `rgo_core.ttl`, now mint terms in `https://hisqu.de/rgo#` with prefix `rgo:`; the former `https://hisqu.de/ontology#` namespace and the `rg:` prefix are retired, and `rdfs:isDefinedBy` points to the ontology IRI `<https://hisqu.de/rgo>`.
 - *D-2 `fco:hasAssertion` ⊑ `prov:wasDerivedFrom` is inverted.* It entails *Fragment derived-from Assertion*; the derivation runs the other way. Drop the subproperty axiom or move it to `fco:hasSource`.
 - *D-3 `fco:hasAssertion` / `fco:hasSource` are undeclared inverses* — decide and axiomatize (or drop one).
 - *D-4 Non-resolving import.* `rgo_core.ttl` imports `https://viewsari.ise.fiz-karlsruhe.de/ontology/`, which does not resolve publicly and carries technical debt (bogus SKOS namespace, `owlapi Error1`). `fcx` deliberately references Viewsari IRIs without importing.

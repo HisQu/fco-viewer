@@ -56,13 +56,13 @@ I've reviewed the ontology (HisQu Repertorium Germanicum core). Before I write t
 
 **Questions before I model**
 
-1. **Structural element.** The ontology has `rg:Regesta`, `rg:PetitionerVita`, and `rg:PetitionerVitaHead` as subclasses of `RGStructuralElement`. Should this entry be modeled as a single **`rg:Regesta`** (one register entry), or do you want me to wrap it in a **`rg:PetitionerVita`** with Colinus as the head petitioner (and Margarita co-petitioner)?
+1. **Structural element.** The ontology has `rgo:Regesta`, `rgo:PetitionerVita`, and `rgo:PetitionerVitaHead` as subclasses of `RGStructuralElement`. Should this entry be modeled as a single **`rgo:Regesta`** (one register entry), or do you want me to wrap it in a **`rgo:PetitionerVita`** with Colinus as the head petitioner (and Margarita co-petitioner)?
 
-2. **Event modeling.** The ontology has only a generic `rg:Event`. For "rem. plen." I'd create one event (e.g. `:PlenaryRemission_1379_11_17`) with **two participations** — both Colinus and Margarita `inRole :Petitioner` (or `:Supplicant`). Does that match your intent, or would you prefer separate events per spouse?
+2. **Event modeling.** The ontology has only a generic `rgo:Event`. For "rem. plen." I'd create one event (e.g. `:PlenaryRemission_1379_11_17`) with **two participations** — both Colinus and Margarita `inRole :Petitioner` (or `:Supplicant`). Does that match your intent, or would you prefer separate events per spouse?
 
-3. **The reference "A 223 91".** Should I model this as an `rg:CurialUnitOfTransmission` with the literal string "A 223 91" as a label, or do you have a more specific identifier scheme (e.g. linking "A" to a known register series and 223/91 to folio/entry)?
+3. **The reference "A 223 91".** Should I model this as an `rgo:CurialUnitOfTransmission` with the literal string "A 223 91" as a label, or do you have a more specific identifier scheme (e.g. linking "A" to a known register series and 223/91 to folio/entry)?
 
-4. **Source-near vs. inferred.** I plan to attach the date `1379-11-17` to the `rg:Factoid` (source-near assertion), not directly to the event, per the ontology's scope note on Factoid. Sound right?
+4. **Source-near vs. inferred.** I plan to attach the date `1379-11-17` to the `rgo:Factoid` (source-near assertion), not directly to the event, per the ontology's scope note on Factoid. Sound right?
 
 If you'd rather I just commit to the most plausible reading and produce the TTL (with comments flagging the choices), say "go ahead" and I'll do that.
 ```

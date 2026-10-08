@@ -1,10 +1,10 @@
 # ==============================================================================
 #  Repertorium Germanicum - Geography
-#  Namespace: https://hisqu.de/ontology#
+#  Namespace: https://hisqu.de/rgo#
 # ==============================================================================
 
-@prefix :        <https://hisqu.de/ontology#> .
-@prefix rg:      <https://hisqu.de/ontology#> .
+@prefix :        <https://hisqu.de/rgo#> .
+@prefix rgo:     <https://hisqu.de/rgo#> .
 @prefix obo:     <http://purl.obolibrary.org/obo/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -17,11 +17,11 @@
 @prefix doap:    <http://usefulinc.com/ns/doap#> .
 @prefix fco:     <https://hisqu.de/fco#> .
 
-@base <https://hisqu.de/ontology> .
+@base <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#Diocesis
+###  https://hisqu.de/rgo#Diocesis
 # ------------------------------------------------------------------------------
 :Diocesis
     rdf:type owl:Class ;
@@ -42,4 +42,4 @@ dem Jahr 1420."""@de ,
         """Johannes de Mera, cleric of the diocese of Trier, appearing as supplicant in an RG
 entry dated 1420."""@en ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .

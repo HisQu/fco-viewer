@@ -1,11 +1,11 @@
 # ==============================================================================
 #  Repertorium Germanicum Core Ontology
 #  Namespace: https://hisqu.de/rgo#
-#  Version:   0.2.0 (Draft)
+#  Version:   0.3.0 (Draft)
 # ==============================================================================
 
 @prefix :        <https://hisqu.de/rgo#> .
-@prefix rg:      <https://hisqu.de/rgo#> .
+@prefix rgo:     <https://hisqu.de/rgo#> .
 @prefix obo:     <http://purl.obolibrary.org/obo/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -29,8 +29,8 @@
 <https://hisqu.de/rgo>
     rdf:type owl:Ontology ;
 
-    owl:versionIRI     <https://hisqu.de/rgo/0.2.0> ;
-    owl:versionInfo    "0.2.0" ;
+    owl:versionIRI     <https://hisqu.de/rgo/0.3.0> ;
+    owl:versionInfo    "0.3.0" ;
 
     owl:imports <http://www.w3.org/ns/prov#> ;
     owl:imports <https://viewsari.ise.fiz-karlsruhe.de/ontology/> ;
@@ -57,7 +57,7 @@ Future versions will include formal alignments to CIDOC-CRM, the NFDIcore ontolo
 nfdi4culture ontology."""@en ;
 
     dcterms:created   "2026-05-17"^^xsd:date ;
-    dcterms:modified  "2026-07-23"^^xsd:date ;
+    dcterms:modified  "2026-10-08"^^xsd:date ;
     dcterms:license   <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:language
         <http://id.loc.gov/vocabulary/iso639-1/de> ,
@@ -115,7 +115,7 @@ obo:IAO_0000118
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#EcclesiasticalInstitution
+###  https://hisqu.de/rgo#EcclesiasticalInstitution
 # ------------------------------------------------------------------------------
 :EcclesiasticalInstitution
     rdf:type owl:Class ;
@@ -157,11 +157,11 @@ property away when needed."""@en ;
     rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Kirchliche_Institution> ,
                  <http://hisqu.de/rg_ontology/ontology/hat_Patrozinium> ,
                  <http://hisqu.de/rg_ontology/ontology/hat_Ort> ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#attachedToInstitution
+###  https://hisqu.de/rgo#attachedToInstitution
 # ------------------------------------------------------------------------------
 :attachedToInstitution
     rdf:type owl:ObjectProperty ;
@@ -192,7 +192,7 @@ follows through the identification layer
 (EntityIdentificationAssertion)."""@en ;
 
     rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/bezieht_sich_auf_kirchliche_Institution> ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ==============================================================================
@@ -212,14 +212,14 @@ follows through the identification layer
     rdfs:label
         "RG-Interpretationstypen"@de ,
         "RG interpretation types"@en ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 :interpretation-criteria
     rdf:type owl:NamedIndividual , skos:ConceptScheme ;
     rdfs:label
         "RG-Interpretationskriterien"@de ,
         "RG interpretation criteria"@en ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 ###  Types
@@ -235,7 +235,7 @@ follows through the identification layer
 Faktoiden aus Quelltextfragmenten (fco:ExtractedContent-Artefakte)."""@de ,
         """Interpretation type: derivation of mentions, attestations, and
 factoids from source text fragments (fco:ExtractedContent artefacts)."""@en ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 :entity-identification
     rdf:type owl:NamedIndividual , hico:InterpretationType , skos:Concept ;
@@ -249,7 +249,7 @@ einer kanonischen oder externen Entität
 (fco:EntityIdentificationAssertion)."""@de ,
         """Interpretation type: identification of an entity evidence set with
 a canonical or external entity (fco:EntityIdentificationAssertion)."""@en ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 ### Criteria
@@ -269,7 +269,7 @@ Review-Worklist = Aussagen, die AUSSCHLIESSLICH hierauf beruhen)."""@de ,
 Model, prompt, and parameter detail lives as run metadata on the
 fcx:ExtractionRun, not on the criterion (CQ-H2: review worklist = assertions
 resting SOLELY on this)."""@en ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 :prosopographical-inference
     rdf:type owl:NamedIndividual , hico:InterpretationCriterion , skos:Concept ;
@@ -284,7 +284,7 @@ nicht-textgegründeter Interpretationen (CQ-H1)."""@de ,
         """Criterion: inference from external prosopographical knowledge
 (career patterns, authority files, scholarship) — the typical grounds of
 non-text-grounded interpretations (CQ-H1)."""@en ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 :editors-index
     rdf:type owl:NamedIndividual , hico:InterpretationCriterion , skos:Concept ;
@@ -299,7 +299,7 @@ Index, unterschieden vom eigenen prosopographischen Schluss)."""@de ,
         """Criterion: adoption of an assignment from the RG editors'
 registers and indices (CQ-H1: identification via the editorial index, as
 distinct from one's own prosopographical inference)."""@en ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 :editorial-convention
     rdf:type owl:NamedIndividual , hico:InterpretationCriterion , skos:Concept ;
@@ -316,6 +316,6 @@ die typische Begründung hermeneutisch fundierter Adjudikationen (CQ-H3)."""@de 
 presentation conventions (in the RG e.g.: \"ux.\" immediately after a name
 and conjunction refers to the preceding male person) — the typical grounds
 of hermeneutically founded adjudications (CQ-H3)."""@en ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 

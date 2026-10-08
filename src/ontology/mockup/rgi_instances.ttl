@@ -86,12 +86,7 @@
 @prefix rgi:     <https://hisqu.de/rgi#> .
 @prefix fco:     <https://hisqu.de/fco#> .
 @prefix fcx:     <https://hisqu.de/fcx#> .
-@prefix rgo:     <https://hisqu.de/ontology#> .
-@prefix rg:      <https://hisqu.de/rgo#> .
-# rg: (https://hisqu.de/rgo#) is the rgo_core.ttl namespace, distinct from
-# rgo: (https://hisqu.de/ontology#) above — the repo-wide namespace split
-# predates this file; the interpretation type/criterion individuals live in
-# rgo_core.ttl and are referenced here as rg:.
+@prefix rgo:     <https://hisqu.de/rgo#> .
 @prefix hico:    <http://purl.org/emmedi/hico/> .
 @prefix cito:    <http://purl.org/spar/cito/> .
 @prefix viewsari: <https://viewsari.ise.fiz-karlsruhe.de/ontology/> .
@@ -162,8 +157,8 @@ rgi:Activity_FactoidExtraction_run_1
     prov:wasAssociatedWith rgi:Agent_LLM_sonnet-4.6-thinking ;
     prov:wasAssociatedWith <https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz> ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
-    hico:hasInterpretationType rg:content-extraction ;
-    hico:hasInterpretationCriterion rg:algorithmic-extraction ;
+    hico:hasInterpretationType rgo:content-extraction ;
+    hico:hasInterpretationCriterion rgo:algorithmic-extraction ;
     hico:isExtractedFrom rgi:Vita_RG_IX_00109 , rgi:Vita_RG_IX_01234 ,
                          rgi:Vita_RG_IX_04321 , rgi:Vita_RG_IV_06680 ;
     prov:used rgi:Vita_RG_IX_00109 , rgi:Vita_RG_IX_01234 ,
@@ -185,8 +180,8 @@ rgi:Activity_FactoidExtraction_run_2
     prov:wasAssociatedWith rgi:Agent_LLM_sonnet-4.6 ;
     prov:wasAssociatedWith <https://datamodel.hisqu.de/agent#dmw-4e21a17-Daniel_Motz> ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
-    hico:hasInterpretationType rg:content-extraction ;
-    hico:hasInterpretationCriterion rg:algorithmic-extraction ;
+    hico:hasInterpretationType rgo:content-extraction ;
+    hico:hasInterpretationCriterion rgo:algorithmic-extraction ;
     hico:isExtractedFrom rgi:Vita_RG_IX_00109 ;
     cito:disagreesWith rgi:Activity_FactoidExtraction_run_1 ;
     # Run-level discourse relation (CQ-H3), read at run granularity per the
@@ -229,9 +224,9 @@ rgi:Activity_Identification_run_1
     rdfs:label "Human identification pass over RG IX entity evidence sets, run 1"@en ;
     rdfs:comment "Human and machine assertors uniformly modelled as extraction runs (CQ-D7); the gold standard uses this same mechanism."@en ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
-    hico:hasInterpretationType rg:entity-identification ;
-    hico:hasInterpretationCriterion rg:editors-index ,
-                                    rg:prosopographical-inference ;
+    hico:hasInterpretationType rgo:entity-identification ;
+    hico:hasInterpretationCriterion rgo:editors-index ,
+                                    rgo:prosopographical-inference ;
     prov:used rgi:EES_Albertus , rgi:EES_Benefice_VitaA , rgi:EES_Benefice_VitaB ;
     prov:used <https://hisqu.de/fco/0.5.0> ,
               <https://hisqu.de/rgo/0.2.0> ,
@@ -247,8 +242,8 @@ rgi:Activity_Identification_run_2
     rdfs:label "Human identification pass 2: split of the merged vita RG IV 06680"@en ;
     rdfs:comment "Human-generated entity evidence sets and identifications use the same run mechanism as machine extraction (CQ-D7)."@en ;
     prov:wasAssociatedWith rgi:User_Daniel_Motz ;
-    hico:hasInterpretationType rg:entity-identification ;
-    hico:hasInterpretationCriterion rg:prosopographical-inference ;
+    hico:hasInterpretationType rgo:entity-identification ;
+    hico:hasInterpretationCriterion rgo:prosopographical-inference ;
     cito:citesAsEvidence rgi:Vita_RG_IV_06680 ;
     # The split rests on the two incompatible career threads within the
     # merged vita itself — the vita is cited as the concrete evidence
@@ -878,8 +873,8 @@ rgi:Adjudication_1
     rdfs:label "Adjudication of the competing readings of \"Anna ux.\""@en ;
     fcx:adjudicates rgi:Factoid_Marriage_B ;
     fcx:accepts     rgi:Factoid_Marriage_A ;
-    hico:hasInterpretationType rg:content-extraction ;
-    hico:hasInterpretationCriterion rg:editorial-convention ;
+    hico:hasInterpretationType rgo:content-extraction ;
+    hico:hasInterpretationCriterion rgo:editorial-convention ;
     cito:agreesWith rgi:Activity_FactoidExtraction_run_1 ;
     # CQ-H3: the adjudicating decision, itself an interpretation act, agrees
     # with the accepted position (run 1's reading A).

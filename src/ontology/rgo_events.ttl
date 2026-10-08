@@ -1,6 +1,6 @@
 # ==============================================================================
 #  Repertorium Germanicum - Events
-#  Namespace: https://hisqu.de/ontology#
+#  Namespace: https://hisqu.de/rgo#
 #
 #  Domain-specific event and state types for the RG, as subclasses of
 #  fco:Event / fco:State. Seeded from the event vocabulary of the historian's
@@ -8,8 +8,8 @@
 #  and extraction pipeline require typed events (a label alone is not a type).
 # ==============================================================================
 
-@prefix :        <https://hisqu.de/ontology#> .
-@prefix rg:      <https://hisqu.de/ontology#> .
+@prefix :        <https://hisqu.de/rgo#> .
+@prefix rgo:     <https://hisqu.de/rgo#> .
 @prefix obo:     <http://purl.obolibrary.org/obo/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -18,11 +18,11 @@
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix fco:     <https://hisqu.de/fco#> .
 
-@base <https://hisqu.de/ontology> .
+@base <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#IndulgenceEvent
+###  https://hisqu.de/rgo#IndulgenceEvent
 # ------------------------------------------------------------------------------
 :IndulgenceEvent
     rdf:type owl:Class ;
@@ -58,11 +58,11 @@ identifier conventions). Further event types from rg_ontology.ttl (e.g.
 expectancy, dispensation, absolution) will be added as needed; this also
 addresses the claim-typology gap (CQ-A4) on the event side."""@en ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#ProvisionEvent
+###  https://hisqu.de/rgo#ProvisionEvent
 # ------------------------------------------------------------------------------
 :ProvisionEvent
     rdf:type owl:Class ;
@@ -100,11 +100,11 @@ different actors, overlapping period) are content-level contradictions in the
 sense of CQ-B3: both factoids remain validated; no adjudication takes
 place."""@en ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#AnnatePaymentEvent
+###  https://hisqu.de/rgo#AnnatePaymentEvent
 # ------------------------------------------------------------------------------
 :AnnatePaymentEvent
     rdf:type owl:Class ;
@@ -144,7 +144,7 @@ a later split into two subclasses is possible. Concluding actual possession of
 the benefice from an annate payment is historical reality and out of scope for
 the factoid ontology; it would be modelled as an fco:Interpretation."""@en ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ==============================================================================
@@ -158,7 +158,7 @@ the factoid ontology; it would be modelled as an fco:Interpretation."""@en ;
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#MaritalStatus
+###  https://hisqu.de/rgo#MaritalStatus
 # ------------------------------------------------------------------------------
 :MaritalStatus
     rdf:type owl:Class ;
@@ -191,7 +191,7 @@ direct property of the person. The reference ontology's individual
 absence of a claim, not a null object."""@en ;
 
     rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Familienstand> ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 :married
@@ -206,7 +206,7 @@ absence of a claim, not a null object."""@en ;
     obo:IAO_0000112
         """RG IV 05832: Jacobus de Alphen cler. coniugatus Traiect. dioc. et uxor rem. plen. 3 nov. 1422 L 237 126v."""@la ;
     rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/verheiratet> ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 :unmarried
     rdf:type owl:NamedIndividual , :MaritalStatus ;
@@ -221,7 +221,7 @@ n. coniug."""@de ,
     obo:IAO_0000112
         """RG I 02811: Nicolaus Blesi de Mers cler. Trever. dioc. S 57 74v cler. non coniugatus: tab. off. 1 dec. 1379 A 224 253."""@la ;
     rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/ledig> ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 [ rdf:type owl:AllDifferent ;
   owl:distinctMembers ( :married :unmarried )
@@ -229,7 +229,7 @@ n. coniug."""@de ,
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#MaritalStatusState
+###  https://hisqu.de/rgo#MaritalStatusState
 # ------------------------------------------------------------------------------
 :MaritalStatusState
     rdf:type owl:Class ;
@@ -252,11 +252,11 @@ fco:hasParticipation; the status value via rgo:maritalStatus. Factoid-ready
 version of the reference ontology's direct property :hat_Familienstand."""@en ;
 
     rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/hat_Familienstand> ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#maritalStatus
+###  https://hisqu.de/rgo#maritalStatus
 # ------------------------------------------------------------------------------
 :maritalStatus
     rdf:type owl:ObjectProperty ;
@@ -274,11 +274,11 @@ Familienstandswert (verheiratet, ledig)."""@de ,
         """Links a marital status state to the asserted marital status value
 (married, unmarried)."""@en ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#Marriage
+###  https://hisqu.de/rgo#Marriage
 # ------------------------------------------------------------------------------
 :Marriage
     rdf:type owl:Class ;
@@ -320,11 +320,11 @@ ontology) is carried as the materialized shortcut rgo:hasSpouse, always
 derived from validated marriage states (CQ-A2)."""@en ;
 
     rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Ehe> ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#Benefice
+###  https://hisqu.de/rgo#Benefice
 # ------------------------------------------------------------------------------
 :Benefice
     rdf:type owl:Class ;
@@ -377,11 +377,11 @@ dossier, not forbidden. Benefice identification is also the precondition of
 contradiction detection: only once two attestations are identified with the
 same canonical benefice does the competition become queryable."""@en ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasSpouse
+###  https://hisqu.de/rgo#hasSpouse
 # ------------------------------------------------------------------------------
 :hasSpouse
     rdf:type owl:ObjectProperty , owl:SymmetricProperty ;
@@ -407,4 +407,4 @@ without factoid backing silently return incomplete answers). Symmetric
 (replacing the reference ontology's broken :owl:inverseOf pseudo-axiom)."""@en ;
 
     rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/hat_Ehepartner> ;
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .

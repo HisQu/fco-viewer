@@ -1426,7 +1426,7 @@ bündelt."""@de ,
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#VariantNameUsageAssertion
+###  https://hisqu.de/fco#VariantNameUsageAssertion
 # ------------------------------------------------------------------------------
 fco:VariantNameUsageAssertion
     rdf:type owl:Class ;
@@ -1453,7 +1453,7 @@ Person Johannes de Lysura unter der Variante „Lesura" bekannt war."""@de ,
         """rgi:VariantNameUsageAssertion-Johannes-de-Lysura_Lesura asserts that the historical
 person Johannes de Lysura was known under the variant form 'Lesura'."""@en ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
 
 # ==============================================================================
@@ -1461,7 +1461,7 @@ person Johannes de Lysura was known under the variant form 'Lesura'."""@en ;
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#nameMentioned
+###  https://hisqu.de/fco#nameMentioned
 # ------------------------------------------------------------------------------
 fco:nameMentioned
     rdf:type owl:DatatypeProperty ;
@@ -1491,7 +1491,7 @@ person-name data."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#variantNameUsed
+###  https://hisqu.de/fco#variantNameUsed
 # ------------------------------------------------------------------------------
 fco:variantNameUsed
     rdf:type owl:ObjectProperty ;
@@ -1517,7 +1517,7 @@ holds the source evidence for the variant name form."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#variantNameUsedBy
+###  https://hisqu.de/fco#variantNameUsedBy
 # ------------------------------------------------------------------------------
 fco:variantNameUsedBy
     rdf:type owl:ObjectProperty ;
@@ -1539,11 +1539,11 @@ name form is attributed."""@en ;
     rdfs:domain :VariantNameUsageAssertion ;
     rdfs:range  fco:Person ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#identifiedWith
+###  https://hisqu.de/fco#identifiedWith
 # ------------------------------------------------------------------------------
 fco:identifiedWith
     rdf:type owl:ObjectProperty ;
@@ -1571,7 +1571,7 @@ entity with which the evidence set is identified."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#identifiedFrom
+###  https://hisqu.de/fco#identifiedFrom
 # ------------------------------------------------------------------------------
 fco:identifiedFrom
     rdf:type owl:ObjectProperty ;

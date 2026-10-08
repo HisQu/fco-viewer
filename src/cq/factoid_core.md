@@ -102,7 +102,7 @@ Revision 2026-07-18: M7–M8 added (mention-granular claim grounding; attestatio
 – Motivates: per-corpus provenance filtering on every claim; open-world discipline (absence of a claim ≠ negative claim — no "Information fehlt" null objects).
 
 **CQ-B5.** Given claim *F*, which domain module supplies its content vocabulary, and which core version was it ingested under?
-– RG: This office claim uses `rg:` vocabulary under core v0.3.
+– RG: This office claim uses `rgo:` vocabulary under core v0.3.
 – Motivates: `owl:versionIRI` discipline; per-module namespaces; an ingestion record (extraction run metadata includes ontology-module versions) so datasets built years apart remain interpretable.
 
 **CQ-B6.** Which canonical entities are attested in **more than one corpus**, and through which proxies?

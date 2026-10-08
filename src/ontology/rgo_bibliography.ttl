@@ -1,14 +1,14 @@
 # ==============================================================================
 #  Repertorium Germanicum - Bibliographical aspects
-#  Namespace: https://hisqu.de/ontology#
+#  Namespace: https://hisqu.de/rgo#
 #
 #  i.e. how the RG is structured, and how it relates to other resources 
 #  (e.g. archival documents, printed editions, secondary literature) in a 
 #  bibliographical sense.
 # ==============================================================================
 
-@prefix :        <https://hisqu.de/ontology#> .
-@prefix rg:      <https://hisqu.de/ontology#> .
+@prefix :        <https://hisqu.de/rgo#> .
+@prefix rgo:     <https://hisqu.de/rgo#> .
 @prefix obo:     <http://purl.obolibrary.org/obo/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -25,11 +25,11 @@
 @prefix viewsari: <https://viewsari.ise.fiz-karlsruhe.de/ontology/> .
 @prefix fco:     <https://hisqu.de/fco#> .
 
-@base <https://hisqu.de/ontology> .
+@base <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#CurialUnitOfTransmission
+###  https://hisqu.de/rgo#CurialUnitOfTransmission
 # ------------------------------------------------------------------------------
 :CurialUnitOfTransmission
     rdf:type owl:Class ;
@@ -53,11 +53,11 @@ documented in the Repertorium Germanicum. Source references may point to archiva
         """'fol. 15r, col. 2' as the location of an entry within the papal register volume
 Reg. Lat. 234."""@en ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasLocationInArchive
+###  https://hisqu.de/rgo#hasLocationInArchive
 # ------------------------------------------------------------------------------
 :hasLocationInArchive
     rdf:type owl:ObjectProperty ;
@@ -97,10 +97,10 @@ direct triple deprecated — local escalation without schema change."""@en ;
     rdfs:domain :RGStructuralElement ;
     rdfs:range  :CurialUnitOfTransmission ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#RGStructuralElement
+###  https://hisqu.de/rgo#RGStructuralElement
 # ------------------------------------------------------------------------------
 :RGStructuralElement
     rdf:type owl:Class ;
@@ -144,11 +144,11 @@ viewsari:0001000 edition (the whole work) → viewsari:0001006 volume (RG volume
 Individual volume instances are typed as fabio:Expression or fabio:Book in the A-Box and linked
 via frbr:isPartOf."""@en ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#PetitionerVita
+###  https://hisqu.de/rgo#PetitionerVita
 # ------------------------------------------------------------------------------
 :PetitionerVita
     rdf:type owl:Class ;
@@ -168,11 +168,11 @@ via frbr:isPartOf."""@en ;
 
     skos:exactMatch viewsari:0001008 ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#PetitionerVitaHead
+###  https://hisqu.de/rgo#PetitionerVitaHead
 # ------------------------------------------------------------------------------
 :PetitionerVitaHead
     rdf:type owl:Class ;
@@ -187,10 +187,10 @@ via frbr:isPartOf."""@en ;
         """Ein abgrenzbares Strukturelement der Petentenvita, das die biographischen und sozialen Informationen über den Bittsteller enthält."""@de ,
         """A discrete structural element of the petitioner vita containing the biographical and social information about the petitioner."""@en ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#Regesta
+###  https://hisqu.de/rgo#Regesta
 # ------------------------------------------------------------------------------
 :Regesta
     rdf:type owl:Class ;
@@ -210,11 +210,11 @@ the like about a petitioner."""@en ;
 
     skos:closeMatch doco:Paragraph ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasRGStructuralElement
+###  https://hisqu.de/rgo#hasRGStructuralElement
 # ------------------------------------------------------------------------------
 :hasRGStructuralElement
     rdf:type owl:ObjectProperty ;
@@ -227,11 +227,11 @@ the like about a petitioner."""@en ;
 
     rdfs:range :RGStructuralElement ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasVitaHead
+###  https://hisqu.de/rgo#hasVitaHead
 # ------------------------------------------------------------------------------
 :hasVitaHead
     rdf:type owl:ObjectProperty ;
@@ -245,11 +245,11 @@ the like about a petitioner."""@en ;
     rdfs:domain :PetitionerVita ;
     rdfs:range :PetitionerVitaHead ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#hasRegesta
+###  https://hisqu.de/rgo#hasRegesta
 # ------------------------------------------------------------------------------
 :hasRegesta
     rdf:type owl:ObjectProperty ;
@@ -263,11 +263,11 @@ the like about a petitioner."""@en ;
     rdfs:domain :PetitionerVita ;
     rdfs:range :Regesta ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/ontology#belongsToVita
+###  https://hisqu.de/rgo#belongsToVita
 # ------------------------------------------------------------------------------
 :belongsToVita
     rdf:type owl:ObjectProperty ;
@@ -289,7 +289,7 @@ Kohärenzkontext-Ableitungskette (siehe unten)."""@de ,
 is part of. Inverse of rgo:hasRGStructuralElement; second leg of the
 coherence-context derivation chain (below)."""@en ;
 
-    rdfs:isDefinedBy <https://hisqu.de/ontology> .
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
 # ------------------------------------------------------------------------------
