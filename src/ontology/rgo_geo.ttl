@@ -43,3 +43,76 @@ dem Jahr 1420."""@de ,
 entry dated 1420."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#locatedIn
+# ------------------------------------------------------------------------------
+:locatedIn
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:domain fco:Institution ;
+    rdfs:range  fco:Place ;
+
+    rdfs:label
+        "befindet sich in"@de ,
+        "located in"@en ;
+
+    obo:IAO_0000115
+        """Verortet eine Institution (z. B. ein Domstift oder eine
+Pfarrkirche) an einem Ort."""@de ,
+        """Locates an institution (e.g. a cathedral chapter or a parish
+church) at a place."""@en ;
+
+    obo:IAO_0000112
+        """\"par. eccl. b. Marie Wismar.\" (RG III 01482): die Pfarrkirche
+St. Marien befindet sich in Wismar."""@de ,
+        """\"par. eccl. b. Marie Wismar.\" (RG III 01482): the parish church
+of St Mary is located in Wismar."""@en ;
+
+    skos:scopeNote
+        """Konvention wie bei rgo:attachedToInstitution: Die Verortung
+wird an der KANONISCHEN Institution behauptet; quellennahe
+Proxy-Institutionen bleiben unverknüpft und erben die Verortung über die
+Identifikationsschicht."""@de ,
+        """Same convention as rgo:attachedToInstitution: the location is
+asserted on the CANONICAL institution; source-near proxy institutions stay
+unlinked and inherit the location through the identification layer."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#inDiocese
+# ------------------------------------------------------------------------------
+:inDiocese
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( fco:Place fco:Institution ) ] ;
+    rdfs:range  :Diocesis ;
+
+    rdfs:label
+        "in der Diözese"@de ,
+        "in diocese"@en ;
+
+    obo:IAO_0000115
+        """Ordnet einen Ort oder eine Institution der Diözese zu, zu der er
+bzw. sie kirchlich gehört (RG-Formel: \"… dioc.\")."""@de ,
+        """Assigns a place or an institution to the diocese it belongs to
+ecclesiastically (RG formula: \"… dioc.\")."""@en ;
+
+    obo:IAO_0000112
+        """\"Wismar. Razeburg. dioc.\" (RG III 01482): Wismar liegt in der
+Diözese Ratzeburg."""@de ,
+        """\"Wismar. Razeburg. dioc.\" (RG III 01482): Wismar lies in the
+diocese of Ratzeburg."""@en ;
+
+    skos:scopeNote
+        """Diözesangrenzen änderten sich; die Zuordnung gilt für den
+Zeitraum der jeweiligen Quellen und wird an der KANONISCHEN Entität
+behauptet (wie rgo:locatedIn)."""@de ,
+        """Diocesan boundaries changed; the assignment holds for the period of
+the sources concerned and is asserted on the CANONICAL entity (like
+rgo:locatedIn)."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .

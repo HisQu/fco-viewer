@@ -409,3 +409,323 @@ without factoid backing silently return incomplete answers). Symmetric
 
     rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/hat_Ehepartner> ;
     rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ==============================================================================
+#  Benefice life cycle and cameral payments (added in rgo 0.3.0, driven by
+#  vita RG III 01482): vacancy, holding, litigation, dispensation, and the
+#  amount/currency of annate payments.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#VacancyEvent
+# ------------------------------------------------------------------------------
+:VacancyEvent
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Event ;
+
+    rdfs:label
+        "Vakanz"@de ,
+        "Vacancy"@en ;
+
+    skos:altLabel "vacatio"@la , "vac."@la ;
+
+    obo:IAO_0000115
+        """Das Freiwerden einer Pfründe, wie es in einem RG-Strukturelement
+als Grund einer Provision angegeben wird (RG-Formeln: \"vac. per ob.\",
+\"vac. p. resign.\", \"vac. p. priv.\"). Der bisherige Inhaber wird über
+fco:hasParticipation in der Rolle der frei gewordenen Pfründe angebunden."""@de ,
+        """A benefice becoming vacant, as given in an RG structural element as
+the ground of a provision (RG formulas: \"vac. per ob.\", \"vac. p. resign.\",
+\"vac. p. priv.\"). The previous holder is attached via fco:hasParticipation
+in the role of the vacated benefice."""@en ;
+
+    obo:IAO_0000112
+        """\"thesaur. eccl. … Magdeburg. vac. per ob. Henrici de Wedderden\"
+(RG III 01482)."""@de ,
+        """\"thesaur. eccl. … Magdeburg. vac. per ob. Henrici de Wedderden\"
+(RG III 01482)."""@en ;
+
+    skos:scopeNote
+        """Die Vakanzart wird über Unterklassen ausgedrückt
+(rgo:VacancyByDeath); weitere Arten (Resignation, Privation, Tausch) werden
+nach Bedarf ergänzt. Die Verbindung zur Provision, die die Vakanz füllt,
+stellt rgo:fillsVacancy her."""@de ,
+        """The kind of vacancy is expressed by subclasses (rgo:VacancyByDeath);
+further kinds (resignation, privation, exchange) will be added as needed. The
+link to the provision filling the vacancy is rgo:fillsVacancy."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#VacancyByDeath
+# ------------------------------------------------------------------------------
+:VacancyByDeath
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :VacancyEvent ;
+
+    rdfs:label
+        "Vakanz durch Tod"@de ,
+        "Vacancy by death"@en ;
+
+    skos:altLabel "vacatio per obitum"@la , "vac. per ob."@la , "vac. p. o."@la ;
+
+    obo:IAO_0000115
+        """Eine Vakanz, die durch den Tod des bisherigen Pfründeninhabers
+eintritt. Der Tod selbst wird nicht als eigenes Ereignis modelliert: das RG
+nennt ihn nur als Vakanzgrund."""@de ,
+        """A vacancy arising from the death of the previous holder of the
+benefice. The death itself is not modelled as a separate event: the RG
+mentions it only as the ground of the vacancy."""@en ;
+
+    obo:IAO_0000112
+        """\"vac. per ob. Henrici de Wedderden\" (RG III 01482); \"vac. p. o.
+Theoderici de Bentem\" (RG IV 06680)."""@de ,
+        """\"vac. per ob. Henrici de Wedderden\" (RG III 01482); \"vac. p. o.
+Theoderici de Bentem\" (RG IV 06680)."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#fillsVacancy
+# ------------------------------------------------------------------------------
+:fillsVacancy
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:domain :ProvisionEvent ;
+    rdfs:range  :VacancyEvent ;
+
+    rdfs:label
+        "besetzt Vakanz"@de ,
+        "fills vacancy"@en ;
+
+    obo:IAO_0000115
+        """Verbindet eine Provision mit der Vakanz, auf die sie sich
+stützt, d. h. mit dem Freiwerden der verliehenen Pfründe."""@de ,
+        """Links a provision to the vacancy it is grounded in, i.e. to the
+benefice becoming vacant."""@en ;
+
+    obo:IAO_0000112
+        """\"prov. super thesaur. … vac. per ob. Henrici de Wedderden\"
+(RG III 01482): die Provision besetzt die Vakanz durch den Tod des
+Henricus."""@de ,
+        """\"prov. super thesaur. … vac. per ob. Henrici de Wedderden\"
+(RG III 01482): the provision fills the vacancy by Henricus's death."""@en ;
+
+    skos:scopeNote
+        """Wird zwischen den Ereignisinhalten zweier Faktoide derselben
+Quelleneinheit behauptet; die Verknüpfung ist Teil dessen, was die Quelle
+sagt, und trägt keine eigene Reifikation (Bezahl-nach-Bedarf: erst bei
+konkurrierenden Lesarten zu reifizieren). Konkurrierende Provisionen auf
+dieselbe Vakanz (CQ-B3) teilen sich nach der Identifikation die kanonische
+Pfründe, nicht notwendig dasselbe Vakanzereignis."""@de ,
+        """Asserted between the event contents of two factoids from the same
+source unit; the link is part of what the source says and carries no
+reification of its own (pay-as-you-go: reify only once competing readings
+appear). Competing provisions for the same vacancy (CQ-B3) share the
+canonical benefice after identification, not necessarily the same vacancy
+event node."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#BeneficeHoldingState
+# ------------------------------------------------------------------------------
+:BeneficeHoldingState
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:State ;
+
+    rdfs:label
+        "Pfründenbesitz"@de ,
+        "Benefice holding"@en ;
+
+    obo:IAO_0000115
+        """Der Zustand, dass eine Person eine Pfründe innehat, wie er in
+einem RG-Strukturelement behauptet wird — typischerweise in der
+Non-obstantibus-Klausel (\"n. o.\") einer Provision. Der Inhaber wird über
+fco:hasParticipation in der Rolle der Pfründe angebunden."""@de ,
+        """The state of a person holding a benefice, as claimed in an RG
+structural element — typically in the non-obstance clause (\"n. o.\") of a
+provision. The holder is attached via fco:hasParticipation in the role of
+the benefice."""@en ;
+
+    obo:IAO_0000112
+        """\"n. o. can. et maiore preb. eccl. Magdeburg., … vic. in eccl.
+Bremen. ac Lubic.\" (RG III 01482): vier Besitzzustände."""@de ,
+        """\"n. o. can. et maiore preb. eccl. Magdeburg., … vic. in eccl.
+Bremen. ac Lubic.\" (RG III 01482): four holding states."""@en ;
+
+    skos:scopeNote
+        """Dies sind die \"validierten Besitzzustände\", auf die sich die
+SHACL-Erkennungsregel für konkurrierende Pfründenbesitzer bezieht (siehe
+rgo:Benefice). Die Ein-Inhaber-Regel ist keine OWL-Kardinalität."""@de ,
+        """These are the \"validated holding states\" referred to by the SHACL
+detection rule for competing benefice holders (see rgo:Benefice). The
+one-holder rule is not an OWL cardinality."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#LitigationEvent
+# ------------------------------------------------------------------------------
+:LitigationEvent
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Event ;
+
+    rdfs:label
+        "Rechtsstreit"@de ,
+        "Litigation"@en ;
+
+    skos:altLabel "lis"@la , "processus"@la , "proc."@la , "litig."@la ;
+
+    obo:IAO_0000115
+        """Ein Gerichtsverfahren um eine Pfründe, wie es in einem
+RG-Strukturelement dokumentiert ist (RG-Formeln: \"proc. de\",
+\"sup. qua litig. contra\", \"n. o. lite sup.\"). Die streitende Partei
+wird über fco:hasParticipation in der Rolle der umstrittenen Pfründe
+angebunden (als Anspruchsteller)."""@de ,
+        """A lawsuit over a benefice, as documented in an RG structural
+element (RG formulas: \"proc. de\", \"sup. qua litig. contra\",
+\"n. o. lite sup.\"). The litigating party is attached via
+fco:hasParticipation in the role of the contested benefice (as claimant)."""@en ;
+
+    obo:IAO_0000112
+        """\"proc. de vic. par. eccl. b. Marie Wismar. Razeburg. dioc.\"
+(RG III 01482); \"sup. qua litig. contra Georgium de Pala\" (RG IV 06680)."""@de ,
+        """\"proc. de vic. par. eccl. b. Marie Wismar. Razeburg. dioc.\"
+(RG III 01482); \"sup. qua litig. contra Georgium de Pala\" (RG IV 06680)."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#DispensationEvent
+# ------------------------------------------------------------------------------
+:DispensationEvent
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf fco:Event ;
+
+    rdfs:label
+        "Dispens"@de ,
+        "Dispensation"@en ;
+
+    skos:altLabel "dispensatio"@la , "disp."@la ;
+
+    obo:IAO_0000115
+        """Die päpstliche Befreiung von einer kirchenrechtlichen Norm, wie
+sie in einem RG-Strukturelement dokumentiert ist — im Pfründenwesen
+typischerweise die Erlaubnis, inkompatible Pfründen gemeinsam zu behalten
+(\"cum disp. retin.\"). Die betroffenen Pfründen werden über
+fco:hasParticipation in ihrer Rolle angebunden."""@de ,
+        """A papal exemption from a norm of canon law, as documented in an RG
+structural element — in benefice matters typically the permission to retain
+incompatible benefices together (\"cum disp. retin.\"). The benefices
+concerned are attached via fco:hasParticipation in their roles."""@en ;
+
+    obo:IAO_0000112
+        """\"cum disp. retin. thesaur. cum vic. par. eccl.\" (RG III 01482)."""@de ,
+        """\"cum disp. retin. thesaur. cum vic. par. eccl.\" (RG III 01482)."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#Currency
+# ------------------------------------------------------------------------------
+:Currency
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Währung"@de ,
+        "Currency"@en ;
+
+    obo:IAO_0000115
+        """Eine Rechnungs- oder Münzwährung, in der Zahlungen im RG
+angegeben werden. Als Wertevokabular von Individuen modelliert (wie
+rgo:MaritalStatus)."""@de ,
+        """A money of account or coin currency in which payments are stated
+in the RG. Modelled as a value vocabulary of individuals (like
+rgo:MaritalStatus)."""@en ;
+
+    obo:IAO_0000112
+        """\"30 fl.\" (RG III 01482): Gulden."""@de ,
+        """\"30 fl.\" (RG III 01482): florins."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+:florin
+    rdf:type owl:NamedIndividual , :Currency ;
+    rdfs:label "Gulden"@de , "florin"@en ;
+    skos:altLabel "florenus"@la , "fl."@la ;
+    skos:scopeNote
+        """Das RG kürzt Gulden einheitlich \"fl.\" ab; die genaue Sorte
+(z. B. Kammergulden, fl. auri de camera) ist der Abkürzung nicht immer zu
+entnehmen. Weitere Sorten werden bei Bedarf als eigene Individuen
+ergänzt."""@de ,
+        """The RG abbreviates florins uniformly as \"fl.\"; the exact kind (e.g.
+the cameral florin, fl. auri de camera) cannot always be read off the
+abbreviation. Further kinds will be added as separate individuals as
+needed."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#paymentAmount
+# ------------------------------------------------------------------------------
+:paymentAmount
+    rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+
+    rdfs:domain :AnnatePaymentEvent ;
+    rdfs:range  xsd:decimal ;
+
+    rdfs:label
+        "Zahlungsbetrag"@de ,
+        "payment amount"@en ;
+
+    obo:IAO_0000115
+        """Der Betrag einer Annatenzahlung oder -verpflichtung, als Zahl in
+der über rgo:paymentCurrency angegebenen Währung."""@de ,
+        """The amount of an annate payment or obligation, as a number in the
+currency given by rgo:paymentCurrency."""@en ;
+
+    obo:IAO_0000112
+        """\"pro annata 30 fl.\" (RG III 01482): 30."""@de ,
+        """\"pro annata 30 fl.\" (RG III 01482): 30."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#paymentCurrency
+# ------------------------------------------------------------------------------
+:paymentCurrency
+    rdf:type owl:ObjectProperty , owl:FunctionalProperty ;
+
+    rdfs:domain :AnnatePaymentEvent ;
+    rdfs:range  :Currency ;
+
+    rdfs:label
+        "Zahlungswährung"@de ,
+        "payment currency"@en ;
+
+    obo:IAO_0000115
+        """Die Währung, in der der Betrag (rgo:paymentAmount) einer
+Annatenzahlung oder -verpflichtung angegeben ist."""@de ,
+        """The currency in which the amount (rgo:paymentAmount) of an annate
+payment or obligation is stated."""@en ;
+
+    obo:IAO_0000112
+        """\"pro annata 30 fl.\" (RG III 01482): rgo:florin."""@de ,
+        """\"pro annata 30 fl.\" (RG III 01482): rgo:florin."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
