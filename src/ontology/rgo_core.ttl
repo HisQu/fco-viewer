@@ -252,6 +252,30 @@ a canonical or external entity (fco:EntityIdentificationAssertion)."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
 
+:claim-inference
+    rdf:type owl:NamedIndividual , hico:InterpretationType , skos:Concept ;
+    skos:inScheme :interpretation-types ;
+    rdfs:label
+        "Schluss aus Aussagen"@de ,
+        "claim inference"@en ;
+    obo:IAO_0000115
+        """Interpretationstyp: Ableitung neuer Aussagen aus bereits
+vorliegenden Aussagen (Faktoiden oder früheren Schlüssen) statt aus dem
+Quelltext. Die Ergebnisse sind fco:Assertion-Knoten, aber keine
+fco:Factoid-Knoten; sie verweisen über prov:wasDerivedFrom auf ihre
+Prämissen."""@de ,
+        """Interpretation type: derivation of new assertions from existing
+assertions (factoids or earlier inferences) rather than from source text.
+The results are fco:Assertion nodes but not fco:Factoid nodes; they point
+to their premises via prov:wasDerivedFrom."""@en ;
+    obo:IAO_0000112
+        """RG III 01482: aus der Provision (/1) und der Annatenzahlung (/2)
+wird geschlossen, dass die Annate für das Thesaurariat gezahlt wurde."""@de ,
+        """RG III 01482: from the provision (/1) and the annate payment (/2)
+it is inferred that the annate was paid for the treasurership."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
 ### Criteria
 
 :algorithmic-extraction
@@ -318,4 +342,22 @@ and conjunction refers to the preceding male person) — the typical grounds
 of hermeneutically founded adjudications (CQ-H3)."""@en ;
     rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
-
+:contextual-inference
+    rdf:type owl:NamedIndividual , hico:InterpretationCriterion , skos:Concept ;
+    skos:inScheme :interpretation-criteria ;
+    rdfs:label
+        "Schluss aus dem Kontext"@de ,
+        "contextual inference"@en ;
+    obo:IAO_0000115
+        """Begründungstyp: Schluss aus gemeinsam auftretenden Aussagen
+innerhalb desselben Kohärenzkontexts (im RG: derselben Petentenvita), ohne
+externes Wissen — im Unterschied zu :prosopographical-inference."""@de ,
+        """Criterion: inference from co-occurring assertions within the same
+coherence context (in the RG: the same petitioner's vita), without external
+knowledge — as opposed to :prosopographical-inference."""@en ;
+    obo:IAO_0000112
+        """Eine Provision und eine spätere Annatenzahlung derselben Vita
+werden aufeinander bezogen (RG III 01482)."""@de ,
+        """A provision and a later annate payment in the same vita are
+related to each other (RG III 01482)."""@en ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
