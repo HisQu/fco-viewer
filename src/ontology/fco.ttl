@@ -1,7 +1,7 @@
 # ==============================================================================
 #  Factoid Core Ontology (FCO)
 #  Namespace: https://hisqu.de/fco#
-#  Version:   0.6.0 (Draft)
+#  Version:   0.7.0 (Draft)
 # ==============================================================================
 
 @prefix :        <https://hisqu.de/fco#> .
@@ -32,9 +32,9 @@
 <https://hisqu.de/fco>
     rdf:type owl:Ontology ;
 
-    owl:versionIRI     <https://hisqu.de/fco/0.6.0> ;
-    owl:versionInfo    "0.6.0" ;
-    dcterms:modified   "2026-08-01"^^xsd:date ;
+    owl:versionIRI     <https://hisqu.de/fco/0.7.0> ;
+    owl:versionInfo    "0.7.0" ;
+    dcterms:modified   "2026-10-09"^^xsd:date ;
 
     owl:imports <http://www.w3.org/ns/prov#> ;
     owl:imports <http://www.w3.org/ns/oa#> ;
@@ -873,6 +873,115 @@ fco:Partic_B fco:inRole fco:Grantor ."""@en ;
 
     rdfs:domain fco:Participation ;
     rdfs:range  fco:ActorRole ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+#  Event–state relations (v0.7.0)
+#  How events bring about, end, or presuppose states. Content-level relations:
+#  they hold between the event and state nodes asserted by factoids, so they
+#  are claimed by whatever factoid asserts their subject event. States still
+#  carry no dates of their own; temporal indications derive from these links
+#  plus the stated date of the source (e.g. a state acknowledged by an act
+#  held at the act's date — a terminus ante quem for its beginning).
+# ------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#initiates
+# ------------------------------------------------------------------------------
+fco:initiates
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "leitet ein"@de ,
+        "initiates"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein Ereignis mit einem Zustand, den es herbeiführt: Der Zustand
+beginnt mit dem Ereignis."""@de ,
+        """Links an event to a state it brings about: the state begins with the
+event."""@en ;
+
+    obo:IAO_0000112
+        """Eine Verleihung leitet den Anspruch des Begünstigten auf ein Amt ein; eine
+Eheschließung leitet die Ehe ein."""@de ,
+        """A grant initiates the grantee's claim to an office; a wedding initiates the
+marriage."""@en ;
+
+    rdfs:domain fco:Event ;
+    rdfs:range  fco:State ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#terminates
+# ------------------------------------------------------------------------------
+fco:terminates
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "beendet"@de ,
+        "terminates"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft ein Ereignis mit einem Zustand, den es beendet: Der Zustand besteht
+bis zu dem Ereignis und danach nicht mehr."""@de ,
+        """Links an event to a state it ends: the state holds up to the event and no
+longer afterwards."""@en ;
+
+    obo:IAO_0000112
+        """Der Tod eines Amtsinhabers beendet seinen Amtsbesitz; eine Resignation beendet
+den Besitz des Resignierenden."""@de ,
+        """The death of an office holder terminates his holding of the office; a
+resignation terminates the resigner's holding."""@en ;
+
+    rdfs:domain fco:Event ;
+    rdfs:range  fco:State ;
+
+    rdfs:isDefinedBy <https://hisqu.de/fco#> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/fco#acknowledges
+# ------------------------------------------------------------------------------
+fco:acknowledges
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:label
+        "erkennt an"@de ,
+        "acknowledges"@en ;
+
+    obo:IAO_0000115
+        """Verknüpft einen Akt mit einem Zustand oder Ereignis, das er als gegeben
+voraussetzt oder ausdrücklich anerkennt, etwa als Grund oder Voraussetzung des
+Aktes. Ein anerkannter Zustand bestand zum Zeitpunkt des Aktes; ein anerkanntes
+Ereignis lag vor ihm."""@de ,
+        """Links an act to a state or event that it presupposes or explicitly
+recognises as given, e.g. as the ground or precondition of the act. An acknowledged
+state held at the time of the act; an acknowledged event preceded it."""@en ;
+
+    obo:IAO_0000112
+        """Eine Pfründenverleihung erkennt die Vakanz der Pfründe als ihren Grund an
+(\"vac. per ob.\")."""@de ,
+        """A benefice grant acknowledges the vacancy of the benefice as its ground
+(\"vac. per ob.\")."""@en ;
+
+    skos:scopeNote
+        """Die Anerkennung ist Inhalt des Aktes und wird mit dem Faktoid behauptet, das
+den Akt behauptet. Daraus, dass ein Akt einen Zustand anerkennt, folgt keine
+eigenständige Behauptung des Zustands durch die Quelle; dafür ist ein eigenes
+Faktoid nötig."""@de ,
+        """The acknowledgement is content of the act and is claimed by the factoid
+asserting the act. That an act acknowledges a state does not by itself make the
+source assert the state; that needs a factoid of its own."""@en ;
+
+    rdfs:domain fco:Event ;
+    rdfs:range  [
+        rdf:type owl:Class ;
+        owl:unionOf ( fco:Event fco:State )
+    ] ;
 
     rdfs:isDefinedBy <https://hisqu.de/fco#> .
 

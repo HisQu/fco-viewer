@@ -1,7 +1,7 @@
 # ==============================================================================
 #  Repertorium Germanicum Core Ontology
 #  Namespace: https://hisqu.de/rgo#
-#  Version:   0.3.0 (Draft)
+#  Version:   0.4.0 (Draft)
 # ==============================================================================
 
 @prefix :        <https://hisqu.de/rgo#> .
@@ -29,8 +29,8 @@
 <https://hisqu.de/rgo>
     rdf:type owl:Ontology ;
 
-    owl:versionIRI     <https://hisqu.de/rgo/0.3.0> ;
-    owl:versionInfo    "0.3.0" ;
+    owl:versionIRI     <https://hisqu.de/rgo/0.4.0> ;
+    owl:versionInfo    "0.4.0" ;
 
     owl:imports <http://www.w3.org/ns/prov#> ;
     owl:imports <https://viewsari.ise.fiz-karlsruhe.de/ontology/> ;
@@ -112,6 +112,18 @@ obo:IAO_0000118
     rdfs:label
         "Alternatives Label"@de ,
         "alternative label"@en .
+
+###  http://purl.obolibrary.org/obo/IAO_0100001
+obo:IAO_0100001
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label
+        "ersetzender Begriff"@de ,
+        "term replaced by"@en ;
+    obo:IAO_0000115
+        """Verweist von einem veralteten (owl:deprecated) Begriff auf den Begriff, der
+ihn ersetzt."""@de ,
+        """Points from a deprecated (owl:deprecated) term to the term that replaces
+it."""@en .
 
 
 # ------------------------------------------------------------------------------

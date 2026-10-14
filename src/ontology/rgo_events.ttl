@@ -76,13 +76,19 @@ addresses the claim-typology gap (CQ-A4) on the event side."""@en ;
     obo:IAO_0000115
         """Die päpstliche Verleihung (Provision) einer Pfründe oder eines Amtes
 an einen Petenten, wie sie in einem RG-Strukturelement dokumentiert ist
-(RG-Formeln: \"de prov.\", \"de prov. si neutri\", \"de nova prov.\").
-Provisionen können konkurrieren: mehrere Personen können für dieselbe Pfründe
-providiert werden."""@de ,
+(RG-Formeln: \"de prov.\", \"de prov. si neutri\", \"de nova prov.\"): Die
+Supplik wurde genehmigt bzw. der Gnadenbrief ausgefertigt. Die Provision
+verschafft dem Begünstigten einen Rechtstitel auf die Pfründe (ius ad rem;
+fco:initiates rgo:BeneficeTitleState), nicht deren Besitz (ius in re). Ob der
+Titel durchgesetzt wurde, sagt das Regest nicht; ein Besitz ist eigens zu belegen
+oder als Inferenz zu erschließen."""@de ,
         """The papal grant (provision) of a benefice or office to a petitioner,
 as documented in an RG structural element (RG formulas: \"de prov.\",
-\"de prov. si neutri\", \"de nova prov.\"). Provisions can compete: several
-persons may be provided to the same benefice."""@en ;
+\"de prov. si neutri\", \"de nova prov.\"): the petition was granted or the
+letter of grace was issued. The provision gives the grantee a title to the
+benefice (ius ad rem; fco:initiates rgo:BeneficeTitleState), not its possession
+(ius in re). Whether the title was ever enforced is not stated by the regest; a
+holding must be attested separately or inferred."""@en ;
 
     obo:IAO_0000112
         """\"de prov. si neutri de prepos. eccl. b. Marie Traiect.\"
@@ -91,14 +97,25 @@ persons may be provided to the same benefice."""@en ;
 (RG IV 06680); \"de prov. de can. et preb. Bremen.\" (ibid.)."""@en ;
 
     skos:scopeNote
-        """Konkurrierende Provisionen für dieselbe Pfründe (gleiche
-fco:ActorRole, verschiedene Akteure, überlappender Zeitraum) sind
-inhaltliche Widersprüche im Sinne von CQ-B3: beide Faktoide bleiben
-validiert; eine Adjudikation findet nicht statt."""@de ,
-        """Competing provisions to the same benefice (same fco:ActorRole,
-different actors, overlapping period) are content-level contradictions in the
-sense of CQ-B3: both factoids remain validated; no adjudication takes
-place."""@en ;
+        """Weil eine Provision nur einen Titel verschafft, sind konkurrierende
+Provisionen für dieselbe Pfründe historisch normal und KEIN inhaltlicher
+Widerspruch: mehrere Personen können zugleich einen Titel innehaben. Ein
+Widerspruch im Sinne von CQ-B3 entsteht erst bei überlappenden Besitzzuständen
+(rgo:BeneficeHoldingState). Die Begründung der Provision (Vakanz) wird mit
+fco:acknowledges, ihre Non-Obstanzen mit rgo:hasLegalClause angebunden. Der
+Gnadengewährer (Papst) wird nicht am Akt modelliert, sondern aus den
+editorischen und bibliographischen Angaben des RG-Bandes erschlossen."""@de ,
+        """Because a provision only gives a title, competing provisions for the
+same benefice are historically normal and NOT a content contradiction: several
+persons can hold a title at the same time. A contradiction in the sense of
+CQ-B3 arises only from overlapping holding states (rgo:BeneficeHoldingState).
+The ground of the provision (the vacancy) is attached with fco:acknowledges, its
+non-obstances with rgo:hasLegalClause. The grantor (the pope) is not modelled on
+the act; it is inferred from the editorial and bibliographic information of the
+RG volume."""@en ;
+
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Einfache_Provision> ,
+                 <http://hisqu.de/rg_ontology/ontology/Pfruendenvergabe> ;
 
     rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
@@ -414,7 +431,10 @@ without factoid backing silently return incomplete answers). Symmetric
 # ==============================================================================
 #  Benefice life cycle and cameral payments (added in rgo 0.3.0, driven by
 #  vita RG III 01482): vacancy, holding, litigation, dispensation, and the
-#  amount/currency of annate payments.
+#  amount/currency of annate payments. rgo 0.4.0: person–benefice relation
+#  states (title, expectancy, litigation, holding), legal clauses
+#  (non-obstance), and vacancy reasons as a value vocabulary; events link to
+#  states with fco:initiates / fco:terminates / fco:acknowledges.
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -448,13 +468,20 @@ in the role of the vacated benefice."""@en ;
 (RG III 01482)."""@en ;
 
     skos:scopeNote
-        """Die Vakanzart wird über Unterklassen ausgedrückt
-(rgo:VacancyByDeath); weitere Arten (Resignation, Privation, Tausch) werden
-nach Bedarf ergänzt. Die Verbindung zur Provision, die die Vakanz füllt,
-stellt rgo:fillsVacancy her."""@de ,
-        """The kind of vacancy is expressed by subclasses (rgo:VacancyByDeath);
-further kinds (resignation, privation, exchange) will be added as needed. The
-link to the provision filling the vacancy is rgo:fillsVacancy."""@en ;
+        """Die Vakanz beendet den Besitz des bisherigen Inhabers
+(fco:terminates rgo:BeneficeHoldingState); der Vakanzgrund wird mit
+rgo:hasVacancyReason aus dem Wertevokabular rgo:VacancyReason angegeben. Eine
+Provision, die sich auf die Vakanz stützt, erkennt sie mit fco:acknowledges an.
+Seit rgo 0.4.0 ersetzt dies die Unterklasse rgo:VacancyByDeath und die
+Eigenschaft rgo:fillsVacancy."""@de ,
+        """The vacancy terminates the previous holder's holding (fco:terminates
+rgo:BeneficeHoldingState); the reason for the vacancy is given with
+rgo:hasVacancyReason from the value vocabulary rgo:VacancyReason. A provision
+grounded in the vacancy acknowledges it with fco:acknowledges. Since rgo 0.4.0
+this replaces the subclass rgo:VacancyByDeath and the property
+rgo:fillsVacancy."""@en ;
+
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund> ;
 
     rdfs:isDefinedBy <https://hisqu.de/rgo> .
 
@@ -465,7 +492,14 @@ link to the provision filling the vacancy is rgo:fillsVacancy."""@en ;
 :VacancyByDeath
     rdf:type owl:Class ;
 
-    rdfs:subClassOf :VacancyEvent ;
+    # rdfs:subClassOf :VacancyEvent removed with the deprecation (rgo 0.4.0):
+    # deprecated terms keep no logical axioms.
+    owl:deprecated true ;
+    skos:editorialNote
+        """Veraltet seit rgo 0.4.0: stattdessen rgo:VacancyEvent mit
+rgo:hasVacancyReason rgo:vacancy-by-death."""@de ,
+        """Deprecated since rgo 0.4.0: use rgo:VacancyEvent with
+rgo:hasVacancyReason rgo:vacancy-by-death instead."""@en ;
 
     rdfs:label
         "Vakanz durch Tod"@de ,
@@ -495,6 +529,16 @@ Theoderici de Bentem\" (RG IV 06680)."""@en ;
 # ------------------------------------------------------------------------------
 :fillsVacancy
     rdf:type owl:ObjectProperty ;
+
+    owl:deprecated true ;
+    obo:IAO_0100001 fco:acknowledges ;
+    skos:editorialNote
+        """Veraltet seit rgo 0.4.0: RG-spezifische Abkürzung. Stattdessen erkennt
+die Provision die Vakanz mit fco:acknowledges an; die Vakanz beendet den Besitz des
+Vorgängers mit fco:terminates."""@de ,
+        """Deprecated since rgo 0.4.0: an RG-specific shortcut. Instead, the
+provision acknowledges the vacancy with fco:acknowledges; the vacancy terminates
+the predecessor's holding with fco:terminates."""@en ;
 
     rdfs:domain :ProvisionEvent ;
     rdfs:range  :VacancyEvent ;
@@ -534,26 +578,167 @@ event node."""@en ;
 
 
 # ------------------------------------------------------------------------------
-###  https://hisqu.de/rgo#BeneficeHoldingState
+###  https://hisqu.de/rgo#BeneficeRelationState
 # ------------------------------------------------------------------------------
-:BeneficeHoldingState
+:BeneficeRelationState
     rdf:type owl:Class ;
 
     rdfs:subClassOf fco:State ;
 
     rdfs:label
+        "Pfründenbeziehung"@de ,
+        "Benefice relation"@en ;
+
+    obo:IAO_0000115
+        """Ein Zustand, in dem eine Person in einer rechtlichen Beziehung zu einer
+Pfründe steht: Titel, Anwartschaft, Rechtsstreit oder Besitz. Die Person wird über
+fco:hasParticipation in der Rolle der Pfründe angebunden; die Art der Beziehung
+ergibt sich aus der Unterklasse."""@de ,
+        """A state in which a person stands in a legal relation to a benefice:
+title, expectancy, litigation, or holding. The person is attached via
+fco:hasParticipation in the role of the benefice; the kind of relation is given by
+the subclass."""@en ;
+
+    skos:scopeNote
+        """Die Unterklassen sind paarweise disjunkt: ein Zustandsknoten ist genau
+eine Art von Beziehung. Dieselbe Person kann aber zugleich in mehreren Beziehungen
+zu derselben Pfründe stehen (z. B. Titel und Rechtsstreit), jeweils als eigener
+Zustand. Wegen der offenen Welt folgt aus einem Titel weder ein Besitz noch sein
+Fehlen; ein nicht realisierter Anspruch wird nicht eigens modelliert."""@de ,
+        """The subclasses are pairwise disjoint: a state node is exactly one kind
+of relation. The same person can still stand in several relations to the same
+benefice at once (e.g. title and litigation), each as a state of its own. Under
+the open world, a title implies neither a holding nor its absence; an unrealised
+claim is not modelled as such."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#BeneficeTitleState
+# ------------------------------------------------------------------------------
+:BeneficeTitleState
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :BeneficeRelationState ;
+
+    rdfs:label
+        "Pfründentitel"@de ,
+        "Benefice title"@en ;
+
+    skos:altLabel "ius ad rem"@la ;
+
+    obo:IAO_0000115
+        """Der Zustand, einen Rechtstitel auf eine bestimmte Pfründe zu besitzen
+(ius ad rem): Die Person darf die Pfründe beanspruchen, hat sie aber dadurch noch
+nicht inne. Typischerweise durch eine Verleihung eingeleitet
+(rgo:ProvisionEvent fco:initiates)."""@de ,
+        """The state of holding a legal title to a specific benefice (ius ad rem):
+the person may claim the benefice but does not thereby hold it. Typically
+initiated by a grant (rgo:ProvisionEvent fco:initiates)."""@en ;
+
+    obo:IAO_0000112
+        """\"prov. super thesaur. eccl. … Magdeburg.\" (RG III 01482): Titel auf
+das Thesaurariat von St. Gangolf."""@de ,
+        """\"prov. super thesaur. eccl. … Magdeburg.\" (RG III 01482): title to
+the treasurership of St Gangolf."""@en ;
+
+    skos:scopeNote
+        """Mehrere Personen können zugleich einen Titel auf dieselbe Pfründe
+innehaben; das ist kein Widerspruch (vgl. rgo:BeneficeHoldingState)."""@de ,
+        """Several persons can hold a title to the same benefice at the same
+time; this is not a contradiction (cf. rgo:BeneficeHoldingState)."""@en ;
+
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Pfruendenvergabe> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#BeneficeExpectancyState
+# ------------------------------------------------------------------------------
+:BeneficeExpectancyState
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :BeneficeRelationState ;
+
+    rdfs:label
+        "Pfründenanwartschaft"@de ,
+        "Benefice expectancy"@en ;
+
+    skos:altLabel "gratia expectativa"@la , "gr. expect."@la ;
+
+    obo:IAO_0000115
+        """Der Zustand, eine Anwartschaft auf eine noch nicht vakante oder noch
+nicht bestimmte Pfründe zu besitzen (Expektanz, Reservierung). Anders als ein
+Titel richtet sie sich auf eine künftige Vakanz; die Rolle kann daher eine nur
+der Art nach bestimmte Pfründe sein (z. B. eine Pfründe zur Kollatur eines
+Abtes)."""@de ,
+        """The state of holding an expectancy to a benefice that is not yet vacant
+or not yet determined (expectancy, reservation). Unlike a title it is directed at
+a future vacancy; the role may therefore be a benefice determined only by kind
+(e.g. a benefice in the collation of an abbot)."""@en ;
+
+    obo:IAO_0000112
+        """\"de benef. ad coll. abb. etc. mon. s. Galli\" (RG I 00038)."""@de ,
+        """\"de benef. ad coll. abb. etc. mon. s. Galli\" (RG I 00038)."""@en ;
+
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Expektanz> ,
+                 <http://hisqu.de/rg_ontology/ontology/Reservierung> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#BeneficeLitigationState
+# ------------------------------------------------------------------------------
+:BeneficeLitigationState
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :BeneficeRelationState ;
+
+    rdfs:label
+        "Pfründenstreit"@de ,
+        "Benefice litigation"@en ;
+
+    obo:IAO_0000115
+        """Der Zustand, einen umstrittenen Anspruch auf eine Pfründe vor Gericht zu
+verfolgen. Der Prozess selbst ist ein rgo:LitigationEvent; der Zustand ist das,
+was eine Quelle behauptet, wenn sie einen anhängigen Streit nennt."""@de ,
+        """The state of pursuing a contested claim to a benefice in court. The
+lawsuit itself is a rgo:LitigationEvent; the state is what a source asserts when
+it mentions a pending dispute."""@en ;
+
+    obo:IAO_0000112
+        """\"sup. qua litig. contra Georgium de Pala\" (RG IV 06680)."""@de ,
+        """\"sup. qua litig. contra Georgium de Pala\" (RG IV 06680)."""@en ;
+
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Gerichtsprozess> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#BeneficeHoldingState
+# ------------------------------------------------------------------------------
+:BeneficeHoldingState
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :BeneficeRelationState ;
+
+    rdfs:label
         "Pfründenbesitz"@de ,
         "Benefice holding"@en ;
 
+    skos:altLabel "ius in re"@la ;
+
     obo:IAO_0000115
-        """Der Zustand, dass eine Person eine Pfründe innehat, wie er in
-einem RG-Strukturelement behauptet wird — typischerweise in der
-Non-obstantibus-Klausel (\"n. o.\") einer Provision. Der Inhaber wird über
-fco:hasParticipation in der Rolle der Pfründe angebunden."""@de ,
-        """The state of a person holding a benefice, as claimed in an RG
-structural element — typically in the non-obstance clause (\"n. o.\") of a
-provision. The holder is attached via fco:hasParticipation in the role of
-the benefice."""@en ;
+        """Der Zustand, dass eine Person eine Pfründe tatsächlich innehat (ius in
+re), wie er in einem RG-Strukturelement behauptet wird — typischerweise in der
+Non-obstantibus-Klausel (\"n. o.\") einer Provision oder in der Amtsbezeichnung
+des Petenten. Der Inhaber wird über fco:hasParticipation in der Rolle der Pfründe
+angebunden."""@de ,
+        """The state of a person actually holding a benefice (ius in re), as
+claimed in an RG structural element — typically in the non-obstance clause
+(\"n. o.\") of a provision or in the petitioner's office title. The holder is
+attached via fco:hasParticipation in the role of the benefice."""@en ;
 
     obo:IAO_0000112
         """\"n. o. can. et maiore preb. eccl. Magdeburg., … vic. in eccl.
@@ -562,14 +747,25 @@ Bremen. ac Lubic.\" (RG III 01482): vier Besitzzustände."""@de ,
 Bremen. ac Lubic.\" (RG III 01482): four holding states."""@en ;
 
     skos:scopeNote
-        """Dies sind die \"validierten Besitzzustände\", auf die sich die
-SHACL-Erkennungsregel für konkurrierende Pfründenbesitzer bezieht (siehe
-rgo:Benefice). Die Ein-Inhaber-Regel ist keine OWL-Kardinalität."""@de ,
-        """These are the \"validated holding states\" referred to by the SHACL
-detection rule for competing benefice holders (see rgo:Benefice). The
+        """Der Beginn eines Besitzes (Einweisung, introductio in possessionem) ist
+selten belegt. Ein durch eine Non-Obstanz anerkannter Besitz bestand zum Datum des
+Aktes: das Datum ist ein terminus ante quem für seinen Beginn. Nur für
+Besitzzustände gilt die SHACL-Erkennungsregel für konkurrierende Inhaber (siehe
+rgo:Benefice); die Ein-Inhaber-Regel ist keine OWL-Kardinalität."""@de ,
+        """The beginning of a holding (induction, introductio in possessionem) is
+rarely attested. A holding acknowledged by a non-obstance existed at the date of
+the act: the date is a terminus ante quem for its beginning. Only holding states
+fall under the SHACL detection rule for competing holders (see rgo:Benefice); the
 one-holder rule is not an OWL cardinality."""@en ;
 
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/hat_Pfruende> ,
+                 <http://hisqu.de/rg_ontology/ontology/Einsetzung_in_den_Pfruendenbesitz> ;
     rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+[] rdf:type owl:AllDisjointClasses ;
+   owl:members ( :BeneficeTitleState :BeneficeExpectancyState
+                 :BeneficeLitigationState :BeneficeHoldingState ) .
 
 
 # ------------------------------------------------------------------------------
@@ -729,3 +925,286 @@ payment or obligation is stated."""@en ;
         """\"pro annata 30 fl.\" (RG III 01482): rgo:florin."""@en ;
 
     rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ==============================================================================
+#  Legal clauses (rgo 0.4.0)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#LegalClause
+# ------------------------------------------------------------------------------
+:LegalClause
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Rechtsklausel"@de ,
+        "Legal clause"@en ;
+
+    obo:IAO_0000115
+        """Eine Klausel eines Rechtsaktes (z. B. eines Gnadenbriefes), die dessen
+Rechtswirkung näher bestimmt, etwa indem sie entgegenstehende Regelungen oder
+Tatsachen aufhebt."""@de ,
+        """A clause of a legal act (e.g. a letter of grace) that qualifies its
+legal effect, for instance by setting aside conflicting rules or facts."""@en ;
+
+    skos:scopeNote
+        """Klauseln sind Inhalt des Aktes und werden mit dem Faktoid behauptet, das
+den Akt behauptet; sie tragen keinen eigenen Status."""@de ,
+        """Clauses are content of the act and are claimed by the factoid asserting
+the act; they carry no status of their own."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#NonObstanceClause
+# ------------------------------------------------------------------------------
+:NonObstanceClause
+    rdf:type owl:Class ;
+
+    rdfs:subClassOf :LegalClause ;
+
+    rdfs:label
+        "Non-Obstanz"@de ,
+        "Non-obstance clause"@en ;
+
+    skos:altLabel "non obstantibus"@la , "n. o."@la ;
+
+    obo:IAO_0000115
+        """Eine Klausel, durch die entgegenstehende Regelungen oder Tatsachen für
+den betreffenden Rechtsakt außer Kraft gesetzt oder als unbeachtlich erklärt
+werden (rgo:setsAside). Bei Tatsachen erkennt der Aussteller sie damit als
+gegeben an: Ein Petent, dessen Pfründen als Non-Obstanzen genannt werden, hatte
+sie zum Datum des Aktes inne und kann die neue Pfründe dennoch beanspruchen."""@de ,
+        """A clause by which conflicting rules or facts are set aside or declared
+irrelevant for the legal act concerned (rgo:setsAside). For facts, the issuer
+thereby acknowledges them as given: a petitioner whose benefices are named as
+non-obstances held them at the date of the act and may claim the new benefice
+regardless."""@en ;
+
+    obo:IAO_0000112
+        """\"n. o. can. et maiore preb. eccl. Magdeburg., … proc. de vic. par.
+eccl. b. Marie Wismar.\" (RG III 01482); \"n. o. statutis\"."""@de ,
+        """\"n. o. can. et maiore preb. eccl. Magdeburg., … proc. de vic. par.
+eccl. b. Marie Wismar.\" (RG III 01482); \"n. o. statutis\"."""@en ;
+
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Non-Obstanz> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#hasLegalClause
+# ------------------------------------------------------------------------------
+:hasLegalClause
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:domain fco:Event ;
+    rdfs:range  :LegalClause ;
+
+    rdfs:label
+        "hat Rechtsklausel"@de ,
+        "has legal clause"@en ;
+
+    obo:IAO_0000115
+        """Verbindet einen Rechtsakt mit einer seiner Klauseln."""@de ,
+        """Links a legal act to one of its clauses."""@en ;
+
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/hat_Rechtsklausel> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#setsAside
+# ------------------------------------------------------------------------------
+:setsAside
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:domain :NonObstanceClause ;
+
+    rdfs:label
+        "setzt außer Kraft"@de ,
+        "sets aside"@en ;
+
+    obo:IAO_0000115
+        """Verbindet eine Non-Obstanz mit einer Regelung oder Tatsache, die sie für
+den Rechtsakt außer Kraft setzt oder für unbeachtlich erklärt."""@de ,
+        """Links a non-obstance clause to a rule or fact that it sets aside or
+declares irrelevant for the legal act."""@en ;
+
+    skos:scopeNote
+        """Bewusst ohne Wertebereich: Gegenstand können Zustände (gehaltene
+Pfründen), Ereignisse (anhängige Prozesse) oder Normen (Statuten) sein; Normen
+sind noch nicht modelliert. Keine Eigenschaftskette nach fco:acknowledges, da
+diese auch Normen erfassen und als Ereignis oder Zustand typisieren würde. Ein
+außer Kraft gesetzter Zustand bestand zum Datum des Aktes."""@de ,
+        """Deliberately without a range: objects can be states (benefices held),
+events (pending lawsuits), or norms (statutes); norms are not modelled yet. No
+property chain into fco:acknowledges, since it would also catch norms and type
+them as events or states. A state that is set aside held at the date of the
+act."""@en ;
+
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ==============================================================================
+#  Vacancy reasons (rgo 0.4.0) — value vocabulary, after the historians'
+#  Vakanzgrund typology (own concepts, linked with rdfs:seeAlso)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#VacancyReason
+# ------------------------------------------------------------------------------
+:VacancyReason
+    rdf:type owl:Class ;
+
+    rdfs:label
+        "Vakanzgrund"@de ,
+        "Vacancy reason"@en ;
+
+    obo:IAO_0000115
+        """Der Grund, aus dem eine Pfründe frei geworden ist (vac.) oder frei werden
+wird (vacat.). Als Wertevokabular von Individuen modelliert (wie
+rgo:Currency)."""@de ,
+        """The reason for which a benefice has become vacant (vac.) or will become
+vacant (vacat.). Modelled as a value vocabulary of individuals (like
+rgo:Currency)."""@en ;
+
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+
+# ------------------------------------------------------------------------------
+###  https://hisqu.de/rgo#hasVacancyReason
+# ------------------------------------------------------------------------------
+:hasVacancyReason
+    rdf:type owl:ObjectProperty ;
+
+    rdfs:domain :VacancyEvent ;
+    rdfs:range  :VacancyReason ;
+
+    rdfs:label
+        "hat Vakanzgrund"@de ,
+        "has vacancy reason"@en ;
+
+    obo:IAO_0000115
+        """Gibt den Grund einer Vakanz an."""@de ,
+        """States the reason for a vacancy."""@en ;
+
+    obo:IAO_0000112
+        """\"vac. per ob. Henrici de Wedderden\" (RG III 01482):
+rgo:vacancy-by-death."""@de ,
+        """\"vac. per ob. Henrici de Wedderden\" (RG III 01482):
+rgo:vacancy-by-death."""@en ;
+
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/hat_Vakanzgrund> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+:vacancy-by-death
+    rdf:type owl:NamedIndividual , :VacancyReason ;
+    rdfs:label "Vakanzgrund Tod"@de , "vacancy reason: death"@en ;
+    skos:altLabel "vac. per ob."@la , "vac. p. o."@la , "vacat. p. o."@la ;
+    obo:IAO_0000115 "Die Pfründe ist frei geworden oder wird frei, weil der bisherige Inhaber ist verstorben."@de ,
+                    "The benefice has become or will become vacant because the previous holder has died."@en ;
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund_Tod> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+:vacancy-by-resignation
+    rdf:type owl:NamedIndividual , :VacancyReason ;
+    rdfs:label "Vakanzgrund Resignation"@de , "vacancy reason: resignation"@en ;
+    skos:altLabel "vac. p. resign."@la , "vacat. p. resign."@la ;
+    obo:IAO_0000115 "Die Pfründe ist frei geworden oder wird frei, weil der bisherige Inhaber verzichtet auf sie, auch gegen eine Pension."@de ,
+                    "The benefice has become or will become vacant because the previous holder renounces it, possibly in return for a pension."@en ;
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund_Resignation> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+:vacancy-by-privation
+    rdf:type owl:NamedIndividual , :VacancyReason ;
+    rdfs:label "Vakanzgrund Aberkennung"@de , "vacancy reason: privation"@en ;
+    skos:altLabel "vac. p. priv."@la , "vacat. p. priv."@la ;
+    obo:IAO_0000115 "Die Pfründe ist frei geworden oder wird frei, weil der bisherige Inhaber wurde ihrer wegen eines Vergehens beraubt."@de ,
+                    "The benefice has become or will become vacant because the previous holder was deprived of it for an offence."@en ;
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund_Aberkennung> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+:vacancy-by-devolution
+    rdf:type owl:NamedIndividual , :VacancyReason ;
+    rdfs:label "Vakanzgrund Devolution"@de , "vacancy reason: devolution"@en ;
+    skos:altLabel "vac. p. devol."@la ;
+    obo:IAO_0000115 "Die Pfründe ist frei geworden oder wird frei, weil das Besetzungsrecht ist auf eine höhere kirchliche Instanz übergegangen."@de ,
+                    "The benefice has become or will become vacant because the right of presentation has passed to a higher ecclesiastical authority."@en ;
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund_Devolution> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+:vacancy-by-marriage
+    rdf:type owl:NamedIndividual , :VacancyReason ;
+    rdfs:label "Vakanzgrund Ehe"@de , "vacancy reason: marriage"@en ;
+    skos:altLabel "vacat. p. contract. matrim."@la ;
+    obo:IAO_0000115 "Die Pfründe ist frei geworden oder wird frei, weil der bisherige Inhaber hat geheiratet."@de ,
+                    "The benefice has become or will become vacant because the previous holder has married."@en ;
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund_Ehe> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+:vacancy-by-promotion
+    rdf:type owl:NamedIndividual , :VacancyReason ;
+    rdfs:label "Vakanzgrund Erhebung"@de , "vacancy reason: promotion"@en ;
+    skos:altLabel "vacat. p. prom."@la ;
+    obo:IAO_0000115 "Die Pfründe ist frei geworden oder wird frei, weil der bisherige Inhaber wurde zum Bischof erhoben."@de ,
+                    "The benefice has become or will become vacant because the previous holder was raised to bishop."@en ;
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund_Erhebung> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+:vacancy-by-incompatibility
+    rdf:type owl:NamedIndividual , :VacancyReason ;
+    rdfs:label "Vakanzgrund Inkompatibilität"@de , "vacancy reason: incompatibility"@en ;
+    skos:altLabel "vacat. p. assec."@la ;
+    obo:IAO_0000115 "Die Pfründe ist frei geworden oder wird frei, weil der bisherige Inhaber hat eine mit ihr unvereinbare Pfründe erlangt."@de ,
+                    "The benefice has become or will become vacant because the previous holder has obtained a benefice incompatible with it."@en ;
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund_Inkompatibilitaet> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+:vacancy-by-religious-profession
+    rdf:type owl:NamedIndividual , :VacancyReason ;
+    rdfs:label "Vakanzgrund Ordenseintritt"@de , "vacancy reason: entry into a religious order"@en ;
+    skos:altLabel "vacat. p. ingr."@la ;
+    obo:IAO_0000115 "Die Pfründe ist frei geworden oder wird frei, weil der bisherige Inhaber ist einem Orden beigetreten."@de ,
+                    "The benefice has become or will become vacant because the previous holder has entered a religious order."@en ;
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund_Ordenseintritt> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+:vacancy-by-non-promotion
+    rdf:type owl:NamedIndividual , :VacancyReason ;
+    rdfs:label "Vakanzgrund fehlende Weihe"@de , "vacancy reason: lack of ordination"@en ;
+    skos:altLabel "vacat. p. n. prom."@la ;
+    obo:IAO_0000115 "Die Pfründe ist frei geworden oder wird frei, weil der bisherige Inhaber hat die erforderlichen Weihen nicht fristgerecht empfangen."@de ,
+                    "The benefice has become or will become vacant because the previous holder did not receive the required orders in time."@en ;
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund_fehlende_Weihe> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+:vacancy-by-transfer
+    rdf:type owl:NamedIndividual , :VacancyReason ;
+    rdfs:label "Vakanzgrund Übertritt"@de , "vacancy reason: transfer"@en ;
+    skos:altLabel "vacat. per transgr."@la ;
+    obo:IAO_0000115 "Die Pfründe ist frei geworden oder wird frei, weil der bisherige Inhaber hat eine andere Pfründe übernommen."@de ,
+                    "The benefice has become or will become vacant because the previous holder has taken up another benefice."@en ;
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund_Uebertritt> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+:vacancy-reason-unclear
+    rdf:type owl:NamedIndividual , :VacancyReason ;
+    rdfs:label "Vakanzgrund unklar"@de , "vacancy reason: unclear"@en ;
+    skos:altLabel "certo modo vac."@la ;
+    obo:IAO_0000115 "Die Pfründe ist frei geworden oder wird frei, weil der Grund ist im RG nicht eindeutig bestimmt."@de ,
+                    "The benefice has become or will become vacant because the reason is not clearly stated in the RG."@en ;
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund_unklar> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
+:vacancy-reason-other
+    rdf:type owl:NamedIndividual , :VacancyReason ;
+    rdfs:label "Vakanzgrund anderer Grund"@de , "vacancy reason: other reason"@en ;
+    skos:altLabel "vac. ex eo, quod"@la ;
+    obo:IAO_0000115 "Die Pfründe ist frei geworden oder wird frei, weil der Grund lässt sich nicht formelhaft erfassen und wird frei beschrieben."@de ,
+                    "The benefice has become or will become vacant because the reason does not fit a formula and is described freely."@en ;
+    rdfs:seeAlso <http://hisqu.de/rg_ontology/ontology/Vakanzgrund_anderer_Vakanzgrund> ;
+    rdfs:isDefinedBy <https://hisqu.de/rgo> .
+
