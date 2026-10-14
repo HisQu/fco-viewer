@@ -2,3 +2,5 @@ combined.ttl
 .combined.hash
 reasoned.ttl
 __pycache__/
+src/viewer/regest_viewer.py
+.env
