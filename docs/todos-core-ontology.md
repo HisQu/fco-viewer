@@ -68,6 +68,7 @@
 - Rename mockup to "kg-example" or "kg-small" like Viewsari
 - Revise the idea doc, because it is out of date and important.
 - Write a repo readme
+- Post the open historian questions from `docs/caveats.md` as comments on the matching CQs in the CQ Manager (e.g. the resignation caveat → CQ C.14). Draft the comments from the caveats; Daniel reviews each draft manually before anything is posted.
 
 ## Low
 - should hasLocationInArchive be sub-property of isDerivedFromSource?

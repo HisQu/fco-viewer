@@ -1,7 +1,7 @@
 # ==============================================================================
 #  Repertorium Germanicum Core Ontology
 #  Namespace: https://hisqu.de/rgo#
-#  Version:   0.4.0 (Draft)
+#  Version:   0.5.0 (Draft)
 # ==============================================================================
 
 @prefix :        <https://hisqu.de/rgo#> .
@@ -29,8 +29,8 @@
 <https://hisqu.de/rgo>
     rdf:type owl:Ontology ;
 
-    owl:versionIRI     <https://hisqu.de/rgo/0.4.0> ;
-    owl:versionInfo    "0.4.0" ;
+    owl:versionIRI     <https://hisqu.de/rgo/0.5.0> ;
+    owl:versionInfo    "0.5.0" ;
 
     owl:imports <http://www.w3.org/ns/prov#> ;
     owl:imports <https://viewsari.ise.fiz-karlsruhe.de/ontology/> ;
@@ -57,7 +57,7 @@ Future versions will include formal alignments to CIDOC-CRM, the NFDIcore ontolo
 nfdi4culture ontology."""@en ;
 
     dcterms:created   "2026-05-17"^^xsd:date ;
-    dcterms:modified  "2026-10-08"^^xsd:date ;
+    dcterms:modified  "2026-10-14"^^xsd:date ;
     dcterms:license   <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:language
         <http://id.loc.gov/vocabulary/iso639-1/de> ,

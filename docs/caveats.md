@@ -84,3 +84,17 @@ Die Frage, ob sich der Glaube an eine Auswertung im RG geändert hat, ist eine F
 ## Daten und Proposition Sets
 Wie können wir alle Factoids aus einer Petentenvita auf dasselbe Datum verweisen lassen?
 → Welche CQs würden das modellieren?
+## What does a resignation give up? (to resolve with Nico)
+Source: RG VI 02029, "*… vac. p. o. Johannis Fabri ac p. res. Henrici, qui litig. sup. ea contra Friderichum Honneken …*"
+
+The historians' ontology defines *Resignation* as an event "bei dem eine Person auf eine Pfründe **oder einen Rechtsanspruch** verzichtet". It is unclear what follows from treating both under one concept:
+- Giving up a **benefice** ends a holding (ius in re).
+- Giving up a **legal claim** ends a title (ius ad rem), which does not imply possession.
+- In RG VI 02029 Henricus resigns a benefice he was litigating over. It is not certain that he had a legal claim at all, i.e. that he won the suit. "litig." does not say whether the case was decided, and "litigavit"/"litigat" cannot be told apart. What he gave up may only have been his position in a pending suit.
+
+Questions for Nico:
+1. Is resigning a disputed claim (a benefice in litigation) a *Resignation* in the sense of the historians' ontology?
+2. Does "vac. p. res. N." imply that N. held the benefice, or had a title to it, or neither?
+3. Should resigning a benefice and resigning a claim be one event type or two? CQ C.14 lists *Resignation* as its own type of benefice transaction, next to *Vakanz per obitum*.
+
+Until resolved: the resignation is extracted as the stated ground of the vacancy only, without asserting which of Henricus's benefice relations it ends (`src/guide/extraction.md`, Rule 2.7). No `ResignationEvent` class yet.

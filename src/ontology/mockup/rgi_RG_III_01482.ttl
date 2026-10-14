@@ -1,7 +1,7 @@
 # ==============================================================================
 #  RG III 01482 — Johannes Zadelman: instance data
 #  Namespace: https://hisqu.de/rgi#
-#  Version:   0.2.0 (fco 0.7.0 / rgo 0.4.0 / fcx 0.1.4)
+#  Version:   0.3.0 (fco 0.7.0 / rgo 0.5.0 / fcx 0.1.4)
 #
 #  REAL vita from RG III (Alexander V., John XXIII, Council of Constance),
 #  encoded from the annotation document "RG III 01482.docx" (entity, event,
@@ -39,6 +39,12 @@
 #  are set aside by the provision's non-obstance clause
 #  (rgo:hasLegalClause / rgo:setsAside). Replaces rgo:fillsVacancy and
 #  rgo:VacancyByDeath (deprecated in rgo 0.4.0).
+#
+#  RGO 0.5.0 MIGRATION (0.3.0). The annate amount is a reified
+#  rgo:MonetaryAmount (rgo:paidAmount) instead of rgo:paymentAmount /
+#  rgo:paymentCurrency. In the lawsuit over the Wismar vicarage Zadelman takes
+#  part as rgo:litigant (the regest does not say who opened the case); the
+#  vicarage is the subject (rgo:hasLitigationSubject), no longer his role.
 #
 #  STATUS. All extraction, identification, and inference output is
 #  fcx:candidate: encoded by an LLM and not yet reviewed.
@@ -89,6 +95,12 @@
     owl:versionInfo "0.4.0" ;
     rdfs:label "Repertorium Germanicum Ontology v0.4.0"@en .
 
+# 0.3.0 of this file: output migrated to rgo 0.5.0 (prov:used unchanged).
+<https://hisqu.de/rgo/0.5.0>
+    rdf:type owl:Ontology , prov:Entity ;
+    owl:versionInfo "0.5.0" ;
+    rdfs:label "Repertorium Germanicum Ontology v0.5.0"@en .
+
 # The model identifier is the agent IRI's local name (rgi_instances.ttl
 # convention). No workflow agent in between: encoded directly in Claude Code.
 rgi:Agent_LLM_claude-opus-5-5
@@ -114,7 +126,7 @@ rgi:Activity_FactoidExtraction_RG_III_01482_run_1
               <https://hisqu.de/rgo/0.3.0> ,
               <https://hisqu.de/fcx/0.1.4> ;
     dcterms:conformsTo <https://hisqu.de/fco/0.7.0> ,
-                       <https://hisqu.de/rgo/0.4.0> ,
+                       <https://hisqu.de/rgo/0.5.0> ,
                        <https://hisqu.de/fcx/0.1.4> ;
     prov:endedAtTime "2026-10-08T18:56:56Z"^^xsd:dateTime .
 
@@ -1616,11 +1628,12 @@ rgi:Event_Litigation_Vic_Wismar
     rdf:type rgo:LitigationEvent , fco:Event ;
     rdfs:label "Prozess des Johannes Zadelman um die Vikarie an der Pfarrkirche St. Marien, Wismar"@de ,
                "Lawsuit of Johannes Zadelman over the vicarage at the parish church of St Mary, Wismar"@en ;
-    rdfs:comment "Participation in the benefice role reads as 'claimant to this benefice' (rgo:LitigationEvent definition)."@en ;
+    rdfs:comment "Zadelman is a party to the suit (rgo:litigant): the regest does not say whether he is plaintiff or defendant, nor who his opponent is. The vicarage is the subject of the dispute."@en ;
+    rgo:hasLitigationSubject rgi:Benefice_Vic_Wismar_att ;
     fco:hasParticipation [
         rdf:type fco:Participation ;
         fco:participatingActor rgi:Zadelman_att ;
-        fco:inRole rgi:Benefice_Vic_Wismar_att
+        fco:inRole rgo:litigant
     ] .
 
 rgi:Factoid_Dispensation_Zadelman
@@ -1688,8 +1701,11 @@ rgi:Event_Annates_Zadelman
     rdfs:label "Annatenzahlung (30 fl.) des Johannes Zadelman durch Johannes und Gesellschaft der Medici"@de ,
                "Annate payment (30 fl.) by Johannes Zadelman through Johannes and the company of the Medici"@en ;
     rdfs:comment "The payer is the vita's petitioner (RG vita convention); the regest names no benefice."@en ;
-    rgo:paymentAmount 30.0 ;
-    rgo:paymentCurrency rgo:florin ;
+    rgo:paidAmount [
+        rdf:type rgo:MonetaryAmount ;
+        rgo:amount 30.0 ;
+        rgo:currency rgo:florin
+    ] ;
     fco:hasParticipation [
         rdf:type fco:Participation ;
         fco:participatingActor rgi:Zadelman_att ;
@@ -1726,7 +1742,7 @@ rgi:Activity_Identification_RG_III_01482_run_1
               <https://hisqu.de/rgo/0.3.0> ,
               <https://hisqu.de/fcx/0.1.4> ;
     dcterms:conformsTo <https://hisqu.de/fco/0.7.0> ,
-                       <https://hisqu.de/rgo/0.4.0> ,
+                       <https://hisqu.de/rgo/0.5.0> ,
                        <https://hisqu.de/fcx/0.1.4> ;
     prov:endedAtTime "2026-10-08T19:20:00Z"^^xsd:dateTime .
 
@@ -2020,7 +2036,7 @@ rgi:Activity_Inference_RG_III_01482_run_1
               <https://hisqu.de/rgo/0.3.0> ,
               <https://hisqu.de/fcx/0.1.4> ;
     dcterms:conformsTo <https://hisqu.de/fco/0.7.0> ,
-                       <https://hisqu.de/rgo/0.4.0> ,
+                       <https://hisqu.de/rgo/0.5.0> ,
                        <https://hisqu.de/fcx/0.1.4> ;
     prov:endedAtTime "2026-10-08T19:34:48Z"^^xsd:dateTime .
 
