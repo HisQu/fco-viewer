@@ -46,6 +46,11 @@
 #  part as rgo:litigant (the regest does not say who opened the case); the
 #  vicarage is the subject (rgo:hasLitigationSubject), no longer his role.
 #
+#  CLAUSE READINGS. The non-obstance clause of /1 is anchored as a whole by
+#  rgi:Reading_NonObstance_Provision_Zadelman ("n. o. … Razeburg. dioc.").
+#  The factoids for its objects (sub-clauses) target only their own words and
+#  are prov:wasDerivedFrom that reading; they no longer each target "n. o.".
+#
 #  STATUS. All extraction, identification, and inference output is
 #  fcx:candidate: encoded by an LLM and not yet reviewed.
 # ==============================================================================
@@ -1387,6 +1392,32 @@ rgi:Clause_NonObstance_Provision_Zadelman
                   rgi:State_Holding_Vic_Bremen , rgi:State_Holding_Vic_Luebeck ,
                   rgi:Event_Litigation_Vic_Wismar .
 
+# The reading of the clause as a whole: anchors it from "n. o." to the end of
+# its last object. It is the umbrella of its sub-clauses: each object factoid
+# is prov:wasDerivedFrom this reading, because the clause is what makes the
+# objects read as held benefices or a pending lawsuit. The cue "n. o." is the
+# part of the span that none of the sub-clause factoids covers. Its status is
+# reviewed on its own; rejecting it calls its sub-clause factoids into question.
+rgi:Reading_NonObstance_Provision_Zadelman
+    rdf:type oa:Annotation , prov:Entity ;
+    rdfs:label "Lesung: Non-Obstanz der Provision des Johannes Zadelman (RG III 01482/1)"@de ,
+               "Reading: non-obstance clause of the provision of Johannes Zadelman (RG III 01482/1)"@en ;
+    oa:hasBody rgi:Clause_NonObstance_Provision_Zadelman ;
+    fco:hasSource rgi:Regest_RG_III_01482_1 ;
+    prov:wasDerivedFrom rgi:Regest_RG_III_01482_1 ;
+    oa:hasTarget [
+        rdf:type oa:SpecificResource ;
+        oa:hasSource rgi:Regest_RG_III_01482_1 ;
+        oa:hasSelector [
+            rdf:type oa:TextQuoteSelector ;
+            oa:exact  "n. o. can. et maiore preb. eccl. Magdeburg., can. et distincta seu media preb. eccl. Zwerin., vic. in eccl. Bremen. ac Lubic., proc. de vic. par. eccl. b. Marie Wismar. Razeburg. dioc." ;
+            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 133 ; oa:end 317 ]
+        ]
+    ] ;
+    fcx:sourceMarkedUncertain false ;
+    prov:wasGeneratedBy rgi:Activity_FactoidExtraction_RG_III_01482_run_1 ;
+    fcx:hasStatus fcx:candidate .
+
 rgi:Factoid_Vacancy_Wedderden
     rdf:type fco:Factoid , oa:Annotation , prov:Entity ;
     rdfs:label "Claim: the treasurership is vacant through the death of Henricus de Wedderden (RG III 01482/1)"@en ;
@@ -1439,16 +1470,8 @@ rgi:Factoid_Holding_CanPreb_Magdeburg
     fco:assertsState rgi:State_Holding_CanPreb_Magdeburg ;
     fco:usesEntityEvidenceSet rgi:EES_Zadelman , rgi:EES_Benefice_CanPreb_Magdeburg ;
     fco:hasSource rgi:Regest_RG_III_01482_1 ;
-    prov:wasDerivedFrom rgi:Regest_RG_III_01482_1 ;
+    prov:wasDerivedFrom rgi:Regest_RG_III_01482_1 , rgi:Reading_NonObstance_Provision_Zadelman ;
     oa:hasTarget [
-        rdf:type oa:SpecificResource ;
-        oa:hasSource rgi:Regest_RG_III_01482_1 ;
-        oa:hasSelector [
-            rdf:type oa:TextQuoteSelector ;
-            oa:exact  "n. o." ;
-            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 133 ; oa:end 138 ]
-        ]
-    ] , [
         rdf:type oa:SpecificResource ;
         oa:hasSource rgi:Regest_RG_III_01482_1 ;
         oa:hasSelector [
@@ -1478,16 +1501,8 @@ rgi:Factoid_Holding_CanPreb_Schwerin
     fco:assertsState rgi:State_Holding_CanPreb_Schwerin ;
     fco:usesEntityEvidenceSet rgi:EES_Zadelman , rgi:EES_Benefice_CanPreb_Schwerin ;
     fco:hasSource rgi:Regest_RG_III_01482_1 ;
-    prov:wasDerivedFrom rgi:Regest_RG_III_01482_1 ;
+    prov:wasDerivedFrom rgi:Regest_RG_III_01482_1 , rgi:Reading_NonObstance_Provision_Zadelman ;
     oa:hasTarget [
-        rdf:type oa:SpecificResource ;
-        oa:hasSource rgi:Regest_RG_III_01482_1 ;
-        oa:hasSelector [
-            rdf:type oa:TextQuoteSelector ;
-            oa:exact  "n. o." ;
-            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 133 ; oa:end 138 ]
-        ]
-    ] , [
         rdf:type oa:SpecificResource ;
         oa:hasSource rgi:Regest_RG_III_01482_1 ;
         oa:hasSelector [
@@ -1517,16 +1532,8 @@ rgi:Factoid_Holding_Vic_Bremen
     fco:assertsState rgi:State_Holding_Vic_Bremen ;
     fco:usesEntityEvidenceSet rgi:EES_Zadelman , rgi:EES_Benefice_Vic_Bremen ;
     fco:hasSource rgi:Regest_RG_III_01482_1 ;
-    prov:wasDerivedFrom rgi:Regest_RG_III_01482_1 ;
+    prov:wasDerivedFrom rgi:Regest_RG_III_01482_1 , rgi:Reading_NonObstance_Provision_Zadelman ;
     oa:hasTarget [
-        rdf:type oa:SpecificResource ;
-        oa:hasSource rgi:Regest_RG_III_01482_1 ;
-        oa:hasSelector [
-            rdf:type oa:TextQuoteSelector ;
-            oa:exact  "n. o." ;
-            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 133 ; oa:end 138 ]
-        ]
-    ] , [
         rdf:type oa:SpecificResource ;
         oa:hasSource rgi:Regest_RG_III_01482_1 ;
         oa:hasSelector [
@@ -1556,16 +1563,8 @@ rgi:Factoid_Holding_Vic_Luebeck
     fco:assertsState rgi:State_Holding_Vic_Luebeck ;
     fco:usesEntityEvidenceSet rgi:EES_Zadelman , rgi:EES_Benefice_Vic_Luebeck ;
     fco:hasSource rgi:Regest_RG_III_01482_1 ;
-    prov:wasDerivedFrom rgi:Regest_RG_III_01482_1 ;
+    prov:wasDerivedFrom rgi:Regest_RG_III_01482_1 , rgi:Reading_NonObstance_Provision_Zadelman ;
     oa:hasTarget [
-        rdf:type oa:SpecificResource ;
-        oa:hasSource rgi:Regest_RG_III_01482_1 ;
-        oa:hasSelector [
-            rdf:type oa:TextQuoteSelector ;
-            oa:exact  "n. o." ;
-            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 133 ; oa:end 138 ]
-        ]
-    ] , [
         rdf:type oa:SpecificResource ;
         oa:hasSource rgi:Regest_RG_III_01482_1 ;
         oa:hasSelector [
@@ -1602,16 +1601,8 @@ rgi:Factoid_Litigation_Vic_Wismar
     fco:assertsEvent rgi:Event_Litigation_Vic_Wismar ;
     fco:usesEntityEvidenceSet rgi:EES_Zadelman , rgi:EES_Benefice_Vic_Wismar ;
     fco:hasSource rgi:Regest_RG_III_01482_1 ;
-    prov:wasDerivedFrom rgi:Regest_RG_III_01482_1 ;
+    prov:wasDerivedFrom rgi:Regest_RG_III_01482_1 , rgi:Reading_NonObstance_Provision_Zadelman ;
     oa:hasTarget [
-        rdf:type oa:SpecificResource ;
-        oa:hasSource rgi:Regest_RG_III_01482_1 ;
-        oa:hasSelector [
-            rdf:type oa:TextQuoteSelector ;
-            oa:exact  "n. o." ;
-            oa:refinedBy [ rdf:type oa:TextPositionSelector ; oa:start 133 ; oa:end 138 ]
-        ]
-    ] , [
         rdf:type oa:SpecificResource ;
         oa:hasSource rgi:Regest_RG_III_01482_1 ;
         oa:hasSelector [
