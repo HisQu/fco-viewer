@@ -41,9 +41,9 @@ level, linked by
   * derivation: premise -> conclusion (prov:wasDerivedFrom between assertions)
   * content links: the event/state of one statement points at the content of
     another (fco:acknowledges, fco:initiates, fco:terminates, ...)
-  * legal clauses: a clause of one statement's event sets aside another's
-    content (rgo:hasLegalClause / rgo:setsAside); several statements set
-    aside by one clause collapse into one group
+  * legal clauses: a clause of one statement's event names another's
+    content (rgo:hasLegalClause / rgo:notwithstanding); several statements named
+    by one clause collapse into one group
   * adjudication: a losing reading -> the accepted one (fcx:adjudicates /
     fcx:accepts, fcx:supersededBy)
 Hovering a statement highlights its argument chain and linked statements;
@@ -169,7 +169,7 @@ class Viewer:
                     return str(lit)
         if labels:
             return str(labels[0])
-        # Unlabeled terms: "setsAside" -> "sets aside".
+        # Unlabeled terms: "hasLegalClause" -> "has legal clause".
         return re.sub(r"(?<!^)(?=[A-Z])", " ", self.curie(node).split(":")[-1]).lower()
 
     def labels(self, node):
@@ -414,7 +414,7 @@ class Viewer:
 
     def clause_groups(self, a, candidates):
         """[(clause, [statements among candidates whose content the clause of
-        a's event sets aside, or that are read within a reading of the clause])]."""
+        a's event names (rgo:notwithstanding), or that are read within a reading of the clause])]."""
         out = []
         for c in self.contents(a):
             for clause in self.g.objects(c, RGO.hasLegalClause):
@@ -479,8 +479,8 @@ class Viewer:
             for reason in self.g.objects(c, RGO.hasVacancyReason):
                 extras.append(h(self.labels(reason)))
             for clause in self.g.objects(c, RGO.hasLegalClause):
-                aside = "".join(f"<li>{h(self.labels(o))}</li>" for o in self.g.objects(clause, RGO.setsAside))
-                extras.append(f"{h(self.clause_kind(clause))} — {h(self.labels(RGO.setsAside))}:<ul>{aside}</ul>")
+                aside = "".join(f"<li>{h(self.labels(o))}</li>" for o in self.g.objects(clause, RGO.notwithstanding))
+                extras.append(f"{h(self.clause_kind(clause))} — {h(self.labels(RGO.notwithstanding))}:<ul>{aside}</ul>")
             for p in self.g.objects(c, FCO.hasParticipation):
                 actor, role = self.one(p, FCO.participatingActor), self.one(p, FCO.inRole)
                 role_name = self.entity_name(role) if (None, FCO.attestsEntity, role) in self.g else self.labels(role)
@@ -570,7 +570,7 @@ class Viewer:
             acts = [a for a in factoids if any((c, RGO.hasLegalClause, clause) in self.g for c in self.contents(a))]
             body = ((f'<div class="spans">{T("Cue", "Signal")}: ' + " ".join(f"<q>{html.escape(text[s:e])}</q>" for s, e in cues) + "</div>" if cues else "")
                     + "".join(f'<div class="small">{T("clause of", "Klausel von")} {self.st_link(a)}</div>' for a in acts)
-                    + f'<div class="small muted">{h(cap(self.labels(RGO.setsAside)))} ({len(members)}):</div>'
+                    + f'<div class="small muted">{h(cap(self.labels(RGO.notwithstanding)))} ({len(members)}):</div>'
                     + '<ul class="subs">' + "".join(f"<li>{self.st_link(m)}</li>" for m in members) + "</ul>")
             tech = f'<div class="spans">{self.span_list(sp)}</div><div class="small">body: {self.iri(clause)} {self.type_chips(clause)}</div>'
             cards["readings"].append(self.card(cid, r, kind, self.reading_title(r, len(members)), body, tech, "reading",
@@ -717,7 +717,7 @@ class Viewer:
         node = lambda a: self.statement_node(ids[a], a, ent_ids)
 
         def source_group(src, fs):
-            """Factoids of one source; statements set aside by one clause collapse into a group."""
+            """Factoids of one source; statements named by one clause collapse into a group."""
             grouped = {}
             for a in fs:
                 for clause, members in self.clause_groups(a, fs):
@@ -1391,7 +1391,7 @@ function layoutArgs(view) {
     return `<g class="link k-${e.kind}" data-from="${e.from}" data-to="${e.to}">` +
       `<path d="${d}" stroke="${e.color}" marker-end="url(#${view.id}-ah-${e.kind})"/>` +
       `<path class="hit" d="${d}"><title>${esc(label)}</title></path>` +
-      // "Non-obstance clause: sets aside" on two lines, to fit beside an arc.
+      // "Non-obstance clause: notwithstanding" on two lines, to fit beside an arc.
       `<text text-anchor="middle" fill="${e.color}">` + label.split(/(?<=:) /).map((t, k, all) =>
         `<tspan x="${lx}" y="${ly + (k - (all.length - 1) / 2) * 13 + 4}">${esc(t)}</tspan>`).join('') + '</text></g>';
   }).join('');
