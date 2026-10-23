@@ -163,6 +163,8 @@ class Viewer:
         return f"{best[0]}:{s[len(best[1]):]}" if best else s
 
     def label(self, node, lang="en"):
+        if node is None:  # a missing value; objects(None, ...) would match every label
+            return ""
         labels = list(self.g.objects(node, RDFS.label))
         for wanted in (lang, "en", "de", None):
             for lit in labels:
