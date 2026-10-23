@@ -194,10 +194,12 @@ class Viewer:
         """Character spans of node's oa:hasTarget selectors: (start, end, exact, ok)."""
         out = []
         for target in self.g.objects(node, OA.hasTarget):
-            for sel in self.g.objects(target, OA.hasSelector):
-                exact = self.one(sel, OA.exact)
-                pos = self.one(sel, OA.refinedBy)
-                if pos is None:
+            # Quote and position selectors are siblings on the target
+            # (fcx anchoring convention); offsets count in the full text.
+            sels = list(self.g.objects(target, OA.hasSelector))
+            exact = next((e for e in (self.one(s, OA.exact) for s in sels) if e is not None), None)
+            for pos in sels:
+                if self.one(pos, OA.start) is None:
                     continue
                 start, end = int(self.one(pos, OA.start)), int(self.one(pos, OA.end))
                 ok = exact is None or text[start:end] == str(exact)
