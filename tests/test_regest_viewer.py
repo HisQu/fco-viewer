@@ -1,0 +1,317 @@
+"""Regression coverage for identity, evidence, localization and source rendering.
+
+Run: python3 -m unittest discover -s src/viewer/tests -v
+"""
+import sys
+import re
+import json
+import unittest
+from collections import defaultdict
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from regest_viewer import Viewer, Graph, Literal, Namespace, RDF, RDFS, FCO, FCX, RGO, C4O, OA
+
+EX = Namespace('https://example.org/test#')
+ROOT = Path(__file__).resolve().parents[2] / 'ontology'
+
+
+class Markup(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.elements = []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        self.elements.append((tag, dict(attrs)))
+
+
+class ViewerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.graph = Graph()
+        for p in sorted((ROOT / 'mockup').glob('*.ttl')):
+            cls.graph.parse(p)
+        onto = Graph()
+        for p in ROOT.glob('*.ttl'):
+            onto.parse(p)
+        cls.viewer = Viewer(cls.graph, onto)
+        cls.page = cls.viewer.render()
+
+    def graph_with_identity(self, status='candidate'):
+        g = Graph()
+        for triple in [(EX.proxy, RDFS.label, Literal('Attested name')),
+                       (EX.canonical, RDFS.label, Literal('Identified name')),
+                       (EX.ees, FCO.evidencesEntity, EX.proxy),
+                       (EX.ident, FCO.identifiedFrom, EX.ees),
+                       (EX.ident, FCO.identifiedWith, EX.canonical),
+                       (EX.ident, FCX.hasStatus, FCX[status])]:
+            g.add(triple)
+        return g
+
+    def test_candidate_does_not_rename_proxy(self):
+        v = Viewer(self.graph_with_identity())
+        self.assertIsNone(v.canonical(EX.proxy))
+        self.assertEqual(v.entity_name(EX.proxy)['en'], 'Attested name')
+        card = v.render_entity(EX.proxy, self.context(EX.proxy))
+        self.assertIn('Mögliche Zuordnung', card)
+        self.assertNotIn('✓', card)
+
+    def test_validated_identification_renames_proxy(self):
+        v = Viewer(self.graph_with_identity('validated'))
+        self.assertEqual(v.canonical(EX.proxy), EX.canonical)
+
+    def test_conflicting_identifications_do_not_rename(self):
+        g = self.graph_with_identity('validated')
+        for t in [(EX.other, FCO.identifiedFrom, EX.ees),
+                  (EX.other, FCO.identifiedWith, EX.external),
+                  (EX.other, FCX.hasStatus, FCX.validated)]:
+            g.add(t)
+        v = Viewer(g)
+        self.assertIsNone(v.canonical(EX.proxy))
+        self.assertIn('conflicting identifications', v.render_entity(EX.proxy, self.context(EX.proxy)))
+
+    def test_external_only_identification_is_recognized(self):
+        g = self.graph_with_identity('validated')
+        g.remove((EX.canonical, RDFS.label, None))
+        card = Viewer(g).render_entity(EX.proxy, self.context(EX.proxy))
+        self.assertIn('✓', card)
+        self.assertNotIn('not identified', card)
+
+    @staticmethod
+    def context(proxy):
+        return dict(ids={proxy: 'entity'}, attestations=[], mentions=defaultdict(list),
+                    involved={}, texts={}, num={})
+
+    def test_missing_attested_entity_does_not_crash(self):
+        g = Graph()
+        for t in [(EX.source, C4O.hasContent, Literal('Name')),
+                  (EX.ea, RDF.type, FCO.EntityAttestation),
+                  (EX.ea, FCO.hasSource, EX.source),
+                  (EX.mention, FCO.refersToEntityAttestation, EX.ea),
+                  (EX.mention, FCO.hasSource, EX.source)]:
+            g.add(t)
+        self.assertIn('Attestationen ohne Entität', Viewer(g).render())
+
+    def test_vita_transcription_is_not_a_separate_source(self):
+        for vita, sources in self.viewer.vitae():
+            self.assertNotIn(vita, sources)
+        self.assertEqual(len(self.viewer.vitae()), 7)
+
+    def test_links_and_ids(self):
+        elements = Markup(self.page).elements
+        ids = [attrs['id'] for _, attrs in elements if 'id' in attrs]
+        self.assertEqual(len(ids), len(set(ids)))
+        for _, attrs in elements:
+            if attrs.get('href', '').startswith('#'):
+                self.assertIn(attrs['href'][1:], ids)
+
+    def test_empty_graph_has_message(self):
+        page = Viewer(Graph()).render()
+        self.assertIn('Diese Eingabe enthält keine Quellentexte.', page)
+        self.assertIn("sel.options[0]?.value", page)
+
+    def test_statement_date_and_source_date_are_distinct(self):
+        g = Graph()
+        for t in [(EX.source, C4O.hasContent, Literal('Text')),
+                  (EX.source, FCX.statedDate, Literal('1413-07-29')),
+                  (EX.statement, RDF.type, FCO.Factoid),
+                  (EX.statement, FCO.hasSource, EX.source),
+                  (EX.statement, FCO.assertsEvent, EX.event),
+                  (EX.statement, FCX.contentDate, Literal('1414-03-02'))]:
+            g.add(t)
+        page = Viewer(g).render()
+        self.assertIn('2. März 1414', page)
+        self.assertIn('29. Juli 1413', page)
+        self.assertEqual(page.count('class="date claim"'), 1)
+        self.assertEqual(page.count('class="date src"'), 1)
+
+    def test_calendar_visible_at_default_level(self):
+        self.assertIn('class="muted">(', self.page)
+        self.assertNotIn('class="lvl2 muted">(', self.page)
+
+    def test_no_invented_implicit_mention_explanation(self):
+        self.assertNotIn('implied by the vita', self.page)
+        self.assertNotIn('not named, only implied', self.page)
+        self.assertIn('Mit dieser Attestation ist keine Erwähnung verknüpft.', self.page)
+
+    def test_multi_source_attestation_is_not_duplicated(self):
+        g = Graph()
+        for source in [EX.source1, EX.source2]:
+            for t in [(source, C4O.hasContent, Literal('Name')),
+                      (EX.vita, RGO.hasRegesta, source),
+                      (EX.ea, FCO.hasSource, source)]:
+                g.add(t)
+        g.add((EX.ea, RDF.type, FCO.EntityAttestation))
+        g.add((EX.ea, FCO.attestsEntity, EX.proxy))
+        page = Viewer(g).render()
+        self.assertEqual(page.count(f'title="{EX.ea}"'), 1)
+
+    def test_rendered_remarks_have_german_translations(self):
+        g = self.graph
+        for node in set(g.subjects(RDFS.comment, None)):
+            shown = (any((node, p, None) in g for p in (FCO.assertsEvent, FCO.assertsState, FCO.identifiedWith, FCX.adjudicates))
+                     or any((None, p, node) in g for p in (FCO.assertsEvent, FCO.assertsState)))
+            if shown:
+                self.assertTrue(any(l.language == 'de' for l in g.objects(node, RDFS.comment)), str(node))
+
+    def test_missing_translation_is_explicit(self):
+        g = Graph()
+        g.add((EX.node, RDFS.comment, Literal('Original remark', lang='en')))
+        self.assertIn('Original (en)', Viewer(g).labels(EX.node, RDFS.comment)['de'])
+
+    def test_stable_vita_ids_with_different_inputs(self):
+        g = Graph()
+        for t in self.graph:
+            g.add(t)
+        for v, _ in self.viewer.vitae()[1:]:
+            g.remove((v, RGO.hasVitaHead, None))
+            g.remove((v, RGO.hasRegesta, None))
+            g.remove((v, RDF.type, RGO.PetitionerVita))
+        def option_id(page):
+            return next(a['value'] for tag, a in Markup(page).elements if tag == 'option')
+        self.assertEqual(option_id(self.page), option_id(Viewer(g).render()))
+
+    def test_network_removed_and_annotations_retained(self):
+        self.assertNotIn('Vorkommensnetz', self.page)
+        self.assertNotIn('class="network', self.page)
+        self.assertIn('data-annos=', self.page)
+
+    def test_merged_person_uses_evidence_set(self):
+        # Inspect the statement's essential participant row, before technical history.
+        for suffix in ['Traiect', 'Bremen']:
+            statement = next(s for s in self.graph.subjects(FCO.usesEntityEvidenceSet, None)
+                             if str(s).endswith('Factoid_Provision_Buren_' + suffix))
+            ees = self.viewer.one(statement, FCO.usesEntityEvidenceSet)
+            person = self.viewer.one(ees, FCO.evidencesEntity)
+            expected = self.viewer.entity_name(person)['de']
+            rows = re.findall(r'<div class="row"><span class="k"><span class="l-en">Participant</span>.*?</div>', self.page)
+            self.assertTrue(any(expected in row for row in rows), expected)
+            self.assertFalse(any('two persons' in row for row in rows))
+            self.assertIn('Ursprüngliche Extraktion', self.page)
+
+    def test_unasserted_state_uses_triples(self):
+        g = Graph()
+        for t in [(EX.event, FCO.initiates, EX.state),
+                  (EX.state, RDFS.label, Literal('Unreliable summary')),
+                  (EX.state, FCO.hasParticipation, EX.participation),
+                  (EX.participation, FCO.participatingActor, EX.person),
+                  (EX.person, RDFS.label, Literal('Actual participant'))]:
+            g.add(t)
+        value = Viewer(g).value(EX.state, dict(by_content={}, ids={}))
+        self.assertIn('Actual participant', value)
+        self.assertNotIn('Unreliable summary', value)
+
+    def test_unicode_offsets_are_converted_for_dom_ranges(self):
+        g = Graph()
+        for t in [(EX.source, C4O.hasContent, Literal('😀 Name')),
+                  (EX.statement, RDF.type, FCO.Factoid),
+                  (EX.statement, FCO.hasSource, EX.source),
+                  (EX.statement, FCO.assertsEvent, EX.event),
+                  (EX.statement, OA.hasTarget, EX.target),
+                  (EX.target, OA.hasSelector, EX.selector),
+                  (EX.selector, OA.start, Literal(2)),
+                  (EX.selector, OA.end, Literal(6))]:
+            g.add(t)
+        data = next(json.loads(a['data-annos']) for _, a in Markup(Viewer(g).render()).elements if 'data-annos' in a)
+        self.assertEqual(data[0]['spans'], [[3, 7]])
+
+    def test_silver_qualification_is_structured(self):
+        amount = next(self.graph.objects(next(n for n in self.graph.subjects(RGO.estimatedValue, None)
+                                              if str(n).endswith('State_Value_ParEccl_Womszheim')), RGO.estimatedValue))
+        self.assertEqual(self.viewer.one(amount, RGO.currency), RGO.markSilver)
+        value = self.viewer.value(amount, dict(by_content={}, ids={}))
+        self.assertIn('Mark Silber', value)
+        self.assertIn('8 ', value)
+        self.assertEqual(self.viewer.label(RGO.mark, 'de'), 'Mark')
+
+    def test_requested_date_wording(self):
+        self.assertIn('kein spezielleres Datum genannt als Quellendatum', self.page)
+        self.assertNotIn('kein Datum behauptet', self.page)
+        self.assertNotIn('Entitätsbeleg', self.page)
+        self.assertIn('Entitätszuordnung', self.page)
+        self.assertNotIn('ungeachtet</span>:', self.page)
+
+    def test_definition_links_use_central_routes(self):
+        urls = {RGO.ProvisionEvent: 'src/ontology/rgo_events.ttl',
+                FCO.initiates: 'src/ontology/fco.ttl',
+                FCO.usesEntityEvidenceSet: 'src/ontology/fco.ttl',
+                RGO.BeneficeTitleState: 'src/ontology/rgo_events.ttl',
+                RGO.estimatedValue: 'src/ontology/rgo_events.ttl',
+                RGO.NonObstanceClause: 'src/ontology/rgo_events.ttl',
+                RGO.markSilver: 'src/ontology/rgo_events.ttl'}
+        page = Viewer(self.graph, term_urls=urls).render()
+        links = {a['data-term']: a['href'] for tag, a in Markup(page).elements if tag == 'a' and 'data-term' in a}
+        for term, url in urls.items():
+            parts = urlsplit(links[str(term)])
+            self.assertEqual(parts.path, url)
+            self.assertEqual(unquote(parts.fragment), str(term))
+        self.assertIn('Begründet', page)
+
+    def test_clause_ownership_requires_explicit_link(self):
+        g = Graph()
+        for triple in [(EX.reading, OA.hasBody, EX.clause),
+                       (EX.a, FCO.assertsEvent, EX.event),
+                       (EX.b, FCO.assertsState, EX.state),
+                       (EX.event, RGO.hasLegalClause, EX.clause),
+                       (EX.state, RGO.hasLegalClause, EX.clause)]:
+            g.add(triple)
+        viewer = Viewer(g)
+        ctx = dict(num={EX.a: 1, EX.b: 2, EX.unrelated: 3})
+        self.assertEqual(viewer.clause_owners(EX.reading, ctx), [EX.a, EX.b])
+        self.assertEqual(viewer.clause_owners(EX.unlinked, ctx), [])
+
+    def test_clause_card_is_inside_owning_statement(self):
+        class Nesting(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.articles = []
+                self.parents = []
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == 'article':
+                    self.articles.append(attrs.get('id'))
+                if tag == 'details' and 'reading' in attrs.get('class', '').split():
+                    self.parents.append(self.articles[-1] if self.articles else None)
+            def handle_endtag(self, tag):
+                if tag == 'article':
+                    self.articles.pop()
+        parser = Nesting()
+        parser.feed(self.page)
+        self.assertTrue(parser.parents)
+        self.assertTrue(all(parent and parent.endswith('-s1') for parent in parser.parents))
+        self.assertIn('Gehört zu Aussage', self.page)
+        data = [json.loads(a['data-annos']) for _, a in Markup(self.page).elements if 'data-annos' in a]
+        clauses = [a for annotations in data for a in annotations if a['group'] == 'reading']
+        self.assertTrue(clauses)
+        self.assertTrue(all('zu Aussage #1' in a['chip']['de'] for a in clauses))
+
+    def test_development_status_badges_are_suppressed(self):
+        v = Viewer(self.graph_with_identity())
+        self.assertEqual(v.status(EX.ident), '')
+        self.assertEqual(v.status_name(EX.ident), 'candidate')
+        self.assertNotIn('nicht bestätigt', self.page)
+        self.assertNotIn('<span class="status st-candidate">', self.page)
+
+    def test_same_name_identification_explains_instead_of_repeating(self):
+        g = self.graph_with_identity()
+        g.set((EX.canonical, RDFS.label, Literal('Attested name')))
+        v = Viewer(g)
+        card = v.render_entity(EX.proxy, self.context(EX.proxy))
+        reading_view = card.split('<details class="lvl3 entity-technical">')[0]
+        self.assertEqual(reading_view.count('Attested name'), 1)
+        self.assertIn('Gleiche Namen allein belegen keine Identität.', reading_view)
+        self.assertNotIn('EntityEvidenceSet', reading_view)
+        self.assertIsNone(v.canonical(EX.proxy))
+
+    def test_entity_passages_have_full_source_links(self):
+        self.assertIn('Wortlaut in der Quelle', self.page)
+        self.assertIn('class="passage-source"', self.page)
+        self.assertIn('class="lvl3 entity-technical"', self.page)
+        self.assertNotIn('<ol class="ladder lvl2">', self.page)
+
+
+if __name__ == '__main__':
+    unittest.main()
