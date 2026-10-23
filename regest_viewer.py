@@ -65,6 +65,7 @@ FCX = Namespace("https://hisqu.de/fcx#")
 RGO = Namespace("https://hisqu.de/rgo#")
 OA = Namespace("http://www.w3.org/ns/oa#")
 C4O = Namespace("http://purl.org/spar/c4o/")
+TIME = Namespace("http://www.w3.org/2006/time#")
 
 ONTOLOGY_DIR = Path(__file__).resolve().parents[1] / "ontology"
 
@@ -186,6 +187,28 @@ class Viewer:
     def status_name(self, node):
         st = self.one(node, FCX.hasStatus)
         return self.curie(st).split(":")[-1] if st is not None else ""
+
+    def source_dates(self, src):
+        """Terminal date(s) of a source: (display, technical, years), from its
+        fcx:dateRecord descriptions with role rgo:terminal-date, else from a flat
+        fcx:statedDate. Components stay in their own calendar; none is converted."""
+        recs = sorted(r for r in self.g.objects(src, FCX.dateRecord)
+                      if (r, FCX.dateRole, RGO["terminal-date"]) in self.g)
+        if recs:
+            def comp(r, p):
+                v = self.one(r, p)
+                return str(v).lstrip("-") if v is not None else ""
+            shown = [fmt_date("-".join(c for c in (comp(r, TIME.year), comp(r, TIME.month), comp(r, TIME.day)) if c))
+                     for r in recs]
+            # Several terminal-date records are alternative days given by the editors.
+            display = {lang: (" or " if lang == "en" else " oder ").join(d[lang] for d in shown) for lang in ("en", "de")}
+            tech = "; ".join(dict.fromkeys(f"{self.one(r, FCX.originalExpression)} {self.curie(self.one(r, TIME.hasTRS))}"
+                                           for r in recs))
+            return display, tech, [comp(r, TIME.year) for r in recs if comp(r, TIME.year)]
+        date = self.one(src, FCX.statedDate)
+        if date is None:
+            return None, None, []
+        return fmt_date(date), str(date), re.findall(r"\d{4}", str(date))
 
     def live(self, node):
         return self.status_name(node) not in DISCARDED
@@ -615,11 +638,9 @@ class Viewer:
         text_html = f'<div class="text" data-annos="{html.escape(json.dumps(annos))}">{html.escape(text)}</div>'
 
         meta = []
-        date = self.one(src, FCX.statedDate)
-        if date is not None:
-            cal = self.one(src, FCX.dateCalendar)
-            meta.append(f"{h(fmt_date(date))} <span class=tech><code>{html.escape(str(date))}</code>"
-                        + (f" {self.curie(cal)}" if cal else "") + "</span>")
+        shown, tech, _ = self.source_dates(src)
+        if shown is not None:
+            meta.append(f"{h(shown)} <span class=tech><code>{html.escape(tech)}</code></span>")
         locs = self.locations(src)
         if locs:
             meta.append(T("Archival source", "Fundstelle") + ": " + html.escape(locs))
@@ -796,12 +817,12 @@ class Viewer:
                     f'<ul>{"".join(f"<li>{self.st_link(b)}</li>" for b in ms)}</ul></details>'
                     for clause, ms in subs if ms) + "</li>")
                 folded |= {b for _, ms in subs for b in ms}
-            date = self.one(src, FCX.statedDate)
+            date, _, _ = self.source_dates(src)
             if not lines and date is None:
                 continue
             locs = self.locations(src)
             rows.append(
-                f'<tr><td class="date">{h(fmt_date(date)) if date is not None else ""}</td>'
+                f'<tr><td class="date">{h(date) if date is not None else ""}</td>'
                 f'<td class="ref"><a data-goto="{sid}" title="{html.escape(self.label(src, "de"))}">{h(self.ref(src))}</a></td>'
                 f'<td><ul class="lines">{"".join(lines) or "<li class=muted>–</li>"}</ul></td>'
                 f'<td class="loc">{html.escape(locs)}</td></tr>')
@@ -871,7 +892,7 @@ class Viewer:
 
         # Summary line: number of regesta, years, review status.
         regesta = [s for s in srcs if (vita, RGO.hasRegesta, s) in self.g]
-        years = sorted({y for s in srcs for d in self.g.objects(s, FCX.statedDate) for y in re.findall(r"\d{4}", str(d))})
+        years = sorted({y for s in srcs for y in self.source_dates(s)[2]})
         statuses = Counter(self.status_name(a) for a in statements if self.status_name(a))
         if statuses and set(statuses) == {"candidate"}:
             state = T("all statements unreviewed (candidates)", "alle Aussagen ungeprüft (Kandidaten)")
