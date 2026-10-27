@@ -9,10 +9,9 @@ import unittest
 from collections import defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from regest_viewer import Viewer, Graph, Literal, Namespace, RDF, RDFS, FCO, FCX, RGO, C4O, OA
+from regest_viewer import Viewer, Graph, Literal, Namespace, PROV, RDF, RDFS, FCO, FCX, RGO, C4O, OA
 
 EX = Namespace('https://example.org/test#')
 ROOT = Path(__file__).resolve().parents[2] / 'ontology'
@@ -56,7 +55,7 @@ class ViewerTests(unittest.TestCase):
         self.assertIsNone(v.canonical(EX.proxy))
         self.assertEqual(v.entity_name(EX.proxy)['en'], 'Attested name')
         card = v.render_entity(EX.proxy, self.context(EX.proxy))
-        self.assertIn('Mögliche Zuordnung', card)
+        self.assertIn('Identified name', card)
         self.assertNotIn('✓', card)
 
     def test_validated_identification_renames_proxy(self):
@@ -135,7 +134,7 @@ class ViewerTests(unittest.TestCase):
     def test_no_invented_implicit_mention_explanation(self):
         self.assertNotIn('implied by the vita', self.page)
         self.assertNotIn('not named, only implied', self.page)
-        self.assertIn('Mit dieser Attestation ist keine Erwähnung verknüpft.', self.page)
+        self.assertNotIn('Die Daten nennen dafür keinen Grund', self.page)
 
     def test_multi_source_attestation_is_not_duplicated(self):
         g = Graph()
@@ -187,7 +186,7 @@ class ViewerTests(unittest.TestCase):
             ees = self.viewer.one(statement, FCO.usesEntityEvidenceSet)
             person = self.viewer.one(ees, FCO.evidencesEntity)
             expected = self.viewer.entity_name(person)['de']
-            rows = re.findall(r'<div class="row"><span class="k"><span class="l-en">Participant</span>.*?</div>', self.page)
+            rows = [row for row in self.page.split('<div class="row')[1:] if '>Hat Beteiligung<' in row.split('<span class="v">')[0]]
             self.assertTrue(any(expected in row for row in rows), expected)
             self.assertFalse(any('two persons' in row for row in rows))
             self.assertIn('Ursprüngliche Extraktion', self.page)
@@ -228,27 +227,52 @@ class ViewerTests(unittest.TestCase):
         self.assertEqual(self.viewer.label(RGO.mark, 'de'), 'Mark')
 
     def test_requested_date_wording(self):
-        self.assertIn('kein spezielleres Datum genannt als Quellendatum', self.page)
+        self.assertIn('kein spezielleres Datum genannt als</span>', self.page)
         self.assertNotIn('kein Datum behauptet', self.page)
         self.assertNotIn('Entitätsbeleg', self.page)
-        self.assertIn('Entitätszuordnung', self.page)
         self.assertNotIn('ungeachtet</span>:', self.page)
 
-    def test_definition_links_use_central_routes(self):
-        urls = {RGO.ProvisionEvent: 'src/ontology/rgo_events.ttl',
-                FCO.initiates: 'src/ontology/fco.ttl',
-                FCO.usesEntityEvidenceSet: 'src/ontology/fco.ttl',
-                RGO.BeneficeTitleState: 'src/ontology/rgo_events.ttl',
-                RGO.estimatedValue: 'src/ontology/rgo_events.ttl',
-                RGO.NonObstanceClause: 'src/ontology/rgo_events.ttl',
-                RGO.markSilver: 'src/ontology/rgo_events.ttl'}
-        page = Viewer(self.graph, term_urls=urls).render()
-        links = {a['data-term']: a['href'] for tag, a in Markup(page).elements if tag == 'a' and 'data-term' in a}
-        for term, url in urls.items():
-            parts = urlsplit(links[str(term)])
-            self.assertEqual(parts.path, url)
-            self.assertEqual(unquote(parts.fragment), str(term))
-        self.assertIn('Begründet', page)
+    def test_source_date_explains_its_vagueness(self):
+        self.assertIn(f'data-term="{FCX.statedDate}"><span class="l-en">source date</span><span class="l-de">Quellendatum', self.page)
+        stated = self.terms(self.page)[str(FCX.statedDate)]['definition']['de'][0]
+        self.assertIn('um diese', stated)
+        self.assertIn('einen Monat oder mehr', stated)
+        self.assertNotIn('gehört zum behaupteten Inhalt', self.page)
+
+    def test_non_obstance_definition_is_general(self):
+        clause = self.terms(self.page)[str(RGO.NonObstanceClause)]['definition']['de'][0]
+        self.assertIn('vom neuen Anspruch', clause)
+        self.assertNotIn('anhängige Prozesse', clause)
+
+    def terms(self, page):
+        data = re.search(r'<script type="application/json" id="terms">(.*?)</script>', page, re.S).group(1)
+        return json.loads(data)
+
+    def test_terms_show_ontology_definitions_instead_of_links(self):
+        modules = {FCO.initiates: 'fco.ttl', RGO.BeneficeTitleState: 'rgo_events.ttl'}
+        page = Viewer(self.graph, term_modules=modules).render()
+        terms = self.terms(page)
+        shown = {a['data-term'] for _, a in Markup(page).elements if 'data-term' in a}
+        self.assertTrue({str(FCO.initiates), str(RGO.BeneficeTitleState), str(RGO.markSilver)} <= shown)
+        self.assertEqual(shown, set(terms))
+        initiates = terms[str(FCO.initiates)]
+        self.assertEqual(initiates['module'], 'fco.ttl')
+        self.assertEqual(initiates['label']['de'], 'leitet ein')
+        self.assertIn('herbeiführt', initiates['definition']['de'][0])
+        self.assertNotIn('.ttl#', page)
+        self.assertNotIn('class="ontology"', page)
+
+    def test_viewer_adds_no_wording_of_its_own(self):
+        # Property labels and explanations come from the ontology, not the viewer.
+        for text in ('Begründet', 'Besitznachweis', 'Gleiche Namen allein', 'Referenzeintrag',
+                     'in diesem Text nicht genannt', 'Lesehilfe', 'aus anderen Aussagen erschlossen',
+                     'Die Namen in diesem Text stehen', 'eine Entität innerhalb', 'geladenen Ontologiemodulen'):
+            self.assertNotIn(text, self.page)
+        self.assertIn('genannt in:', self.page)
+
+    def test_benefice_role_is_named_as_benefice(self):
+        self.assertNotIn('als Pfründe', self.page)
+        self.assertRegex(self.page, r'Johannes Pfluger</a> · <span class="term"[^>]*><span class="l-en">Benefice</span><span class="l-de">Pfründe</span></span>: ')
 
     def test_clause_ownership_requires_explicit_link(self):
         g = Graph()
@@ -263,7 +287,7 @@ class ViewerTests(unittest.TestCase):
         self.assertEqual(viewer.clause_owners(EX.reading, ctx), [EX.a, EX.b])
         self.assertEqual(viewer.clause_owners(EX.unlinked, ctx), [])
 
-    def test_clause_card_is_inside_owning_statement(self):
+    def test_clause_is_shown_once_in_owning_statement(self):
         class Nesting(HTMLParser):
             def __init__(self):
                 super().__init__()
@@ -273,7 +297,7 @@ class ViewerTests(unittest.TestCase):
                 attrs = dict(attrs)
                 if tag == 'article':
                     self.articles.append(attrs.get('id'))
-                if tag == 'details' and 'reading' in attrs.get('class', '').split():
+                if 'clause-row' in attrs.get('class', '').split() and 'id' in attrs:
                     self.parents.append(self.articles[-1] if self.articles else None)
             def handle_endtag(self, tag):
                 if tag == 'article':
@@ -282,7 +306,9 @@ class ViewerTests(unittest.TestCase):
         parser.feed(self.page)
         self.assertTrue(parser.parents)
         self.assertTrue(all(parent and parent.endswith('-s1') for parent in parser.parents))
-        self.assertIn('Gehört zu Aussage', self.page)
+        self.assertNotIn('class="reading item"', self.page)
+        self.assertNotIn('Gehört zu Aussage', self.page)
+        self.assertIn('Teil von', self.page)
         data = [json.loads(a['data-annos']) for _, a in Markup(self.page).elements if 'data-annos' in a]
         clauses = [a for annotations in data for a in annotations if a['group'] == 'reading']
         self.assertTrue(clauses)
@@ -295,19 +321,36 @@ class ViewerTests(unittest.TestCase):
         self.assertNotIn('nicht bestätigt', self.page)
         self.assertNotIn('<span class="status st-candidate">', self.page)
 
-    def test_same_name_identification_explains_instead_of_repeating(self):
+    def test_identification_uses_ontology_terms(self):
         g = self.graph_with_identity()
         g.set((EX.canonical, RDFS.label, Literal('Attested name')))
         v = Viewer(g)
         card = v.render_entity(EX.proxy, self.context(EX.proxy))
         reading_view = card.split('<details class="lvl3 entity-technical">')[0]
-        self.assertEqual(reading_view.count('Attested name'), 1)
-        self.assertIn('Gleiche Namen allein belegen keine Identität.', reading_view)
+        self.assertIn('identifiedWith', reading_view)
         self.assertNotIn('EntityEvidenceSet', reading_view)
         self.assertIsNone(v.canonical(EX.proxy))
 
+    def test_evidence_set_contains_its_attestations(self):
+        # RG VI 02029: Schulteti's evidence set bundles the attestations of the head and of /1.
+        ladders = [part.split('</details>')[0] for part in self.page.split('class="lvl3 entity-technical"')[1:]]
+        section = next(l for l in ladders if 'rgi:EES_Schulteti</code>' in l).split('rgi:EES_Schulteti</code>')[1]
+        self.assertEqual(section.count('<code title="https://hisqu.de/rgi#EA_Schulteti'), 2)
+        self.assertIn('Kopf der Petentenvita', section)
+
+    def test_missing_label_translation_is_marked(self):
+        g = Graph()
+        g.add((EX.run, RDFS.label, Literal('English only', lang='en')))
+        v = Viewer(g)
+        self.assertEqual(v.labels(EX.run)['de'], 'English only')
+        self.assertIn('nur en vorhanden', v.labels(EX.run, mark=True)['de'])
+
+    def test_provenance_has_german_labels(self):
+        for run in set(self.graph.objects(None, PROV.wasGeneratedBy)):
+            self.assertTrue(any(l.language == 'de' for l in self.graph.objects(run, RDFS.label)), str(run))
+
     def test_entity_passages_have_full_source_links(self):
-        self.assertIn('Wortlaut in der Quelle', self.page)
+        self.assertIn('<span class="l-en">Mention</span><span class="l-de">Erwähnung</span>', self.page)
         self.assertIn('class="passage-source"', self.page)
         self.assertIn('class="lvl3 entity-technical"', self.page)
         self.assertNotIn('<ol class="ladder lvl2">', self.page)
