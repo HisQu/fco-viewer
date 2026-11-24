@@ -1,6 +1,6 @@
 """Regression coverage for identity, evidence, localization and source rendering.
 
-Run: python3 -m unittest discover -s src/viewer/tests -v
+Run: python3 -m unittest discover -s tests -v
 """
 import sys
 import re
@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from regest_viewer import Viewer, Graph, Literal, Namespace, PROV, RDF, RDFS, FCO, FCX, RGO, C4O, OA
 
 EX = Namespace('https://example.org/test#')
-ROOT = Path(__file__).resolve().parents[2] / 'ontology'
+ROOT = Path(__file__).resolve().parents[1] / 'ontology' / 'src' / 'ontology'
 
 
 class Markup(HTMLParser):
@@ -272,7 +272,7 @@ class ViewerTests(unittest.TestCase):
 
     def test_benefice_role_is_named_as_benefice(self):
         self.assertNotIn('als Pfründe', self.page)
-        self.assertRegex(self.page, r'Johannes Pfluger</a> · <span class="term"[^>]*><span class="l-en">Benefice</span><span class="l-de">Pfründe</span></span>: ')
+        self.assertRegex(self.page, r'Johannes Pfluger</a><br><span class="term"[^>]*><span class="l-en">Benefice</span><span class="l-de">Pfründe</span></span>: ')
 
     def test_clause_ownership_requires_explicit_link(self):
         g = Graph()

@@ -1,14 +1,30 @@
-# Regest viewer
+# fco-viewer
 
-Generate a self-contained HTML file from one or more Turtle instance files:
+Viewer for data modelled with the Factoid Core Ontology (FCO). Today it contains one
+domain-specific module, the **regest viewer** for the FCO/FCX/RGO stack of the
+Repertorium Germanicum. The goal is a generic viewer whose front end is described in a
+DSL, with the regest viewer as one instance of it; see
+[docs/requirements.md](docs/requirements.md) for purpose, audience and requirements.
+
+The ontology modules and the mockup data come from
+[HisQu/Ontology-Development](https://github.com/HisQu/Ontology-Development), included
+as the submodule `ontology/` and pinned to the version the viewer is tested against.
 
 ```sh
-python3 src/viewer/regest_viewer.py src/ontology/mockup/*.ttl -o regest_viewer.html
-python3 -m unittest discover -s src/viewer/tests -v
+git clone --recurse-submodules git@github.com:HisQu/fco-viewer.git
+# or, in an existing clone: git submodule update --init
+
+python3 regest_viewer.py ontology/src/ontology/mockup/*.ttl -o regest_viewer.html
+python3 -m unittest discover -s tests -v
 ```
 
+To view data against a newer ontology, update the submodule
+(`git -C ontology checkout <commit>`) and rerun the tests.
+
+## Regest viewer
+
 Requires Python 3 and `rdflib`. Ontology labels and definitions are loaded from
-`src/ontology/*.ttl` by default; override with `--ontology`.
+`ontology/src/ontology/*.ttl` by default; override with `--ontology`.
 
 The source text has labeled annotation bars. Click a bar to open its statement
 or entity card; enable **Entitätsannotation** to add entity bars. Statement cards
@@ -39,7 +55,7 @@ level.
 
 Candidate identifications remain proposals and never rename entities. “Kandidat”
 badges and “nicht bestätigt” are temporarily suppressed while the scholarly-opinion
-workflow is developed; see [the TODO](../../docs/todos-core-ontology.md).
+workflow is developed; see [the TODO](ontology/docs/todos-core-ontology.md).
 Conflicting validated identifications retain the attested name. Superseded
 extractions remain available in technical details; statement participants follow
 explicitly linked replacement evidence sets.
@@ -50,4 +66,4 @@ is not named in the statement's text is marked with where the vita names them,
 e.g. "(genannt in: Kopf der Petentenvita)". The source's explicit silver
 qualification in “8 m. arg.” is encoded as `rgo:markSilver` and rendered as
 “8 Mark Silber”, with no conversion or regional weight inferred. Label
-conventions are in [the modelling notes](../../docs/ontology-modelling.md).
+conventions are in [the modelling notes](ontology/docs/ontology-modelling.md).

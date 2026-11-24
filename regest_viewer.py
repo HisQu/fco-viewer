@@ -2,11 +2,11 @@
 """Regest viewer: render each petitioner's vita, the source texts of its head
 and regesta, and what was extracted from them, as one static HTML page.
 
-    python src/viewer/regest_viewer.py src/ontology/mockup/rgi_RG_III_01482.ttl -o regest_viewer.html
+    python regest_viewer.py ontology/src/ontology/mockup/rgi_RG_III_01482.ttl -o regest_viewer.html
 
 Several files are merged into one graph. Labels and definitions
 (obo:IAO_0000115, de/en) of classes, properties and vocabulary terms are read
-from the ontology modules in src/ontology (--ontology) and shown in a pop-up
+from the ontology modules in ontology/src/ontology (--ontology) and shown in a pop-up
 when hovering over a term.
 
 Every field on the page is built from the triples, not from free-text labels:
@@ -56,7 +56,7 @@ C4O = Namespace("http://purl.org/spar/c4o/")
 TIME = Namespace("http://www.w3.org/2006/time#")
 DEFINITION = URIRef("http://purl.obolibrary.org/obo/IAO_0000115")
 
-ONTOLOGY_DIR = Path(__file__).resolve().parents[1] / "ontology"
+ONTOLOGY_DIR = Path(__file__).resolve().parent / "ontology" / "src" / "ontology"
 
 # Named-entity kinds by the type of the attested proxy entity (first match wins):
 # (class, group, color).
@@ -644,7 +644,7 @@ class Viewer:
         if role is None:
             return who
         if (role, RDF.type, RGO.Benefice) in self.g:
-            return f'{who} · {self.key(RGO.Benefice)}: {self.entity_ref(role, ctx)}'
+            return f'{who}<br>{self.key(RGO.Benefice)}: {self.entity_ref(role, ctx)}'
         return f'{who} <span class="muted">{self.term(FCO.inRole, bi("as", "als"))}</span> {self.entity_ref(role, ctx)}'
 
     def named_in(self, actor, src, ctx):
@@ -1352,7 +1352,7 @@ def main():
     ap.add_argument("ttl", nargs="+", help="instance data file(s), merged into one graph")
     ap.add_argument("-o", "--output", default="regest_viewer.html")
     ap.add_argument("--ontology", nargs="*", default=sorted(map(str, ONTOLOGY_DIR.glob("*.ttl"))),
-                    help="ontology modules to read labels and definitions from (default: src/ontology/*.ttl)")
+                    help="ontology modules to read labels and definitions from (default: ontology/src/ontology/*.ttl)")
     args = ap.parse_args()
     term_modules = {}
     def load(paths):
