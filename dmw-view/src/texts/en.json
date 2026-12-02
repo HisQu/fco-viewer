@@ -1,0 +1,92 @@
+{
+  "threads": {
+    "output": {
+      "annotationsUnplaced": "Not shown in the text:",
+      "annotationsInText": "Annotations in the text",
+      "annotationsInSegment": "Annotations in {{segment}}",
+      "annotationLabel": "Label",
+      "annotationAdd": "Add annotation",
+      "annotationDelete": "Delete annotation"
+    }
+  },
+  "data": {
+    "abox": {
+      "evidence": "Evidence",
+      "asRole": "as",
+      "namedIn": "named in: {{texts}}",
+      "detailLevel": "Level of detail",
+      "levels": {
+        "details": "Details",
+        "essentials": "Essentials",
+        "technical": "Technical"
+      }
+    }
+  },
+  "sources": {
+    "document": {
+      "regest": {
+        "unnamed": "Not named",
+        "more": "more",
+        "unplacedMarks_one": "The words of {{count}} statement could not be marked in the text.",
+        "unplacedMarks_other": "The words of {{count}} statements could not be marked in the text.",
+        "hideWhich": "Hide which",
+        "showWhich": "Show which",
+        "anchorProblems": {
+          "ambiguous": "more than one place fits",
+          "invalid": "the recorded place does not match the text",
+          "missing": "no place in the text recorded"
+        },
+        "proposed": "Proposed",
+        "moreLines_one": "{{count}} more line: evidence and names",
+        "moreLines_other": "{{count}} more lines: evidence and names",
+        "textCount_one": "{{count}} source text",
+        "textCount_other": "{{count}} source texts",
+        "dated": "sources dated {{years}}",
+        "acceptedCount_one": "{{count}} accepted",
+        "acceptedCount_other": "{{count}} accepted",
+        "proposedCount_one": "{{count}} proposed",
+        "proposedCount_other": "{{count}} proposed",
+        "entityAnnotations": "Entities",
+        "jumpTo": "Jump to",
+        "sourceTag": "Source",
+        "or": "or",
+        "statementNumbered": "Statement {{number}}",
+        "partOf": "Part of",
+        "of": "of",
+        "clauseOf": "{{kind}} for statement {{numbers}}",
+        "noStatements": "No statements.",
+        "viewUnreadable": "The project's document view could not be read, so this document shows in the generic view.",
+        "noEntityWords": "The data gives no entity's words in this text.",
+        "unplaced": "Not in this text"
+      },
+      "noFullText": "This document has no full text.",
+      "added": {
+        "showInText": "Show in the text",
+        "statementCount_one": "{{count}} statement",
+        "statementCount_other": "{{count}} statements",
+        "statements": "Statements"
+      },
+      "conclusions": {
+        "title": "Conclusions",
+        "basedOn": "Based on"
+      },
+      "entities": {
+        "other": "Other",
+        "mentions": "Mentions"
+      }
+    },
+    "pages": {
+      "pdfOnly": "PDF p. {{pdf}}",
+      "printed": "p. {{page}} (PDF {{pdf}})",
+      "range": "{{first}} to {{last}}",
+      "openPdf": "Open the PDF at {{pages}} (new tab)"
+    }
+  },
+  "chatReferences": {
+    "documentText": "Document text",
+    "statements": "Statements",
+    "correct": "Request a correction",
+    "correctStatement": "About the statement: ",
+    "correctQuoted": "About the statement on “{{quote}}”: "
+  }
+}

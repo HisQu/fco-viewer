@@ -1,0 +1,477 @@
+.app-card {
+  border: var(--app-border-width) solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+}
+
+.app-card-section {
+  padding: var(--app-space-5);
+}
+
+/* A danger zone: what can't be undone easily, such as deleting a project (F121). */
+.app-card-danger {
+  border-color: var(--app-danger);
+}
+
+/* The action a person chose, where it goes on: outlined red in each theme's own red (Bärbel's session, 26 Nov). */
+.app-chosen-action {
+  outline: 2px solid var(--app-danger);
+  outline-offset: 2px;
+}
+
+.app-card-muted {
+  border: var(--app-border-width) solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-muted);
+}
+
+.app-markdown-panel {
+  border: var(--app-border-width) solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface);
+  padding: var(--app-space-3);
+}
+
+.app-code-panel {
+  border: var(--app-border-width) solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-muted);
+  color: var(--app-text);
+}
+
+.app-code-line {
+  border-radius: var(--app-radius-sm);
+  padding: 0 var(--app-space-1);
+}
+
+.app-dropzone {
+  border: 2px dashed var(--app-border-strong);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface-muted);
+  transition: border-color var(--app-transition), background var(--app-transition);
+}
+
+/* Only a zone that opens a file dialog answers the pointer; every zone answers a drag. */
+button.app-dropzone:hover,
+.app-dropzone-active {
+  border-color: var(--app-accent);
+  background: color-mix(in srgb, var(--app-surface-muted) 85%, var(--app-accent-soft));
+}
+
+.app-divider-top,
+.app-divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-top: var(--app-border-width) solid var(--app-border);
+}
+
+.app-text {
+  color: var(--app-text);
+}
+
+.app-checkbox {
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--app-radius-sm);
+  accent-color: var(--app-accent);
+}
+
+.app-checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.app-toggle-label {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-2);
+  color: var(--app-text);
+  font-size: var(--app-font-size-sm);
+  font-weight: 500;
+}
+
+/* The app's one table look; a Markdown table outside the typography styles, such as a step's
+   output in a Run, takes it too. */
+.app-table-frame,
+.app-markdown:not(.prose) table {
+  overflow: auto;
+  border: var(--app-border-width) solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface);
+}
+
+.app-table,
+.app-markdown:not(.prose) table {
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.app-table-head-row,
+.app-markdown:not(.prose) thead tr {
+  background: var(--app-surface-muted);
+}
+
+.app-table-head,
+.app-markdown:not(.prose) th {
+  text-align: left;
+  color: var(--app-text-muted);
+}
+
+.app-table-cell {
+  color: var(--app-text);
+}
+
+.app-table-row + .app-table-row .app-table-cell,
+.app-markdown:not(.prose) tbody tr + tr td {
+  border-top: var(--app-border-width) solid var(--app-border);
+}
+
+.app-markdown:not(.prose) table {
+  margin-block: 0.25rem 0.75rem;
+}
+
+.app-markdown:not(.prose) :is(th, td) {
+  padding: 0.25rem 0.5rem;
+  vertical-align: top;
+}
+
+.app-table-row-editing {
+  background: var(--app-accent-soft);
+}
+
+/* O-1: words that support a statement. At rest the text stays clear: the slim labelled line under the words marks
+   them (document-view.md A2); the words colour only while pointed at or chosen. Revealed, they stay clear of sticky
+   parts. */
+.app-evidence {
+  scroll-margin-block: 4rem 2rem;
+}
+
+.app-evidence:focus-visible {
+  outline: 2px solid var(--app-focus-ring);
+  outline-offset: 1px;
+}
+
+/* A Run's review pane in the page's margin: in view while the page scrolls, ending above the message box. The Run page
+   keeps the height of the scroll pane it sits in, below the top bar and the tabs, in --run-pane-height, and the message
+   box's in --run-composer-height (usability round 4; Sol R13: the window's height overstated it). */
+.app-run-margin-pane {
+  max-height: calc(var(--run-pane-height, 100vh) - var(--run-composer-height, 0px) - 1rem);
+  overflow-y: auto;
+}
+
+/* O-1: a statement and the words that support it, highlighted together while either is pointed at or chosen. */
+.app-evidence-highlighted {
+  background: color-mix(in srgb, var(--app-accent) 22%, transparent);
+  box-shadow: inset 0 -2px 0 var(--app-accent);
+}
+
+.app-evidence-focused {
+  background: var(--app-accent-soft);
+  box-shadow: inset 3px 0 0 var(--app-accent);
+}
+
+/* F154: a statement not accepted, such as a proposal under review, drawn apart from accepted ones by a dashed rule. */
+.app-statement-proposed {
+  border-left: 2px dashed var(--app-accent);
+}
+
+.app-table-text-strong {
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+.app-table-text-muted {
+  color: var(--app-text-muted);
+}
+
+.app-table-text-mono {
+  color: var(--app-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.app-action-link,
+.app-action-link-muted {
+  transition: color var(--app-transition);
+}
+
+.app-action-link {
+  color: var(--app-link-color);
+}
+
+.app-action-link:hover:not(:disabled) {
+  color: var(--app-link-hover-color);
+}
+
+.app-action-link-muted {
+  color: var(--app-text-faint);
+}
+
+.app-action-link-muted:hover:not(:disabled) {
+  color: var(--app-text-muted);
+}
+
+.app-action-link-danger {
+  color: var(--app-danger);
+}
+
+.app-action-link-danger:hover:not(:disabled) {
+  color: var(--app-danger-hover);
+}
+
+.app-status-text-success {
+  color: var(--app-success);
+}
+
+.app-status-text-warning {
+  color: var(--app-warning-text, var(--app-warning));
+}
+
+.app-status-text-error {
+  color: var(--app-danger);
+}
+
+.app-text-accent {
+  color: var(--app-link-color);
+}
+
+.app-change-added {
+  background: color-mix(in srgb, var(--app-success-soft) 85%, transparent);
+  color: var(--app-success);
+}
+
+.app-change-changed {
+  background: color-mix(in srgb, var(--app-info-soft) 85%, transparent);
+  color: var(--app-info);
+}
+
+.app-change-removed {
+  background: color-mix(in srgb, var(--app-danger-soft) 85%, transparent);
+  color: var(--app-danger);
+}
+
+.app-change-unchanged {
+  color: var(--app-text-muted);
+}
+
+/* Unsaved edits made in place stay in reach while the view scrolls (features/editing/). */
+.app-edit-session-bar {
+  position: sticky;
+  bottom: var(--app-space-2);
+  z-index: 20;
+  border-color: var(--app-info);
+  box-shadow: var(--app-shadow-lg);
+}
+
+.app-nav-item {
+  border: var(--app-border-width) solid transparent;
+  border-radius: var(--app-nav-radius);
+  color: var(--app-nav-text);
+  transition: background var(--app-transition), color var(--app-transition), border-color var(--app-transition), box-shadow var(--app-transition);
+}
+
+.app-nav-item:hover {
+  background: var(--app-nav-hover-bg);
+  color: var(--app-nav-hover-text);
+  border-color: var(--app-nav-hover-border);
+}
+
+.app-nav-item-active {
+  background: var(--app-nav-active-bg);
+  color: var(--app-nav-active-text);
+  border-color: var(--app-nav-active-border);
+  box-shadow: var(--app-nav-active-shadow);
+}
+
+.app-nav-indent {
+  border-left: var(--app-border-width) solid var(--app-border);
+}
+
+.app-progress-track {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--app-surface-muted);
+  overflow: hidden;
+}
+
+.app-progress-bar {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--app-accent);
+  transition: width var(--app-transition);
+}
+
+/* The one resize handle (ResizeHandle.tsx): a bar between two panes, or, as an edge, unseen over
+   a border such as the sidebar's (F138) until hovered, focused or dragged. */
+.app-resize-handle {
+  background: color-mix(in srgb, var(--app-border-strong) 70%, transparent);
+  transition: background var(--app-transition);
+}
+
+.app-resize-handle[data-look="edge"] {
+  background: transparent;
+}
+
+.app-resize-handle:hover,
+.app-resize-handle:focus-visible,
+.app-resize-handle[data-dragging] {
+  background: var(--app-accent);
+}
+
+
+/* A person's avatar in a circle (F14), from 16 to 48 px: the presence bar's, the account
+   menu's, the Thread messages' and the profile page's; 16 px as a badge on an agent's. */
+.app-avatar {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--app-surface-muted);
+}
+
+.app-avatar-xs {
+  width: 1rem;
+  height: 1rem;
+}
+
+.app-avatar-sm {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.app-avatar-md {
+  width: 2rem;
+  height: 2rem;
+}
+
+.app-avatar-lg {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* An agent's avatar beside its answer (F70): its mark on the accent colour, and the
+   person whose agent it is as a ringed badge at its lower right. */
+.app-avatar-agent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--app-accent);
+  color: var(--app-text-inverse);
+}
+
+.app-avatar-badge {
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.25rem;
+  box-shadow: 0 0 0 2px var(--app-surface);
+}
+
+/* On the coloured top bar a mid-tone avatar has no edge, so it is ringed in the bar's
+   text colour, which contrasts with the bar and with every avatar's ground. */
+.app-topbar-avatar .app-avatar {
+  box-shadow: 0 0 0 1.5px var(--app-topbar-control-text);
+}
+
+/* The generated avatar fills the circle; the uploaded picture covers it once loaded. */
+.app-avatar-generated,
+.app-avatar-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.app-avatar-picture {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.app-avatar-picture-loaded {
+  opacity: 1;
+}
+
+/* The picture editor's square: a round mask over the part kept (F14). */
+.app-avatar-crop {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--app-surface-muted);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.app-avatar-crop:active {
+  cursor: grabbing;
+}
+
+.app-avatar-crop::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 999px rgb(0 0 0 / 45%);
+  content: "";
+  pointer-events: none;
+}
+
+.app-avatar-crop-picture {
+  position: absolute;
+  max-width: none;
+}
+
+/* Who has a review open (curation-ui.md CU-10): avatars ringed in the page colour, so
+   overlapping ones stay apart in every theme. */
+.app-presence-avatar {
+  border: 2px solid var(--app-surface);
+}
+
+/* The review inbox (curation-ui.md CU-10): rows lift on hover, and why a change set is
+   here (a request, a send-back comment) reads as a quoted note. */
+.app-inbox-row {
+  transition: background var(--app-transition);
+}
+
+.app-inbox-row:hover {
+  background: var(--app-surface-muted);
+}
+
+.app-inbox-note {
+  border-left: 2px solid var(--app-border-strong);
+  padding-left: 0.5rem;
+  color: var(--app-text);
+}
+
+/* Source blocks (ui/content/source/): bounded, with a scrollbar wide enough to see and grab. */
+.app-source-scroll {
+  overflow: auto;
+  scrollbar-width: auto;
+  scrollbar-gutter: stable;
+}
+
+.app-source-scroll::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+/* F32: a connector entry point glows while the setup guide waits for this PC's connector. */
+.app-connector-glow {
+  animation: app-connector-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes app-connector-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--app-accent) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--app-accent) 35%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-connector-glow {
+    animation: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-accent) 45%, transparent);
+  }
+}

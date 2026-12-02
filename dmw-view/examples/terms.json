@@ -1,0 +1,3591 @@
+{
+ "terms": [
+  {
+   "iri": "http://purl.obolibrary.org/obo/IAO_0000112",
+   "kind": "annotation_property",
+   "labels": [
+    {
+     "text": "Verwendungsbeispiel",
+     "language": "de"
+    },
+    {
+     "text": "example of usage",
+     "language": "en"
+    }
+   ],
+   "definition": null,
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "http://purl.obolibrary.org/obo/IAO_0000115",
+   "kind": "annotation_property",
+   "labels": [
+    {
+     "text": "Definition",
+     "language": "de"
+    },
+    {
+     "text": "definition",
+     "language": "en"
+    }
+   ],
+   "definition": null,
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "http://purl.obolibrary.org/obo/IAO_0000118",
+   "kind": "annotation_property",
+   "labels": [
+    {
+     "text": "Alternatives Label",
+     "language": "de"
+    },
+    {
+     "text": "alternative label",
+     "language": "en"
+    }
+   ],
+   "definition": null,
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "http://purl.obolibrary.org/obo/IAO_0100001",
+   "kind": "annotation_property",
+   "labels": [
+    {
+     "text": "ersetzender Begriff",
+     "language": "de"
+    },
+    {
+     "text": "term replaced by",
+     "language": "en"
+    }
+   ],
+   "definition": "Points from a deprecated (owl:deprecated) term to the term that replaces it.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "http://purl.org/spar/fabio/Excerpt",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Excerpt (FaBiO)",
+     "language": "en"
+    }
+   ],
+   "definition": null,
+   "parents": [
+    "http://purl.org/vocab/frbr/core#Expression"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "http://purl.org/vocab/frbr/core#Expression",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Expression (FRBR)",
+     "language": "en"
+    }
+   ],
+   "definition": null,
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Faktoid-Kern-Ontologie",
+     "language": "de"
+    },
+    {
+     "text": "Factoid Core Ontology",
+     "language": "en"
+    }
+   ],
+   "definition": null,
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#Actor",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Akteur",
+     "language": "de"
+    },
+    {
+     "text": "Actor",
+     "language": "en"
+    }
+   ],
+   "definition": "This class comprises people, either individually or in groups, who have the potential to perform intentional actions of kinds for which someone may be held responsible.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#ActorRole",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Akteur-Rolle",
+     "language": "de"
+    },
+    {
+     "text": "Actor Role",
+     "language": "en"
+    }
+   ],
+   "definition": "An abstract, socially or institutionally constituted position which an actor can occupy and to which rights, duties, activities, or revenues are typically attached. A role is distinct from its incumbent and from the act of taking it on: it persists as a stable entity regardless of whether it is currently held, vacant, or held only as an expectancy.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#Assertion",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Aussage",
+     "language": "de"
+    },
+    {
+     "text": "Assertion",
+     "language": "en"
+    }
+   ],
+   "definition": "A modelled assertion or claim about a matter. An assertion separates the claim made in a source or contextual setting from the event or state to which it refers. This allows competing, uncertain, or differently interpreted statements to be documented side by side.",
+   "parents": [
+    "http://www.w3.org/ns/prov#Entity"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#CoherenceContext",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Kohärenzkontext",
+     "language": "de"
+    },
+    {
+     "text": "Coherence Context",
+     "language": "en"
+    }
+   ],
+   "definition": "A discourse unit within which referential coherence devices operate reliably — anaphora, abbreviated back-references (dictus/d., idem, prefatus, ut supra), and the local bundling of mentions into a discourse entity. Domain ontologies specialize this class to their concrete discourse units (in the RG: the petitioner's vita).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#CoreferentMention",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Koreferente Erwähnung",
+     "language": "de"
+    },
+    {
+     "text": "Coreferent Mention",
+     "language": "en"
+    }
+   ],
+   "definition": "A back-referring expression — personal pronouns (he, they), demonstratives, or abbreviated forms such as dictus/d., idem, prefatus, ut prius/ut supra — pointing back to an antecedent mention within the same discourse unit (in the RG: the same petitioner's vita). The antecedent is given via fco:hasAntecedent.",
+   "parents": [
+    "https://hisqu.de/fco#Mention"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#EntityAttestation",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Entitätsattestation",
+     "language": "de"
+    },
+    {
+     "text": "Entity Attestation",
+     "language": "en"
+    }
+   ],
+   "definition": "The revisable claim that a set of mentions introduces one and the same discourse entity within a coherent text fragment or refers to it. The attestation asserts a source-near interpreted proxy entity (fco:attestsEntity) whose typing (fco:Person, benefice, church …) carries the entity kind.",
+   "parents": [
+    "https://hisqu.de/fco#Factoid"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#EntityEvidenceSet",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Entitätsevidenzmenge",
+     "language": "de"
+    },
+    {
+     "text": "Entity Evidence Set",
+     "language": "en"
+    }
+   ],
+   "definition": "A revisable evidence cluster grouping one or more entity attestations as evidence for one putative source-near entity, including across multiple fragments or regesta. The entity kind is carried by the entity linked via fco:evidencesEntity, not by subclasses of the evidence set.",
+   "parents": [
+    "https://hisqu.de/fco#Assertion"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#EntityIdentificationAssertion",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Entitätsidentifikations-Aussage",
+     "language": "de"
+    },
+    {
+     "text": "Entity Identification Assertion",
+     "language": "en"
+    }
+   ],
+   "definition": "A reified interpretation identifying an EntityEvidenceSet with a canonical or external entity (e.g. local authority record, FactGrid, GND, Wikidata). The identification itself carries provenance and lifecycle status and must not be replaced by owl:sameAs on the evidence set.",
+   "parents": [
+    "https://hisqu.de/fco#Assertion"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#Event",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Ereignis",
+     "language": "de"
+    },
+    {
+     "text": "Event",
+     "language": "en"
+    }
+   ],
+   "definition": "An occurrence asserted by or related to a factoid. Events may be legal, administrative, or biographical in nature. The source-near claim about an event is documented on the factoid; the event itself may be used for consolidated or inferred historical modelling.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#ExplicitMention",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Explizite Erwähnung",
+     "language": "de"
+    },
+    {
+     "text": "Explicit Mention",
+     "language": "en"
+    }
+   ],
+   "definition": "A mention via a canonical surface form: proper name, established title, or recognized designation (e.g. \"Albertus\", \"can. et preb. Bremen.\").",
+   "parents": [
+    "https://hisqu.de/fco#Mention"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#ExtractedContent",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Extrahierter Inhalt",
+     "language": "de"
+    },
+    {
+     "text": "Extracted Content",
+     "language": "en"
+    }
+   ],
+   "definition": "A content-bearing node that is the artefact of a hermeneutical process over a source text — the documented, interpretive derivation of content from text, whether performed by a human, an LLM, or an algorithm. Definitionally text-bound are mentions (fco:Mention), factoids (fco:Factoid), and entity attestations (fco:EntityAttestation).",
+   "parents": [
+    "http://www.w3.org/ns/prov#Entity"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#Factoid",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Faktoid",
+     "language": "de"
+    },
+    {
+     "text": "Factoid",
+     "language": "en"
+    }
+   ],
+   "definition": "A source-near claim derived from a citable unit of a source text. A factoid bundles what the source asserts about a matter — an event, its dating, and its participants, or the introduction or resumption of a discourse entity by a set of mentions (fco:EntityAttestation) — without directly treating those statements as historically certain facts.",
+   "parents": [
+    "https://hisqu.de/fco#Assertion",
+    "https://hisqu.de/fco#ExtractedContent"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#Fragment",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Fragment",
+     "language": "de"
+    },
+    {
+     "text": "Fragment",
+     "language": "en"
+    }
+   ],
+   "definition": "An arbitrarily small, citable unit of text from any source document. Fragments can include entire documents, paragraphs, sentences, clauses, or even individual words or characters. They serve for the precise location of statements, events, or actors within a source text.",
+   "parents": [
+    "http://purl.org/spar/fabio/Excerpt",
+    "http://www.w3.org/ns/prov#Entity"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#Group",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Gruppe",
+     "language": "de"
+    },
+    {
+     "text": "Group",
+     "language": "en"
+    }
+   ],
+   "definition": "This class comprises groups of people who have the potential to perform intentional actions of kinds for which someone may be held responsible.",
+   "parents": [
+    "https://hisqu.de/fco#Actor"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#ImplicitMention",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Implizite Erwähnung",
+     "language": "de"
+    },
+    {
+     "text": "Implicit Mention",
+     "language": "en"
+    }
+   ],
+   "definition": "A mention referring to a specific, in-principle identifiable entity descriptively or relationally, without naming it — in the RG e.g. the husband in \"Anna ux.\": individuated purely relationally (CQ-A6).",
+   "parents": [
+    "https://hisqu.de/fco#Mention"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#Institution",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Institution",
+     "language": "de"
+    },
+    {
+     "text": "Institution",
+     "language": "en"
+    }
+   ],
+   "definition": "This class comprises institutions that have the potential to perform intentional actions of kinds for which someone may be held responsible.",
+   "parents": [
+    "https://hisqu.de/fco#Actor"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#Mention",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Erwähnung",
+     "language": "de"
+    },
+    {
+     "text": "Mention",
+     "language": "en"
+    }
+   ],
+   "definition": "A surface form in a source text fragment referring to an entity (person, benefice, church, place …). Mentions are dual-typed as oa:Annotation (anchoring via oa:hasTarget with TextQuote/TextPositionSelector) and as extraction products (PROV provenance, status lifecycle). The entity kind follows from the typing of the attested entity, not from mention subclasses.",
+   "parents": [
+    "http://www.w3.org/ns/oa#Annotation",
+    "https://hisqu.de/fco#ExtractedContent"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#Participation",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Beteiligung",
+     "language": "de"
+    },
+    {
+     "text": "Participation",
+     "language": "en"
+    }
+   ],
+   "definition": "An event-specific participation of an actor in a particular role. Participations mediate between events and actors so that roles are modelled in the context of a particular event.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#Person",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Person",
+     "language": "de"
+    },
+    {
+     "text": "Person",
+     "language": "en"
+    }
+   ],
+   "definition": "This class comprises people who have the potential to perform intentional actions of kinds for which someone may be held responsible.",
+   "parents": [
+    "https://hisqu.de/fco#Actor"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#Place",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Ort",
+     "language": "de"
+    },
+    {
+     "text": "Place",
+     "language": "en"
+    }
+   ],
+   "definition": "This class comprises extensions in the natural space in which we live, particularly on the surface of the Earth, in the purely physical sense: independent of temporal phenomena and matter. They can be used to describe the physical location of things or phenomena or other areas of interest. Geometrically, instances of this class form single contiguous surfaces or a finite aggregation of separate surfaces in space, each of which is contiguous in itself. They may have fuzzy boundaries.",
+   "parents": [
+    "http://www.w3.org/2002/07/owl#Thing"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#State",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Zustand",
+     "language": "de"
+    },
+    {
+     "text": "State",
+     "language": "en"
+    }
+   ],
+   "definition": "A condition asserted by a factoid. States describe conditions or situations that persist over a period of time, as distinct from punctual events. The source-near claim about a state is documented on the factoid.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#VariantNameUsageAssertion",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Namensvariantenverwendungs-Aussage",
+     "language": "de"
+    },
+    {
+     "text": "VariantNameUsageAssertion",
+     "language": "en"
+    }
+   ],
+   "definition": "An interpretation associating a historical person with a variant name form attested for them in a source. The assertion goes beyond the bare source text (it identifies person and variant) and is attributed to a specific agent.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#acknowledges",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "erkennt an",
+     "language": "de"
+    },
+    {
+     "text": "acknowledges",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an act to a state or event that it presupposes or explicitly recognises as given, e.g. as the ground or precondition of the act. The relation is asserted content; it does not transfer a source-associated date to the acknowledged circumstance.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#asserts",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "behauptet",
+     "language": "de"
+    },
+    {
+     "text": "asserts",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an assertion to the matter it claims to describe.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#assertsEvent",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "behauptet Ereignis",
+     "language": "de"
+    },
+    {
+     "text": "asserts event",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an assertion to an event asserted or described by it.",
+   "parents": [
+    "https://hisqu.de/fco#asserts"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#assertsState",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "behauptet Zustand",
+     "language": "de"
+    },
+    {
+     "text": "asserts state",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an assertion to a state asserted or described by it.",
+   "parents": [
+    "https://hisqu.de/fco#asserts"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#attestsEntity",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "attestiert Entität",
+     "language": "de"
+    },
+    {
+     "text": "attests entity",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an entity attestation to the source-near proxy entity it introduces. Replaces the earlier use of generic fco:asserts for this purpose.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#evidencesEntity",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "belegt Entität",
+     "language": "de"
+    },
+    {
+     "text": "evidences entity",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an EntityEvidenceSet to the source-near entity evidenced by the cluster. No range is stated: the entity kind is typed on the target entity itself.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#hasAntecedent",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Antezedens",
+     "language": "de"
+    },
+    {
+     "text": "has antecedent",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a coreferent mention to the antecedent mention to which it refers back within the same discourse unit.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#hasAssertion",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Aussage",
+     "language": "de"
+    },
+    {
+     "text": "has assertion",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a citable source unit to a factoid derived from its content.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#hasCoherenceContext",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Kohärenzkontext",
+     "language": "de"
+    },
+    {
+     "text": "has coherence context",
+     "language": "en"
+    }
+   ],
+   "definition": "Locates a mention or entity attestation in the discourse unit within which its referential coherence holds. The domain is deliberately left open (pay-as-you-go); intended subjects are fco:Mention and fco:EntityAttestation. The context is coarser than the source pointer: fco:hasSource points at the fragment (head, regest), hasCoherenceContext at the enclosing discourse unit (in the RG: the vita).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#hasEvidenceAttestation",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Evidenzattestation",
+     "language": "de"
+    },
+    {
+     "text": "has evidence attestation",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an EntityEvidenceSet to a local EntityAttestation that serves as evidence for the entity cluster.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#hasParticipation",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Beteiligung",
+     "language": "de"
+    },
+    {
+     "text": "has participation",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an event or state to a participation that describes the participating actor and their contextual role.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#hasSource",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Quelle",
+     "language": "de"
+    },
+    {
+     "text": "has source",
+     "language": "en"
+    }
+   ],
+   "definition": "Links extracted content (a mention, a factoid, or an entity attestation) to the citable source unit from which it was derived.",
+   "parents": [
+    "http://www.w3.org/ns/prov#wasDerivedFrom"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#identifiedFrom",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "identifiziert aus",
+     "language": "de"
+    },
+    {
+     "text": "identified from",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an EntityIdentificationAssertion to the EntityEvidenceSet from which the identification proceeds.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#identifiedWith",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "identifiziert mit",
+     "language": "de"
+    },
+    {
+     "text": "identified with",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an EntityIdentificationAssertion to the canonical or external entity with which the evidence set is identified.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#inRole",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "in Rolle",
+     "language": "de"
+    },
+    {
+     "text": "in role",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a participation to the role in which the actor appears in this specific event or state. The role is therefore contextual and is not modelled as a global attribute of the actor.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#initiates",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "leitet ein",
+     "language": "de"
+    },
+    {
+     "text": "initiates",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an event to a state it brings about: the state begins with the event.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#nameMentioned",
+   "kind": "datatype_property",
+   "labels": [
+    {
+     "text": "genannter Name",
+     "language": "de"
+    },
+    {
+     "text": "name mentioned",
+     "language": "en"
+    }
+   ],
+   "definition": "The name form occurring in the source text in an explicit mention. This property remains as a specialization of fco:surfaceForm for legacy person-name data.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#participatingActor",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "beteiligter Akteur",
+     "language": "de"
+    },
+    {
+     "text": "participating actor",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a participation to the actor who acts, is affected, or otherwise participates through that participation.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#preferredNameForThePerson",
+   "kind": "datatype_property",
+   "labels": [
+    {
+     "text": "bevorzugter Name",
+     "language": "de"
+    },
+    {
+     "text": "preferred name",
+     "language": "en"
+    }
+   ],
+   "definition": "The preferred or canonical name of a person as established in research or cataloguing.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#refersToEntityAttestation",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "verweist auf Entitätsattestation",
+     "language": "de"
+    },
+    {
+     "text": "refers to entity attestation",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a mention to the entity attestation that bundles it.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#surfaceForm",
+   "kind": "datatype_property",
+   "labels": [
+    {
+     "text": "Oberflächenform",
+     "language": "de"
+    },
+    {
+     "text": "surface form",
+     "language": "en"
+    }
+   ],
+   "definition": "The character string of the mention as occurring in the source text, diplomatically faithful.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#terminates",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "beendet",
+     "language": "de"
+    },
+    {
+     "text": "terminates",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an event to a state it ends: the state holds up to the event and no longer afterwards.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#usesEntityEvidenceSet",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "verwendet Entitätsevidenzmenge",
+     "language": "de"
+    },
+    {
+     "text": "uses entity evidence set",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an assertion, especially a propositional factoid node, to an EntityEvidenceSet whose source-near entity is used in the asserted event or state structure.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#variantNameForThePerson",
+   "kind": "datatype_property",
+   "labels": [
+    {
+     "text": "Namensvariante",
+     "language": "de"
+    },
+    {
+     "text": "variant name",
+     "language": "en"
+    }
+   ],
+   "definition": "An alternative or historically attested name form of a person, documented alongside the preferred name.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#variantNameUsed",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "verwendete Namensvariante",
+     "language": "de"
+    },
+    {
+     "text": "variant name used",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a VariantNameUsageAssertion to the explicit mention that holds the source evidence for the variant name form.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fco#variantNameUsedBy",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "Namensvariante verwendet von",
+     "language": "de"
+    },
+    {
+     "text": "variant name used by",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a VariantNameUsageAssertion to the historical person to whom the variant name form is attributed.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#Adjudication",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Adjudikation",
+     "language": "de"
+    },
+    {
+     "text": "Adjudication",
+     "language": "en"
+    }
+   ],
+   "definition": "A documented decision over competing assertions (competing readings of the same text span, human–machine disagreement). Adjudication nodes are minted only on conflict (pay-as-you-go); the decision sets the status of the assertions involved (accepted → validated, others → rejected) without deleting the losing assertions.",
+   "parents": [
+    "http://www.w3.org/ns/prov#Activity"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#AssertionStatus",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Aussagenstatus",
+     "language": "de"
+    },
+    {
+     "text": "Assertion Status",
+     "language": "en"
+    }
+   ],
+   "definition": "Controlled vocabulary for the lifecycle of an assertion: candidate, validated, rejected, superseded. Modelled as individuals so that export retains status as explicit source-reading metadata, separately from historical assessment.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#DateRole",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Datumsrolle",
+     "language": "de"
+    },
+    {
+     "text": "date role",
+     "language": "en"
+    }
+   ],
+   "definition": "Controlled vocabulary for the documentary position of a date expression within its source unit (e.g. the date at the end of a regest). Modelled as individuals; a corpus's individuals live in its domain module (for the RG: rgo:terminal-date, rgo:expedition-date).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#ExtractionRun",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Extraktionslauf",
+     "language": "de"
+    },
+    {
+     "text": "Extraction Run",
+     "language": "en"
+    }
+   ],
+   "definition": "A single, configuration-identified run of an extraction pipeline (LLM inference, NER, entity linking, or human annotation) that generates assertions (fco:Assertion). Human and machine assertors are modelled uniformly as agents of extraction runs.",
+   "parents": [
+    "http://purl.org/emmedi/hico/InterpretationAct",
+    "http://www.w3.org/ns/prov#Activity"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#accepts",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "akzeptiert",
+     "language": "de"
+    },
+    {
+     "text": "accepts",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an adjudication to the accepted assertion. As a subproperty of fcx:adjudicates the accepted assertion is automatically among those adjudicated.",
+   "parents": [
+    "https://hisqu.de/fcx#adjudicates"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#adjudicates",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "adjudiziert",
+     "language": "de"
+    },
+    {
+     "text": "adjudicates",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an adjudication to each of the competing assertions decided over (at least two).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#candidate",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Kandidat",
+     "language": "de"
+    },
+    {
+     "text": "candidate",
+     "language": "en"
+    }
+   ],
+   "definition": "Status of an assertion that has been produced but not yet reviewed.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#contentDate",
+   "kind": "datatype_property",
+   "labels": [
+    {
+     "text": "Inhaltsdatum",
+     "language": "de"
+    },
+    {
+     "text": "content date",
+     "language": "en"
+    }
+   ],
+   "definition": "The date for which an assertion claims that a state held or an event occurred, as an EDTF literal. The date is claimed like the rest of the assertion and may be just as inaccurate.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#dateCalendar",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "Kalender der Datumsangaben",
+     "language": "de"
+    },
+    {
+     "text": "calendar of dates",
+     "language": "en"
+    }
+   ],
+   "definition": "The calendar of a documented date as a temporal reference system. It does not alter the meaning of a standardized literal datatype. Preserve non-Gregorian dates as original expressions and structured components with an explicit reference system.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#dateRecord",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Datumsangabe",
+     "language": "de"
+    },
+    {
+     "text": "date record",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a source unit to a date expression transmitted in it or supplied editorially with it, structured as a time:GeneralDateTimeDescription with its calendar (time:hasTRS), original expression (fcx:originalExpression) and role (fcx:dateRole).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#dateRole",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "Datumsrolle",
+     "language": "de"
+    },
+    {
+     "text": "date role",
+     "language": "en"
+    }
+   ],
+   "definition": "States the documentary position of a date record within its source unit.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#hasStatus",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Status",
+     "language": "de"
+    },
+    {
+     "text": "has status",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an assertion to its current lifecycle status. Every assertion is born a candidate; status transitions are documented by adjudication or validation activities.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#julianCalendar",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Julianischer Kalender",
+     "language": "de"
+    },
+    {
+     "text": "Julian calendar",
+     "language": "en"
+    }
+   ],
+   "definition": "The Julian calendar as a temporal reference system (time:TRS).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#originalExpression",
+   "kind": "datatype_property",
+   "labels": [
+    {
+     "text": "Originalausdruck",
+     "language": "de"
+    },
+    {
+     "text": "original expression",
+     "language": "en"
+    }
+   ],
+   "definition": "The date expression exactly as it stands in the source, including editorial signs (e.g. angle brackets for conjectured dates).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#parameterSettings",
+   "kind": "datatype_property",
+   "labels": [
+    {
+     "text": "Parametereinstellungen",
+     "language": "de"
+    },
+    {
+     "text": "parameter settings",
+     "language": "en"
+    }
+   ],
+   "definition": "Serialized inference or tool parameters of the run (e.g. \"temperature=0.0; max_tokens=4096\").",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#promptVersion",
+   "kind": "datatype_property",
+   "labels": [
+    {
+     "text": "Prompt-Version",
+     "language": "de"
+    },
+    {
+     "text": "prompt version",
+     "language": "en"
+    }
+   ],
+   "definition": "Version identifier of the prompt template or annotation guideline of the run.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#rejected",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "verworfen",
+     "language": "de"
+    },
+    {
+     "text": "rejected",
+     "language": "en"
+    }
+   ],
+   "definition": "Status of an assertion rejected on review as an incorrect reading; it is retained.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#sourceMarkedUncertain",
+   "kind": "datatype_property",
+   "labels": [
+    {
+     "text": "quellenseitig als unsicher markiert",
+     "language": "de"
+    },
+    {
+     "text": "marked uncertain by the source",
+     "language": "en"
+    }
+   ],
+   "definition": "True if the source itself marks the asserted matter as uncertain or conjectural (in the RG e.g. editorial angle brackets and question marks). Source-level uncertainty is claim content.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#statedDate",
+   "kind": "datatype_property",
+   "labels": [
+    {
+     "text": "quellenassoziiertes Datum",
+     "language": "de"
+    },
+    {
+     "text": "source-associated date",
+     "language": "en"
+    }
+   ],
+   "definition": "The date of a source unit, such as a regest, as an EDTF literal, transmitted or supplied editorially. It only shows that its claims were made as true around that time. When the claimed matter held or happened may differ from it by a few days, a month, or more. It is stored on the source unit and retrieved through fco:hasSource, not repeated on each factoid.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#superseded",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "ersetzt",
+     "language": "de"
+    },
+    {
+     "text": "superseded",
+     "language": "en"
+    }
+   ],
+   "definition": "Status of an assertion replaced by a successor assertion (fcx:supersededBy); it is retained.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#supersededBy",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "ersetzt durch",
+     "language": "de"
+    },
+    {
+     "text": "superseded by",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a superseded assertion to its successor. Supersession is revision without deletion: the old assertion receives status fcx:superseded and remains in the graph.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/fcx#validated",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "validiert",
+     "language": "de"
+    },
+    {
+     "text": "validated",
+     "language": "en"
+    }
+   ],
+   "definition": "Status of an assertion accepted on review as a correct reading.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "fco_extraction.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Repertorium Germanicum Kernontologie",
+     "language": "de"
+    },
+    {
+     "text": "Repertorium Germanicum Core Ontology",
+     "language": "en"
+    }
+   ],
+   "definition": null,
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#AnnateObligationEvent",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Annatenobligation",
+     "language": "de"
+    },
+    {
+     "text": "annate obligation",
+     "language": "en"
+    }
+   ],
+   "definition": "The obligation of a cleric towards the Apostolic Camera to pay annates for a benefice (RG formula: \"oblig. sup. annat.\"). An obligation is not a payment: a payment is assumed only where a separate payment note says so (rgo:AnnatePaymentEvent).",
+   "parents": [
+    "https://hisqu.de/fco#Event"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#AnnatePaymentEvent",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Annatenzahlung",
+     "language": "de"
+    },
+    {
+     "text": "annate payment",
+     "language": "en"
+    }
+   ],
+   "definition": "The payment (solutio) of annates for a benefice to the Apostolic Camera (RG formulas: \"solv. ... pro annata\", \"solv. ... pro compositione ann.\"). The mere obligation to pay is an rgo:AnnateObligationEvent.",
+   "parents": [
+    "https://hisqu.de/fco#Event"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#Benefice",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Pfründe",
+     "language": "de"
+    },
+    {
+     "text": "benefice",
+     "language": "en"
+    }
+   ],
+   "definition": "An ecclesiastical office with attached revenues, tied to an institution, which only one person can hold at any given time (e.g. canonry and prebend, provostship, vicarage, parish church). Benefices are named entities: like persons and churches they are identified via mentions, entity attestations (fco:EntityAttestation), entity evidence sets (fco:EntityEvidenceSet), and reified identification assertions (fco:EntityIdentificationAssertion) — source-near proxy benefices per attestation context, canonical benefices as identification targets.",
+   "parents": [
+    "https://hisqu.de/fco#ActorRole"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#BeneficeExpectancyState",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Pfründenanwartschaft",
+     "language": "de"
+    },
+    {
+     "text": "Benefice expectancy",
+     "language": "en"
+    }
+   ],
+   "definition": "The state of holding an expectancy to a benefice that is not yet vacant or not yet determined (expectancy, reservation). Unlike a title it is directed at a future vacancy; the role may therefore be a benefice determined only by kind (e.g. a benefice in the collation of an abbot).",
+   "parents": [
+    "https://hisqu.de/rgo#BeneficeRelationState"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#BeneficeHoldingState",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Pfründenbesitz",
+     "language": "de"
+    },
+    {
+     "text": "Benefice holding",
+     "language": "en"
+    }
+   ],
+   "definition": "The state of a person actually holding a benefice (ius in re), as claimed in an RG structural element — typically in the non-obstance clause (\"n. o.\") of a provision or in the petitioner's office title. The holder is attached via fco:hasParticipation in the role of the benefice.",
+   "parents": [
+    "https://hisqu.de/rgo#BeneficeRelationState"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#BeneficeLitigationState",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Pfründenstreit",
+     "language": "de"
+    },
+    {
+     "text": "Benefice litigation",
+     "language": "en"
+    }
+   ],
+   "definition": "The state of pursuing a contested claim to a benefice in court. The lawsuit itself is a rgo:LitigationEvent; the state is what a source asserts when it mentions a pending dispute.",
+   "parents": [
+    "https://hisqu.de/rgo#BeneficeRelationState"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#BeneficeRelationState",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Pfründenbeziehung",
+     "language": "de"
+    },
+    {
+     "text": "Benefice relation",
+     "language": "en"
+    }
+   ],
+   "definition": "A state in which a person stands in a legal relation to a benefice: title, expectancy, litigation, or holding. The person is attached via fco:hasParticipation in the role of the benefice; the kind of relation is given by the subclass.",
+   "parents": [
+    "https://hisqu.de/fco#State"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#BeneficeTitleState",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Pfründentitel",
+     "language": "de"
+    },
+    {
+     "text": "Benefice title",
+     "language": "en"
+    }
+   ],
+   "definition": "The state of holding a legal title to a specific benefice (ius ad rem): the person may claim the benefice but does not thereby hold it. Typically initiated by a grant (rgo:ProvisionEvent fco:initiates).",
+   "parents": [
+    "https://hisqu.de/rgo#BeneficeRelationState"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#BeneficeValueState",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Pfründenschätzwert",
+     "language": "de"
+    },
+    {
+     "text": "benefice valuation",
+     "language": "en"
+    }
+   ],
+   "definition": "The state of a benefice having an estimated annual income of a certain amount, as asserted by a factoid. The benefice is given with rgo:valuedBenefice, the amount with rgo:estimatedValue.",
+   "parents": [
+    "https://hisqu.de/fco#State"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#CurialUnitOfTransmission",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Kuriale Überlieferungseinheit",
+     "language": "de"
+    },
+    {
+     "text": "Curial Unit of Transmission",
+     "language": "en"
+    }
+   ],
+   "definition": "A concrete unit of the transmission of records of the papal curia whose content is processed in one or more entries of the Repertorium Germanicum: e.g. a register series, a register volume, or an entry within it (after the historians' ontology, Kuriale Überlieferungseinheit). Units can be nested (frbr:partOf). Shelfmark and folio identify the unit but are not the unit itself. Secondary literature and editions are not curial units of transmission.",
+   "parents": [
+    "https://hisqu.de/fco#Fragment"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_bibliography.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#Currency",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Währung",
+     "language": "de"
+    },
+    {
+     "text": "Currency",
+     "language": "en"
+    }
+   ],
+   "definition": "A money of account or coin currency in which payments are stated in the RG. Modelled as a value vocabulary of individuals (like rgo:MaritalStatus).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#Diocesis",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Diözese",
+     "language": "de"
+    },
+    {
+     "text": "Diocese",
+     "language": "en"
+    }
+   ],
+   "definition": "This class comprises the dioceses that are mentioned in the regesta of the Repertorium Germanicum as places of origin or activity of persons or as locations of events.",
+   "parents": [
+    "https://hisqu.de/fco#Place"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_geo.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#DispensationEvent",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Dispens",
+     "language": "de"
+    },
+    {
+     "text": "Dispensation",
+     "language": "en"
+    }
+   ],
+   "definition": "A papal exemption from a norm of canon law, as documented in an RG structural element — in benefice matters typically the permission to retain incompatible benefices together (\"cum disp. retin.\"). The benefices concerned are attached via fco:hasParticipation in their roles.",
+   "parents": [
+    "https://hisqu.de/fco#Event"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#EcclesiasticalInstitution",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Kirchliche Institution",
+     "language": "de"
+    },
+    {
+     "text": "Ecclesiastical Institution",
+     "language": "en"
+    }
+   ],
+   "definition": "An institution within the Christian church serving a spiritual purpose — collegiate church, cathedral chapter, monastery, parish church as a corporate body. As an fco:Institution it is an actor, not a building or place.",
+   "parents": [
+    "https://hisqu.de/fco#Institution"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#EcclesiasticalStatus",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Kirchlicher Stand",
+     "language": "de"
+    },
+    {
+     "text": "ecclesiastical status",
+     "language": "en"
+    }
+   ],
+   "definition": "The division of the faithful by their standing in the church: layman or cleric. Modelled as roles (like rgo:MaritalStatus): in an ecclesiastical status state the status is the role of the participation (fco:inRole).",
+   "parents": [
+    "https://hisqu.de/fco#ActorRole"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#EcclesiasticalStatusState",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Kirchlicher Stand (Zustand)",
+     "language": "de"
+    },
+    {
+     "text": "ecclesiastical status state",
+     "language": "en"
+    }
+   ],
+   "definition": "The state of a person belonging to an ecclesiastical status, as asserted by a factoid. The person is attached via fco:hasParticipation, with the status as the role (fco:inRole rgo:cleric); a stated diocese via rgo:incardinatedIn.",
+   "parents": [
+    "https://hisqu.de/fco#State"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#HolyOrder",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Weihegrad",
+     "language": "de"
+    },
+    {
+     "text": "holy order",
+     "language": "en"
+    }
+   ],
+   "definition": "A grade of the ecclesiastical ordo by which a cleric receives the capacity to exercise the power of orders. Modelled as roles, divided into major and minor orders: in an ordination state the order is the role of the participation (fco:inRole).",
+   "parents": [
+    "https://hisqu.de/fco#ActorRole"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#IndulgenceEvent",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Ablassgewährung",
+     "language": "de"
+    },
+    {
+     "text": "grant of indulgence",
+     "language": "en"
+    }
+   ],
+   "definition": "The grant of an indulgence by the papal curia to one or more petitioners, as documented in an RG structural element. Covers plenary indulgences (including in mortis articulo) as well as partial indulgences.",
+   "parents": [
+    "https://hisqu.de/fco#Event"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#LegalClause",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Rechtsklausel",
+     "language": "de"
+    },
+    {
+     "text": "Legal clause",
+     "language": "en"
+    }
+   ],
+   "definition": "A clause of a legal act (e.g. a letter of grace) that qualifies its legal effect, for instance by granting it notwithstanding conflicting rules or circumstances.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#LitigationEvent",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Rechtsstreit",
+     "language": "de"
+    },
+    {
+     "text": "Litigation",
+     "language": "en"
+    }
+   ],
+   "definition": "A lawsuit, as documented in an RG structural element (RG formulas: \"proc. de\", \"sup. qua litig. contra\", \"n. o. lite sup.\"). The subject of the dispute (usually a benefice) is given with rgo:hasLitigationSubject; the parties are attached via fco:hasParticipation in the role rgo:litigant or, where the source says so, rgo:plaintiff or rgo:defendant.",
+   "parents": [
+    "https://hisqu.de/fco#Event"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#MajorOrder",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Höhere Weihe",
+     "language": "de"
+    },
+    {
+     "text": "major order",
+     "language": "en"
+    }
+   ],
+   "definition": "The major orders: subdiaconate, diaconate, and priesthood.",
+   "parents": [
+    "https://hisqu.de/rgo#HolyOrder"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#MaritalStatus",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Familienstand",
+     "language": "de"
+    },
+    {
+     "text": "marital status",
+     "language": "en"
+    }
+   ],
+   "definition": "The marital status of a person (after rg_ontology :Familienstand), modelled as a role (fco:ActorRole): in a one-person marital status state the status is the role of the person's participation (fco:inRole). Modelled as individuals so that they can be exported as values.",
+   "parents": [
+    "https://hisqu.de/fco#ActorRole"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#MaritalStatusState",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Familienstandszustand",
+     "language": "de"
+    },
+    {
+     "text": "marital status state",
+     "language": "en"
+    }
+   ],
+   "definition": "The state of a person having a particular marital status, as asserted by a factoid. The person is attached via fco:hasParticipation, with the marital status as the role (\"cler. non coniugatus\": fco:inRole rgo:unmarried). A marriage between two named persons is an rgo:Marriage with the roles husband and wife. Factoid-ready version of the reference ontology's direct property :hat_Familienstand.",
+   "parents": [
+    "https://hisqu.de/fco#State"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#Marriage",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Ehe",
+     "language": "de"
+    },
+    {
+     "text": "marriage",
+     "language": "en"
+    }
+   ],
+   "definition": "Marriage is an ecclesiastically recognised and regulated union between a man and a woman, understood as a lasting personal relationship with specific rights and duties (after rg_ontology :Ehe). Modelled as a state: the spouses are attached via fco:hasParticipation in the husband/wife roles.",
+   "parents": [
+    "https://hisqu.de/rgo#MaritalStatusState"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#MinorOrder",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Niedere Weihe",
+     "language": "de"
+    },
+    {
+     "text": "minor order",
+     "language": "en"
+    }
+   ],
+   "definition": "The minor orders: porter, lector, exorcist, and acolyte.",
+   "parents": [
+    "https://hisqu.de/rgo#HolyOrder"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#MonetaryAmount",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Geldsumme",
+     "language": "de"
+    },
+    {
+     "text": "monetary amount",
+     "language": "en"
+    }
+   ],
+   "definition": "A sum of money stated in a currency: a number (rgo:amount) in a currency (rgo:currency).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#NonObstanceClause",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Non-Obstanz",
+     "language": "de"
+    },
+    {
+     "text": "Non-obstance clause",
+     "language": "en"
+    }
+   ],
+   "definition": "A clause by which a legal act is granted notwithstanding (non obstante) named circumstances or rules (rgo:notwithstanding). The named circumstances remain unaffected by the new claim, for example a provision. The clause names them explicitly as circumstances that do not stand in its way.",
+   "parents": [
+    "https://hisqu.de/rgo#LegalClause"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#OrdinationState",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Weihestand",
+     "language": "de"
+    },
+    {
+     "text": "ordination state",
+     "language": "en"
+    }
+   ],
+   "definition": "The state of a person having a particular holy order, as asserted by a factoid. The person is attached via fco:hasParticipation, with the order as the role (fco:inRole rgo:priest); a stated diocese via rgo:incardinatedIn.",
+   "parents": [
+    "https://hisqu.de/fco#State"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#PetitionerVita",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Petentenvita",
+     "language": "de"
+    },
+    {
+     "text": "Petitioner Vita",
+     "language": "en"
+    }
+   ],
+   "definition": "A collection of regesta for one petitioner or one group of petitioners. Apart from exceptions in RG 1 it consists of a head and at least one regest (after the historians' ontology, Petentenvita).",
+   "parents": [
+    "https://hisqu.de/fco#CoherenceContext",
+    "https://hisqu.de/rgo#RGStructuralElement"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_bibliography.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#PetitionerVitaHead",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Kopf der Petentenvita",
+     "language": "de"
+    },
+    {
+     "text": "head of petitioner vita",
+     "language": "en"
+    }
+   ],
+   "definition": "A discrete structural element of the petitioner vita containing the biographical and social information about the petitioner.",
+   "parents": [
+    "https://hisqu.de/rgo#RGStructuralElement"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_bibliography.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#ProvisionEvent",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Provision",
+     "language": "de"
+    },
+    {
+     "text": "papal provision",
+     "language": "en"
+    }
+   ],
+   "definition": "The papal grant (provision) of a benefice or office to a petitioner, as documented in an RG structural element (RG formulas: \"de prov.\", \"de prov. si neutri\", \"de nova prov.\"): the petition was granted or the letter of grace was issued. Its legal interpretation concerns title (ius ad rem), not evidence of possession (ius in re). A separate title state and fco:initiates are optional representations of supported or separately interpreted content, not automatic extraction requirements. Whether the title was ever enforced is not stated by the regest; a holding must be attested separately or inferred.",
+   "parents": [
+    "https://hisqu.de/fco#Event"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#RGStructuralElement",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "RG-Strukturelement",
+     "language": "de"
+    },
+    {
+     "text": "RG Structural Element",
+     "language": "en"
+    }
+   ],
+   "definition": "A structural unit of the Repertorium Germanicum: a petitioner vita or one of its parts, i.e. its head or a regest (after the historians' ontology, RG-Strukturelement). Factoids, dates, and locations in the curial transmission are attached to RG structural elements.",
+   "parents": [
+    "https://hisqu.de/fco#Fragment"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_bibliography.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#Regesta",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Regest",
+     "language": "de"
+    },
+    {
+     "text": "Regest",
+     "language": "en"
+    }
+   ],
+   "definition": "A sub-entry of a petitioner vita that summarizes one matter of the curial transmission and ends with its date and archival location. In a wider sense all entries of the RG are called regesta, including those without legally relevant content. A regest may name central and subordinate events (after the historians' ontology, Regest).",
+   "parents": [
+    "https://hisqu.de/rgo#RGStructuralElement"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_bibliography.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#VacancyByDeath",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Vakanz durch Tod",
+     "language": "de"
+    },
+    {
+     "text": "Vacancy by death",
+     "language": "en"
+    }
+   ],
+   "definition": "A vacancy arising from the death of the previous holder of the benefice. The death itself is not modelled as a separate event: the RG mentions it only as the ground of the vacancy.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#VacancyEvent",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Vakanz",
+     "language": "de"
+    },
+    {
+     "text": "Vacancy",
+     "language": "en"
+    }
+   ],
+   "definition": "A benefice becoming vacant, as given in an RG structural element as the ground of a provision (RG formulas: \"vac. per ob.\", \"vac. p. resign.\", \"vac. p. priv.\"). The person whose death, resignation or other circumstance is cited is attached via fco:hasParticipation in the role of the vacated benefice.",
+   "parents": [
+    "https://hisqu.de/fco#Event"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#VacancyReason",
+   "kind": "class",
+   "labels": [
+    {
+     "text": "Vakanzgrund",
+     "language": "de"
+    },
+    {
+     "text": "Vacancy reason",
+     "language": "en"
+    }
+   ],
+   "definition": "The reason for which a benefice has become vacant (vac.) or will become vacant (vacat.). Modelled as a value vocabulary of individuals (like rgo:Currency).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#abbreviator",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Abbreviator",
+     "language": "de"
+    },
+    {
+     "text": "abbreviator",
+     "language": "en"
+    }
+   ],
+   "definition": "The role of an abbreviator of apostolic letters, as given as a person's title in the RG.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#acolyte",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Akolyth",
+     "language": "de"
+    },
+    {
+     "text": "acolyte",
+     "language": "en"
+    }
+   ],
+   "definition": "Highest of the minor orders (acolythate).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#algorithmic-extraction",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "algorithmische Extraktion",
+     "language": "de"
+    },
+    {
+     "text": "algorithmic extraction",
+     "language": "en"
+    }
+   ],
+   "definition": "Criterion: output of an LLM-based or rule-based extraction run. Model, prompt, and parameter detail lives as run metadata on the fcx:ExtractionRun, not on the criterion (CQ-H2: review worklist = assertions resting SOLELY on this).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#amount",
+   "kind": "datatype_property",
+   "labels": [
+    {
+     "text": "hat Betrag",
+     "language": "de"
+    },
+    {
+     "text": "has amount",
+     "language": "en"
+    }
+   ],
+   "definition": "The number of a monetary amount, in the currency given with rgo:currency.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#attachedToInstitution",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "gebunden an Institution",
+     "language": "de"
+    },
+    {
+     "text": "attached to institution",
+     "language": "en"
+    }
+   ],
+   "definition": "Assigns to a benefice the ecclesiastical institution to which it is attached. Mirrors bezieht_sich_auf_kirchliche_Institution of the historians' ontology.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#belongsToVita",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "gehört zu Vita",
+     "language": "de"
+    },
+    {
+     "text": "belongs to vita",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a structural element (head, regest) to the petitioner vita it is part of. Inverse of rgo:hasRGStructuralElement; second leg of the coherence-context derivation chain (below).",
+   "parents": [
+    "http://purl.org/vocab/frbr/core#partOf"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_bibliography.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#claim-inference",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Schluss aus Aussagen",
+     "language": "de"
+    },
+    {
+     "text": "claim inference",
+     "language": "en"
+    }
+   ],
+   "definition": "Interpretation type: derivation of new assertions from existing assertions (factoids or earlier inferences) rather than from source text. The results are fco:Assertion nodes but not fco:Factoid nodes; they point to their premises via prov:wasDerivedFrom.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#cleric",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Kleriker",
+     "language": "de"
+    },
+    {
+     "text": "cleric",
+     "language": "en"
+    }
+   ],
+   "definition": "A person who has received an ecclesiastical order or is called clericus, or given an ecclesiastical office, in the record.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#content-extraction",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Inhaltsextraktion",
+     "language": "de"
+    },
+    {
+     "text": "content extraction",
+     "language": "en"
+    }
+   ],
+   "definition": "Interpretation type: derivation of mentions, attestations, and factoids from source text fragments (fco:ExtractedContent artefacts).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#contextual-inference",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Schluss aus dem Kontext",
+     "language": "de"
+    },
+    {
+     "text": "contextual inference",
+     "language": "en"
+    }
+   ],
+   "definition": "Criterion: inference from co-occurring assertions within the same coherence context (in the RG: the same petitioner's vita), without external knowledge — as opposed to :prosopographical-inference.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#currency",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Währung",
+     "language": "de"
+    },
+    {
+     "text": "has currency",
+     "language": "en"
+    }
+   ],
+   "definition": "The currency in which the amount of a monetary amount is stated.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#deacon",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Diakon",
+     "language": "de"
+    },
+    {
+     "text": "deacon",
+     "language": "en"
+    }
+   ],
+   "definition": "Major order of the deacon (diaconate), the step before the priesthood.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#defendant",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Beklagter",
+     "language": "de"
+    },
+    {
+     "text": "defendant",
+     "language": "en"
+    }
+   ],
+   "definition": "The party to a lawsuit against whom the case was opened. To be used only when the source says so explicitly.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#ecclesiasticalStatus",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "Standeswert",
+     "language": "de"
+    },
+    {
+     "text": "ecclesiastical status value",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an ecclesiastical status state to the asserted status (cleric, layperson).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#editorial-convention",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "editorische Konvention",
+     "language": "de"
+    },
+    {
+     "text": "editorial convention",
+     "language": "en"
+    }
+   ],
+   "definition": "Criterion: inference from the edition's formulaic abbreviation and presentation conventions (in the RG e.g.: \"ux.\" immediately after a name and conjunction refers to the preceding male person) — the typical grounds of hermeneutically founded adjudications (CQ-H3).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#editors-index",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Herausgeber-Index",
+     "language": "de"
+    },
+    {
+     "text": "editors' index",
+     "language": "en"
+    }
+   ],
+   "definition": "Criterion: adoption of an assignment from the RG editors' registers and indices (CQ-H1: identification via the editorial index, as distinct from one's own prosopographical inference).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#entity-identification",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Entitätsidentifikation",
+     "language": "de"
+    },
+    {
+     "text": "entity identification",
+     "language": "en"
+    }
+   ],
+   "definition": "Interpretation type: identification of an entity evidence set with a canonical or external entity (fco:EntityIdentificationAssertion).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#estimatedValue",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "Schätzwert",
+     "language": "de"
+    },
+    {
+     "text": "estimated value",
+     "language": "en"
+    }
+   ],
+   "definition": "The estimated annual income of the benefice as a monetary amount.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#exorcist",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Exorzist",
+     "language": "de"
+    },
+    {
+     "text": "exorcist",
+     "language": "en"
+    }
+   ],
+   "definition": "Minor order of the exorcist (exorcistate).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#expedition-date",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Expeditionsdatum",
+     "language": "de"
+    },
+    {
+     "text": "expedition date",
+     "language": "en"
+    }
+   ],
+   "definition": "A date of the expedition of the letter, introduced by \"exped.\" and given in the regest in addition to the terminal date.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_bibliography.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#fillsVacancy",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "besetzt Vakanz",
+     "language": "de"
+    },
+    {
+     "text": "fills vacancy",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a provision to the vacancy it is grounded in, i.e. to the benefice becoming vacant.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#florin",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Floriner Gulden",
+     "language": "de"
+    },
+    {
+     "text": "florin",
+     "language": "en"
+    }
+   ],
+   "definition": "The florin (florenus) as a currency, \"fl.\" in the RG.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#hasLegalClause",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Rechtsklausel",
+     "language": "de"
+    },
+    {
+     "text": "has legal clause",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a legal act to one of its clauses.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#hasLitigationSubject",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Streitgegenstand",
+     "language": "de"
+    },
+    {
+     "text": "has subject of litigation",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a lawsuit to what the parties dispute, usually a benefice.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#hasLocationInArchive",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Fundstelle in Archiv",
+     "language": "de"
+    },
+    {
+     "text": "has archival location",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an RG structural element to a concrete location within a source (e.g. folio, column, line, scan page).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_bibliography.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#hasRGStructuralElement",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Vita-Teil",
+     "language": "de"
+    },
+    {
+     "text": "has vita part",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a petitioner vita to one of its parts (head or regest). Superproperty of rgo:hasVitaHead and rgo:hasRegesta.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_bibliography.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#hasRegesta",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Regest",
+     "language": "de"
+    },
+    {
+     "text": "has regest",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a petitioner vita to one of its regesta.",
+   "parents": [
+    "https://hisqu.de/rgo#hasRGStructuralElement"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_bibliography.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#hasSpouse",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Ehepartner",
+     "language": "de"
+    },
+    {
+     "text": "has spouse",
+     "language": "en"
+    }
+   ],
+   "definition": "Materialized shortcut: connects two persons whose marriage is asserted by at least one validated rgo:Marriage state. NEVER asserted directly; always derived from the claim layer (CQ-A2: shortcut properties without factoid backing silently return incomplete answers). Symmetric (replacing the reference ontology's broken :owl:inverseOf pseudo-axiom).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#hasVacancyReason",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Vakanzgrund",
+     "language": "de"
+    },
+    {
+     "text": "has vacancy reason",
+     "language": "en"
+    }
+   ],
+   "definition": "States the reason for a vacancy.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#hasVitaHead",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "hat Kopf der Petentenvita",
+     "language": "de"
+    },
+    {
+     "text": "has vita head",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a petitioner vita to its head.",
+   "parents": [
+    "https://hisqu.de/rgo#hasRGStructuralElement"
+   ],
+   "domain": [],
+   "range": [],
+   "module": "rgo_bibliography.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#holyOrder",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "Weihegradwert",
+     "language": "de"
+    },
+    {
+     "text": "holy order value",
+     "language": "en"
+    }
+   ],
+   "definition": "Links an ordination state to the asserted holy order.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#inDiocese",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "in der Diözese",
+     "language": "de"
+    },
+    {
+     "text": "in diocese",
+     "language": "en"
+    }
+   ],
+   "definition": "Assigns a place, an institution or a benefice to the diocese it belongs to ecclesiastically (RG formula: \"… dioc.\").",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_geo.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#incardinatedIn",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "inkardiniert in",
+     "language": "de"
+    },
+    {
+     "text": "incardinated in",
+     "language": "en"
+    }
+   ],
+   "definition": "Gives the diocese that the RG names together with an order or the clerical status (\"presb. Spiren. dioc.\", \"cler. Colon. dioc.\"): the diocese in which the cleric received the order, or to which he belongs.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#interpretation-criteria",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "RG-Interpretationskriterien",
+     "language": "de"
+    },
+    {
+     "text": "RG interpretation criteria",
+     "language": "en"
+    }
+   ],
+   "definition": "The concept scheme of grounds for interpretation acts (hico:InterpretationCriterion).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#interpretation-types",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "RG-Interpretationstypen",
+     "language": "de"
+    },
+    {
+     "text": "RG interpretation types",
+     "language": "en"
+    }
+   ],
+   "definition": "The concept scheme of kinds of interpretation act (hico:InterpretationType).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#layperson",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Laie",
+     "language": "de"
+    },
+    {
+     "text": "layperson",
+     "language": "en"
+    }
+   ],
+   "definition": "A person without an ecclesiastical order, or one expressly called a layman in the record.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#lector",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Lektor",
+     "language": "de"
+    },
+    {
+     "text": "lector",
+     "language": "en"
+    }
+   ],
+   "definition": "Second minor order, that of the liturgical reader (lectorate).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#litigant",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Prozesspartei",
+     "language": "de"
+    },
+    {
+     "text": "party to a lawsuit",
+     "language": "en"
+    }
+   ],
+   "definition": "The role of a party in a lawsuit (rgo:LitigationEvent), without determining whether plaintiff or defendant.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#locatedIn",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "befindet sich in",
+     "language": "de"
+    },
+    {
+     "text": "located in",
+     "language": "en"
+    }
+   ],
+   "definition": "Locates an institution (e.g. a cathedral chapter or a parish church) at a place.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_geo.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#maritalStatus",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "Familienstandswert",
+     "language": "de"
+    },
+    {
+     "text": "marital status value",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a marriage to the marital status married. Only for rgo:Marriage, where the participants' roles are husband and wife; in a one-person state the marital status is the role.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#mark",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Mark",
+     "language": "de"
+    },
+    {
+     "text": "mark",
+     "language": "en"
+    }
+   ],
+   "definition": "The mark as a money of account, in the RG mostly given as mark of silver (\"m. arg.\"), especially in benefice valuations.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#markSilver",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Mark Silber",
+     "language": "de"
+    },
+    {
+     "text": "mark of silver",
+     "language": "en"
+    }
+   ],
+   "definition": "The money-of-account unit explicitly qualified as a mark of silver (“m. arg.”). The silver qualification is stated; no regional weight standard, fineness or conversion is thereby specified.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#married",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "verheiratet",
+     "language": "de"
+    },
+    {
+     "text": "married",
+     "language": "en"
+    }
+   ],
+   "definition": "A person is married. RG formulas: coniugatus, coniug.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#notwithstanding",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "ungeachtet",
+     "language": "de"
+    },
+    {
+     "text": "notwithstanding",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a non-obstance clause to a circumstance or rule notwithstanding which the legal act is granted. The circumstance remains unaffected by the new claim and does not stand in its way.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#paidAmount",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "gezahlte Summe",
+     "language": "de"
+    },
+    {
+     "text": "paid amount",
+     "language": "en"
+    }
+   ],
+   "definition": "The monetary amount paid in an annate payment.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#paymentAmount",
+   "kind": "datatype_property",
+   "labels": [
+    {
+     "text": "Zahlungsbetrag",
+     "language": "de"
+    },
+    {
+     "text": "payment amount",
+     "language": "en"
+    }
+   ],
+   "definition": "The amount of an annate payment or obligation, as a number in the currency given by rgo:paymentCurrency.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#paymentCurrency",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "Zahlungswährung",
+     "language": "de"
+    },
+    {
+     "text": "payment currency",
+     "language": "en"
+    }
+   ],
+   "definition": "The currency in which the amount (rgo:paymentAmount) of an annate payment or obligation is stated.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#petitioner",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Petent",
+     "language": "de"
+    },
+    {
+     "text": "petitioner",
+     "language": "en"
+    }
+   ],
+   "definition": "The role of a person who approaches the curia with a petition, in a grant of grace (e.g. rgo:ProvisionEvent). The petitioner is not necessarily the grantee and not necessarily the author of the petition.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#plaintiff",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Kläger",
+     "language": "de"
+    },
+    {
+     "text": "plaintiff",
+     "language": "en"
+    }
+   ],
+   "definition": "The party to a lawsuit who opened the case. To be used only when the source says so explicitly.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#porter",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Ostiarier",
+     "language": "de"
+    },
+    {
+     "text": "porter",
+     "language": "en"
+    }
+   ],
+   "definition": "Minor order of the doorkeeper (ostiariate).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#priest",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Priester",
+     "language": "de"
+    },
+    {
+     "text": "priest",
+     "language": "en"
+    }
+   ],
+   "definition": "Highest of the major orders below the bishop (priesthood).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#prosopographical-inference",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "prosopographischer Schluss",
+     "language": "de"
+    },
+    {
+     "text": "prosopographical inference",
+     "language": "en"
+    }
+   ],
+   "definition": "Criterion: inference from external prosopographical knowledge (career patterns, authority files, scholarship) — the typical grounds of non-text-grounded interpretations (CQ-H1).",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_core.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#setsAside",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "setzt außer Kraft",
+     "language": "de"
+    },
+    {
+     "text": "sets aside",
+     "language": "en"
+    }
+   ],
+   "definition": "Links a non-obstance clause to a rule or fact that it sets aside or declares irrelevant for the legal act.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#subdeacon",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Subdiakon",
+     "language": "de"
+    },
+    {
+     "text": "subdeacon",
+     "language": "en"
+    }
+   ],
+   "definition": "Lowest of the major orders (subdiaconate), with the obligation of celibacy.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#terminal-date",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Schlussdatum",
+     "language": "de"
+    },
+    {
+     "text": "terminal date",
+     "language": "en"
+    }
+   ],
+   "definition": "The date at the end of a regest, immediately before the archival location. Following the historians' ontology (hat_Datum) it primarily dates the central event of the regest; which act that is depends on the register series.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_bibliography.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#unmarried",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "ledig",
+     "language": "de"
+    },
+    {
+     "text": "unmarried",
+     "language": "en"
+    }
+   ],
+   "definition": "A person is not married. RG formulas: non coniugatus, n. coniug.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#vacancy-by-death",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Vakanzgrund Tod",
+     "language": "de"
+    },
+    {
+     "text": "vacancy reason: death",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice has become or will become vacant because the previous holder has died.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#vacancy-by-devolution",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Vakanzgrund Devolution",
+     "language": "de"
+    },
+    {
+     "text": "vacancy reason: devolution",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice has become or will become vacant because the right of presentation has passed to a higher ecclesiastical authority.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#vacancy-by-incompatibility",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Vakanzgrund Inkompatibilität",
+     "language": "de"
+    },
+    {
+     "text": "vacancy reason: incompatibility",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice has become or will become vacant because the previous holder has obtained a benefice incompatible with it.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#vacancy-by-marriage",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Vakanzgrund Ehe",
+     "language": "de"
+    },
+    {
+     "text": "vacancy reason: marriage",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice has become or will become vacant because the previous holder has married.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#vacancy-by-non-promotion",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Vakanzgrund fehlende Weihe",
+     "language": "de"
+    },
+    {
+     "text": "vacancy reason: lack of ordination",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice has become or will become vacant because the previous holder did not receive the required orders in time.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#vacancy-by-privation",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Vakanzgrund Aberkennung",
+     "language": "de"
+    },
+    {
+     "text": "vacancy reason: privation",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice has become or will become vacant because the previous holder was deprived of it for an offence.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#vacancy-by-promotion",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Vakanzgrund Erhebung",
+     "language": "de"
+    },
+    {
+     "text": "vacancy reason: promotion",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice has become or will become vacant because the previous holder was raised to bishop.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#vacancy-by-religious-profession",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Vakanzgrund Ordenseintritt",
+     "language": "de"
+    },
+    {
+     "text": "vacancy reason: entry into a religious order",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice has become or will become vacant because the previous holder has entered a religious order.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#vacancy-by-resignation",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Vakanzgrund Resignation",
+     "language": "de"
+    },
+    {
+     "text": "vacancy reason: resignation",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice has become or will become vacant because the previous holder renounces it, possibly in return for a pension.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#vacancy-by-transfer",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Vakanzgrund Übertritt",
+     "language": "de"
+    },
+    {
+     "text": "vacancy reason: transfer",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice has become or will become vacant because the previous holder has taken up another benefice.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#vacancy-reason-other",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Vakanzgrund anderer Grund",
+     "language": "de"
+    },
+    {
+     "text": "vacancy reason: other reason",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice has become or will become vacant; the reason does not fit a formula and is described freely.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#vacancy-reason-unclear",
+   "kind": "individual",
+   "labels": [
+    {
+     "text": "Vakanzgrund unklar",
+     "language": "de"
+    },
+    {
+     "text": "vacancy reason: unclear",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice has become or will become vacant; the reason is not clearly stated in the RG.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  },
+  {
+   "iri": "https://hisqu.de/rgo#valuedBenefice",
+   "kind": "object_property",
+   "labels": [
+    {
+     "text": "bewertete Pfründe",
+     "language": "de"
+    },
+    {
+     "text": "valued benefice",
+     "language": "en"
+    }
+   ],
+   "definition": "The benefice whose estimated value a benefice valuation state gives.",
+   "parents": [],
+   "domain": [],
+   "range": [],
+   "module": "rgo_events.ttl"
+  }
+ ],
+ "namespaces": []
+}

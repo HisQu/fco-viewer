@@ -1,0 +1,197 @@
+.app-dropdown-anchor {
+  position: relative;
+}
+
+.app-dropdown-popover {
+  position: absolute;
+  top: calc(100% + var(--app-space-2));
+  z-index: 40;
+}
+
+.app-dropdown-popover-above {
+  top: auto;
+  bottom: calc(100% + var(--app-space-2));
+}
+
+.app-dropdown-popover-right {
+  right: 0;
+}
+
+.app-dropdown-popover-left {
+  left: 0;
+}
+
+.app-dropdown-popover-sm {
+  width: 16rem;
+}
+
+.app-dropdown-popover-md {
+  width: 20rem;
+}
+
+.app-dropdown-popover-lg {
+  width: 24rem;
+}
+
+.app-dropdown-popover-full {
+  width: 100%;
+}
+
+.app-dropdown-panel {
+  border: var(--app-border-width) solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow-lg);
+}
+
+.app-dropdown-panel-content {
+  border-radius: calc(var(--app-radius-lg) - var(--app-border-width));
+  background: var(--app-surface-muted);
+  padding: var(--app-space-3) var(--app-space-4);
+  max-height: min(70vh, 28rem);
+  overflow-y: auto;
+}
+
+.app-dropdown-panel-title {
+  border-bottom: var(--app-border-width) solid var(--app-border);
+  padding-bottom: var(--app-space-2);
+  font-size: var(--app-font-size-sm);
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.app-dropdown-panel-text {
+  margin-top: var(--app-space-2);
+  font-size: var(--app-font-size-sm);
+  color: var(--app-text-muted);
+}
+
+.app-dropdown-panel-actions {
+  margin-top: var(--app-space-2);
+  display: grid;
+  gap: var(--app-space-2);
+}
+
+.app-button-chevron {
+  margin-left: var(--app-space-2);
+  height: 1rem;
+  width: 1rem;
+  transition: transform var(--app-transition);
+}
+
+.app-button-chevron-open {
+  transform: rotate(180deg);
+}
+
+.app-modal-overlay {
+  background: var(--app-overlay);
+}
+
+.app-modal-container {
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface-elevated);
+  border: var(--app-border-width) solid var(--app-border);
+  box-shadow: var(--app-shadow-lg);
+}
+
+.app-modal-header {
+  border-bottom: var(--app-border-width) solid var(--app-border);
+}
+
+.app-modal-title,
+.app-title {
+  color: var(--app-heading-color);
+  letter-spacing: var(--app-heading-letter-spacing);
+  text-transform: var(--app-heading-text-transform);
+  text-shadow: var(--app-heading-text-shadow);
+}
+
+.app-modal-subtitle {
+  color: var(--app-text-muted);
+}
+
+.app-modal-footer {
+  border-top: var(--app-border-width) solid var(--app-border);
+  background: var(--app-surface-muted);
+}
+
+
+/* Between the groups of a MenuButton (ui/overlays/MenuButton.tsx). */
+.app-menu-separator {
+  border-top: var(--app-border-width) solid var(--app-border);
+}
+
+/* Over a text selection: what to do with it (features/chatReferences/SelectionToChat.tsx). */
+.app-selection-toolbar {
+  position: fixed;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-1);
+  padding: var(--app-space-1);
+}
+
+/* What just changed, with Undo (ui/feedback/UndoNotice.tsx), at the bottom of the window. */
+.app-undo-notice {
+  position: fixed;
+  z-index: 70;
+  bottom: var(--app-space-5);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-3);
+  max-width: calc(100vw - 2rem);
+  border-radius: var(--app-radius-md);
+  background: var(--app-text);
+  color: var(--app-text-inverse);
+  box-shadow: var(--app-shadow-lg);
+  padding: var(--app-space-2) var(--app-space-3);
+  font-size: var(--app-font-size-sm);
+}
+
+.app-undo-notice-action {
+  border-radius: var(--app-radius-sm);
+  padding: 0 var(--app-space-1);
+  color: var(--app-accent-soft);
+  font-weight: 600;
+}
+
+.app-undo-notice-action:focus-visible {
+  outline: 2px solid var(--app-focus-ring);
+}
+
+/* Tooltips (ui/overlays/AnchoredTooltip.tsx, useAnchoredTooltip.ts). */
+.app-tooltip {
+  border-radius: var(--app-radius-sm);
+  border: var(--app-border-width) solid var(--app-border);
+  background: var(--app-surface-elevated);
+  color: var(--app-text);
+  box-shadow: var(--app-shadow);
+}
+
+/* The hook tracks travel through the gap between anchor and text, which AnchoredTooltip.tsx sets; only the visible
+   surface receives pointers. Its widest is the room across the window from its anchor. */
+.app-anchored-tooltip {
+  position: fixed;
+  z-index: 70;
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--app-font-size-xs);
+  pointer-events: none;
+}
+
+/* Its height is the window's room beside the anchor (AnchoredTooltip.tsx); a longer text scrolls. */
+.app-anchored-tooltip > .app-tooltip {
+  display: block;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--app-space-2) var(--app-space-3);
+  pointer-events: auto;
+}
+
+/* A reference to copy: long and unbroken, so it wraps anywhere. */
+.app-copy-reference-tooltip {
+  overflow-wrap: anywhere;
+}

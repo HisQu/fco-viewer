@@ -1,0 +1,421 @@
+/* Every field's placeholder takes the theme's token instead of the reset's grey (about 2.5:1 on white). `:root` ranks it
+   above Tailwind's reset, which loads after the theme. */
+:root :is(input, textarea)::placeholder {
+  color: var(--app-placeholder);
+}
+
+.app-status {
+  border-radius: var(--app-radius-md);
+  border: var(--app-border-width) solid var(--app-border);
+}
+
+.app-status-success {
+  background: var(--app-success-soft);
+  border-color: color-mix(in srgb, var(--app-success) 45%, var(--app-success-soft));
+  color: var(--app-success);
+}
+
+.app-status-error {
+  background: var(--app-danger-soft);
+  border-color: color-mix(in srgb, var(--app-danger) 45%, var(--app-danger-soft));
+  color: var(--app-danger);
+}
+
+.app-status-warning {
+  background: var(--app-warning-soft);
+  border-color: color-mix(in srgb, var(--app-warning) 45%, var(--app-warning-soft));
+  color: var(--app-warning-text, var(--app-warning));
+}
+
+.app-status-info {
+  background: var(--app-info-soft);
+  border-color: color-mix(in srgb, var(--app-info) 45%, var(--app-info-soft));
+  color: var(--app-info);
+}
+
+.app-warning-highlight {
+  background: color-mix(in srgb, var(--app-warning-soft) 72%, transparent);
+  border-color: color-mix(in srgb, var(--app-warning) 55%, var(--app-border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--app-warning) 34%, transparent);
+}
+
+.app-warning-highlight-text {
+  color: var(--app-warning-text, var(--app-warning));
+}
+
+.app-status-title {
+  font-weight: 600;
+}
+
+.app-status-body {
+  font-size: var(--app-font-size-sm);
+}
+
+.app-status-body-with-title {
+  margin-top: var(--app-space-1);
+}
+
+.app-loading-indicator {
+  color: var(--app-text-muted);
+}
+
+.app-section-title {
+  font-size: var(--app-font-size-sm);
+  font-weight: 600;
+  color: var(--app-heading-muted-color);
+  text-shadow: var(--app-heading-text-shadow);
+}
+
+.app-subsection-title {
+  margin-bottom: var(--app-space-2);
+  border-bottom: var(--app-border-width) solid var(--app-border);
+  padding-bottom: var(--app-space-1);
+  font-size: var(--app-font-size-xs);
+  font-weight: 700;
+  color: var(--app-heading-muted-color);
+  text-shadow: var(--app-heading-text-shadow);
+}
+
+.app-label {
+  display: block;
+  margin-bottom: var(--app-space-1);
+  font-size: var(--app-font-size-sm);
+  font-weight: 500;
+  color: var(--app-text-muted);
+}
+
+.app-label-spaced {
+  margin-bottom: var(--app-space-2);
+}
+
+.app-input {
+  border-radius: var(--app-radius-md);
+  border: var(--app-border-width) solid var(--app-border-strong);
+  background: var(--app-surface);
+  color: var(--app-text);
+  --app-input-padding-block: var(--app-space-2);
+  padding: var(--app-input-padding-block) var(--app-space-3);
+  font-size: var(--app-font-size-sm);
+  transition: border-color var(--app-transition), box-shadow var(--app-transition), background var(--app-transition);
+}
+
+.app-input:focus {
+  outline: none;
+  border-color: var(--app-focus-ring);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-focus-ring) 35%, transparent);
+}
+
+.app-input:disabled {
+  cursor: not-allowed;
+  background: var(--app-surface-muted);
+}
+
+.app-input-compact {
+  --app-input-padding-block: calc(var(--app-space-1) + 1px);
+  padding: var(--app-input-padding-block) var(--app-space-2);
+}
+
+/* A text area fits what is typed into it (IM-RULES, 19 Nov): it opens at its rows, grows with its
+   text up to its most rows or most of the window, then scrolls, and can still be dragged taller.
+   Where a browser has no `field-sizing`, ui/forms/TextArea sets its height instead. */
+.app-textarea {
+  --app-textarea-frame: calc(2 * var(--app-input-padding-block, 0px) + 2 * var(--app-border-width));
+  field-sizing: content;
+  --app-textarea-cap: min(60vh, calc(var(--app-textarea-max-rows, 1000) * 1lh + var(--app-textarea-frame)));
+  /* It opens at its rows, but never taller than its cap: a long editor on a short window. */
+  min-height: min(var(--app-textarea-cap), calc(var(--app-textarea-rows, 2) * 1lh + var(--app-textarea-frame)));
+  max-height: 60vh;
+  max-height: var(--app-textarea-cap);
+  resize: vertical;
+}
+
+/* One logical line that wraps on screen: it looks and sizes like an input field. */
+.app-textarea[aria-multiline="false"] {
+  resize: none;
+}
+
+.app-readonly-field {
+  border: var(--app-border-width) solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-muted);
+  color: var(--app-text);
+  padding: var(--app-space-2) var(--app-space-3);
+  font-size: var(--app-font-size-sm);
+}
+
+.app-select {
+  appearance: none;
+  padding-right: 2.5rem;
+}
+
+/* Every choice's open list, in every theme (Johannes, 16 Nov): a native list takes the colours
+   of its options, and without these a select on a coloured or transparent ground opens white. */
+select option,
+select optgroup {
+  background-color: var(--app-surface-elevated);
+  color: var(--app-text);
+}
+
+/* A choice inside a line of text or a chip: no box of its own, the text's colour and size, and
+   never wider than its line. */
+.app-select-inline {
+  min-width: 0;
+  max-width: 100%;
+  border: 0;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.app-select-inline:focus-visible {
+  outline: 2px solid var(--app-focus-ring);
+  outline-offset: 1px;
+}
+
+.app-option-cards {
+  gap: var(--app-space-2);
+}
+
+.app-option-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.app-option-cards-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.app-option-cards-inline .app-option-card {
+  width: auto;
+  min-width: fit-content;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--app-space-2);
+  padding: var(--app-space-1) var(--app-space-2);
+}
+
+.app-option-cards-subtle .app-option-card {
+  border-color: transparent;
+  background: transparent;
+  padding: var(--app-space-1);
+}
+
+.app-option-cards-slim {
+  gap: var(--app-space-1);
+}
+
+.app-option-cards-slim .app-option-card {
+  gap: var(--app-space-1);
+  padding: calc(var(--app-space-1) - 1px) var(--app-space-1);
+}
+
+.app-option-cards-slim .app-option-card-select {
+  min-width: 4.5rem;
+}
+
+.app-option-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  padding: var(--app-space-2);
+}
+
+.app-option-cards-topbar .app-option-card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.app-option-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--app-space-1) + 1px);
+  line-height: 1;
+}
+
+.app-option-card-select {
+  min-width: 6.75rem;
+}
+
+.app-option-card-label {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.app-control-symbol-topbar::before {
+  color: var(--app-text-inverse);
+  opacity: 0.9;
+}
+
+.app-help-text {
+  margin-top: var(--app-space-1);
+  font-size: var(--app-font-size-xs);
+  color: var(--app-text-faint);
+}
+
+.app-error-text {
+  margin-top: var(--app-space-1);
+  font-size: var(--app-font-size-xs);
+  color: var(--app-danger);
+}
+
+.app-option-title {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.app-option-hint {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: var(--app-font-size-xs);
+  color: var(--app-text-faint);
+}
+
+.app-detail-row {
+  padding-block: var(--app-space-3);
+}
+
+.app-detail-term {
+  color: var(--app-text-muted);
+  font-size: var(--app-font-size-sm);
+  font-weight: 500;
+}
+
+.app-detail-value {
+  margin-top: var(--app-space-1);
+  color: var(--app-text);
+  font-size: var(--app-font-size-sm);
+}
+
+.app-detail-value-muted {
+  color: var(--app-text-muted);
+}
+
+/* A definition list with term and value side by side, where there is room. */
+@media (min-width: 640px) {
+  .app-detail-list-inline > .app-detail-row {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: var(--app-space-3);
+    padding-block: var(--app-space-2);
+  }
+
+  .app-detail-list-inline .app-detail-value {
+    margin-top: 0;
+  }
+}
+
+.app-field-meta-label {
+  display: block;
+  font-size: var(--app-font-size-xs);
+  font-weight: 600;
+  color: var(--app-text-muted);
+}
+
+.app-modal-actions-row {
+  margin-top: var(--app-space-6);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--app-space-3);
+  border-top: var(--app-border-width) solid var(--app-border);
+  padding-top: var(--app-space-4);
+}
+
+.app-choice-card {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: var(--app-space-3);
+  border: var(--app-border-width) solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface);
+  padding: var(--app-space-3);
+  transition: background var(--app-transition), border-color var(--app-transition);
+}
+
+.app-choice-card:hover {
+  background: var(--app-surface-muted);
+}
+
+.app-choice-card-selected {
+  border-color: color-mix(in srgb, var(--app-accent) 50%, var(--app-border));
+  background: color-mix(in srgb, var(--app-accent-soft) 72%, var(--app-surface));
+}
+
+.app-choice-input {
+  height: 1rem;
+  width: 1rem;
+  accent-color: var(--app-accent);
+}
+
+.app-choice-title {
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+.app-choice-description {
+  margin-top: var(--app-space-1);
+  color: var(--app-text-muted);
+  font-size: var(--app-font-size-sm);
+}
+
+.app-icon-subtle {
+  color: var(--app-text-faint);
+}
+
+/* An on/off switch (ui/forms/ToggleSwitch): a grant applies at once (permissions revision 3). */
+.app-switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 1.25rem;
+  width: 2.25rem;
+  border-radius: 9999px;
+  border: var(--app-border-width) solid var(--app-border-strong);
+  background: var(--app-surface-muted);
+  transition: background var(--app-transition), border-color var(--app-transition);
+}
+
+.app-switch::after {
+  content: "";
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  height: 0.875rem;
+  width: 0.875rem;
+  border-radius: 9999px;
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow);
+  transition: transform var(--app-transition);
+}
+
+.app-switch[aria-checked="true"] {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+}
+
+.app-switch[aria-checked="true"]::after {
+  transform: translateX(1rem);
+}
+
+.app-switch:focus-visible {
+  outline: 2px solid var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+.app-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

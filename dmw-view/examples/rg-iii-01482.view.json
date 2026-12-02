@@ -1,0 +1,1498 @@
+{
+ "format": "dmw-regest-view-input/1",
+ "document": {
+  "id": "RG_III_01482",
+  "version": "1"
+ },
+ "parts": [
+  {
+   "key": "https://hisqu.de/rgi#Vita_RG_III_01482",
+   "text": "Johannes Zadelman\n\nprov. super thesaur. eccl. capel. nunc. s. Gungolphi al. b. Marie Aulearchiepiscopalis Magdeburg. vac. per ob. Henrici de Wedderden, n. o. can. et maiore preb. eccl. Magdeburg., can. et distincta seu media preb. eccl. Zwerin., vic. in eccl. Bremen. ac Lubic., proc. de vic. par. eccl. b. Marie Wismar. Razeburg. dioc., cum disp. retin. thesaur. cum vic. par. eccl. 29 iul. 1413 L 174 277 v.\n\nsolv. p. m. Johannis et soc. de Medicis pro annata 30 fl. 21 (26) iul. 1414 IE II 84, 215.",
+   "start": 0,
+   "end": 501,
+   "parents": [],
+   "kind": null,
+   "ordinal": null,
+   "segment_path": null
+  },
+  {
+   "key": "https://hisqu.de/rgi#Head_RG_III_01482",
+   "text": "Johannes Zadelman",
+   "start": 0,
+   "end": 17,
+   "parents": [
+    "https://hisqu.de/rgi#Vita_RG_III_01482"
+   ],
+   "kind": "head",
+   "ordinal": null,
+   "segment_path": null
+  },
+  {
+   "key": "https://hisqu.de/rgi#Regest_RG_III_01482_1",
+   "text": "prov. super thesaur. eccl. capel. nunc. s. Gungolphi al. b. Marie Aulearchiepiscopalis Magdeburg. vac. per ob. Henrici de Wedderden, n. o. can. et maiore preb. eccl. Magdeburg., can. et distincta seu media preb. eccl. Zwerin., vic. in eccl. Bremen. ac Lubic., proc. de vic. par. eccl. b. Marie Wismar. Razeburg. dioc., cum disp. retin. thesaur. cum vic. par. eccl. 29 iul. 1413 L 174 277 v.",
+   "start": 19,
+   "end": 409,
+   "parents": [
+    "https://hisqu.de/rgi#Vita_RG_III_01482"
+   ],
+   "kind": "subentry",
+   "ordinal": 1,
+   "segment_path": null
+  },
+  {
+   "key": "https://hisqu.de/rgi#Regest_RG_III_01482_2",
+   "text": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl. 21 (26) iul. 1414 IE II 84, 215.",
+   "start": 411,
+   "end": 501,
+   "parents": [
+    "https://hisqu.de/rgi#Vita_RG_III_01482"
+   ],
+   "kind": "subentry",
+   "ordinal": 2,
+   "segment_path": null
+  }
+ ],
+ "results": [
+  {
+   "source": "fco-viewer",
+   "model": "ontology@submodule",
+   "accepted": true,
+   "statements": [
+    {
+     "number": 1,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Head_RG_III_01482> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#PetitionerVitaHead> .",
+      "<https://hisqu.de/rgi#Head_RG_III_01482> <http://www.w3.org/2000/01/rdf-schema#label> \"RG III 01482, Kopf der Petentenvita\"@de .",
+      "<https://hisqu.de/rgi#Head_RG_III_01482> <http://www.w3.org/2000/01/rdf-schema#label> \"RG III 01482, head of the petitioner's vita\"@en .",
+      "<https://hisqu.de/rgi#Vita_RG_III_01482> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#PetitionerVita> .",
+      "<https://hisqu.de/rgi#Vita_RG_III_01482> <http://www.w3.org/2000/01/rdf-schema#label> \"RG III 01482 — Petentenvita des Johannes Zadelman\"@de .",
+      "<https://hisqu.de/rgi#Vita_RG_III_01482> <http://www.w3.org/2000/01/rdf-schema#label> \"RG III 01482 — petitioner's vita of Johannes Zadelman\"@en .",
+      "<https://hisqu.de/rgi#Vita_RG_III_01482> <https://hisqu.de/rgo#hasVitaHead> <https://hisqu.de/rgi#Head_RG_III_01482> ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 0,
+       "end": 8,
+       "quote": "Johannes"
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Regest_RG_III_01482_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#Regesta> .",
+      "<https://hisqu.de/rgi#Regest_RG_III_01482_1> <http://www.w3.org/2000/01/rdf-schema#label> \"RG III 01482/1\"@de .",
+      "<https://hisqu.de/rgi#Regest_RG_III_01482_1> <https://hisqu.de/fcx#dateRecord> <https://hisqu.de/rgi#Date_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2006/time#GeneralDateTimeDescription> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_1> <http://www.w3.org/2006/time#day> \"---29\"^^<http://www.w3.org/2006/time#generalDay> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_1> <http://www.w3.org/2006/time#hasTRS> <https://hisqu.de/fcx#julianCalendar> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_1> <http://www.w3.org/2006/time#month> \"--07\"^^<http://www.w3.org/2006/time#generalMonth> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_1> <http://www.w3.org/2006/time#unitType> <http://www.w3.org/2006/time#unitDay> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_1> <http://www.w3.org/2006/time#year> \"1413\"^^<http://www.w3.org/2006/time#generalYear> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_1> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_1> <https://hisqu.de/fcx#dateRole> <https://hisqu.de/rgo#terminal-date> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_1> <https://hisqu.de/fcx#originalExpression> \"29 iul. 1413\" .",
+      "<https://hisqu.de/rgi#Regest_RG_III_01482_1> <https://hisqu.de/rgo#hasLocationInArchive> <https://hisqu.de/rgi#RegLat_174_f277v> .",
+      "<https://hisqu.de/rgi#RegLat_174_f277v> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#CurialUnitOfTransmission> .",
+      "<https://hisqu.de/rgi#RegLat_174_f277v> <http://www.w3.org/2000/01/rdf-schema#label> \"Reg. Lat. 174, fol. 277v\"@de ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 384,
+       "end": 396,
+       "quote": "29 iul. 1413"
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Regest_RG_III_01482_2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#Regesta> .",
+      "<https://hisqu.de/rgi#Regest_RG_III_01482_2> <http://www.w3.org/2000/01/rdf-schema#label> \"RG III 01482/2\"@de .",
+      "<https://hisqu.de/rgi#Regest_RG_III_01482_2> <https://hisqu.de/fcx#dateRecord> <https://hisqu.de/rgi#Date_RG_III_01482_2_day21> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day21> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2006/time#GeneralDateTimeDescription> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day21> <http://www.w3.org/2006/time#day> \"---21\"^^<http://www.w3.org/2006/time#generalDay> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day21> <http://www.w3.org/2006/time#hasTRS> <https://hisqu.de/fcx#julianCalendar> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day21> <http://www.w3.org/2006/time#month> \"--07\"^^<http://www.w3.org/2006/time#generalMonth> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day21> <http://www.w3.org/2006/time#unitType> <http://www.w3.org/2006/time#unitDay> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day21> <http://www.w3.org/2006/time#year> \"1414\"^^<http://www.w3.org/2006/time#generalYear> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day21> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_2> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day21> <https://hisqu.de/fcx#dateRole> <https://hisqu.de/rgo#terminal-date> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day21> <https://hisqu.de/fcx#originalExpression> \"21 (26) iul. 1414\" .",
+      "<https://hisqu.de/rgi#Regest_RG_III_01482_2> <https://hisqu.de/fcx#dateRecord> <https://hisqu.de/rgi#Date_RG_III_01482_2_day26> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day26> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2006/time#GeneralDateTimeDescription> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day26> <http://www.w3.org/2006/time#day> \"---26\"^^<http://www.w3.org/2006/time#generalDay> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day26> <http://www.w3.org/2006/time#hasTRS> <https://hisqu.de/fcx#julianCalendar> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day26> <http://www.w3.org/2006/time#month> \"--07\"^^<http://www.w3.org/2006/time#generalMonth> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day26> <http://www.w3.org/2006/time#unitType> <http://www.w3.org/2006/time#unitDay> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day26> <http://www.w3.org/2006/time#year> \"1414\"^^<http://www.w3.org/2006/time#generalYear> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day26> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_2> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day26> <https://hisqu.de/fcx#dateRole> <https://hisqu.de/rgo#terminal-date> .",
+      "<https://hisqu.de/rgi#Date_RG_III_01482_2_day26> <https://hisqu.de/fcx#originalExpression> \"21 (26) iul. 1414\" .",
+      "<https://hisqu.de/rgi#Regest_RG_III_01482_2> <https://hisqu.de/rgo#hasLocationInArchive> <https://hisqu.de/rgi#IE_II_84> .",
+      "<https://hisqu.de/rgi#IE_II_84> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#CurialUnitOfTransmission> .",
+      "<https://hisqu.de/rgi#IE_II_84> <http://www.w3.org/2000/01/rdf-schema#label> \"IE II 84\"@de .",
+      "<https://hisqu.de/rgi#Regest_RG_III_01482_2> <https://hisqu.de/rgo#hasLocationInArchive> <https://hisqu.de/rgi#IE_II_215> .",
+      "<https://hisqu.de/rgi#IE_II_215> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#CurialUnitOfTransmission> .",
+      "<https://hisqu.de/rgi#IE_II_215> <http://www.w3.org/2000/01/rdf-schema#label> \"IE II 215\"@de ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 469,
+       "end": 486,
+       "quote": "21 (26) iul. 1414"
+      }
+     ]
+    },
+    {
+     "number": 4,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
+      "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim: provision of Johannes Zadelman to the treasurership of St Gangolf, Magdeburg (RG III 01482/1)\"@en .",
+      "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <https://hisqu.de/fco#assertsEvent> <https://hisqu.de/rgi#Event_Provision_Zadelman> .",
+      "<https://hisqu.de/rgi#Event_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
+      "<https://hisqu.de/rgi#Event_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#ProvisionEvent> .",
+      "<https://hisqu.de/rgi#Event_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Provision des Johannes Zadelman auf das Thesaurariat von St. Gangolf, Magdeburg\"@de .",
+      "<https://hisqu.de/rgi#Event_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Provision of Johannes Zadelman to the treasurership of St Gangolf, Magdeburg\"@en .",
+      "<https://hisqu.de/rgi#Event_Provision_Zadelman> <https://hisqu.de/fco#acknowledges> <https://hisqu.de/rgi#Event_Vacancy_Wedderden> .",
+      "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#VacancyEvent> .",
+      "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
+      "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Vakanz des Thesaurariats von St. Gangolf durch Tod des Henricus de Wedderden\"@de .",
+      "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Vacancy of the St Gangolf treasurership through the death of Henricus de Wedderden\"@en .",
+      "<https://hisqu.de/rgi#Event_Provision_Zadelman> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb88> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb88> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb88> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb88> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#Event_Provision_Zadelman> <https://hisqu.de/fco#initiates> <https://hisqu.de/rgi#State_Title_Thesaur_Zadelman> .",
+      "<https://hisqu.de/rgi#State_Title_Thesaur_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeTitleState> .",
+      "<https://hisqu.de/rgi#State_Title_Thesaur_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Title_Thesaur_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Title_Thesaur_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat einen Titel auf das Thesaurariat von St. Gangolf, Magdeburg\"@de .",
+      "<https://hisqu.de/rgi#State_Title_Thesaur_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a title to the St Gangolf treasurership\"@en .",
+      "<https://hisqu.de/rgi#Event_Provision_Zadelman> <https://hisqu.de/rgo#hasLegalClause> <https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#LegalClause> .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#NonObstanceClause> .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Non-Obstanz der Provision des Johannes Zadelman (RG III 01482/1)\"@de .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Non-obstance clause of the provision of Johannes Zadelman (RG III 01482/1)\"@en .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#LitigationEvent> .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Prozess des Johannes Zadelman um die Vikarie an der Pfarrkirche St. Marien, Wismar\"@de .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Lawsuit of Johannes Zadelman over the vicarage at the parish church of St Mary, Wismar\"@en .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat Kanonikat und größere Präbende am Dom zu Magdeburg inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a canonry and major prebend at Magdeburg cathedral\"@en .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat Kanonikat und mittlere Präbende am Dom zu Schwerin inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a canonry and middle prebend at Schwerin cathedral\"@en .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_Vic_Bremen> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat eine Vikarie am Dom zu Bremen inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a vicarage at Bremen cathedral\"@en .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_Vic_Luebeck> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat eine Vikarie am Dom zu Lübeck inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a vicarage at Lübeck cathedral\"@en .",
+      "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 19,
+       "end": 116,
+       "quote": "prov. super thesaur. eccl. capel. nunc. s. Gungolphi al. b. Marie Aulearchiepiscopalis Magdeburg."
+      }
+     ]
+    },
+    {
+     "number": 5,
+     "iri": "",
+     "note": "Impliziert, dass Henricus die Pfründe bis zu seinem Tod innehatte: Die Vakanz beendet seinen Besitz. Die Provision erkennt die Vakanz als ihren Grund an (fco:acknowledges).",
+     "triples": [
+      "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
+      "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim: the treasurership is vacant through the death of Henricus de Wedderden (RG III 01482/1)\"@en .",
+      "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <https://hisqu.de/fco#assertsEvent> <https://hisqu.de/rgi#Event_Vacancy_Wedderden> .",
+      "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
+      "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#VacancyEvent> .",
+      "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Vacancy of the St Gangolf treasurership through the death of Henricus de Wedderden\"@en .",
+      "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Vakanz des Thesaurariats von St. Gangolf durch Tod des Henricus de Wedderden\"@de .",
+      "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb96> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb96> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb96> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb96> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Wedderden_att> .",
+      "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <https://hisqu.de/fco#terminates> <https://hisqu.de/rgi#State_Holding_Thesaur_Wedderden> .",
+      "<https://hisqu.de/rgi#State_Holding_Thesaur_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_Thesaur_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_Thesaur_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_Thesaur_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Henricus de Wedderden hat das Thesaurariat von St. Gangolf, Magdeburg, inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_Thesaur_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Henricus de Wedderden holds the St Gangolf treasurership\"@en .",
+      "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <https://hisqu.de/rgo#hasVacancyReason> <https://hisqu.de/rgo#vacancy-by-death> .",
+      "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Wedderden> .",
+      "<https://hisqu.de/rgi#EES_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Henricus de Wedderden (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Wedderden> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Wedderden> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Wedderden_att> .",
+      "<https://hisqu.de/rgi#EES_Wedderden> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Wedderden> .",
+      "<https://hisqu.de/rgi#EES_Wedderden> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 117,
+       "end": 150,
+       "quote": "vac. per ob. Henrici de Wedderden"
+      }
+     ]
+    },
+    {
+     "number": 6,
+     "iri": "",
+     "note": "Aus der Nonobstanzklausel (rgi:Clause_NonObstance_Provision_Zadelman setzt diesen Besitz als Hindernis außer Kraft): Der Petent hatte die Pfründe zum Zeitpunkt des Akts inne und darf ungeachtet dessen die Thesaurarie beanspruchen.",
+     "triples": [
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim (non obstante): Johannes Zadelman holds a canonry and major prebend at Magdeburg cathedral (RG III 01482/1)\"@en .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <https://hisqu.de/fco#assertsState> <https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat Kanonikat und größere Präbende am Dom zu Magdeburg inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a canonry and major prebend at Magdeburg cathedral\"@en .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb101> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb101> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb101> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_CanPreb_Magdeburg_att> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb101> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> .",
+      "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: canonry with major prebend at Magdeburg cathedral (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_CanPreb_Magdeburg_att> .",
+      "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_CanPreb_Magdeburg> .",
+      "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 158,
+       "end": 195,
+       "quote": "can. et maiore preb. eccl. Magdeburg."
+      }
+     ]
+    },
+    {
+     "number": 7,
+     "iri": "",
+     "note": "Aus der Nonobstanzklausel (rgi:Clause_NonObstance_Provision_Zadelman setzt diesen Besitz als Hindernis außer Kraft): Der Petent hatte die Pfründe zum Zeitpunkt des Akts inne und darf ungeachtet dessen die Thesaurarie beanspruchen.",
+     "triples": [
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim (non obstante): Johannes Zadelman holds a canonry and middle prebend at Schwerin cathedral (RG III 01482/1)\"@en .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <https://hisqu.de/fco#assertsState> <https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat Kanonikat und mittlere Präbende am Dom zu Schwerin inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a canonry and middle prebend at Schwerin cathedral\"@en .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb105> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb105> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb105> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_CanPreb_Schwerin_att> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb105> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> .",
+      "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: canonry with middle prebend at Schwerin cathedral (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_CanPreb_Schwerin_att> .",
+      "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_CanPreb_Schwerin> .",
+      "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 197,
+       "end": 244,
+       "quote": "can. et distincta seu media preb. eccl. Zwerin."
+      }
+     ]
+    },
+    {
+     "number": 8,
+     "iri": "",
+     "note": "Aus der Nonobstanzklausel (rgi:Clause_NonObstance_Provision_Zadelman setzt diesen Besitz als Hindernis außer Kraft): Der Petent hatte die Pfründe zum Zeitpunkt des Akts inne und darf ungeachtet dessen die Thesaurarie beanspruchen.",
+     "triples": [
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim (non obstante): Johannes Zadelman holds a vicarage at Lübeck cathedral (RG III 01482/1)\"@en .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <https://hisqu.de/fco#assertsState> <https://hisqu.de/rgi#State_Holding_Vic_Luebeck> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat eine Vikarie am Dom zu Lübeck inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a vicarage at Lübeck cathedral\"@en .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb116> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb116> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb116> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Vic_Luebeck_att> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb116> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: vicarage at Lübeck cathedral (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Vic_Luebeck_att> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Vic_Luebeck> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 246,
+       "end": 259,
+       "quote": "vic. in eccl."
+      },
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 271,
+       "end": 277,
+       "quote": "Lubic."
+      }
+     ]
+    },
+    {
+     "number": 9,
+     "iri": "",
+     "note": "Aus der Nonobstanzklausel (rgi:Clause_NonObstance_Provision_Zadelman setzt diesen Besitz als Hindernis außer Kraft): Der Petent hatte die Pfründe zum Zeitpunkt des Akts inne und darf ungeachtet dessen die Thesaurarie beanspruchen.",
+     "triples": [
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim (non obstante): Johannes Zadelman holds a vicarage at Bremen cathedral (RG III 01482/1)\"@en .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <https://hisqu.de/fco#assertsState> <https://hisqu.de/rgi#State_Holding_Vic_Bremen> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat eine Vikarie am Dom zu Bremen inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a vicarage at Bremen cathedral\"@en .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb109> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb109> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb109> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Vic_Bremen_att> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb109> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: vicarage at Bremen cathedral (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Vic_Bremen_att> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Vic_Bremen> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 246,
+       "end": 267,
+       "quote": "vic. in eccl. Bremen."
+      }
+     ]
+    },
+    {
+     "number": 10,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim (non obstante): Johannes Zadelman is litigating over the vicarage at St Mary, Wismar (RG III 01482/1)\"@en .",
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> .",
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <https://hisqu.de/fco#assertsEvent> <https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#LitigationEvent> .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Lawsuit of Johannes Zadelman over the vicarage at the parish church of St Mary, Wismar\"@en .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Prozess des Johannes Zadelman um die Vikarie an der Pfarrkirche St. Marien, Wismar\"@de .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb120> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb120> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb120> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgo#litigant> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb120> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <https://hisqu.de/rgo#hasLitigationSubject> <https://hisqu.de/rgi#Benefice_Vic_Wismar_att> .",
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: vicarage at the parish church of St Mary, Wismar (diocese of Ratzeburg) (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Vic_Wismar_att> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Vic_Wismar> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 279,
+       "end": 336,
+       "quote": "proc. de vic. par. eccl. b. Marie Wismar. Razeburg. dioc."
+      }
+     ]
+    },
+    {
+     "number": 11,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim: dispensation for Johannes Zadelman to retain the treasurership together with the parish-church vicarage (RG III 01482/1)\"@en .",
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fco#assertsEvent> <https://hisqu.de/rgi#Event_Dispensation_Zadelman> .",
+      "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
+      "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#DispensationEvent> .",
+      "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Dispens für Johannes Zadelman, das Thesaurariat zusammen mit der Vikarie an der Pfarrkirche zu behalten\"@de .",
+      "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Dispensation for Johannes Zadelman to retain the treasurership together with the parish-church vicarage\"@en .",
+      "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb124> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb124> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb124> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb124> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb125> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb125> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb125> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Vic_Wismar_att> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb125> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: vicarage at the parish church of St Mary, Wismar (diocese of Ratzeburg) (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Vic_Wismar_att> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Vic_Wismar> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 338,
+       "end": 383,
+       "quote": "cum disp. retin. thesaur. cum vic. par. eccl."
+      }
+     ]
+    },
+    {
+     "number": 12,
+     "iri": "",
+     "note": "Erfasst nur die Aussage des Regests. Es nennt nicht die Pfründe, für die die Annate gezahlt wurde. Jede Zuordnung zu einer Pfründe ist eine Schlussfolgerung und bleibt außerhalb dieses Faktoids.",
+     "triples": [
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim: Johannes Zadelman pays an annate of 30 fl. through Johannes and the company of the Medici (RG III 01482/2)\"@en .",
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_2> .",
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <https://hisqu.de/fco#assertsEvent> <https://hisqu.de/rgi#Event_Annates_Zadelman> .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#AnnatePaymentEvent> .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Annate payment (30 fl.) by Johannes Zadelman through Johannes and the company of the Medici\"@en .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Annatenzahlung (30 fl.) des Johannes Zadelman durch Johannes und Gesellschaft der Medici\"@de .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb130> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb130> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb130> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Role_Payer> .",
+      "<https://hisqu.de/rgi#Role_Payer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ActorRole> .",
+      "<https://hisqu.de/rgi#Role_Payer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .",
+      "<https://hisqu.de/rgi#Role_Payer> <http://www.w3.org/2000/01/rdf-schema#label> \"Zahlender\"@de .",
+      "<https://hisqu.de/rgi#Role_Payer> <http://www.w3.org/2000/01/rdf-schema#label> \"payer\"@en .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb130> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb131> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb131> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb131> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Role_PaymentAgent> .",
+      "<https://hisqu.de/rgi#Role_PaymentAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ActorRole> .",
+      "<https://hisqu.de/rgi#Role_PaymentAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .",
+      "<https://hisqu.de/rgi#Role_PaymentAgent> <http://www.w3.org/2000/01/rdf-schema#label> \"Zahlungsbeauftragter\"@de .",
+      "<https://hisqu.de/rgi#Role_PaymentAgent> <http://www.w3.org/2000/01/rdf-schema#label> \"payment agent\"@en .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb131> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Medicis_Johannes_att> .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb132> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb132> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb132> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Role_PaymentAgent> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb132> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Medicis_Societas_att> .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman> <https://hisqu.de/rgo#paidAmount> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb129> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb129> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#MonetaryAmount> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb129> <https://hisqu.de/rgo#amount> \"30.0\"^^<http://www.w3.org/2001/XMLSchema#decimal> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb129> <https://hisqu.de/rgo#currency> <https://hisqu.de/rgo#florin> .",
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_2> .",
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Medicis_Johannes> .",
+      "<https://hisqu.de/rgi#EES_Medicis_Johannes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Medicis_Johannes> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes de Medicis (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Medicis_Johannes> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Medicis_Johannes> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Medicis_Johannes_att> .",
+      "<https://hisqu.de/rgi#EES_Medicis_Johannes> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Medicis_Johannes> .",
+      "<https://hisqu.de/rgi#EES_Medicis_Johannes> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Medicis_Societas> .",
+      "<https://hisqu.de/rgi#EES_Medicis_Societas> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Medicis_Societas> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: company of the Medici (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Medicis_Societas> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Medicis_Societas> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Medicis_Societas_att> .",
+      "<https://hisqu.de/rgi#EES_Medicis_Societas> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Medicis_Societas> .",
+      "<https://hisqu.de/rgi#EES_Medicis_Societas> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 411,
+       "end": 468,
+       "quote": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl."
+      }
+     ]
+    },
+    {
+     "number": 13,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Lesung: Non-Obstanz der Provision des Johannes Zadelman (RG III 01482/1)\"@de .",
+      "<https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Reading: non-obstance clause of the provision of Johannes Zadelman (RG III 01482/1)\"@en .",
+      "<https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> <http://www.w3.org/ns/oa#hasBody> <https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#LegalClause> .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#NonObstanceClause> .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Non-Obstanz der Provision des Johannes Zadelman (RG III 01482/1)\"@de .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Non-obstance clause of the provision of Johannes Zadelman (RG III 01482/1)\"@en .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#LitigationEvent> .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Prozess des Johannes Zadelman um die Vikarie an der Pfarrkirche St. Marien, Wismar\"@de .",
+      "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Lawsuit of Johannes Zadelman over the vicarage at the parish church of St Mary, Wismar\"@en .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat Kanonikat und größere Präbende am Dom zu Magdeburg inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a canonry and major prebend at Magdeburg cathedral\"@en .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat Kanonikat und mittlere Präbende am Dom zu Schwerin inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a canonry and middle prebend at Schwerin cathedral\"@en .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_Vic_Bremen> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat eine Vikarie am Dom zu Bremen inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a vicarage at Bremen cathedral\"@en .",
+      "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_Vic_Luebeck> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat eine Vikarie am Dom zu Lübeck inne\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a vicarage at Lübeck cathedral\"@en .",
+      "<https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+      "<https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 152,
+       "end": 336,
+       "quote": "n. o. can. et maiore preb. eccl. Magdeburg., can. et distincta seu media preb. eccl. Zwerin., vic. in eccl. Bremen. ac Lubic., proc. de vic. par. eccl. b. Marie Wismar. Razeburg. dioc."
+      }
+     ]
+    },
+    {
+     "number": 14,
+     "iri": "",
+     "note": "Gründe: Die Provision von 1413 ist die einzige neue Provision in der Vita (Pfründen 2–5 waren bereits im Besitz, Pfründe 6 war streitig); die Zahlung folgt innerhalb eines Jahres. Nicht sicher: Eine Annate für die Wismarer Vikarie lässt sich allein anhand der Regesten nicht ausschließen.",
+     "triples": [
+      "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Assertion> .",
+      "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <http://www.w3.org/2000/01/rdf-schema#label> \"Inference: the annate paid in 1414 (RG III 01482/2) was for the St Gangolf treasurership provided in 1413 (/1)\"@en .",
+      "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Factoid_Annates_Zadelman> .",
+      "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Factoid_Provision_Zadelman> .",
+      "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_Inference_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <https://hisqu.de/fco#assertsEvent> <https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred> .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#AnnatePaymentEvent> .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred> <http://www.w3.org/2000/01/rdf-schema#label> \"Annate payment by Johannes Zadelman for the St Gangolf treasurership (inferred)\"@en .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred> <http://www.w3.org/2000/01/rdf-schema#label> \"Annatenzahlung des Johannes Zadelman für das Thesaurariat von St. Gangolf, Magdeburg (erschlossen)\"@de .",
+      "<https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb133> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb133> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb133> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb133> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> ."
+     ],
+     "evidence": []
+    },
+    {
+     "number": 15,
+     "iri": "",
+     "note": "Die Provision gewährt nur einen Titel (rgi:State_Title_Thesaur_Zadelman). Eine für die Pfründe gezahlte Annate ist ein starkes Indiz dafür, dass der Titel durchgesetzt wurde. Diese Schlussfolgerung beruht auf Schlussfolgerung 1 und fällt mit ihr.",
+     "triples": [
+      "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Assertion> .",
+      "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <http://www.w3.org/2000/01/rdf-schema#label> \"Inference: Johannes Zadelman actually obtained the St Gangolf treasurership\"@en .",
+      "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Factoid_Provision_Zadelman> .",
+      "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> .",
+      "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_Inference_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <https://hisqu.de/fco#assertsState> <https://hisqu.de/rgi#State_Holding_Thesaur_inferred> .",
+      "<https://hisqu.de/rgi#State_Holding_Thesaur_inferred> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
+      "<https://hisqu.de/rgi#State_Holding_Thesaur_inferred> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
+      "<https://hisqu.de/rgi#State_Holding_Thesaur_inferred> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
+      "<https://hisqu.de/rgi#State_Holding_Thesaur_inferred> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat das Thesaurariat von St. Gangolf, Magdeburg, inne (erschlossen)\"@de .",
+      "<https://hisqu.de/rgi#State_Holding_Thesaur_inferred> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds the St Gangolf treasurership (inferred)\"@en .",
+      "<https://hisqu.de/rgi#State_Holding_Thesaur_inferred> <https://hisqu.de/fco#hasParticipation> <urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb134> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb134> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb134> <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+      "<urn:regest-view:blank:n383daae20891437b8b0128bd3a30186cb134> <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
+      "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
+      "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+      "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> ."
+     ],
+     "evidence": []
+    },
+    {
+     "number": 16,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Zadelman_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Zadelman_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Zadelman_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Zadelman_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
+      "<https://hisqu.de/rgi#EA_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Zadelman> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Zadelman_att> .",
+      "<https://hisqu.de/rgi#Zadelman_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Person> .",
+      "<https://hisqu.de/rgi#Zadelman_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Zadelman_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 0,
+       "end": 17,
+       "quote": "Johannes Zadelman"
+      }
+     ]
+    },
+    {
+     "number": 17,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Benefice_CanPreb_Magdeburg_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_CanPreb_Magdeburg_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_CanPreb_Magdeburg_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_CanPreb_Magdeburg_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Benefice_CanPreb_Magdeburg> .",
+      "<https://hisqu.de/rgi#EA_Benefice_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Benefice_CanPreb_Magdeburg> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Benefice_CanPreb_Magdeburg_att> .",
+      "<https://hisqu.de/rgi#Benefice_CanPreb_Magdeburg_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#Benefice> .",
+      "<https://hisqu.de/rgi#Benefice_CanPreb_Magdeburg_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ActorRole> .",
+      "<https://hisqu.de/rgi#Benefice_CanPreb_Magdeburg_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Kanonikat mit größerer Präbende am Domstift Magdeburg (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Benefice_CanPreb_Magdeburg_att> <http://www.w3.org/2000/01/rdf-schema#label> \"canonry with major prebend at Magdeburg cathedral (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 158,
+       "end": 195,
+       "quote": "can. et maiore preb. eccl. Magdeburg."
+      }
+     ]
+    },
+    {
+     "number": 18,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Benefice_CanPreb_Schwerin_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_CanPreb_Schwerin_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_CanPreb_Schwerin_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_CanPreb_Schwerin_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Benefice_CanPreb_Schwerin> .",
+      "<https://hisqu.de/rgi#EA_Benefice_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Benefice_CanPreb_Schwerin> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Benefice_CanPreb_Schwerin_att> .",
+      "<https://hisqu.de/rgi#Benefice_CanPreb_Schwerin_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#Benefice> .",
+      "<https://hisqu.de/rgi#Benefice_CanPreb_Schwerin_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ActorRole> .",
+      "<https://hisqu.de/rgi#Benefice_CanPreb_Schwerin_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Kanonikat mit mittlerer Präbende am Domstift Schwerin (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Benefice_CanPreb_Schwerin_att> <http://www.w3.org/2000/01/rdf-schema#label> \"canonry with middle prebend at Schwerin cathedral (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 197,
+       "end": 244,
+       "quote": "can. et distincta seu media preb. eccl. Zwerin."
+      }
+     ]
+    },
+    {
+     "number": 19,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Benefice_Thesaur_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Thesaur_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Thesaur_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Thesaur_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
+      "<https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+      "<https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#Benefice> .",
+      "<https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ActorRole> .",
+      "<https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Thesaurariat der (Stifts-)Kirche St. Gangolf, Magdeburg (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> <http://www.w3.org/2000/01/rdf-schema#label> \"treasurership of the (collegiate) church of St Gangolf, Magdeburg (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 31,
+       "end": 116,
+       "quote": "thesaur. eccl. capel. nunc. s. Gungolphi al. b. Marie Aulearchiepiscopalis Magdeburg."
+      }
+     ]
+    },
+    {
+     "number": 20,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Benefice_Thesaur_2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#CoreferentMention> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Thesaur_2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Thesaur_2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Thesaur_2> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
+      "<https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+      "<https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#Benefice> .",
+      "<https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ActorRole> .",
+      "<https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Thesaurariat der (Stifts-)Kirche St. Gangolf, Magdeburg (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> <http://www.w3.org/2000/01/rdf-schema#label> \"treasurership of the (collegiate) church of St Gangolf, Magdeburg (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 355,
+       "end": 363,
+       "quote": "thesaur."
+      }
+     ]
+    },
+    {
+     "number": 21,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Bremen_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Bremen_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Bremen_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Bremen_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Benefice_Vic_Bremen> .",
+      "<https://hisqu.de/rgi#EA_Benefice_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Benefice_Vic_Bremen> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Benefice_Vic_Bremen_att> .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Bremen_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#Benefice> .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Bremen_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ActorRole> .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Bremen_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Vikarie am Domstift Bremen (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Bremen_att> <http://www.w3.org/2000/01/rdf-schema#label> \"vicarage at Bremen cathedral (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 246,
+       "end": 267,
+       "quote": "vic. in eccl. Bremen."
+      }
+     ]
+    },
+    {
+     "number": 22,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Luebeck_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Luebeck_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Luebeck_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Luebeck_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Benefice_Vic_Luebeck> .",
+      "<https://hisqu.de/rgi#EA_Benefice_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Benefice_Vic_Luebeck> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Benefice_Vic_Luebeck_att> .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Luebeck_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#Benefice> .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Luebeck_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ActorRole> .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Luebeck_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Vikarie am Domstift Lübeck (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Luebeck_att> <http://www.w3.org/2000/01/rdf-schema#label> \"vicarage at Lübeck cathedral (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 246,
+       "end": 259,
+       "quote": "vic. in eccl."
+      },
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 271,
+       "end": 277,
+       "quote": "Lubic."
+      }
+     ]
+    },
+    {
+     "number": 23,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Wismar_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Wismar_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Wismar_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Wismar_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Benefice_Vic_Wismar> .",
+      "<https://hisqu.de/rgi#EA_Benefice_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Benefice_Vic_Wismar> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Benefice_Vic_Wismar_att> .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Wismar_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#Benefice> .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Wismar_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ActorRole> .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Wismar_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Vikarie an der Pfarrkirche St. Marien, Wismar (Diözese Ratzeburg) (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Wismar_att> <http://www.w3.org/2000/01/rdf-schema#label> \"vicarage at the parish church of St Mary, Wismar (diocese of Ratzeburg) (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 288,
+       "end": 336,
+       "quote": "vic. par. eccl. b. Marie Wismar. Razeburg. dioc."
+      }
+     ]
+    },
+    {
+     "number": 24,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Wismar_2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#CoreferentMention> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Wismar_2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Wismar_2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Benefice_Vic_Wismar_2> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Benefice_Vic_Wismar> .",
+      "<https://hisqu.de/rgi#EA_Benefice_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Benefice_Vic_Wismar> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Benefice_Vic_Wismar_att> .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Wismar_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#Benefice> .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Wismar_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ActorRole> .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Wismar_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Vikarie an der Pfarrkirche St. Marien, Wismar (Diözese Ratzeburg) (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Benefice_Vic_Wismar_att> <http://www.w3.org/2000/01/rdf-schema#label> \"vicarage at the parish church of St Mary, Wismar (diocese of Ratzeburg) (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 368,
+       "end": 383,
+       "quote": "vic. par. eccl."
+      }
+     ]
+    },
+    {
+     "number": 25,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Diocese_Ratzeburg_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Diocese_Ratzeburg_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Diocese_Ratzeburg_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Diocese_Ratzeburg_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Diocese_Ratzeburg> .",
+      "<https://hisqu.de/rgi#EA_Diocese_Ratzeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Diocese_Ratzeburg> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Diocese_Ratzeburg_att> .",
+      "<https://hisqu.de/rgi#Diocese_Ratzeburg_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#Diocesis> .",
+      "<https://hisqu.de/rgi#Diocese_Ratzeburg_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Place> .",
+      "<https://hisqu.de/rgi#Diocese_Ratzeburg_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Diözese Ratzeburg (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Diocese_Ratzeburg_att> <http://www.w3.org/2000/01/rdf-schema#label> \"diocese of Ratzeburg (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 321,
+       "end": 336,
+       "quote": "Razeburg. dioc."
+      }
+     ]
+    },
+    {
+     "number": 26,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Inst_DomBremen_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Inst_DomBremen_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Inst_DomBremen_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Inst_DomBremen_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Inst_DomBremen> .",
+      "<https://hisqu.de/rgi#EA_Inst_DomBremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Inst_DomBremen> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Inst_DomBremen_att> .",
+      "<https://hisqu.de/rgi#Inst_DomBremen_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#EcclesiasticalInstitution> .",
+      "<https://hisqu.de/rgi#Inst_DomBremen_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Institution> .",
+      "<https://hisqu.de/rgi#Inst_DomBremen_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Domstift Bremen (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Inst_DomBremen_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Bremen cathedral chapter (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 254,
+       "end": 267,
+       "quote": "eccl. Bremen."
+      }
+     ]
+    },
+    {
+     "number": 27,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Inst_DomLuebeck_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Inst_DomLuebeck_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Inst_DomLuebeck_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Inst_DomLuebeck_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Inst_DomLuebeck> .",
+      "<https://hisqu.de/rgi#EA_Inst_DomLuebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Inst_DomLuebeck> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Inst_DomLuebeck_att> .",
+      "<https://hisqu.de/rgi#Inst_DomLuebeck_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#EcclesiasticalInstitution> .",
+      "<https://hisqu.de/rgi#Inst_DomLuebeck_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Institution> .",
+      "<https://hisqu.de/rgi#Inst_DomLuebeck_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Domstift Lübeck (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Inst_DomLuebeck_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Lübeck cathedral chapter (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 254,
+       "end": 259,
+       "quote": "eccl."
+      },
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 271,
+       "end": 277,
+       "quote": "Lubic."
+      }
+     ]
+    },
+    {
+     "number": 28,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Inst_DomMagdeburg_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Inst_DomMagdeburg_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Inst_DomMagdeburg_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Inst_DomMagdeburg_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Inst_DomMagdeburg> .",
+      "<https://hisqu.de/rgi#EA_Inst_DomMagdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Inst_DomMagdeburg> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Inst_DomMagdeburg_att> .",
+      "<https://hisqu.de/rgi#Inst_DomMagdeburg_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#EcclesiasticalInstitution> .",
+      "<https://hisqu.de/rgi#Inst_DomMagdeburg_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Institution> .",
+      "<https://hisqu.de/rgi#Inst_DomMagdeburg_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Domstift Magdeburg (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Inst_DomMagdeburg_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Magdeburg cathedral chapter (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 179,
+       "end": 195,
+       "quote": "eccl. Magdeburg."
+      }
+     ]
+    },
+    {
+     "number": 29,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Inst_DomSchwerin_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Inst_DomSchwerin_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Inst_DomSchwerin_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Inst_DomSchwerin_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Inst_DomSchwerin> .",
+      "<https://hisqu.de/rgi#EA_Inst_DomSchwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Inst_DomSchwerin> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Inst_DomSchwerin_att> .",
+      "<https://hisqu.de/rgi#Inst_DomSchwerin_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#EcclesiasticalInstitution> .",
+      "<https://hisqu.de/rgi#Inst_DomSchwerin_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Institution> .",
+      "<https://hisqu.de/rgi#Inst_DomSchwerin_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Domstift Schwerin (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Inst_DomSchwerin_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Schwerin cathedral chapter (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 231,
+       "end": 244,
+       "quote": "eccl. Zwerin."
+      }
+     ]
+    },
+    {
+     "number": 30,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Inst_StGangolf_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Inst_StGangolf_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Inst_StGangolf_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Inst_StGangolf_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Inst_StGangolf> .",
+      "<https://hisqu.de/rgi#EA_Inst_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Inst_StGangolf> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Inst_StGangolf_att> .",
+      "<https://hisqu.de/rgi#Inst_StGangolf_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#EcclesiasticalInstitution> .",
+      "<https://hisqu.de/rgi#Inst_StGangolf_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Institution> .",
+      "<https://hisqu.de/rgi#Inst_StGangolf_att> <http://www.w3.org/2000/01/rdf-schema#label> \"(Stifts-)Kirche St. Gangolf, früher Kapelle St. Marien in der erzbischöflichen Aula, Magdeburg (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Inst_StGangolf_att> <http://www.w3.org/2000/01/rdf-schema#label> \"(collegiate) church of St Gangolf, formerly chapel of St Mary in the archiepiscopal Aula, Magdeburg (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 40,
+       "end": 116,
+       "quote": "eccl. capel. nunc. s. Gungolphi al. b. Marie Aulearchiepiscopalis Magdeburg."
+      }
+     ]
+    },
+    {
+     "number": 31,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Inst_StMarien_Wismar_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Inst_StMarien_Wismar_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Inst_StMarien_Wismar_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Inst_StMarien_Wismar_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Inst_StMarien_Wismar> .",
+      "<https://hisqu.de/rgi#EA_Inst_StMarien_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Inst_StMarien_Wismar> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Inst_StMarien_Wismar_att> .",
+      "<https://hisqu.de/rgi#Inst_StMarien_Wismar_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#EcclesiasticalInstitution> .",
+      "<https://hisqu.de/rgi#Inst_StMarien_Wismar_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Institution> .",
+      "<https://hisqu.de/rgi#Inst_StMarien_Wismar_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Pfarrkirche St. Marien, Wismar (Diözese Ratzeburg) (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Inst_StMarien_Wismar_att> <http://www.w3.org/2000/01/rdf-schema#label> \"parish church of St Mary, Wismar (diocese of Ratzeburg) (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 293,
+       "end": 336,
+       "quote": "par. eccl. b. Marie Wismar. Razeburg. dioc."
+      }
+     ]
+    },
+    {
+     "number": 32,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Place_Bremen_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Place_Bremen_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Place_Bremen_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Place_Bremen_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Place_Bremen> .",
+      "<https://hisqu.de/rgi#EA_Place_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Place_Bremen> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Place_Bremen_att> .",
+      "<https://hisqu.de/rgi#Place_Bremen_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Place> .",
+      "<https://hisqu.de/rgi#Place_Bremen_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Bremen (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Place_Bremen_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Bremen (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 260,
+       "end": 267,
+       "quote": "Bremen."
+      }
+     ]
+    },
+    {
+     "number": 33,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Place_Luebeck_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Place_Luebeck_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Place_Luebeck_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Place_Luebeck_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Place_Luebeck> .",
+      "<https://hisqu.de/rgi#EA_Place_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Place_Luebeck> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Place_Luebeck_att> .",
+      "<https://hisqu.de/rgi#Place_Luebeck_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Place> .",
+      "<https://hisqu.de/rgi#Place_Luebeck_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Lübeck (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Place_Luebeck_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Lübeck (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 271,
+       "end": 277,
+       "quote": "Lubic."
+      }
+     ]
+    },
+    {
+     "number": 34,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Place_Magdeburg_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Place_Magdeburg_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Place_Magdeburg_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Place_Magdeburg_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Place_Magdeburg> .",
+      "<https://hisqu.de/rgi#EA_Place_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Place_Magdeburg> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Place_Magdeburg_att> .",
+      "<https://hisqu.de/rgi#Place_Magdeburg_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Place> .",
+      "<https://hisqu.de/rgi#Place_Magdeburg_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Magdeburg (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Place_Magdeburg_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Magdeburg (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 106,
+       "end": 116,
+       "quote": "Magdeburg."
+      }
+     ]
+    },
+    {
+     "number": 35,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Place_Magdeburg_2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Place_Magdeburg_2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Place_Magdeburg_2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Place_Magdeburg_2> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Place_Magdeburg> .",
+      "<https://hisqu.de/rgi#EA_Place_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Place_Magdeburg> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Place_Magdeburg_att> .",
+      "<https://hisqu.de/rgi#Place_Magdeburg_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Place> .",
+      "<https://hisqu.de/rgi#Place_Magdeburg_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Magdeburg (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Place_Magdeburg_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Magdeburg (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 185,
+       "end": 195,
+       "quote": "Magdeburg."
+      }
+     ]
+    },
+    {
+     "number": 36,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Place_Schwerin_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Place_Schwerin_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Place_Schwerin_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Place_Schwerin_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Place_Schwerin> .",
+      "<https://hisqu.de/rgi#EA_Place_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Place_Schwerin> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Place_Schwerin_att> .",
+      "<https://hisqu.de/rgi#Place_Schwerin_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Place> .",
+      "<https://hisqu.de/rgi#Place_Schwerin_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Schwerin (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Place_Schwerin_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Schwerin (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 237,
+       "end": 244,
+       "quote": "Zwerin."
+      }
+     ]
+    },
+    {
+     "number": 37,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Place_Wismar_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Place_Wismar_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Place_Wismar_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Place_Wismar_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Place_Wismar> .",
+      "<https://hisqu.de/rgi#EA_Place_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Place_Wismar> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Place_Wismar_att> .",
+      "<https://hisqu.de/rgi#Place_Wismar_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Place> .",
+      "<https://hisqu.de/rgi#Place_Wismar_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Wismar (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Place_Wismar_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Wismar (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 313,
+       "end": 320,
+       "quote": "Wismar."
+      }
+     ]
+    },
+    {
+     "number": 38,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Wedderden_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Wedderden_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Wedderden_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Wedderden_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Wedderden> .",
+      "<https://hisqu.de/rgi#EA_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Wedderden> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Wedderden_att> .",
+      "<https://hisqu.de/rgi#Wedderden_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Person> .",
+      "<https://hisqu.de/rgi#Wedderden_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Henricus de Wedderden (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Wedderden_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Henricus de Wedderden (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 130,
+       "end": 150,
+       "quote": "Henrici de Wedderden"
+      }
+     ]
+    },
+    {
+     "number": 39,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Medicis_Johannes_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Medicis_Johannes_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Medicis_Johannes_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Medicis_Johannes_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Medicis_Johannes> .",
+      "<https://hisqu.de/rgi#EA_Medicis_Johannes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Medicis_Johannes> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Medicis_Johannes_att> .",
+      "<https://hisqu.de/rgi#Medicis_Johannes_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Person> .",
+      "<https://hisqu.de/rgi#Medicis_Johannes_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes de Medicis (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Medicis_Johannes_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes de Medicis (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 423,
+       "end": 431,
+       "quote": "Johannis"
+      },
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 440,
+       "end": 450,
+       "quote": "de Medicis"
+      }
+     ]
+    },
+    {
+     "number": 40,
+     "iri": "",
+     "note": "",
+     "triples": [
+      "<https://hisqu.de/rgi#Mention_Medicis_Societas_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ExplicitMention> .",
+      "<https://hisqu.de/rgi#Mention_Medicis_Societas_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+      "<https://hisqu.de/rgi#Mention_Medicis_Societas_1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+      "<https://hisqu.de/rgi#Mention_Medicis_Societas_1> <https://hisqu.de/fco#refersToEntityAttestation> <https://hisqu.de/rgi#EA_Medicis_Societas> .",
+      "<https://hisqu.de/rgi#EA_Medicis_Societas> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityAttestation> .",
+      "<https://hisqu.de/rgi#EA_Medicis_Societas> <https://hisqu.de/fco#attestsEntity> <https://hisqu.de/rgi#Medicis_Societas_att> .",
+      "<https://hisqu.de/rgi#Medicis_Societas_att> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Group> .",
+      "<https://hisqu.de/rgi#Medicis_Societas_att> <http://www.w3.org/2000/01/rdf-schema#label> \"Gesellschaft der Medici (Proxy, Vita RG III 01482)\"@de .",
+      "<https://hisqu.de/rgi#Medicis_Societas_att> <http://www.w3.org/2000/01/rdf-schema#label> \"company of the Medici (proxy, vita RG III 01482)\"@en ."
+     ],
+     "evidence": [
+      {
+       "segment": "RG_III_01482@1",
+       "segmentIri": "",
+       "start": 435,
+       "end": 450,
+       "quote": "soc. de Medicis"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

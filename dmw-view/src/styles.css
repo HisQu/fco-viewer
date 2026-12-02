@@ -1,0 +1,13 @@
+/* DMW's theme (tokens, controls, cards, marks), copied with the code, then Tailwind as DMW uses it. */
+@import "./dmw/theme/themes/light.css";
+@import "./dmw/theme/themes/dark.css";
+@import "./dmw/theme/symbols.css";
+@import "./dmw/theme/base/tokens.css";
+@import "./dmw/theme/base/buttons.css";
+@import "./dmw/theme/base/overlays.css";
+@import "./dmw/theme/base/controls.css";
+@import "./dmw/theme/base/components.css";
+@import "./dmw/theme/base/marks.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

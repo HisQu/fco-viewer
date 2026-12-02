@@ -1,0 +1,22 @@
+// Stand-in for DMW frontend/src/features/knowledgeData/index.ts: its exports the regest view uses, unchanged; the
+// app's pages it also exports (releases, the result page, the document-view field) are left out.
+/**
+ * Knowledge data: a project's accepted results and their releases. Code outside the folder
+ * imports only what is exported here (DR-A-08).
+ */
+export { proposedStatements, type UnrecordedInstanceData } from "./abox/aboxViewModel";
+/** How the instance-data view lays statements out, for the regest's sections drawn from the same layout (C-B7 AB-5). */
+export { absorbNamedIndividuals, classesAbove, describeStatement, groupIndividuals, isEvidenceIndividual, layOutStatement, mostSpecificClasses, nestSaid, NO_VIEW_PROFILE, type AboxViewProfile, type EntityGroupShape, type Individual, type ShownStatement, type StatementCardShape, type StatementLayout, viewProfileOf } from "./abox/aboxViewModel";
+/** A term a statement uses, opening on the Data model beside (F75). */
+export { default as TermLink } from "./abox/TermLink";
+/** Shared property/value presentation; each data adapter retains its own semantics. */
+export { default as StatementRow } from "./abox/StatementRow";
+/** How a statement's dates and amounts read as one value, by the project's profile. */
+export type { StatementReferences, ValueReadings } from "./abox/StatementSummary";
+export { DescriptionRows } from "./abox/StatementSummary";
+export { useCardMore } from "./abox/useCardMore";
+/** A date as one date, for each text's date in the regest's heads (Daniel's viewer). */
+export { readDate, type ReadDate } from "./abox/valueReadings";
+export type { NestedDescription, StatementDescription } from "./abox/aboxViewModel";
+/** Daniel's three levels of detail, one choice for the whole regest. */
+export { DETAIL_LEVELS, DetailLevelContext, useDetailLevel, type DetailLevel } from "./abox/detailLevel";
