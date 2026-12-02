@@ -70,9 +70,10 @@ class Cutter:
         anchored = {s: set(self.g.subjects(FCO.hasSource, s)) for s in srcs}
         self.anchored = anchored
         first = lambda n, s: min((sp[0] for sp in viewer.spans(n, self.texts[s])), default=len(self.texts[s]))  # noqa: E731
-        # As render_vita orders them: per text its factoids and readings by first span; then the inferences.
-        self.factoids = [f for s in srcs for f in sorted((n for n in anchored[s] if viewer.is_factoid(n)), key=lambda n: first(n, s))]
-        self.readings = [r for s in srcs for r in sorted((n for n in anchored[s] if viewer.one(n, OA.hasBody) is not None and not viewer.is_statement(n)), key=lambda n: first(n, s))]
+        # As render_vita orders them: per text its factoids and readings by first span, ties by IRI (his set order put
+        # Bremen before Lübeck in four runs; the IRI makes that stable here); then the inferences.
+        self.factoids = [f for s in srcs for f in sorted((n for n in anchored[s] if viewer.is_factoid(n)), key=lambda n: (first(n, s), str(n)))]
+        self.readings = [r for s in srcs for r in sorted((n for n in anchored[s] if viewer.one(n, OA.hasBody) is not None and not viewer.is_statement(n)), key=lambda n: (first(n, s), str(n)))]
         everything = set(self.factoids)
         self.inferences = sorted((a for a in set(self.g.subjects(FCO.assertsEvent, None)) | set(self.g.subjects(FCO.assertsState, None))
                                   if not viewer.is_factoid(a) and viewer.derived_closure(a) & everything),

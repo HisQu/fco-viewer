@@ -50,6 +50,8 @@ function Demo() {
           <option value="de">DE</option>
           <option value="en">EN</option>
         </select>
+        {/* In the flow, not sticky: a sticky line stood over the page's content in full-page captures. */}
+        {reported === "" ? null : <p className="app-text-muted basis-full text-sm" role="status">{reported}</p>}
       </header>
       {problems.length === 0 ? null : <ul className="app-notice-warning rounded p-2 text-sm">{problems.map((problem) => <li key={problem}>{problem}</li>)}</ul>}
       <RegestView
@@ -61,7 +63,6 @@ function Demo() {
         onOpen={(route) => { setReported(route.kind === "term" ? describeTerm(inputs.terms, route.iri) : `part: ${route.segmentPath ?? ""}`); }}
         onCorrectionRequest={(opening) => { setReported(`correction requested: ${opening}`); }}
       />
-      <p className="app-text-muted sticky bottom-0 bg-[var(--app-bg)] py-2 text-sm" role="status">{reported}</p>
     </main>
   );
 }

@@ -23,6 +23,17 @@ python3 dmw-view/tools/fco_to_view_input.py ontology/src/ontology/mockup/rgi_RG_
     --name-blank-nodes -o my.view.json
 ```
 
+**DMW cannot yet read the TTL as written.** This is a defect in DMW: its view only describes
+individuals named by an IRI. The mockup writes participations and amounts as blank nodes, so DMW
+drops every "Hat Beteiligung" and shows an amount as a blank-node ID (`_:n…`). The demo shows the
+data correctly only because `--name-blank-nodes` rewrites each blank node as an IRI before DMW
+sees it; DMW itself is not fixed.
+
+The fix belongs in DMW's view model, `frontend/src/features/knowledgeData/abox/aboxViewModel.ts`
+(`groupIndividuals` and `describeStatement`, lines 41 and 93), and is to be made in DMW, not in this
+package. [ALIGNMENT.md](ALIGNMENT.md) has the evidence ("DMW cannot read the TTL as written", row
+1).
+
 Then open `my.view.json` in the demo, alone or with a profile (`*.json` with
 `"schema": "dmw-abox-view/1"`) or a term listing.
 
