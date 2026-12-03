@@ -124,6 +124,16 @@ describe("marks on the text (his annotation bars, A1, I6)", () => {
     expect(anchorProblems(shifted)).toHaveLength(statement.anchors.length);
   });
 
+  // Spec: the evidence is what the view draws; a body whose evidence alone was shifted must not pass as right.
+  test("evidence shifted by hand is reported, though its anchors are right", () => {
+    const [result] = example.results;
+    const statement = result?.statements.find((each) => each.evidence.length > 0);
+    if (result === undefined || statement === undefined) throw new Error("the example has no statement with evidence");
+    const shift = (span: (typeof statement.evidence)[number]) => ({ ...span, start: (span.start ?? 0) + 1, end: (span.end ?? 0) + 1 });
+    const shifted: ServedRegestView = { ...example, results: [{ ...result, statements: [{ ...statement, evidence: statement.evidence.map(shift) }] }] };
+    expect(anchorProblems(shifted)).toHaveLength(statement.evidence.length);
+  });
+
   test("an anchor the projection could not place is reported", () => {
     const [result] = example.results;
     const statement = result?.statements.find((each) => each.anchors.length > 0);

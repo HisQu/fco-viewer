@@ -38,6 +38,14 @@ sys.path.insert(0, str(ROOT))
 from regest_viewer import C4O, FCO, FCX, OA, ONTOLOGY_DIR, PROV, RGO, Viewer  # noqa: E402
 
 SEPARATOR = "\n\n"
+
+
+def written(term) -> str:
+    """A term as Turtle writes it, with its language and datatype: two labels with the same words in two languages sort
+    apart, so the same data numbers its triples the same in every run."""
+    return term.n3()
+
+
 # Followed from a statement's node: what it owns. Named only: what has a statement or card of its own.
 NOT_FOLLOWED = {OA.hasTarget, FCO.hasSource, PROV.wasDerivedFrom, PROV.wasGeneratedBy, PROV.wasAttributedTo,
                 RDF.type, FCX.supersededBy, FCX.hasStatus, FCO.hasEvidenceAttestation}
@@ -101,7 +109,7 @@ class Cutter:
         if node in seen:
             return out
         seen.add(node)
-        for p, o in sorted(self.g.predicate_objects(node), key=lambda po: (str(po[0]), str(po[1]))):
+        for p, o in sorted(self.g.predicate_objects(node), key=lambda po: (written(po[0]), written(po[1]))):
             if p in (RDFS.comment, OA.hasTarget):
                 continue  # the statement's note and its evidence, which DMW keeps beside the triples
             out.append(triple(node, p, o))
@@ -118,7 +126,7 @@ class Cutter:
         return proxy in self.mentioned
 
     def name(self, node):
-        return [triple(node, p, o) for p in (RDF.type, RDFS.label) for o in sorted(self.g.objects(node, p), key=str)]
+        return [triple(node, p, o) for p in (RDF.type, RDFS.label) for o in sorted(self.g.objects(node, p), key=written)]
 
     def spans(self, node, src):
         base, text = self.offset[src], self.texts[src]
@@ -208,7 +216,7 @@ def dmw_statements(viewer: Viewer, vita, srcs, language: str) -> Graph:
         if said["note"]:
             out.add((statement, RDFS.comment, Literal(said["note"])))
         # Numbered in one order whatever the graph's: a member's IRI must name the same triple in every run.
-        for at, (s, p, o) in enumerate(sorted(set(said["triples"]), key=lambda t: tuple(map(str, t))), start=1):
+        for at, (s, p, o) in enumerate(sorted(set(said["triples"]), key=lambda t: tuple(map(written, t))), start=1):
             member = URIRef(f"{statement}/triples/{at}")
             out.add((member, RDF.subject, s))
             out.add((member, RDF.predicate, p))

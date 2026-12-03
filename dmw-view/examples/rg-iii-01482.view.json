@@ -1,7 +1,7 @@
 {
   "document": {
     "id": "d0224404-b69a-79f7-b39d-8d8cbba06e83",
-    "version": "6f7795bbf6ef37ae94f7449656afe6db07393dc8"
+    "version": "ec5fc7d5e2b5dec12e855264d70de422d7174806"
   },
   "format": "dmw-regest-view/2",
   "individuals": [
@@ -93,23 +93,6 @@
       "name": "Johannes Zadelman",
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": "Johannes Zadelman"
-    },
-    {
-      "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bccd5bbbb93cdeeb44da3e0b6992892beo1c14n0",
-      "mentions": [
-        {
-          "end": 116,
-          "quote": "prov. super thesaur. eccl. capel. nunc. s. Gungolphi al. b. Marie Aulearchiepiscopalis Magdeburg.",
-          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
-          "start": 19,
-          "status": "placed",
-          "target": "urn:regest-view:statement:0004/targets/1"
-        }
-      ],
-      "name": null,
-      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
-      "words": "prov. super thesaur. eccl. capel. nunc. s. Gungolphi al. b. Marie Aulearchiepiscopalis Magdeburg."
     },
     {
       "classes": ["https://hisqu.de/rgo#LegalClause", "https://hisqu.de/rgo#NonObstanceClause"],
@@ -524,6 +507,23 @@
       "words": "prov. super thesaur. eccl. capel. nunc. s. Gungolphi al. b. Marie Aulearchiepiscopalis Magdeburg."
     },
     {
+      "classes": ["https://hisqu.de/fco#Participation"],
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bcb7a5f80b65966520f75eaa0c1335e32o1c14n0",
+      "mentions": [
+        {
+          "end": 116,
+          "quote": "prov. super thesaur. eccl. capel. nunc. s. Gungolphi al. b. Marie Aulearchiepiscopalis Magdeburg.",
+          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
+          "start": 19,
+          "status": "placed",
+          "target": "urn:regest-view:statement:0004/targets/1"
+        }
+      ],
+      "name": null,
+      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
+      "words": "prov. super thesaur. eccl. capel. nunc. s. Gungolphi al. b. Marie Aulearchiepiscopalis Magdeburg."
+    },
+    {
       "classes": ["https://hisqu.de/fco#ActorRole", "https://hisqu.de/rgo#Benefice"],
       "key": "https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att",
       "mentions": [
@@ -724,23 +724,6 @@
       "words": "Magdeburg."
     },
     {
-      "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b0e6f033bc31acf1e1f2dedbd921a0cd0o1c14n0",
-      "mentions": [
-        {
-          "end": 150,
-          "quote": "vac. per ob. Henrici de Wedderden",
-          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
-          "start": 117,
-          "status": "placed",
-          "target": "urn:regest-view:statement:0005/targets/1"
-        }
-      ],
-      "name": null,
-      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
-      "words": "vac. per ob. Henrici de Wedderden"
-    },
-    {
       "classes": ["https://hisqu.de/fco#EntityEvidenceSet"],
       "key": "https://hisqu.de/rgi#EES_Wedderden",
       "mentions": [
@@ -796,6 +779,23 @@
         }
       ],
       "name": "Henricus de Wedderden hat das Thesaurariat von St. Gangolf, Magdeburg, inne",
+      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
+      "words": "vac. per ob. Henrici de Wedderden"
+    },
+    {
+      "classes": ["https://hisqu.de/fco#Participation"],
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b948f762ad6d8a988f82ed695a88a3d9eo1c14n0",
+      "mentions": [
+        {
+          "end": 150,
+          "quote": "vac. per ob. Henrici de Wedderden",
+          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
+          "start": 117,
+          "status": "placed",
+          "target": "urn:regest-view:statement:0005/targets/1"
+        }
+      ],
+      "name": null,
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": "vac. per ob. Henrici de Wedderden"
     },
@@ -872,8 +872,8 @@
       "words": "n. o. can. et maiore preb. eccl. Magdeburg., can. et distincta seu media preb. eccl. Zwerin., vic. in eccl. Bremen. ac Lubic., proc. de vic. par. eccl. b. Marie Wismar. Razeburg. dioc."
     },
     {
-      "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b2afcf527ba90f79e47c0a59995504a9ao1c14n0",
+      "classes": ["https://hisqu.de/fco#EntityEvidenceSet"],
+      "key": "https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg",
       "mentions": [
         {
           "end": 195,
@@ -884,7 +884,7 @@
           "target": "urn:regest-view:statement:0006/targets/1"
         }
       ],
-      "name": null,
+      "name": "Entity evidence set: canonry with major prebend at Magdeburg cathedral (vita RG III 01482)",
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": "can. et maiore preb. eccl. Magdeburg."
     },
@@ -910,8 +910,8 @@
       "words": "can. et maiore preb. eccl. Magdeburg."
     },
     {
-      "classes": ["https://hisqu.de/fco#EntityEvidenceSet"],
-      "key": "https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg",
+      "classes": ["https://hisqu.de/fco#Participation"],
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfdeae0349a1877a0011a64d6b2cdd9dfo1c14n0",
       "mentions": [
         {
           "end": 195,
@@ -922,7 +922,7 @@
           "target": "urn:regest-view:statement:0006/targets/1"
         }
       ],
-      "name": "Entity evidence set: canonry with major prebend at Magdeburg cathedral (vita RG III 01482)",
+      "name": null,
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": "can. et maiore preb. eccl. Magdeburg."
     },
@@ -1061,8 +1061,8 @@
       "words": "Magdeburg."
     },
     {
-      "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7810ffa3393dc57327e408dae95ec7f6o1c14n0",
+      "classes": ["https://hisqu.de/fco#EntityEvidenceSet"],
+      "key": "https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin",
       "mentions": [
         {
           "end": 244,
@@ -1073,7 +1073,7 @@
           "target": "urn:regest-view:statement:0007/targets/1"
         }
       ],
-      "name": null,
+      "name": "Entity evidence set: canonry with middle prebend at Schwerin cathedral (vita RG III 01482)",
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": "can. et distincta seu media preb. eccl. Zwerin."
     },
@@ -1099,8 +1099,8 @@
       "words": "can. et distincta seu media preb. eccl. Zwerin."
     },
     {
-      "classes": ["https://hisqu.de/fco#EntityEvidenceSet"],
-      "key": "https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin",
+      "classes": ["https://hisqu.de/fco#Participation"],
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b3033dfc51a276d9688f43fdcd2307954o1c14n0",
       "mentions": [
         {
           "end": 244,
@@ -1111,7 +1111,7 @@
           "target": "urn:regest-view:statement:0007/targets/1"
         }
       ],
-      "name": "Entity evidence set: canonry with middle prebend at Schwerin cathedral (vita RG III 01482)",
+      "name": null,
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": "can. et distincta seu media preb. eccl. Zwerin."
     },
@@ -1284,8 +1284,8 @@
       "words": "Zwerin."
     },
     {
-      "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b38ffd23f8695e496ec5d439aa581148do1c14n0",
+      "classes": ["https://hisqu.de/fco#EntityEvidenceSet"],
+      "key": "https://hisqu.de/rgi#EES_Benefice_Vic_Bremen",
       "mentions": [
         {
           "end": 267,
@@ -1296,7 +1296,7 @@
           "target": "urn:regest-view:statement:0008/targets/1"
         }
       ],
-      "name": null,
+      "name": "Entity evidence set: vicarage at Bremen cathedral (vita RG III 01482)",
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": "vic. in eccl. Bremen."
     },
@@ -1322,8 +1322,8 @@
       "words": "vic. in eccl. Bremen."
     },
     {
-      "classes": ["https://hisqu.de/fco#EntityEvidenceSet"],
-      "key": "https://hisqu.de/rgi#EES_Benefice_Vic_Bremen",
+      "classes": ["https://hisqu.de/fco#Participation"],
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b5c45addfab7e3e5001f8fe18a74745aeo1c14n0",
       "mentions": [
         {
           "end": 267,
@@ -1334,13 +1334,13 @@
           "target": "urn:regest-view:statement:0008/targets/1"
         }
       ],
-      "name": "Entity evidence set: vicarage at Bremen cathedral (vita RG III 01482)",
+      "name": null,
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": "vic. in eccl. Bremen."
     },
     {
-      "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7aa8da2eca92b19ae2cbc4e69e773709o1c14n0",
+      "classes": ["https://hisqu.de/fco#EntityEvidenceSet"],
+      "key": "https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck",
       "mentions": [
         {
           "end": 259,
@@ -1359,7 +1359,7 @@
           "target": "urn:regest-view:statement:0009/targets/2"
         }
       ],
-      "name": null,
+      "name": "Entity evidence set: vicarage at Lübeck cathedral (vita RG III 01482)",
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": "vic. in eccl. … Lubic."
     },
@@ -1393,8 +1393,8 @@
       "words": "vic. in eccl. … Lubic."
     },
     {
-      "classes": ["https://hisqu.de/fco#EntityEvidenceSet"],
-      "key": "https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck",
+      "classes": ["https://hisqu.de/fco#Participation"],
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfc50bcd8dbeba61ee53980154cea7bf4o1c14n0",
       "mentions": [
         {
           "end": 259,
@@ -1413,7 +1413,7 @@
           "target": "urn:regest-view:statement:0009/targets/2"
         }
       ],
-      "name": "Entity evidence set: vicarage at Lübeck cathedral (vita RG III 01482)",
+      "name": null,
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": "vic. in eccl. … Lubic."
     },
@@ -1802,8 +1802,8 @@
       "words": "Lubic."
     },
     {
-      "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b2862abe8f3b297f8877b57375f8b55d8o1c14n0",
+      "classes": ["https://hisqu.de/fco#EntityEvidenceSet"],
+      "key": "https://hisqu.de/rgi#EES_Benefice_Vic_Wismar",
       "mentions": [
         {
           "end": 336,
@@ -1812,9 +1812,17 @@
           "start": 279,
           "status": "placed",
           "target": "urn:regest-view:statement:0010/targets/1"
+        },
+        {
+          "end": 383,
+          "quote": "cum disp. retin. thesaur. cum vic. par. eccl.",
+          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
+          "start": 338,
+          "status": "placed",
+          "target": "urn:regest-view:statement:0011/targets/1"
         }
       ],
-      "name": null,
+      "name": "Entity evidence set: vicarage at the parish church of St Mary, Wismar (diocese of Ratzeburg) (vita RG III 01482)",
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": "proc. de vic. par. eccl. b. Marie Wismar. Razeburg. dioc."
     },
@@ -1840,8 +1848,8 @@
       "words": "proc. de vic. par. eccl. b. Marie Wismar. Razeburg. dioc."
     },
     {
-      "classes": ["https://hisqu.de/fco#EntityEvidenceSet"],
-      "key": "https://hisqu.de/rgi#EES_Benefice_Vic_Wismar",
+      "classes": ["https://hisqu.de/fco#Participation"],
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bf60bf2ea12626f48ce0fa088148f4c8co1c14n0",
       "mentions": [
         {
           "end": 336,
@@ -1850,17 +1858,9 @@
           "start": 279,
           "status": "placed",
           "target": "urn:regest-view:statement:0010/targets/1"
-        },
-        {
-          "end": 383,
-          "quote": "cum disp. retin. thesaur. cum vic. par. eccl.",
-          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
-          "start": 338,
-          "status": "placed",
-          "target": "urn:regest-view:statement:0011/targets/1"
         }
       ],
-      "name": "Entity evidence set: vicarage at the parish church of St Mary, Wismar (diocese of Ratzeburg) (vita RG III 01482)",
+      "name": null,
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": "proc. de vic. par. eccl. b. Marie Wismar. Razeburg. dioc."
     },
@@ -2104,23 +2104,6 @@
       "words": "Razeburg. dioc."
     },
     {
-      "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b75b9784f614c7a994d17a83776d086beo1c14n0",
-      "mentions": [
-        {
-          "end": 383,
-          "quote": "cum disp. retin. thesaur. cum vic. par. eccl.",
-          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
-          "start": 338,
-          "status": "placed",
-          "target": "urn:regest-view:statement:0011/targets/1"
-        }
-      ],
-      "name": null,
-      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
-      "words": "cum disp. retin. thesaur. cum vic. par. eccl."
-    },
-    {
       "classes": ["https://hisqu.de/fco#Event", "https://hisqu.de/rgo#DispensationEvent"],
       "key": "https://hisqu.de/rgi#Event_Dispensation_Zadelman",
       "mentions": [
@@ -2160,7 +2143,24 @@
     },
     {
       "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b821bda6789a56e53414c06e74cdf4a75o1c14n0",
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bef00b1b5b3c132ac5b30d231e1aac57co1c14n0",
+      "mentions": [
+        {
+          "end": 383,
+          "quote": "cum disp. retin. thesaur. cum vic. par. eccl.",
+          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
+          "start": 338,
+          "status": "placed",
+          "target": "urn:regest-view:statement:0011/targets/1"
+        }
+      ],
+      "name": null,
+      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
+      "words": "cum disp. retin. thesaur. cum vic. par. eccl."
+    },
+    {
+      "classes": ["https://hisqu.de/fco#Participation"],
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/be2f55cb86d941cbc2d5a7ed61318f368o1c14n0",
       "mentions": [
         {
           "end": 383,
@@ -2269,40 +2269,6 @@
       "words": "29 iul. 1413"
     },
     {
-      "classes": ["https://hisqu.de/rgo#MonetaryAmount"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7dec1c955f86bd86c479182ae0f113cbo1c14n0",
-      "mentions": [
-        {
-          "end": 468,
-          "quote": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl.",
-          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
-          "start": 411,
-          "status": "placed",
-          "target": "urn:regest-view:statement:0012/targets/1"
-        }
-      ],
-      "name": null,
-      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
-      "words": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl."
-    },
-    {
-      "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bebc2be1a07629f24e416738be78d7a32o1c14n0",
-      "mentions": [
-        {
-          "end": 468,
-          "quote": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl.",
-          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
-          "start": 411,
-          "status": "placed",
-          "target": "urn:regest-view:statement:0012/targets/1"
-        }
-      ],
-      "name": null,
-      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
-      "words": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl."
-    },
-    {
       "classes": ["https://hisqu.de/fco#EntityEvidenceSet"],
       "key": "https://hisqu.de/rgi#EES_Medicis_Johannes",
       "mentions": [
@@ -2375,23 +2341,6 @@
       "words": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl."
     },
     {
-      "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b1246395e8e877313ebe780760e2fefe2o1c14n0",
-      "mentions": [
-        {
-          "end": 468,
-          "quote": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl.",
-          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
-          "start": 411,
-          "status": "placed",
-          "target": "urn:regest-view:statement:0012/targets/1"
-        }
-      ],
-      "name": null,
-      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
-      "words": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl."
-    },
-    {
       "classes": [
         "http://www.w3.org/2002/07/owl#NamedIndividual",
         "https://hisqu.de/fco#ActorRole"
@@ -2432,8 +2381,59 @@
       "words": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl."
     },
     {
+      "classes": ["https://hisqu.de/rgo#MonetaryAmount"],
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b363361bcbf83297baa47e4d30d426d4eo1c14n0",
+      "mentions": [
+        {
+          "end": 468,
+          "quote": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl.",
+          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
+          "start": 411,
+          "status": "placed",
+          "target": "urn:regest-view:statement:0012/targets/1"
+        }
+      ],
+      "name": null,
+      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
+      "words": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl."
+    },
+    {
       "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bb1c56d12afd208d567689257fa2bb292o1c14n0",
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfce7c0839a82f64510c53021699d66e6o1c14n0",
+      "mentions": [
+        {
+          "end": 468,
+          "quote": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl.",
+          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
+          "start": 411,
+          "status": "placed",
+          "target": "urn:regest-view:statement:0012/targets/1"
+        }
+      ],
+      "name": null,
+      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
+      "words": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl."
+    },
+    {
+      "classes": ["https://hisqu.de/fco#Participation"],
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bdbdc6b1b9efe1624cbba0ea30f8e6246o1c14n0",
+      "mentions": [
+        {
+          "end": 468,
+          "quote": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl.",
+          "source": "https://hisqu.de/rgi#Vita_RG_III_01482",
+          "start": 411,
+          "status": "placed",
+          "target": "urn:regest-view:statement:0012/targets/1"
+        }
+      ],
+      "name": null,
+      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
+      "words": "solv. p. m. Johannis et soc. de Medicis pro annata 30 fl."
+    },
+    {
+      "classes": ["https://hisqu.de/fco#Participation"],
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bf7ff67aac3228ee7727ce9887edf6910o1c14n0",
       "mentions": [
         {
           "end": 468,
@@ -2668,14 +2668,6 @@
       "words": "21 (26) iul. 1414"
     },
     {
-      "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b12eb99cfd4a32455dfee6b32cd740d93o1c14n0",
-      "mentions": [],
-      "name": null,
-      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
-      "words": null
-    },
-    {
       "classes": ["https://hisqu.de/fco#Event", "https://hisqu.de/rgo#AnnatePaymentEvent"],
       "key": "https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred",
       "mentions": [],
@@ -2693,7 +2685,7 @@
     },
     {
       "classes": ["https://hisqu.de/fco#Participation"],
-      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b4490a38a64649c942ed78402b68d7478o1c14n0",
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bae20f2e3188f52e212d1fdb58ba04d34o1c14n0",
       "mentions": [],
       "name": null,
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
@@ -2716,6 +2708,14 @@
       "key": "https://hisqu.de/rgi#State_Holding_Thesaur_inferred",
       "mentions": [],
       "name": "Johannes Zadelman hat das Thesaurariat von St. Gangolf, Magdeburg, inne (erschlossen)",
+      "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
+      "words": null
+    },
+    {
+      "classes": ["https://hisqu.de/fco#Participation"],
+      "key": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b928238575bfbba21a8037b30b9ecd06do1c14n0",
+      "mentions": [],
+      "name": null,
       "view": "c6b3ffc8-c3f8-7db4-bef9-a6caa7097425@a5c1eb90a01eb7ec4a393ac8990df9d4115726dd",
       "words": null
     }
@@ -2765,8 +2765,8 @@
   "results": [
     {
       "model": "88f0ab6f-269c-7da3-8ad0-ca9cbb8372a1@8f80476626c2df05710de59eb5cd2a756c008ec8",
-      "revision": "d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8",
-      "source": "d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8",
+      "revision": "d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806",
+      "source": "d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806",
       "statements": [
         {
           "anchors": [
@@ -3150,21 +3150,6 @@
           "number": 4,
           "rows": [
             {
-              "predicate": "https://hisqu.de/rgo#notwithstanding",
-              "subject": "https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman",
-              "value": {"individual": "https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin"}
-            },
-            {
-              "predicate": "https://hisqu.de/rgo#notwithstanding",
-              "subject": "https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman",
-              "value": {"individual": "https://hisqu.de/rgi#State_Holding_Vic_Bremen"}
-            },
-            {
-              "predicate": "https://hisqu.de/rgo#notwithstanding",
-              "subject": "https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman",
-              "value": {"individual": "https://hisqu.de/rgi#State_Holding_Vic_Luebeck"}
-            },
-            {
               "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
               "value": {
@@ -3185,11 +3170,6 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bccd5bbbb93cdeeb44da3e0b6992892beo1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att"}
             },
             {
               "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
@@ -3214,11 +3194,6 @@
               "value": {"term": "https://hisqu.de/fcx#candidate"}
             },
             {
-              "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bccd5bbbb93cdeeb44da3e0b6992892beo1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
-            },
-            {
               "predicate": "https://hisqu.de/fco#acknowledges",
               "subject": "https://hisqu.de/rgi#Event_Provision_Zadelman",
               "value": {"individual": "https://hisqu.de/rgi#Event_Vacancy_Wedderden"}
@@ -3227,7 +3202,7 @@
               "predicate": "https://hisqu.de/fco#hasParticipation",
               "subject": "https://hisqu.de/rgi#Event_Provision_Zadelman",
               "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bccd5bbbb93cdeeb44da3e0b6992892beo1c14n0"
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bcb7a5f80b65966520f75eaa0c1335e32o1c14n0"
               }
             },
             {
@@ -3295,10 +3270,34 @@
               "predicate": "https://hisqu.de/rgo#notwithstanding",
               "subject": "https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman",
               "value": {"individual": "https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg"}
+            },
+            {
+              "predicate": "https://hisqu.de/rgo#notwithstanding",
+              "subject": "https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman",
+              "value": {"individual": "https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#inRole",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bcb7a5f80b65966520f75eaa0c1335e32o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#participatingActor",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bcb7a5f80b65966520f75eaa0c1335e32o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/rgo#notwithstanding",
+              "subject": "https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman",
+              "value": {"individual": "https://hisqu.de/rgi#State_Holding_Vic_Bremen"}
+            },
+            {
+              "predicate": "https://hisqu.de/rgo#notwithstanding",
+              "subject": "https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman",
+              "value": {"individual": "https://hisqu.de/rgi#State_Holding_Vic_Luebeck"}
             }
           ],
           "subjects": [
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bccd5bbbb93cdeeb44da3e0b6992892beo1c14n0",
             "https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman",
             "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
             "https://hisqu.de/rgi#EES_Zadelman",
@@ -3310,13 +3309,11 @@
             "https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin",
             "https://hisqu.de/rgi#State_Holding_Vic_Bremen",
             "https://hisqu.de/rgi#State_Holding_Vic_Luebeck",
-            "https://hisqu.de/rgi#State_Title_Thesaur_Zadelman"
+            "https://hisqu.de/rgi#State_Title_Thesaur_Zadelman",
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bcb7a5f80b65966520f75eaa0c1335e32o1c14n0"
           ],
           "triples": [
-            "_:bccd5bbbb93cdeeb44da3e0b6992892beo1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
-            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> .",
-            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_Vic_Bremen> .",
-            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_Vic_Luebeck> .",
+            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#LegalClause> .",
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
@@ -3324,10 +3321,10 @@
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "_:bccd5bbbb93cdeeb44da3e0b6992892beo1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
+            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#NonObstanceClause> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
@@ -3335,21 +3332,21 @@
             "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Lawsuit of Johannes Zadelman over the vicarage at the parish church of St Mary, Wismar\"@en .",
             "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Prozess des Johannes Zadelman um die Vikarie an der Pfarrkirche St. Marien, Wismar\"@de .",
             "<https://hisqu.de/rgi#Event_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
-            "_:bccd5bbbb93cdeeb44da3e0b6992892beo1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#Event_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#ProvisionEvent> .",
             "<https://hisqu.de/rgi#Event_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Provision des Johannes Zadelman auf das Thesaurariat von St. Gangolf, Magdeburg\"@de .",
             "<https://hisqu.de/rgi#Event_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Provision of Johannes Zadelman to the treasurership of St Gangolf, Magdeburg\"@en .",
+            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Non-Obstanz der Provision des Johannes Zadelman (RG III 01482/1)\"@de .",
             "<https://hisqu.de/rgi#Event_Provision_Zadelman> <https://hisqu.de/fco#acknowledges> <https://hisqu.de/rgi#Event_Vacancy_Wedderden> .",
-            "<https://hisqu.de/rgi#Event_Provision_Zadelman> <https://hisqu.de/fco#hasParticipation> _:bccd5bbbb93cdeeb44da3e0b6992892beo1c14n0 .",
+            "<https://hisqu.de/rgi#Event_Provision_Zadelman> <https://hisqu.de/fco#hasParticipation> _:bcb7a5f80b65966520f75eaa0c1335e32o1c14n0 .",
             "<https://hisqu.de/rgi#Event_Provision_Zadelman> <https://hisqu.de/fco#initiates> <https://hisqu.de/rgi#State_Title_Thesaur_Zadelman> .",
             "<https://hisqu.de/rgi#Event_Provision_Zadelman> <https://hisqu.de/rgo#hasLegalClause> <https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> .",
             "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
             "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#VacancyEvent> .",
             "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Vacancy of the St Gangolf treasurership through the death of Henricus de Wedderden\"@en .",
-            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#LegalClause> .",
             "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Vakanz des Thesaurariats von St. Gangolf durch Tod des Henricus de Wedderden\"@de .",
             "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
             "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
+            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Non-obstance clause of the provision of Johannes Zadelman (RG III 01482/1)\"@en .",
             "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
             "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim: provision of Johannes Zadelman to the treasurership of St Gangolf, Magdeburg (RG III 01482/1)\"@en .",
             "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
@@ -3357,10 +3354,10 @@
             "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <https://hisqu.de/fco#assertsEvent> <https://hisqu.de/rgi#Event_Provision_Zadelman> .",
             "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> .",
-            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#NonObstanceClause> .",
             "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
             "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#Factoid_Provision_Zadelman> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
+            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
@@ -3368,10 +3365,10 @@
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a canonry and major prebend at Magdeburg cathedral\"@en .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
-            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Non-Obstanz der Provision des Johannes Zadelman (RG III 01482/1)\"@de .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat Kanonikat und mittlere Präbende am Dom zu Schwerin inne\"@de .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a canonry and middle prebend at Schwerin cathedral\"@en .",
+            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
@@ -3379,17 +3376,20 @@
             "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a vicarage at Bremen cathedral\"@en .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
-            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Non-obstance clause of the provision of Johannes Zadelman (RG III 01482/1)\"@en .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat eine Vikarie am Dom zu Lübeck inne\"@de .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a vicarage at Lübeck cathedral\"@en .",
+            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> .",
             "<https://hisqu.de/rgi#State_Title_Thesaur_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
             "<https://hisqu.de/rgi#State_Title_Thesaur_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
             "<https://hisqu.de/rgi#State_Title_Thesaur_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeTitleState> .",
             "<https://hisqu.de/rgi#State_Title_Thesaur_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat einen Titel auf das Thesaurariat von St. Gangolf, Magdeburg\"@de .",
             "<https://hisqu.de/rgi#State_Title_Thesaur_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a title to the St Gangolf treasurership\"@en .",
-            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> .",
-            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> ."
+            "_:bcb7a5f80b65966520f75eaa0c1335e32o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:bcb7a5f80b65966520f75eaa0c1335e32o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+            "_:bcb7a5f80b65966520f75eaa0c1335e32o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_Vic_Bremen> .",
+            "<https://hisqu.de/rgi#Clause_NonObstance_Provision_Zadelman> <https://hisqu.de/rgo#notwithstanding> <https://hisqu.de/rgi#State_Holding_Vic_Luebeck> ."
           ]
         },
         {
@@ -3418,13 +3418,6 @@
           "number": 5,
           "rows": [
             {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Wedderden",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
-            },
-            {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
               "subject": "https://hisqu.de/rgi#EES_Wedderden",
               "value": {"individual": "https://hisqu.de/rgi#Wedderden_att"}
@@ -3440,15 +3433,10 @@
               "value": {"term": "https://hisqu.de/fcx#candidate"}
             },
             {
-              "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b0e6f033bc31acf1e1f2dedbd921a0cd0o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att"}
-            },
-            {
               "predicate": "https://hisqu.de/fco#hasParticipation",
               "subject": "https://hisqu.de/rgi#Event_Vacancy_Wedderden",
               "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b0e6f033bc31acf1e1f2dedbd921a0cd0o1c14n0"
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b948f762ad6d8a988f82ed695a88a3d9eo1c14n0"
               }
             },
             {
@@ -3479,11 +3467,6 @@
               "value": {"individual": "https://hisqu.de/rgi#Event_Vacancy_Wedderden"}
             },
             {
-              "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b0e6f033bc31acf1e1f2dedbd921a0cd0o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Wedderden_att"}
-            },
-            {
               "predicate": "https://hisqu.de/fco#hasSource",
               "subject": "https://hisqu.de/rgi#Factoid_Vacancy_Wedderden",
               "value": {"individual": "https://hisqu.de/rgi#Regest_RG_III_01482_1"}
@@ -3497,6 +3480,13 @@
               "predicate": "https://hisqu.de/fco#usesEntityEvidenceSet",
               "subject": "https://hisqu.de/rgi#Factoid_Vacancy_Wedderden",
               "value": {"individual": "https://hisqu.de/rgi#EES_Wedderden"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
+              }
             },
             {
               "predicate": "https://hisqu.de/fcx#hasStatus",
@@ -3513,11 +3503,14 @@
               }
             },
             {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
+              "predicate": "https://hisqu.de/fco#inRole",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b948f762ad6d8a988f82ed695a88a3d9eo1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#participatingActor",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b948f762ad6d8a988f82ed695a88a3d9eo1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Wedderden_att"}
             },
             {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
@@ -3533,21 +3526,25 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Wedderden",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
+              }
             }
           ],
           "subjects": [
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b0e6f033bc31acf1e1f2dedbd921a0cd0o1c14n0",
+            "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
             "https://hisqu.de/rgi#EES_Wedderden",
             "https://hisqu.de/rgi#Event_Vacancy_Wedderden",
             "https://hisqu.de/rgi#Factoid_Vacancy_Wedderden",
             "https://hisqu.de/rgi#State_Holding_Thesaur_Wedderden",
-            "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf"
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b948f762ad6d8a988f82ed695a88a3d9eo1c14n0"
           ],
           "triples": [
-            "_:b0e6f033bc31acf1e1f2dedbd921a0cd0o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
-            "<https://hisqu.de/rgi#EES_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Henricus de Wedderden (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Wedderden> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
             "<https://hisqu.de/rgi#EES_Wedderden> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Wedderden_att> .",
             "<https://hisqu.de/rgi#EES_Wedderden> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Wedderden> .",
             "<https://hisqu.de/rgi#EES_Wedderden> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
@@ -3555,10 +3552,10 @@
             "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#VacancyEvent> .",
             "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Vacancy of the St Gangolf treasurership through the death of Henricus de Wedderden\"@en .",
             "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Vakanz des Thesaurariats von St. Gangolf durch Tod des Henricus de Wedderden\"@de .",
-            "_:b0e6f033bc31acf1e1f2dedbd921a0cd0o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
-            "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <https://hisqu.de/fco#hasParticipation> _:b0e6f033bc31acf1e1f2dedbd921a0cd0o1c14n0 .",
+            "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <https://hisqu.de/fco#hasParticipation> _:b948f762ad6d8a988f82ed695a88a3d9eo1c14n0 .",
             "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <https://hisqu.de/fco#terminates> <https://hisqu.de/rgi#State_Holding_Thesaur_Wedderden> .",
             "<https://hisqu.de/rgi#Event_Vacancy_Wedderden> <https://hisqu.de/rgo#hasVacancyReason> <https://hisqu.de/rgo#vacancy-by-death> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
             "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
             "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
@@ -3566,10 +3563,10 @@
             "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
             "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <https://hisqu.de/fco#assertsEvent> <https://hisqu.de/rgi#Event_Vacancy_Wedderden> .",
-            "_:b0e6f033bc31acf1e1f2dedbd921a0cd0o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Wedderden_att> .",
             "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> .",
             "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Wedderden> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
             "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#Factoid_Vacancy_Wedderden> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
             "<https://hisqu.de/rgi#State_Holding_Thesaur_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
@@ -3577,12 +3574,15 @@
             "<https://hisqu.de/rgi#State_Holding_Thesaur_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
             "<https://hisqu.de/rgi#State_Holding_Thesaur_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Henricus de Wedderden hat das Thesaurariat von St. Gangolf, Magdeburg, inne\"@de .",
             "<https://hisqu.de/rgi#State_Holding_Thesaur_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Henricus de Wedderden holds the St Gangolf treasurership\"@en .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "_:b948f762ad6d8a988f82ed695a88a3d9eo1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:b948f762ad6d8a988f82ed695a88a3d9eo1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+            "_:b948f762ad6d8a988f82ed695a88a3d9eo1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Wedderden_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> ."
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+            "<https://hisqu.de/rgi#EES_Wedderden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+            "<https://hisqu.de/rgi#EES_Wedderden> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Henricus de Wedderden (vita RG III 01482)\"@en .",
+            "<https://hisqu.de/rgi#EES_Wedderden> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> ."
           ]
         },
         {
@@ -3611,13 +3611,6 @@
           "number": 6,
           "rows": [
             {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Zadelman",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
-            },
-            {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
               "subject": "https://hisqu.de/rgi#EES_Zadelman",
               "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
@@ -3631,11 +3624,6 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Zadelman",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b2afcf527ba90f79e47c0a59995504a9ao1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Benefice_CanPreb_Magdeburg_att"}
             },
             {
               "predicate": "http://www.w3.org/ns/prov#wasDerivedFrom",
@@ -3689,23 +3677,28 @@
               }
             },
             {
-              "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b2afcf527ba90f79e47c0a59995504a9ao1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#hasParticipation",
-              "subject": "https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg",
-              "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b2afcf527ba90f79e47c0a59995504a9ao1c14n0"
-              }
-            },
-            {
               "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
               "subject": "https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg",
               "value": {
                 "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
               }
+            },
+            {
+              "predicate": "https://hisqu.de/fco#hasParticipation",
+              "subject": "https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg",
+              "value": {
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfdeae0349a1877a0011a64d6b2cdd9dfo1c14n0"
+              }
+            },
+            {
+              "predicate": "https://hisqu.de/fco#inRole",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfdeae0349a1877a0011a64d6b2cdd9dfo1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Benefice_CanPreb_Magdeburg_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#participatingActor",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfdeae0349a1877a0011a64d6b2cdd9dfo1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
             },
             {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
@@ -3721,20 +3714,24 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Zadelman",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
+              }
             }
           ],
           "subjects": [
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b2afcf527ba90f79e47c0a59995504a9ao1c14n0",
+            "https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg",
             "https://hisqu.de/rgi#EES_Zadelman",
             "https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg",
             "https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg",
-            "https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg"
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfdeae0349a1877a0011a64d6b2cdd9dfo1c14n0"
           ],
           "triples": [
-            "_:b2afcf527ba90f79e47c0a59995504a9ao1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
@@ -3742,10 +3739,10 @@
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim (non obstante): Johannes Zadelman holds a canonry and major prebend at Magdeburg cathedral (RG III 01482/1)\"@en .",
-            "_:b2afcf527ba90f79e47c0a59995504a9ao1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_CanPreb_Magdeburg_att> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: canonry with major prebend at Magdeburg cathedral (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <https://hisqu.de/fco#assertsState> <https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> .",
@@ -3753,18 +3750,21 @@
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Magdeburg> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
-            "_:b2afcf527ba90f79e47c0a59995504a9ao1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat Kanonikat und größere Präbende am Dom zu Magdeburg inne\"@de .",
-            "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a canonry and major prebend at Magdeburg cathedral\"@en .",
-            "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <https://hisqu.de/fco#hasParticipation> _:b2afcf527ba90f79e47c0a59995504a9ao1c14n0 .",
-            "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: canonry with major prebend at Magdeburg cathedral (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a canonry and major prebend at Magdeburg cathedral\"@en .",
+            "<https://hisqu.de/rgi#State_Holding_CanPreb_Magdeburg> <https://hisqu.de/fco#hasParticipation> _:bfdeae0349a1877a0011a64d6b2cdd9dfo1c14n0 .",
+            "_:bfdeae0349a1877a0011a64d6b2cdd9dfo1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:bfdeae0349a1877a0011a64d6b2cdd9dfo1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_CanPreb_Magdeburg_att> .",
+            "_:bfdeae0349a1877a0011a64d6b2cdd9dfo1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_CanPreb_Magdeburg_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_CanPreb_Magdeburg> .",
-            "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> ."
+            "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Magdeburg> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> ."
           ]
         },
         {
@@ -3793,13 +3793,6 @@
           "number": 7,
           "rows": [
             {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Zadelman",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
-            },
-            {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
               "subject": "https://hisqu.de/rgi#EES_Zadelman",
               "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
@@ -3813,11 +3806,6 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Zadelman",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7810ffa3393dc57327e408dae95ec7f6o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Benefice_CanPreb_Schwerin_att"}
             },
             {
               "predicate": "http://www.w3.org/ns/prov#wasDerivedFrom",
@@ -3871,23 +3859,28 @@
               }
             },
             {
-              "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7810ffa3393dc57327e408dae95ec7f6o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#hasParticipation",
-              "subject": "https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin",
-              "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7810ffa3393dc57327e408dae95ec7f6o1c14n0"
-              }
-            },
-            {
               "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
               "subject": "https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin",
               "value": {
                 "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
               }
+            },
+            {
+              "predicate": "https://hisqu.de/fco#hasParticipation",
+              "subject": "https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin",
+              "value": {
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b3033dfc51a276d9688f43fdcd2307954o1c14n0"
+              }
+            },
+            {
+              "predicate": "https://hisqu.de/fco#inRole",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b3033dfc51a276d9688f43fdcd2307954o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Benefice_CanPreb_Schwerin_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#participatingActor",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b3033dfc51a276d9688f43fdcd2307954o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
             },
             {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
@@ -3903,20 +3896,24 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Zadelman",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
+              }
             }
           ],
           "subjects": [
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7810ffa3393dc57327e408dae95ec7f6o1c14n0",
+            "https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin",
             "https://hisqu.de/rgi#EES_Zadelman",
             "https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin",
             "https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin",
-            "https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin"
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b3033dfc51a276d9688f43fdcd2307954o1c14n0"
           ],
           "triples": [
-            "_:b7810ffa3393dc57327e408dae95ec7f6o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
@@ -3924,10 +3921,10 @@
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim (non obstante): Johannes Zadelman holds a canonry and middle prebend at Schwerin cathedral (RG III 01482/1)\"@en .",
-            "_:b7810ffa3393dc57327e408dae95ec7f6o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_CanPreb_Schwerin_att> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: canonry with middle prebend at Schwerin cathedral (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <https://hisqu.de/fco#assertsState> <https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> .",
@@ -3935,18 +3932,21 @@
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#Factoid_Holding_CanPreb_Schwerin> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
-            "_:b7810ffa3393dc57327e408dae95ec7f6o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
             "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat Kanonikat und mittlere Präbende am Dom zu Schwerin inne\"@de .",
-            "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a canonry and middle prebend at Schwerin cathedral\"@en .",
-            "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <https://hisqu.de/fco#hasParticipation> _:b7810ffa3393dc57327e408dae95ec7f6o1c14n0 .",
-            "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: canonry with middle prebend at Schwerin cathedral (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a canonry and middle prebend at Schwerin cathedral\"@en .",
+            "<https://hisqu.de/rgi#State_Holding_CanPreb_Schwerin> <https://hisqu.de/fco#hasParticipation> _:b3033dfc51a276d9688f43fdcd2307954o1c14n0 .",
+            "_:b3033dfc51a276d9688f43fdcd2307954o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:b3033dfc51a276d9688f43fdcd2307954o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_CanPreb_Schwerin_att> .",
+            "_:b3033dfc51a276d9688f43fdcd2307954o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_CanPreb_Schwerin_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_CanPreb_Schwerin> .",
-            "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> ."
+            "<https://hisqu.de/rgi#EES_Benefice_CanPreb_Schwerin> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> ."
           ]
         },
         {
@@ -3975,13 +3975,6 @@
           "number": 8,
           "rows": [
             {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Zadelman",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
-            },
-            {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
               "subject": "https://hisqu.de/rgi#EES_Zadelman",
               "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
@@ -3995,11 +3988,6 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Zadelman",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b38ffd23f8695e496ec5d439aa581148do1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Benefice_Vic_Bremen_att"}
             },
             {
               "predicate": "http://www.w3.org/ns/prov#wasDerivedFrom",
@@ -4053,23 +4041,28 @@
               }
             },
             {
-              "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b38ffd23f8695e496ec5d439aa581148do1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#hasParticipation",
-              "subject": "https://hisqu.de/rgi#State_Holding_Vic_Bremen",
-              "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b38ffd23f8695e496ec5d439aa581148do1c14n0"
-              }
-            },
-            {
               "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Vic_Bremen",
               "value": {
                 "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
               }
+            },
+            {
+              "predicate": "https://hisqu.de/fco#hasParticipation",
+              "subject": "https://hisqu.de/rgi#State_Holding_Vic_Bremen",
+              "value": {
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b5c45addfab7e3e5001f8fe18a74745aeo1c14n0"
+              }
+            },
+            {
+              "predicate": "https://hisqu.de/fco#inRole",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b5c45addfab7e3e5001f8fe18a74745aeo1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Benefice_Vic_Bremen_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#participatingActor",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b5c45addfab7e3e5001f8fe18a74745aeo1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
             },
             {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
@@ -4085,20 +4078,24 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Vic_Bremen",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Zadelman",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
+              }
             }
           ],
           "subjects": [
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b38ffd23f8695e496ec5d439aa581148do1c14n0",
+            "https://hisqu.de/rgi#EES_Benefice_Vic_Bremen",
             "https://hisqu.de/rgi#EES_Zadelman",
             "https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen",
             "https://hisqu.de/rgi#State_Holding_Vic_Bremen",
-            "https://hisqu.de/rgi#EES_Benefice_Vic_Bremen"
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b5c45addfab7e3e5001f8fe18a74745aeo1c14n0"
           ],
           "triples": [
-            "_:b38ffd23f8695e496ec5d439aa581148do1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
@@ -4106,10 +4103,10 @@
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim (non obstante): Johannes Zadelman holds a vicarage at Bremen cathedral (RG III 01482/1)\"@en .",
-            "_:b38ffd23f8695e496ec5d439aa581148do1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Vic_Bremen_att> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: vicarage at Bremen cathedral (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <https://hisqu.de/fco#assertsState> <https://hisqu.de/rgi#State_Holding_Vic_Bremen> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> .",
@@ -4117,18 +4114,21 @@
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Bremen> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
-            "_:b38ffd23f8695e496ec5d439aa581148do1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat eine Vikarie am Dom zu Bremen inne\"@de .",
-            "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a vicarage at Bremen cathedral\"@en .",
-            "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <https://hisqu.de/fco#hasParticipation> _:b38ffd23f8695e496ec5d439aa581148do1c14n0 .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: vicarage at Bremen cathedral (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a vicarage at Bremen cathedral\"@en .",
+            "<https://hisqu.de/rgi#State_Holding_Vic_Bremen> <https://hisqu.de/fco#hasParticipation> _:b5c45addfab7e3e5001f8fe18a74745aeo1c14n0 .",
+            "_:b5c45addfab7e3e5001f8fe18a74745aeo1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:b5c45addfab7e3e5001f8fe18a74745aeo1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Vic_Bremen_att> .",
+            "_:b5c45addfab7e3e5001f8fe18a74745aeo1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Vic_Bremen_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Vic_Bremen> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> ."
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Bremen> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> ."
           ]
         },
         {
@@ -4173,13 +4173,6 @@
           "number": 9,
           "rows": [
             {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Zadelman",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
-            },
-            {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
               "subject": "https://hisqu.de/rgi#EES_Zadelman",
               "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
@@ -4193,11 +4186,6 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Zadelman",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7aa8da2eca92b19ae2cbc4e69e773709o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Benefice_Vic_Luebeck_att"}
             },
             {
               "predicate": "http://www.w3.org/ns/prov#wasDerivedFrom",
@@ -4251,23 +4239,28 @@
               }
             },
             {
-              "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7aa8da2eca92b19ae2cbc4e69e773709o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#hasParticipation",
-              "subject": "https://hisqu.de/rgi#State_Holding_Vic_Luebeck",
-              "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7aa8da2eca92b19ae2cbc4e69e773709o1c14n0"
-              }
-            },
-            {
               "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck",
               "value": {
                 "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
               }
+            },
+            {
+              "predicate": "https://hisqu.de/fco#hasParticipation",
+              "subject": "https://hisqu.de/rgi#State_Holding_Vic_Luebeck",
+              "value": {
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfc50bcd8dbeba61ee53980154cea7bf4o1c14n0"
+              }
+            },
+            {
+              "predicate": "https://hisqu.de/fco#inRole",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfc50bcd8dbeba61ee53980154cea7bf4o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Benefice_Vic_Luebeck_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#participatingActor",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfc50bcd8dbeba61ee53980154cea7bf4o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
             },
             {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
@@ -4283,20 +4276,24 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Zadelman",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
+              }
             }
           ],
           "subjects": [
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7aa8da2eca92b19ae2cbc4e69e773709o1c14n0",
+            "https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck",
             "https://hisqu.de/rgi#EES_Zadelman",
             "https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck",
             "https://hisqu.de/rgi#State_Holding_Vic_Luebeck",
-            "https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck"
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfc50bcd8dbeba61ee53980154cea7bf4o1c14n0"
           ],
           "triples": [
-            "_:b7aa8da2eca92b19ae2cbc4e69e773709o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
@@ -4304,10 +4301,10 @@
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim (non obstante): Johannes Zadelman holds a vicarage at Lübeck cathedral (RG III 01482/1)\"@en .",
-            "_:b7aa8da2eca92b19ae2cbc4e69e773709o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Vic_Luebeck_att> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Reading_NonObstance_Provision_Zadelman> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: vicarage at Lübeck cathedral (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <https://hisqu.de/fco#assertsState> <https://hisqu.de/rgi#State_Holding_Vic_Luebeck> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> .",
@@ -4315,18 +4312,21 @@
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#Factoid_Holding_Vic_Luebeck> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#State> .",
-            "_:b7aa8da2eca92b19ae2cbc4e69e773709o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
             "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat eine Vikarie am Dom zu Lübeck inne\"@de .",
-            "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a vicarage at Lübeck cathedral\"@en .",
-            "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <https://hisqu.de/fco#hasParticipation> _:b7aa8da2eca92b19ae2cbc4e69e773709o1c14n0 .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: vicarage at Lübeck cathedral (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds a vicarage at Lübeck cathedral\"@en .",
+            "<https://hisqu.de/rgi#State_Holding_Vic_Luebeck> <https://hisqu.de/fco#hasParticipation> _:bfc50bcd8dbeba61ee53980154cea7bf4o1c14n0 .",
+            "_:bfc50bcd8dbeba61ee53980154cea7bf4o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:bfc50bcd8dbeba61ee53980154cea7bf4o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Vic_Luebeck_att> .",
+            "_:bfc50bcd8dbeba61ee53980154cea7bf4o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Vic_Luebeck_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Vic_Luebeck> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> ."
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Luebeck> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> ."
           ]
         },
         {
@@ -4355,13 +4355,6 @@
           "number": 10,
           "rows": [
             {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Zadelman",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
-            },
-            {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
               "subject": "https://hisqu.de/rgi#EES_Zadelman",
               "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
@@ -4377,15 +4370,10 @@
               "value": {"term": "https://hisqu.de/fcx#candidate"}
             },
             {
-              "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b2862abe8f3b297f8877b57375f8b55d8o1c14n0",
-              "value": {"term": "https://hisqu.de/rgo#litigant"}
-            },
-            {
               "predicate": "https://hisqu.de/fco#hasParticipation",
               "subject": "https://hisqu.de/rgi#Event_Litigation_Vic_Wismar",
               "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b2862abe8f3b297f8877b57375f8b55d8o1c14n0"
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bf60bf2ea12626f48ce0fa088148f4c8co1c14n0"
               }
             },
             {
@@ -4416,11 +4404,6 @@
               "value": {"individual": "https://hisqu.de/rgi#Event_Litigation_Vic_Wismar"}
             },
             {
-              "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b2862abe8f3b297f8877b57375f8b55d8o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
-            },
-            {
               "predicate": "https://hisqu.de/fco#hasSource",
               "subject": "https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar",
               "value": {"individual": "https://hisqu.de/rgi#Regest_RG_III_01482_1"}
@@ -4434,6 +4417,13 @@
               "predicate": "https://hisqu.de/fco#usesEntityEvidenceSet",
               "subject": "https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar",
               "value": {"individual": "https://hisqu.de/rgi#EES_Zadelman"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Benefice_Vic_Wismar",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
+              }
             },
             {
               "predicate": "https://hisqu.de/fcx#hasStatus",
@@ -4450,11 +4440,14 @@
               }
             },
             {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Benefice_Vic_Wismar",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
+              "predicate": "https://hisqu.de/fco#inRole",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bf60bf2ea12626f48ce0fa088148f4c8co1c14n0",
+              "value": {"term": "https://hisqu.de/rgo#litigant"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#participatingActor",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bf60bf2ea12626f48ce0fa088148f4c8co1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
             },
             {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
@@ -4470,20 +4463,24 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Vic_Wismar",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Zadelman",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
+              }
             }
           ],
           "subjects": [
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b2862abe8f3b297f8877b57375f8b55d8o1c14n0",
+            "https://hisqu.de/rgi#EES_Benefice_Vic_Wismar",
             "https://hisqu.de/rgi#EES_Zadelman",
             "https://hisqu.de/rgi#Event_Litigation_Vic_Wismar",
             "https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar",
-            "https://hisqu.de/rgi#EES_Benefice_Vic_Wismar"
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bf60bf2ea12626f48ce0fa088148f4c8co1c14n0"
           ],
           "triples": [
-            "_:b2862abe8f3b297f8877b57375f8b55d8o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
@@ -4491,10 +4488,10 @@
             "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#LitigationEvent> .",
             "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Lawsuit of Johannes Zadelman over the vicarage at the parish church of St Mary, Wismar\"@en .",
             "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Prozess des Johannes Zadelman um die Vikarie an der Pfarrkirche St. Marien, Wismar\"@de .",
-            "_:b2862abe8f3b297f8877b57375f8b55d8o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgo#litigant> .",
-            "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <https://hisqu.de/fco#hasParticipation> _:b2862abe8f3b297f8877b57375f8b55d8o1c14n0 .",
+            "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <https://hisqu.de/fco#hasParticipation> _:bf60bf2ea12626f48ce0fa088148f4c8co1c14n0 .",
             "<https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> <https://hisqu.de/rgo#hasLitigationSubject> <https://hisqu.de/rgi#Benefice_Vic_Wismar_att> .",
             "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: vicarage at the parish church of St Mary, Wismar (diocese of Ratzeburg) (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
             "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
             "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim (non obstante): Johannes Zadelman is litigating over the vicarage at St Mary, Wismar (RG III 01482/1)\"@en .",
@@ -4502,18 +4499,21 @@
             "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
             "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <https://hisqu.de/fco#assertsEvent> <https://hisqu.de/rgi#Event_Litigation_Vic_Wismar> .",
-            "_:b2862abe8f3b297f8877b57375f8b55d8o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> .",
             "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
             "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#Factoid_Litigation_Vic_Wismar> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: vicarage at the parish church of St Mary, Wismar (diocese of Ratzeburg) (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "_:bf60bf2ea12626f48ce0fa088148f4c8co1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:bf60bf2ea12626f48ce0fa088148f4c8co1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgo#litigant> .",
+            "_:bf60bf2ea12626f48ce0fa088148f4c8co1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Vic_Wismar_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Vic_Wismar> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> ."
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> ."
           ]
         },
         {
@@ -4543,28 +4543,6 @@
           "rows": [
             {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
-              "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
-              "value": {"individual": "https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#hasEvidenceAttestation",
-              "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
-              "value": {"individual": "https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf"}
-            },
-            {
-              "predicate": "https://hisqu.de/fcx#hasStatus",
-              "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
-              "value": {"term": "https://hisqu.de/fcx#candidate"}
-            },
-            {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Benefice_Vic_Wismar",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
-            },
-            {
-              "predicate": "https://hisqu.de/fco#evidencesEntity",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Vic_Wismar",
               "value": {"individual": "https://hisqu.de/rgi#Benefice_Vic_Wismar_att"}
             },
@@ -4577,11 +4555,6 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Vic_Wismar",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b75b9784f614c7a994d17a83776d086beo1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Benefice_Vic_Wismar_att"}
             },
             {
               "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
@@ -4609,25 +4582,27 @@
               "predicate": "https://hisqu.de/fco#hasParticipation",
               "subject": "https://hisqu.de/rgi#Event_Dispensation_Zadelman",
               "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b75b9784f614c7a994d17a83776d086beo1c14n0"
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bef00b1b5b3c132ac5b30d231e1aac57co1c14n0"
               }
-            },
-            {
-              "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b75b9784f614c7a994d17a83776d086beo1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
             },
             {
               "predicate": "https://hisqu.de/fco#hasParticipation",
               "subject": "https://hisqu.de/rgi#Event_Dispensation_Zadelman",
               "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b821bda6789a56e53414c06e74cdf4a75o1c14n0"
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/be2f55cb86d941cbc2d5a7ed61318f368o1c14n0"
               }
             },
             {
               "predicate": "http://www.w3.org/ns/prov#wasDerivedFrom",
               "subject": "https://hisqu.de/rgi#Factoid_Dispensation_Zadelman",
               "value": {"individual": "https://hisqu.de/rgi#Regest_RG_III_01482_1"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
+              }
             },
             {
               "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
@@ -4677,75 +4652,100 @@
             },
             {
               "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b821bda6789a56e53414c06e74cdf4a75o1c14n0",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bef00b1b5b3c132ac5b30d231e1aac57co1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Benefice_Vic_Wismar_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#evidencesEntity",
+              "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
               "value": {"individual": "https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att"}
             },
             {
               "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b821bda6789a56e53414c06e74cdf4a75o1c14n0",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bef00b1b5b3c132ac5b30d231e1aac57co1c14n0",
               "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
             },
             {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "predicate": "https://hisqu.de/fco#inRole",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/be2f55cb86d941cbc2d5a7ed61318f368o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#participatingActor",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/be2f55cb86d941cbc2d5a7ed61318f368o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#hasEvidenceAttestation",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
+              "value": {"individual": "https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf"}
+            },
+            {
+              "predicate": "https://hisqu.de/fcx#hasStatus",
+              "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
+              "value": {"term": "https://hisqu.de/fcx#candidate"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Benefice_Vic_Wismar",
               "value": {
                 "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
               }
             }
           ],
           "subjects": [
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b75b9784f614c7a994d17a83776d086beo1c14n0",
             "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
             "https://hisqu.de/rgi#EES_Benefice_Vic_Wismar",
             "https://hisqu.de/rgi#EES_Zadelman",
             "https://hisqu.de/rgi#Event_Dispensation_Zadelman",
             "https://hisqu.de/rgi#Factoid_Dispensation_Zadelman",
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b821bda6789a56e53414c06e74cdf4a75o1c14n0"
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bef00b1b5b3c132ac5b30d231e1aac57co1c14n0",
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/be2f55cb86d941cbc2d5a7ed61318f368o1c14n0"
           ],
           "triples": [
-            "_:b75b9784f614c7a994d17a83776d086beo1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: vicarage at the parish church of St Mary, Wismar (diocese of Ratzeburg) (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
             "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Vic_Wismar_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Vic_Wismar> .",
             "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "_:b75b9784f614c7a994d17a83776d086beo1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Vic_Wismar_att> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#DispensationEvent> .",
             "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Dispens für Johannes Zadelman, das Thesaurariat zusammen mit der Vikarie an der Pfarrkirche zu behalten\"@de .",
             "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Dispensation for Johannes Zadelman to retain the treasurership together with the parish-church vicarage\"@en .",
-            "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <https://hisqu.de/fco#hasParticipation> _:b75b9784f614c7a994d17a83776d086beo1c14n0 .",
-            "_:b75b9784f614c7a994d17a83776d086beo1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
-            "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <https://hisqu.de/fco#hasParticipation> _:b821bda6789a56e53414c06e74cdf4a75o1c14n0 .",
+            "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <https://hisqu.de/fco#hasParticipation> _:bef00b1b5b3c132ac5b30d231e1aac57co1c14n0 .",
+            "<https://hisqu.de/rgi#Event_Dispensation_Zadelman> <https://hisqu.de/fco#hasParticipation> _:be2f55cb86d941cbc2d5a7ed61318f368o1c14n0 .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim: dispensation for Johannes Zadelman to retain the treasurership together with the parish-church vicarage (RG III 01482/1)\"@en .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fco#assertsEvent> <https://hisqu.de/rgi#Event_Dispensation_Zadelman> .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fco#hasSource> <https://hisqu.de/rgi#Regest_RG_III_01482_1> .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> .",
-            "_:b821bda6789a56e53414c06e74cdf4a75o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#Factoid_Dispensation_Zadelman> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
-            "_:b821bda6789a56e53414c06e74cdf4a75o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
-            "_:b821bda6789a56e53414c06e74cdf4a75o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> ."
+            "_:bef00b1b5b3c132ac5b30d231e1aac57co1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:bef00b1b5b3c132ac5b30d231e1aac57co1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Vic_Wismar_att> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+            "_:bef00b1b5b3c132ac5b30d231e1aac57co1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+            "_:be2f55cb86d941cbc2d5a7ed61318f368o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:be2f55cb86d941cbc2d5a7ed61318f368o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+            "_:be2f55cb86d941cbc2d5a7ed61318f368o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: vicarage at the parish church of St Mary, Wismar (diocese of Ratzeburg) (vita RG III 01482)\"@en .",
+            "<https://hisqu.de/rgi#EES_Benefice_Vic_Wismar> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> ."
           ]
         },
         {
@@ -4773,54 +4773,6 @@
           "note": "Erfasst nur die Aussage des Regests. Es nennt nicht die Pfründe, für die die Annate gezahlt wurde. Jede Zuordnung zu einer Pfründe ist eine Schlussfolgerung und bleibt außerhalb dieses Faktoids.",
           "number": 12,
           "rows": [
-            {
-              "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bebc2be1a07629f24e416738be78d7a32o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Role_PaymentAgent"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bebc2be1a07629f24e416738be78d7a32o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Medicis_Societas_att"}
-            },
-            {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Medicis_Johannes",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
-            },
-            {
-              "predicate": "https://hisqu.de/fco#evidencesEntity",
-              "subject": "https://hisqu.de/rgi#EES_Medicis_Johannes",
-              "value": {"individual": "https://hisqu.de/rgi#Medicis_Johannes_att"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#hasEvidenceAttestation",
-              "subject": "https://hisqu.de/rgi#EES_Medicis_Johannes",
-              "value": {"individual": "https://hisqu.de/rgi#EA_Medicis_Johannes"}
-            },
-            {
-              "predicate": "https://hisqu.de/fcx#hasStatus",
-              "subject": "https://hisqu.de/rgi#EES_Medicis_Johannes",
-              "value": {"term": "https://hisqu.de/fcx#candidate"}
-            },
-            {
-              "predicate": "https://hisqu.de/rgo#amount",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7dec1c955f86bd86c479182ae0f113cbo1c14n0",
-              "value": {
-                "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
-                "language": null,
-                "literal": "30.0"
-              }
-            },
-            {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Medicis_Societas",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
-            },
             {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
               "subject": "https://hisqu.de/rgi#EES_Medicis_Societas",
@@ -4854,11 +4806,6 @@
               "value": {"individual": "https://hisqu.de/rgi#EA_Zadelman"}
             },
             {
-              "predicate": "https://hisqu.de/rgo#currency",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7dec1c955f86bd86c479182ae0f113cbo1c14n0",
-              "value": {"term": "https://hisqu.de/rgo#florin"}
-            },
-            {
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Zadelman",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
@@ -4867,28 +4814,35 @@
               "predicate": "https://hisqu.de/fco#hasParticipation",
               "subject": "https://hisqu.de/rgi#Event_Annates_Zadelman",
               "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b1246395e8e877313ebe780760e2fefe2o1c14n0"
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfce7c0839a82f64510c53021699d66e6o1c14n0"
               }
             },
             {
               "predicate": "https://hisqu.de/fco#hasParticipation",
               "subject": "https://hisqu.de/rgi#Event_Annates_Zadelman",
               "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bb1c56d12afd208d567689257fa2bb292o1c14n0"
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bdbdc6b1b9efe1624cbba0ea30f8e6246o1c14n0"
               }
             },
             {
               "predicate": "https://hisqu.de/fco#hasParticipation",
               "subject": "https://hisqu.de/rgi#Event_Annates_Zadelman",
               "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bebc2be1a07629f24e416738be78d7a32o1c14n0"
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bf7ff67aac3228ee7727ce9887edf6910o1c14n0"
               }
             },
             {
               "predicate": "https://hisqu.de/rgo#paidAmount",
               "subject": "https://hisqu.de/rgi#Event_Annates_Zadelman",
               "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7dec1c955f86bd86c479182ae0f113cbo1c14n0"
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b363361bcbf83297baa47e4d30d426d4eo1c14n0"
+              }
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Medicis_Johannes",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
               }
             },
             {
@@ -4929,11 +4883,6 @@
               "value": {"individual": "https://hisqu.de/rgi#EES_Zadelman"}
             },
             {
-              "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b1246395e8e877313ebe780760e2fefe2o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Role_Payer"}
-            },
-            {
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#Factoid_Annates_Zadelman",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
@@ -4948,49 +4897,87 @@
               }
             },
             {
+              "predicate": "https://hisqu.de/fco#evidencesEntity",
+              "subject": "https://hisqu.de/rgi#EES_Medicis_Johannes",
+              "value": {"individual": "https://hisqu.de/rgi#Medicis_Johannes_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/rgo#amount",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b363361bcbf83297baa47e4d30d426d4eo1c14n0",
+              "value": {
+                "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+                "language": null,
+                "literal": "30.0"
+              }
+            },
+            {
+              "predicate": "https://hisqu.de/fco#hasEvidenceAttestation",
+              "subject": "https://hisqu.de/rgi#EES_Medicis_Johannes",
+              "value": {"individual": "https://hisqu.de/rgi#EA_Medicis_Johannes"}
+            },
+            {
+              "predicate": "https://hisqu.de/rgo#currency",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b363361bcbf83297baa47e4d30d426d4eo1c14n0",
+              "value": {"term": "https://hisqu.de/rgo#florin"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#inRole",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfce7c0839a82f64510c53021699d66e6o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Role_Payer"}
+            },
+            {
               "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b1246395e8e877313ebe780760e2fefe2o1c14n0",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfce7c0839a82f64510c53021699d66e6o1c14n0",
               "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
             },
             {
               "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bb1c56d12afd208d567689257fa2bb292o1c14n0",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bdbdc6b1b9efe1624cbba0ea30f8e6246o1c14n0",
               "value": {"individual": "https://hisqu.de/rgi#Role_PaymentAgent"}
             },
             {
               "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bb1c56d12afd208d567689257fa2bb292o1c14n0",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bdbdc6b1b9efe1624cbba0ea30f8e6246o1c14n0",
               "value": {"individual": "https://hisqu.de/rgi#Medicis_Johannes_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#inRole",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bf7ff67aac3228ee7727ce9887edf6910o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Role_PaymentAgent"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#participatingActor",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bf7ff67aac3228ee7727ce9887edf6910o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Medicis_Societas_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/fcx#hasStatus",
+              "subject": "https://hisqu.de/rgi#EES_Medicis_Johannes",
+              "value": {"term": "https://hisqu.de/fcx#candidate"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Medicis_Societas",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
+              }
             }
           ],
           "subjects": [
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b7dec1c955f86bd86c479182ae0f113cbo1c14n0",
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bebc2be1a07629f24e416738be78d7a32o1c14n0",
             "https://hisqu.de/rgi#EES_Medicis_Johannes",
             "https://hisqu.de/rgi#EES_Medicis_Societas",
             "https://hisqu.de/rgi#EES_Zadelman",
             "https://hisqu.de/rgi#Event_Annates_Zadelman",
             "https://hisqu.de/rgi#Factoid_Annates_Zadelman",
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b1246395e8e877313ebe780760e2fefe2o1c14n0",
             "https://hisqu.de/rgi#Role_Payer",
             "https://hisqu.de/rgi#Role_PaymentAgent",
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/bb1c56d12afd208d567689257fa2bb292o1c14n0"
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b363361bcbf83297baa47e4d30d426d4eo1c14n0",
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bfce7c0839a82f64510c53021699d66e6o1c14n0",
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bdbdc6b1b9efe1624cbba0ea30f8e6246o1c14n0",
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bf7ff67aac3228ee7727ce9887edf6910o1c14n0"
           ],
           "triples": [
-            "_:b7dec1c955f86bd86c479182ae0f113cbo1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#MonetaryAmount> .",
-            "_:bebc2be1a07629f24e416738be78d7a32o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
-            "_:bebc2be1a07629f24e416738be78d7a32o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Role_PaymentAgent> .",
-            "_:bebc2be1a07629f24e416738be78d7a32o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Medicis_Societas_att> .",
             "<https://hisqu.de/rgi#EES_Medicis_Johannes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Medicis_Johannes> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes de Medicis (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Medicis_Johannes> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
-            "<https://hisqu.de/rgi#EES_Medicis_Johannes> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Medicis_Johannes_att> .",
-            "<https://hisqu.de/rgi#EES_Medicis_Johannes> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Medicis_Johannes> .",
-            "<https://hisqu.de/rgi#EES_Medicis_Johannes> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
-            "<https://hisqu.de/rgi#EES_Medicis_Societas> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "_:b7dec1c955f86bd86c479182ae0f113cbo1c14n0 <https://hisqu.de/rgo#amount> \"30.0\"^^<http://www.w3.org/2001/XMLSchema#decimal> .",
-            "<https://hisqu.de/rgi#EES_Medicis_Societas> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: company of the Medici (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Medicis_Societas> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
             "<https://hisqu.de/rgi#EES_Medicis_Societas> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Medicis_Societas_att> .",
             "<https://hisqu.de/rgi#EES_Medicis_Societas> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Medicis_Societas> .",
             "<https://hisqu.de/rgi#EES_Medicis_Societas> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
@@ -4999,20 +4986,20 @@
             "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
-            "_:b7dec1c955f86bd86c479182ae0f113cbo1c14n0 <https://hisqu.de/rgo#currency> <https://hisqu.de/rgo#florin> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#Event_Annates_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Event> .",
+            "<https://hisqu.de/rgi#EES_Medicis_Johannes> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes de Medicis (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#Event_Annates_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#AnnatePaymentEvent> .",
             "<https://hisqu.de/rgi#Event_Annates_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Annate payment (30 fl.) by Johannes Zadelman through Johannes and the company of the Medici\"@en .",
             "<https://hisqu.de/rgi#Event_Annates_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Annatenzahlung (30 fl.) des Johannes Zadelman durch Johannes und Gesellschaft der Medici\"@de .",
-            "<https://hisqu.de/rgi#Event_Annates_Zadelman> <https://hisqu.de/fco#hasParticipation> _:b1246395e8e877313ebe780760e2fefe2o1c14n0 .",
-            "<https://hisqu.de/rgi#Event_Annates_Zadelman> <https://hisqu.de/fco#hasParticipation> _:bb1c56d12afd208d567689257fa2bb292o1c14n0 .",
-            "<https://hisqu.de/rgi#Event_Annates_Zadelman> <https://hisqu.de/fco#hasParticipation> _:bebc2be1a07629f24e416738be78d7a32o1c14n0 .",
-            "<https://hisqu.de/rgi#Event_Annates_Zadelman> <https://hisqu.de/rgo#paidAmount> _:b7dec1c955f86bd86c479182ae0f113cbo1c14n0 .",
+            "<https://hisqu.de/rgi#Event_Annates_Zadelman> <https://hisqu.de/fco#hasParticipation> _:bfce7c0839a82f64510c53021699d66e6o1c14n0 .",
+            "<https://hisqu.de/rgi#Event_Annates_Zadelman> <https://hisqu.de/fco#hasParticipation> _:bdbdc6b1b9efe1624cbba0ea30f8e6246o1c14n0 .",
+            "<https://hisqu.de/rgi#Event_Annates_Zadelman> <https://hisqu.de/fco#hasParticipation> _:bf7ff67aac3228ee7727ce9887edf6910o1c14n0 .",
+            "<https://hisqu.de/rgi#Event_Annates_Zadelman> <https://hisqu.de/rgo#paidAmount> _:b363361bcbf83297baa47e4d30d426d4eo1c14n0 .",
             "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/oa#Annotation> .",
-            "_:b1246395e8e877313ebe780760e2fefe2o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
             "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
             "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Factoid> .",
+            "<https://hisqu.de/rgi#EES_Medicis_Johannes> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
             "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Claim: Johannes Zadelman pays an annate of 30 fl. through Johannes and the company of the Medici (RG III 01482/2)\"@en .",
             "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Regest_RG_III_01482_2> .",
             "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
@@ -5021,9 +5008,9 @@
             "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Medicis_Johannes> .",
             "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Medicis_Societas> .",
             "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
-            "_:b1246395e8e877313ebe780760e2fefe2o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Role_Payer> .",
             "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
             "<https://hisqu.de/rgi#Factoid_Annates_Zadelman> <https://hisqu.de/fcx#sourceMarkedUncertain> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
+            "<https://hisqu.de/rgi#EES_Medicis_Johannes> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Medicis_Johannes_att> .",
             "<https://hisqu.de/rgi#Role_Payer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .",
             "<https://hisqu.de/rgi#Role_Payer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ActorRole> .",
             "<https://hisqu.de/rgi#Role_Payer> <http://www.w3.org/2000/01/rdf-schema#label> \"Zahlender\"@de .",
@@ -5032,10 +5019,23 @@
             "<https://hisqu.de/rgi#Role_PaymentAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#ActorRole> .",
             "<https://hisqu.de/rgi#Role_PaymentAgent> <http://www.w3.org/2000/01/rdf-schema#label> \"Zahlungsbeauftragter\"@de .",
             "<https://hisqu.de/rgi#Role_PaymentAgent> <http://www.w3.org/2000/01/rdf-schema#label> \"payment agent\"@en .",
-            "_:b1246395e8e877313ebe780760e2fefe2o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
-            "_:bb1c56d12afd208d567689257fa2bb292o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
-            "_:bb1c56d12afd208d567689257fa2bb292o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Role_PaymentAgent> .",
-            "_:bb1c56d12afd208d567689257fa2bb292o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Medicis_Johannes_att> ."
+            "_:b363361bcbf83297baa47e4d30d426d4eo1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#MonetaryAmount> .",
+            "_:b363361bcbf83297baa47e4d30d426d4eo1c14n0 <https://hisqu.de/rgo#amount> \"30.0\"^^<http://www.w3.org/2001/XMLSchema#decimal> .",
+            "<https://hisqu.de/rgi#EES_Medicis_Johannes> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Medicis_Johannes> .",
+            "_:b363361bcbf83297baa47e4d30d426d4eo1c14n0 <https://hisqu.de/rgo#currency> <https://hisqu.de/rgo#florin> .",
+            "_:bfce7c0839a82f64510c53021699d66e6o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:bfce7c0839a82f64510c53021699d66e6o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Role_Payer> .",
+            "_:bfce7c0839a82f64510c53021699d66e6o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
+            "_:bdbdc6b1b9efe1624cbba0ea30f8e6246o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:bdbdc6b1b9efe1624cbba0ea30f8e6246o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Role_PaymentAgent> .",
+            "_:bdbdc6b1b9efe1624cbba0ea30f8e6246o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Medicis_Johannes_att> .",
+            "_:bf7ff67aac3228ee7727ce9887edf6910o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:bf7ff67aac3228ee7727ce9887edf6910o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Role_PaymentAgent> .",
+            "_:bf7ff67aac3228ee7727ce9887edf6910o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Medicis_Societas_att> .",
+            "<https://hisqu.de/rgi#EES_Medicis_Johannes> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+            "<https://hisqu.de/rgi#EES_Medicis_Societas> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+            "<https://hisqu.de/rgi#EES_Medicis_Societas> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: company of the Medici (vita RG III 01482)\"@en .",
+            "<https://hisqu.de/rgi#EES_Medicis_Societas> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> ."
           ]
         },
         {
@@ -5197,13 +5197,6 @@
           "number": 14,
           "rows": [
             {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Zadelman",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
-            },
-            {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
               "subject": "https://hisqu.de/rgi#EES_Zadelman",
               "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
@@ -5219,15 +5212,10 @@
               "value": {"term": "https://hisqu.de/fcx#candidate"}
             },
             {
-              "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b12eb99cfd4a32455dfee6b32cd740d93o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att"}
-            },
-            {
               "predicate": "https://hisqu.de/fco#hasParticipation",
               "subject": "https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred",
               "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b12eb99cfd4a32455dfee6b32cd740d93o1c14n0"
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bae20f2e3188f52e212d1fdb58ba04d34o1c14n0"
               }
             },
             {
@@ -5263,14 +5251,14 @@
               "value": {"individual": "https://hisqu.de/rgi#EES_Zadelman"}
             },
             {
-              "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b12eb99cfd4a32455dfee6b32cd740d93o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
-            },
-            {
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#inRole",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bae20f2e3188f52e212d1fdb58ba04d34o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att"}
             },
             {
               "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
@@ -5278,6 +5266,11 @@
               "value": {
                 "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
               }
+            },
+            {
+              "predicate": "https://hisqu.de/fco#participatingActor",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bae20f2e3188f52e212d1fdb58ba04d34o1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
             },
             {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
@@ -5293,20 +5286,24 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Zadelman",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
+              }
             }
           ],
           "subjects": [
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b12eb99cfd4a32455dfee6b32cd740d93o1c14n0",
+            "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
             "https://hisqu.de/rgi#EES_Zadelman",
             "https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred",
             "https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur",
-            "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf"
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/bae20f2e3188f52e212d1fdb58ba04d34o1c14n0"
           ],
           "triples": [
-            "_:b12eb99cfd4a32455dfee6b32cd740d93o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
@@ -5314,10 +5311,10 @@
             "<https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#AnnatePaymentEvent> .",
             "<https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred> <http://www.w3.org/2000/01/rdf-schema#label> \"Annate payment by Johannes Zadelman for the St Gangolf treasurership (inferred)\"@en .",
             "<https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred> <http://www.w3.org/2000/01/rdf-schema#label> \"Annatenzahlung des Johannes Zadelman für das Thesaurariat von St. Gangolf, Magdeburg (erschlossen)\"@de .",
-            "_:b12eb99cfd4a32455dfee6b32cd740d93o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
-            "<https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred> <https://hisqu.de/fco#hasParticipation> _:b12eb99cfd4a32455dfee6b32cd740d93o1c14n0 .",
+            "<https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred> <https://hisqu.de/fco#hasParticipation> _:bae20f2e3188f52e212d1fdb58ba04d34o1c14n0 .",
             "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .",
             "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Assertion> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <http://www.w3.org/2000/01/rdf-schema#label> \"Inference: the annate paid in 1414 (RG III 01482/2) was for the St Gangolf treasurership provided in 1413 (/1)\"@en .",
             "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Factoid_Annates_Zadelman> .",
             "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Factoid_Provision_Zadelman> .",
@@ -5325,14 +5322,17 @@
             "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <https://hisqu.de/fco#assertsEvent> <https://hisqu.de/rgi#Event_Annates_Zadelman_Thesaur_inferred> .",
             "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> .",
             "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
-            "_:b12eb99cfd4a32455dfee6b32cd740d93o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
+            "_:bae20f2e3188f52e212d1fdb58ba04d34o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
+            "_:bae20f2e3188f52e212d1fdb58ba04d34o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "_:bae20f2e3188f52e212d1fdb58ba04d34o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> ."
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> ."
           ]
         },
         {
@@ -5352,13 +5352,6 @@
           "number": 15,
           "rows": [
             {
-              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
-              "subject": "https://hisqu.de/rgi#EES_Zadelman",
-              "value": {
-                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
-              }
-            },
-            {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
               "subject": "https://hisqu.de/rgi#EES_Zadelman",
               "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
@@ -5377,11 +5370,6 @@
               "predicate": "http://www.w3.org/ns/prov#wasDerivedFrom",
               "subject": "https://hisqu.de/rgi#Inference_Holding_Thesaur",
               "value": {"individual": "https://hisqu.de/rgi#Factoid_Provision_Zadelman"}
-            },
-            {
-              "predicate": "https://hisqu.de/fco#inRole",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b4490a38a64649c942ed78402b68d7478o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att"}
             },
             {
               "predicate": "http://www.w3.org/ns/prov#wasDerivedFrom",
@@ -5414,15 +5402,10 @@
               "value": {"term": "https://hisqu.de/fcx#candidate"}
             },
             {
-              "predicate": "https://hisqu.de/fco#participatingActor",
-              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b4490a38a64649c942ed78402b68d7478o1c14n0",
-              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
-            },
-            {
               "predicate": "https://hisqu.de/fco#hasParticipation",
               "subject": "https://hisqu.de/rgi#State_Holding_Thesaur_inferred",
               "value": {
-                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b4490a38a64649c942ed78402b68d7478o1c14n0"
+                "individual": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b928238575bfbba21a8037b30b9ecd06do1c14n0"
               }
             },
             {
@@ -5431,6 +5414,16 @@
               "value": {
                 "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
               }
+            },
+            {
+              "predicate": "https://hisqu.de/fco#inRole",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b928238575bfbba21a8037b30b9ecd06do1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att"}
+            },
+            {
+              "predicate": "https://hisqu.de/fco#participatingActor",
+              "subject": "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b928238575bfbba21a8037b30b9ecd06do1c14n0",
+              "value": {"individual": "https://hisqu.de/rgi#Zadelman_att"}
             },
             {
               "predicate": "https://hisqu.de/fco#evidencesEntity",
@@ -5446,20 +5439,24 @@
               "predicate": "https://hisqu.de/fcx#hasStatus",
               "subject": "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
               "value": {"term": "https://hisqu.de/fcx#candidate"}
+            },
+            {
+              "predicate": "http://www.w3.org/ns/prov#wasGeneratedBy",
+              "subject": "https://hisqu.de/rgi#EES_Zadelman",
+              "value": {
+                "individual": "https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1"
+              }
             }
           ],
           "subjects": [
-            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@6f7795bbf6ef37ae94f7449656afe6db07393dc8/b4490a38a64649c942ed78402b68d7478o1c14n0",
+            "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf",
             "https://hisqu.de/rgi#EES_Zadelman",
             "https://hisqu.de/rgi#Inference_Holding_Thesaur",
             "https://hisqu.de/rgi#State_Holding_Thesaur_inferred",
-            "https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf"
+            "_:d0224404-b69a-79f7-b39d-8d8cbba06e83@ec5fc7d5e2b5dec12e855264d70de422d7174806/b928238575bfbba21a8037b30b9ecd06do1c14n0"
           ],
           "triples": [
-            "_:b4490a38a64649c942ed78402b68d7478o1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
-            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Zadelman> .",
             "<https://hisqu.de/rgi#EES_Zadelman> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
@@ -5467,10 +5464,10 @@
             "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Assertion> .",
             "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <http://www.w3.org/2000/01/rdf-schema#label> \"Inference: Johannes Zadelman actually obtained the St Gangolf treasurership\"@en .",
             "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Factoid_Provision_Zadelman> .",
-            "_:b4490a38a64649c942ed78402b68d7478o1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
             "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://hisqu.de/rgi#Inference_AnnatesFor_Thesaur> .",
             "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_Inference_RG_III_01482_run_1> .",
             "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <https://hisqu.de/fco#assertsState> <https://hisqu.de/rgi#State_Holding_Thesaur_inferred> .",
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
             "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> .",
             "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <https://hisqu.de/fco#usesEntityEvidenceSet> <https://hisqu.de/rgi#EES_Zadelman> .",
             "<https://hisqu.de/rgi#Inference_Holding_Thesaur> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
@@ -5478,15 +5475,18 @@
             "<https://hisqu.de/rgi#State_Holding_Thesaur_inferred> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeHoldingState> .",
             "<https://hisqu.de/rgi#State_Holding_Thesaur_inferred> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/rgo#BeneficeRelationState> .",
             "<https://hisqu.de/rgi#State_Holding_Thesaur_inferred> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman hat das Thesaurariat von St. Gangolf, Magdeburg, inne (erschlossen)\"@de .",
-            "_:b4490a38a64649c942ed78402b68d7478o1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#State_Holding_Thesaur_inferred> <http://www.w3.org/2000/01/rdf-schema#label> \"Johannes Zadelman holds the St Gangolf treasurership (inferred)\"@en .",
-            "<https://hisqu.de/rgi#State_Holding_Thesaur_inferred> <https://hisqu.de/fco#hasParticipation> _:b4490a38a64649c942ed78402b68d7478o1c14n0 .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: treasurership of the (collegiate) church of St Gangolf, Magdeburg (vita RG III 01482)\"@en .",
+            "<https://hisqu.de/rgi#State_Holding_Thesaur_inferred> <https://hisqu.de/fco#hasParticipation> _:b928238575bfbba21a8037b30b9ecd06do1c14n0 .",
+            "_:b928238575bfbba21a8037b30b9ecd06do1c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#Participation> .",
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> .",
+            "_:b928238575bfbba21a8037b30b9ecd06do1c14n0 <https://hisqu.de/fco#inRole> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
+            "_:b928238575bfbba21a8037b30b9ecd06do1c14n0 <https://hisqu.de/fco#participatingActor> <https://hisqu.de/rgi#Zadelman_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#evidencesEntity> <https://hisqu.de/rgi#Benefice_Thesaur_StGangolf_att> .",
             "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fco#hasEvidenceAttestation> <https://hisqu.de/rgi#EA_Benefice_Thesaur_StGangolf> .",
-            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> ."
+            "<https://hisqu.de/rgi#EES_Benefice_Thesaur_StGangolf> <https://hisqu.de/fcx#hasStatus> <https://hisqu.de/fcx#candidate> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://hisqu.de/fco#EntityEvidenceSet> .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/2000/01/rdf-schema#label> \"Entity evidence set: Johannes Zadelman (vita RG III 01482)\"@en .",
+            "<https://hisqu.de/rgi#EES_Zadelman> <http://www.w3.org/ns/prov#wasGeneratedBy> <https://hisqu.de/rgi#Activity_FactoidExtraction_RG_III_01482_run_1> ."
           ]
         },
         {
