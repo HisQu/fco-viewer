@@ -28,7 +28,8 @@ npm run check       # type check, tests, build
 | `src/host.ts`, `src/parts.tsx` | What the app gives the view: its buttons and chips, and a few helpers (naming a term, a date, a part). |
 | `src/actions.ts` | What a reader does that the app answers: a term's link, asking about a statement, a correction. |
 | `src/servedView.ts` | The view's data as DMW serves it (`dmw-regest-view/2`). |
-| `src/**/*.test.ts` | Spec tests of the view's rules: placement, cards, values, clauses, names. |
+| `src/**/*.test.ts` | Spec tests of the view's rules: placement, cards, values, clauses, names. DMW runs them too. |
+| `tests/` | Spec tests on the example, against what `regest_viewer.py` shows for the same TTL. |
 | `demo/` | A small app hosting the view on files: plain stand-in parts (`standInHost.tsx`) and a plain marked text. The words (`demo/texts/`) are a copy of DMW's. |
 | `examples/` | RG III 01482 as DMW's projection serves it, and RG's view profile from DMW. |
 | `tools/fco_to_view_input.py` | Turns FCO/RGO TTL into the view's data, with DMW's own projection (below). |
@@ -64,7 +65,8 @@ python3 dmw-view/tools/fco_to_view_input.py ontology/src/ontology/mockup/rgi_RG_
     --vita "RG VI 02029" --dmw <a DMW checkout> -o my.view.json
 ```
 
-- It writes `my.ttl` (DMW's layout) and `my.view.json` (the view's data). Open `my.view.json` in
+- It writes `my.ttl` (DMW's layout) and `my.view.json` (the view's data). The same TTL gives the same
+  files byte for byte in every run. Open `my.view.json` in
   the demo, alone or with a profile (`*.json` with `"schema": "dmw-abox-view/1"`).
 - `--dmw` needs a DMW checkout and `uv`; `uv` installs DMW's server packages on the first run. No
   DMW server, database or sign-in is needed. Without `--dmw` it writes `my.ttl` and prints the
@@ -85,7 +87,9 @@ details.
 3. DMW's gate fails if anyone edits the copy in DMW by hand, so the view has one place to change.
 
 To try a branch before it is pushed, pin from a local clone:
-`just regest-view pin <branch or commit> --repository <path to this clone>`.
+`just regest-view pin <branch or commit> --repository <path to this clone>`. The pin still names this
+repository; DMW lands a pin only on a pushed commit. A pin never replaces a hand edit in DMW's copy: it
+stops and names the edited files.
 
 ## Changing how it reads, without code
 

@@ -9,6 +9,7 @@ import { StrictMode, useMemo, useState, type ChangeEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { I18nextProvider } from "react-i18next";
 import {
+  anchorProblems,
   NO_VIEW_PROFILE,
   regestDocument,
   servedResults,
@@ -41,6 +42,8 @@ function Demo() {
   const { body } = inputs;
   const projected = useMemo(() => regestDocument({ sources: body.parts }, { ref: { documentId: body.document.id, version: body.document.version }, metadata: {} }), [body]);
   const { results, anchors } = useMemo(() => servedResults(body, true), [body]);
+  // Marks that fall on other words than they quote are reported, not left to look right (I6).
+  const problems = useMemo(() => anchorProblems(body), [body]);
   // Each data-model version's terms as the served data names them (in the language it was written in), and the one
   // profile given here for every version.
   const commits = useMemo(() => [...new Set(body.results.map((result) => result.model.slice(result.model.indexOf("@") + 1)))], [body]);
@@ -77,6 +80,12 @@ function Demo() {
             <option value="en">EN</option>
           </select>
           {reported === "" ? null : <p className="basis-full" role="status">{reported}</p>}
+          {problems.length === 0 ? null : (
+            <div className="basis-full" role="alert">
+              <strong>{problems.length} marks below do not fall on the words they quote:</strong>
+              <ul>{problems.map((problem) => <li key={problem}>{problem}</li>)}</ul>
+            </div>
+          )}
         </header>
         <TextWithStatements
           document={projected.document}

@@ -111,7 +111,6 @@ provideRegestHost({
   documentOfSegmentRef: (text) => { const document = text.split("#")[0] ?? ""; return document.includes("@") ? document : null; },
   formatDocumentVersionRef: ({ documentId, version }) => `${documentId}@${version}`,
   parseNTriple,
-  isJsonObject: (value): value is Readonly<Record<string, unknown>> => typeof value === "object" && value !== null && !Array.isArray(value),
   useStoredString: (key) => useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, () => stored.get(key) ?? null),
   setStoredString: (key, value) => { if (value === null) stored.delete(key); else stored.set(key, value); for (const listener of listeners) listener(); },
 });

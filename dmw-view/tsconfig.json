@@ -26,5 +26,5 @@
 
     "paths": { "regest-view-host": ["./demo/standInHost.tsx"] }
   },
-  "include": ["src", "demo"]
+  "include": ["src", "demo", "tests"]
 }

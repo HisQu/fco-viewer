@@ -5,7 +5,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     environment: "node",
-    include: ["src/**/*.test.ts"],
+    // src/: the package's own tests, which DMW runs too; tests/: those on this repository's example.
+    include: ["src/**/*.test.ts", "tests/**/*.test.ts"],
     alias: { "regest-view-host": fileURLToPath(new URL("./demo/standInHost.tsx", import.meta.url)) },
   },
 });

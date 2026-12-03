@@ -118,7 +118,7 @@ class Cutter:
         return proxy in self.mentioned
 
     def name(self, node):
-        return [triple(node, p, o) for p in (RDF.type, RDFS.label) for o in self.g.objects(node, p)]
+        return [triple(node, p, o) for p in (RDF.type, RDFS.label) for o in sorted(self.g.objects(node, p), key=str)]
 
     def spans(self, node, src):
         base, text = self.offset[src], self.texts[src]
@@ -185,6 +185,8 @@ def dmw_statements(viewer: Viewer, vita, srcs, language: str) -> Graph:
     are its spans."""
     cutter = Cutter(viewer, vita, srcs)
     out = Graph()
+    for prefix, namespace in (("dmwt", DMWT), ("oa", OA), ("schema", SCHEMA)):
+        out.bind(prefix, namespace)  # named, so no prefix is numbered by chance
     whole = URIRef(str(vita) if vita is not None else "urn:regest-view:texts")
     out.add((whole, SCHEMA.text, Literal(cutter.full)))
     out.add((whole, DMWT.start, Literal(0, datatype=XSD.integer)))
@@ -205,7 +207,8 @@ def dmw_statements(viewer: Viewer, vita, srcs, language: str) -> Graph:
         statement = URIRef(f"urn:regest-view:statement:{number:04d}")
         if said["note"]:
             out.add((statement, RDFS.comment, Literal(said["note"])))
-        for at, (s, p, o) in enumerate(said["triples"], start=1):
+        # Numbered in one order whatever the graph's: a member's IRI must name the same triple in every run.
+        for at, (s, p, o) in enumerate(sorted(set(said["triples"]), key=lambda t: tuple(map(str, t))), start=1):
             member = URIRef(f"{statement}/triples/{at}")
             out.add((member, RDF.subject, s))
             out.add((member, RDF.predicate, p))
@@ -222,11 +225,16 @@ def dmw_statements(viewer: Viewer, vita, srcs, language: str) -> Graph:
             out.add((position, OA.refinedBy, quote))
             out.add((quote, RDF.type, OA.TextQuoteSelector))
             out.add((quote, OA.exact, Literal(span["quote"])))
-    # Blank nodes labelled by their place in the graph, so the same data writes the same file.
-    canonical = Graph(namespace_manager=out.namespace_manager)
-    for triple in to_canonical_graph(out):
-        canonical.add(triple)
-    return canonical
+    return canonical(out)
+
+
+def canonical(graph: Graph) -> Graph:
+    """The graph with its blank nodes labelled by their place in it, so the same data reads, sorts and writes the
+    same in every run (a parser labels them at random)."""
+    labelled = Graph(namespace_manager=graph.namespace_manager)
+    for triple in to_canonical_graph(graph):
+        labelled.add(triple)
+    return labelled
 
 
 def main():
@@ -242,7 +250,8 @@ def main():
     g = Graph()
     for path in args.ttl:
         g.parse(path, format="turtle")
-    viewer = Viewer(g)
+    # Before anything sorts or numbers nodes: two blank nodes must keep their order in every run.
+    viewer = Viewer(canonical(g))
     chosen = next(((v, s) for v, s in viewer.vitae() if args.vita is None or (v is not None and args.vita in viewer.label(v, "de"))), None)
     if chosen is None:
         sys.exit(f"no vita matches {args.vita!r}")
