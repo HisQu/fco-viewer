@@ -22,7 +22,9 @@
     "noUnusedParameters": true,
     "noPropertyAccessFromIndexSignature": true,
     "forceConsistentCasingInFileNames": true,
-    "allowUnreachableCode": false
+    "allowUnreachableCode": false,
+
+    "paths": { "regest-view-host": ["./demo/standInHost.tsx"] }
   },
-  "include": ["src", "demo", "tests"]
+  "include": ["src", "demo"]
 }

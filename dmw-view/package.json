@@ -1,7 +1,7 @@
 {
   "name": "@hisqu/dmw-regest-view",
   "version": "0.1.0",
-  "description": "DMW's regest view as a package of its own: a source text with its statements' marks and cards, laid out by a view profile.",
+  "description": "The regest view: a source text with its statements' marks and cards, laid out by a view profile; DMW pins it.",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,8 +13,7 @@
     "build": "vite build --config demo/vite.config.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "check": "npm run typecheck && npm run test && npm run build",
-    "sync:check": "node scripts/sync-from-dmw.mjs"
+    "check": "npm run typecheck && npm run test && npm run build"
   },
   "peerDependencies": {
     "react": "^19.3.1",

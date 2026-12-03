@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Turn FCO/RGO instance data into the regest view's input, so DMW's view and regest_viewer.py
-can be compared on the same TTL.
+"""Turn FCO/RGO instance data into the regest view's data, with DMW's own projection.
 
     python dmw-view/tools/fco_to_view_input.py ontology/src/ontology/mockup/rgi_RG_III_01482.ttl \
-        --vita "RG III 01482" -o dmw-view/examples/rg-iii-01482.view.json \
-        --terms dmw-view/examples/terms.json
+        --vita "RG III 01482" --dmw ../datamodel-workflow -o dmw-view/examples/rg-iii-01482.view.json
 
-It reads the graph with regest_viewer.py's own Viewer (vitae, spans, factoids), so both viewers
-see the same texts and offsets. DMW stores a statement as a set of triples with the spans that
-say it; this script cuts the graph into such statements, the way DMW's extraction writes them:
+Two steps. This script reads the graph with regest_viewer.py's own Viewer (vitae, spans, factoids),
+so both viewers see the same texts and offsets, and writes it as DMW stores a document's
+statements (Turtle): the texts as parts with their offsets, each statement as a set of triples
+with the spans that say it. DMW's `dmw-regest-view` command then reads that file exactly as DMW's
+server reads recorded data and writes the view's data (`dmw-regest-view/2`). With `--dmw <a DMW
+checkout>` it runs that command for you (it needs `uv`); without, it writes the Turtle and prints
+the command. The statements are cut as DMW's extraction writes them:
 
 - one statement per source text: its type, label, date record and archive location (the first
   also names the vita), anchored to the words of its date or archive reference, else its first word;
@@ -22,16 +24,18 @@ Offsets are code points in the vita's text: its source texts joined by a blank l
 """
 
 import argparse
-import json
+import shlex
+import subprocess
 import sys
 from pathlib import Path
 
-from rdflib import BNode, Graph, Literal, URIRef
-from rdflib.namespace import OWL, RDF, RDFS
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
+from rdflib.compare import to_canonical_graph
+from rdflib.namespace import DCTERMS, RDF, RDFS, XSD
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from regest_viewer import C4O, DEFINITION, FCO, FCX, OA, ONTOLOGY_DIR, PROV, RGO, Viewer  # noqa: E402
+from regest_viewer import C4O, FCO, FCX, OA, ONTOLOGY_DIR, PROV, RGO, Viewer  # noqa: E402
 
 SEPARATOR = "\n\n"
 # Followed from a statement's node: what it owns. Named only: what has a statement or card of its own.
@@ -41,20 +45,12 @@ NOT_FOLLOWED = {OA.hasTarget, FCO.hasSource, PROV.wasDerivedFrom, PROV.wasGenera
 OWNING = {FCO.assertsEvent, FCO.assertsState, FCO.hasParticipation, RGO.hasLegalClause}
 
 
-NAMED_BLANK_NODES = False
-BLANK_NODE_PREFIX = "urn:regest-view:blank:"
-
-
-def nt(term):
-    """One RDF term as N-Triples writes it; with --name-blank-nodes a blank node as an IRI, which
-    DMW's view needs to describe it (ALIGNMENT.md, row 1)."""
-    if NAMED_BLANK_NODES and isinstance(term, BNode):
-        return f"<{BLANK_NODE_PREFIX}{term}>"
-    return term.n3()
+SCHEMA = Namespace("https://schema.org/")
+DMWT = Namespace("https://w3id.org/hisqu/dmw/terms#")
 
 
 def triple(s, p, o):
-    return f"{nt(s)} {nt(p)} {nt(o)} ."
+    return (s, p, o)
 
 
 class Cutter:
@@ -183,78 +179,85 @@ class Cutter:
         return statements
 
 
-def view_input(viewer: Viewer, vita, srcs, language: str, document: str):
+def dmw_statements(viewer: Viewer, vita, srcs, language: str) -> Graph:
+    """The texts and their statements as DMW stores them: each text a part with its offsets in
+    the whole, each statement a node whose reified triples are its members and whose OA targets
+    are its spans."""
     cutter = Cutter(viewer, vita, srcs)
-    whole = str(vita) if vita is not None else "urn:regest-view:texts"
-    parts = [{"key": whole, "text": cutter.full, "start": 0, "end": len(cutter.full), "parents": [], "kind": None, "ordinal": None, "segment_path": None}]
+    out = Graph()
+    whole = URIRef(str(vita) if vita is not None else "urn:regest-view:texts")
+    out.add((whole, SCHEMA.text, Literal(cutter.full)))
+    out.add((whole, DMWT.start, Literal(0, datatype=XSD.integer)))
+    out.add((whole, DMWT.end, Literal(len(cutter.full), datatype=XSD.integer)))
     regest = 0
     for src in srcs:
         head = (None, RGO.hasVitaHead, src) in viewer.g
         regest += 0 if head else 1
         start = cutter.offset[src]
-        parts.append({"key": str(src), "text": cutter.texts[src], "start": start, "end": start + len(cutter.texts[src]), "parents": [whole],
-                      "kind": "head" if head else "subentry", "ordinal": None if head else regest, "segment_path": None})
-    ref = f"{document}@1"
-    statements = [{"number": n, "iri": "", "note": s["note"], "triples": s["triples"],
-                   "evidence": [{"segment": ref, "segmentIri": "", **span} for span in s["evidence"]]}
-                  for n, s in enumerate(cutter.cut(language), start=1)]
-    return {"format": "dmw-regest-view-input/1", "document": {"id": document, "version": "1"}, "parts": parts,
-            "results": [{"source": "fco-viewer", "model": "ontology@submodule", "accepted": True, "statements": statements}]}
-
-
-KINDS = [(OWL.Class, "class"), (RDFS.Class, "class"), (OWL.ObjectProperty, "object_property"), (OWL.DatatypeProperty, "datatype_property"),
-         (OWL.AnnotationProperty, "annotation_property"), (RDF.Property, "object_property")]
-
-
-def term_listing(paths):
-    """The ontology modules' terms as DMW lists them: labels by language, a definition, named parents."""
-    terms = {}
-    for path in paths:
-        g = Graph().parse(path, format="turtle")
-        for s in set(g.subjects(RDFS.label, None)) | set(g.subjects(DEFINITION, None)) | {s for k, _ in KINDS for s in g.subjects(RDF.type, k)}:
-            if not isinstance(s, URIRef):
-                continue
-            kind = next((name for k, name in KINDS if (s, RDF.type, k) in g), "individual")
-            labels = [{"text": str(o), "language": o.language} for o in g.objects(s, RDFS.label) if isinstance(o, Literal)]
-            defs = [o for o in g.objects(s, DEFINITION) if isinstance(o, Literal)]
-            definition = next((str(o) for want in ("en", "de", None) for o in defs if o.language == want), None)
-            parents = sorted(str(o) for p in (RDFS.subClassOf, RDFS.subPropertyOf) for o in g.objects(s, p) if isinstance(o, URIRef))
-            known = terms.get(str(s))
-            if known is not None:  # a term declared in several modules: its words and parents together
-                labels = known["labels"] + [l for l in labels if l not in known["labels"]]
-                parents = sorted(set(known["parents"]) | set(parents))
-                definition = known["definition"] or definition
-            terms[str(s)] = {"iri": str(s), "kind": kind, "labels": labels, "definition": " ".join(definition.split()) if definition else None,
-                             "parents": parents, "domain": [], "range": [], "module": Path(path).name}
-    return {"terms": [terms[k] for k in sorted(terms)], "namespaces": []}
+        out.add((src, SCHEMA.text, Literal(cutter.texts[src])))
+        out.add((src, DCTERMS.isPartOf, whole))
+        out.add((src, DMWT.start, Literal(start, datatype=XSD.integer)))
+        out.add((src, DMWT.end, Literal(start + len(cutter.texts[src]), datatype=XSD.integer)))
+        out.add((src, DMWT.segmentType, Literal("head" if head else "subentry")))
+        if not head:
+            out.add((src, DMWT.ordinal, Literal(regest, datatype=XSD.integer)))
+    for number, said in enumerate(cutter.cut(language), start=1):
+        statement = URIRef(f"urn:regest-view:statement:{number:04d}")
+        if said["note"]:
+            out.add((statement, RDFS.comment, Literal(said["note"])))
+        for at, (s, p, o) in enumerate(said["triples"], start=1):
+            member = URIRef(f"{statement}/triples/{at}")
+            out.add((member, RDF.subject, s))
+            out.add((member, RDF.predicate, p))
+            out.add((member, RDF.object, o))
+            out.add((member, DCTERMS.isPartOf, statement))
+        for at, span in enumerate(said["evidence"], start=1):
+            target, position, quote = (URIRef(f"{statement}/targets/{at}{part}") for part in ("", "/position", "/quote"))
+            out.add((statement, OA.hasTarget, target))
+            out.add((target, OA.hasSource, whole))
+            out.add((target, OA.hasSelector, position))
+            out.add((position, RDF.type, OA.TextPositionSelector))
+            out.add((position, OA.start, Literal(span["start"], datatype=XSD.integer)))
+            out.add((position, OA.end, Literal(span["end"], datatype=XSD.integer)))
+            out.add((position, OA.refinedBy, quote))
+            out.add((quote, RDF.type, OA.TextQuoteSelector))
+            out.add((quote, OA.exact, Literal(span["quote"])))
+    # Blank nodes labelled by their place in the graph, so the same data writes the same file.
+    canonical = Graph(namespace_manager=out.namespace_manager)
+    for triple in to_canonical_graph(out):
+        canonical.add(triple)
+    return canonical
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("ttl", nargs="+")
     ap.add_argument("--vita", help="a vita by (part of) its label; default the first")
-    ap.add_argument("--language", default="de", help="the language of the statements' notes")
-    ap.add_argument("-o", "--output", required=True)
-    ap.add_argument("--terms", help="also write the ontology's term listing here")
-    ap.add_argument("--name-blank-nodes", action="store_true",
-                    help="write blank nodes (participations, amounts) as IRIs; DMW's view describes IRI subjects only")
+    ap.add_argument("--language", default="de", help="the language of the statements' notes and names")
+    ap.add_argument("-o", "--output", required=True, help="the view's data (.json); the Turtle goes beside it (.ttl)")
+    ap.add_argument("--dmw", help="a DMW checkout whose `dmw-regest-view` writes the view's data")
+    ap.add_argument("--profile", default=str(Path(__file__).resolve().parents[1] / "examples" / "rg-view-profile.json"))
     ap.add_argument("--ontology", nargs="*", default=sorted(map(str, ONTOLOGY_DIR.glob("*.ttl"))))
     args = ap.parse_args()
-    global NAMED_BLANK_NODES  # noqa: PLW0603 - one switch for the whole run
-    NAMED_BLANK_NODES = args.name_blank_nodes
     g = Graph()
     for path in args.ttl:
         g.parse(path, format="turtle")
     viewer = Viewer(g)
-    vitae = viewer.vitae()
-    chosen = next(((v, s) for v, s in vitae if args.vita is None or (v is not None and args.vita in viewer.label(v, "de"))), None)
+    chosen = next(((v, s) for v, s in viewer.vitae() if args.vita is None or (v is not None and args.vita in viewer.label(v, "de"))), None)
     if chosen is None:
         sys.exit(f"no vita matches {args.vita!r}")
     vita, srcs = chosen
-    document = (viewer.label(vita, "de").split(" — ")[0] if vita is not None else "texts").replace(" ", "_")
-    Path(args.output).write_text(json.dumps(view_input(viewer, vita, srcs, args.language, document), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-    if args.terms:
-        Path(args.terms).write_text(json.dumps(term_listing(args.ontology), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    output = Path(args.output).resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    statements = output.with_suffix(".ttl")
+    dmw_statements(viewer, vita, srcs, args.language).serialize(statements, format="turtle", encoding="utf-8")
+    # Whole paths, so the command reads the same files from any folder.
+    command = ["dmw-regest-view", str(statements), "--ontology", *(str(Path(m).resolve()) for m in args.ontology),
+               "--profile", str(Path(args.profile).resolve()), "--language", args.language, "-o", str(output)]
+    if args.dmw is None:
+        print(f"Wrote {statements}. Now run: uv run --project <a DMW checkout>/server " + shlex.join(command))
+        return
+    subprocess.run(["uv", "run", "--project", str(Path(args.dmw) / "server"), *command], check=True)
 
 
 if __name__ == "__main__":

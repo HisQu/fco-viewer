@@ -1,5 +1,9 @@
 # Where DMW's regest view follows the regest viewer, and where it does not
 
+> **Since 3 December** the view's code is this package's own (`src/`), and DMW pins it. This comparison was made on
+> 2 December, on the copy then in `src/dmw/` (branch `dmw-regest-view` at `28ae215`); its `src/dmw/<path>:<line>`
+> references point there. Row 1 has a new status, below; the other rows stand as written.
+
 Both viewers were run on the same input, the mockup vita **RG III 01482**
 (`ontology/src/ontology/mockup/rgi_RG_III_01482.ttl`), on 2 December 2026:
 
@@ -8,8 +12,8 @@ Both viewers were run on the same input, the mockup vita **RG III 01482**
 - **DMW:** the view in this folder (DMW `v2` at `261b20e2`, code unchanged), with RG's view profile from
   DMW (`examples/rg-view-profile.json`), at the same three levels. Its input was made by
   `tools/fco_to_view_input.py`:
-  - **named:** with `--name-blank-nodes`. Every row below that says "aligned" was seen in this
-    form.
+  - **named:** with the converter's option of that day, `--name-blank-nodes` (gone since 3 December).
+    Every row below that says "aligned" was seen in this form.
   - **as written:** the TTL's blank nodes left as they are. Row 1 shows what this does.
 
 An independent reviewer compared the captures picture by picture. Rows 35–39 and the corrections
@@ -55,14 +59,12 @@ So with the TTL as written:
 See `docs/pictures/dmw-view-blank-nodes-as-written.png`. DMW's own extraction always names its
 individuals with IRIs, so the defect never showed in DMW.
 
-**The demo shows this fixed only through `--name-blank-nodes`.** That converter option rewrites each
-blank node as an IRI (`urn:regest-view:blank:…`) before DMW's view sees it. DMW itself is not fixed.
-
-**Where the fix belongs:** DMW's view model,
-`frontend/src/features/knowledgeData/abox/aboxViewModel.ts`. `groupIndividuals` and
-`describeStatement` should describe a blank-node subject as an individual of its own (key `_:label`,
-unique within the statement set) and treat a blank-node object as that individual. That is a DMW
-change, to be made as a DMW package, not here.
+**Status, 3 December.** DMW's projection now reads blank nodes as individuals of their own (DMW's
+server, `dmw-regest-view/2`): run on this TTL as written, it serves 15 of them, the participations and
+amounts among them, with their rows. The view still lays statements out from their triples in the browser
+until its next step reads the served rows (M4 P7, cut B), so the "Hat Beteiligung" rows show on DMW's
+pages and in this demo only from then on. `--name-blank-nodes` is gone: the converter now hands the TTL
+to DMW's own projection (`tools/fco_to_view_input.py --dmw`).
 
 ## Where DMW misread an idea
 
@@ -138,9 +140,6 @@ header, in the flow.
 
 ```sh
 python3 regest_viewer.py ontology/src/ontology/mockup/rgi_RG_III_01482.ttl -o regest_viewer.html
-python3 dmw-view/tools/fco_to_view_input.py ontology/src/ontology/mockup/rgi_RG_III_01482.ttl \
-    --name-blank-nodes -o dmw-view/examples/rg-iii-01482.view.json --terms dmw-view/examples/terms.json
+python3 dmw-view/tools/fco_to_view_input.py ontology/src/ontology/mockup/rgi_RG_III_01482.ttl     --vita "RG III 01482" --dmw <a DMW checkout> -o dmw-view/examples/rg-iii-01482.view.json
 cd dmw-view && npm install && npm run demo   # http://127.0.0.1:5180
 ```
-
-Leave out `--name-blank-nodes` to see row 1.
