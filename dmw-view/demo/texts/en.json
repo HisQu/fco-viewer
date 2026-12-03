@@ -26,6 +26,7 @@
     "document": {
       "regest": {
         "unnamed": "Not named",
+        "unpinText": "Unpin text",
         "more": "more",
         "unplacedMarks_one": "The words of {{count}} statement could not be marked in the text.",
         "unplacedMarks_other": "The words of {{count}} statements could not be marked in the text.",
@@ -47,11 +48,13 @@
         "proposedCount_one": "{{count}} proposed",
         "proposedCount_other": "{{count}} proposed",
         "entityAnnotations": "Entities",
+        "entityAnnotationsIn": "{{layer}} in {{part}}",
         "jumpTo": "Jump to",
         "sourceTag": "Source",
         "or": "or",
         "statementNumbered": "Statement {{number}}",
         "partOf": "Part of",
+        "pinText": "Pin text",
         "of": "of",
         "clauseOf": "{{kind}} for statement {{numbers}}",
         "noStatements": "No statements.",

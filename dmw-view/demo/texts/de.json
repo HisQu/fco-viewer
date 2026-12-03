@@ -26,6 +26,7 @@
     "document": {
       "regest": {
         "unnamed": "Nicht benannt",
+        "unpinText": "Text lösen",
         "more": "mehr",
         "unplacedMarks_one": "Die Wörter von {{count}} Aussage ließen sich im Text nicht markieren.",
         "unplacedMarks_other": "Die Wörter von {{count}} Aussagen ließen sich im Text nicht markieren.",
@@ -47,11 +48,13 @@
         "proposedCount_one": "{{count}} vorgeschlagen",
         "proposedCount_other": "{{count}} vorgeschlagen",
         "entityAnnotations": "Entitäten",
+        "entityAnnotationsIn": "{{layer}} in {{part}}",
         "jumpTo": "Springe zu",
         "sourceTag": "Quelle",
         "or": "oder",
         "statementNumbered": "Aussage {{number}}",
         "partOf": "Teil von",
+        "pinText": "Text anheften",
         "of": "von",
         "clauseOf": "{{kind}} zu Aussage {{numbers}}",
         "noStatements": "Keine Aussagen.",
