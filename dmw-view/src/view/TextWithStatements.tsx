@@ -396,8 +396,9 @@ function TextWithStatements({ document, results, cards, views: aboxViews, action
         paths: partPaths,
         heads,
         document,
-        // The editable annotation set is the Annotations representation's; the graph's entity marks are their own (A4).
-        showEntityAnnotations: representation === "annotations",
+        // With statements, the entity boxes also show the annotation set (R5, 6 Nov); document-view.md A4 would keep them
+        // apart, which waits on the orchestrator.
+        showEntityAnnotations: representation === "annotations" || (withStatements && readability.entityParts.size > 0),
         pinned,
         evidence: marks.length === 0 || !withStatements ? null : { marks, ...focus },
         asides: withStatements ? asides
