@@ -105,7 +105,7 @@ function Demo() {
 }
 
 /** A plain stand-in for an app's marked text: each part with its name, its head, its words with their marks, then its asides. */
-function MarkedText({ document, names, heads, evidence, asides }: MarkedTextProps) {
+function MarkedText({ document, names, heads, evidence, asides, pinned = false }: MarkedTextProps) {
   return (
     <div className="space-y-4">
       {document.segments.map((segment) => {
@@ -123,7 +123,7 @@ function MarkedText({ document, names, heads, evidence, asides }: MarkedTextProp
           <section key={key} id={`segment-${segment.segmentPath}`} className="space-y-2">
             {segment.continuation === true ? null : <h3 className="font-semibold">{names.get(segment.segmentPath) ?? segment.segmentPath}</h3>}
             {segment.continuation === true ? null : heads.get(segment.segmentPath)}
-            <p className="demo-text">
+            <p className={pinned ? "demo-text demo-pinned" : "demo-text"}>
               {pieces.map((piece, index) => (piece.keys.length === 0 ? <span key={index}>{piece.text}</span> : (
                 <mark
                   key={index}
