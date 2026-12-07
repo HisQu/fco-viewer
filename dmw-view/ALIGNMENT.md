@@ -66,6 +66,10 @@ until its next step reads the served rows (M4 P7, cut B), so the "Hat Beteiligun
 pages and in this demo only from then on. `--name-blank-nodes` is gone: the converter now hands the TTL
 to DMW's own projection (`tools/fco_to_view_input.py --dmw`).
 
+**Status, 7 December.** The view now lays every statement out from the served rows and names (cut B);
+it reads no triples. The "Hat Beteiligung" rows show, the payer and both agents in #9 among them
+(`tests/example.test.ts`, "the cards show them").
+
 ## Where DMW misread an idea
 
 1. It cannot read blank nodes (above; row 1).

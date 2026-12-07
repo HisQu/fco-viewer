@@ -45,8 +45,8 @@ import { provideRegestHost, TextWithStatements } from "dmw-view/src";
 provideRegestHost({ AppButton, Chip, termName, formatCalendarDate /* … see src/host.ts */ });
 
 <TextWithStatements
-  document={…} results={…} anchors={…}   // the text and its statements (servedResults, regestDocument)
-  cards={…} views={…}                     // each data-model version's terms and view profile
+  document={…} regest={…} accepted       // the text (regestDocument) and DMW's served body (dmw-regest-view/2)
+  views={…}                               // each data-model version's view profile
   actions={…}                             // term links, ask, correct (optional)
   text={(props) => <MarkedText {...props} />}  // the app draws the marked text
 />
@@ -73,10 +73,9 @@ python3 dmw-view/tools/fco_to_view_input.py ontology/src/ontology/mockup/rgi_RG_
   command to run in DMW.
 - The converter itself needs `rdflib`, as `regest_viewer.py` does.
 
-**Blank nodes.** DMW's projection now serves the TTL's blank nodes (participations, amounts) as
-individuals of their own. The view still lays a card out from the statement's triples, so their
-rows show only once the view reads the served rows (DMW M4 P7, cut B). ALIGNMENT.md row 1 has the
-details.
+**Blank nodes.** DMW's projection serves the TTL's blank nodes (participations, amounts) as
+individuals of their own, and the view lays its cards out from the served rows, so their rows show.
+ALIGNMENT.md row 1 has the details.
 
 ## Changing it and getting the change into DMW
 

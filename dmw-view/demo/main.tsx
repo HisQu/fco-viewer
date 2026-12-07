@@ -10,16 +10,15 @@ import { createRoot } from "react-dom/client";
 import { I18nextProvider } from "react-i18next";
 import {
   anchorProblems,
+  commitOf,
   NO_VIEW_PROFILE,
   regestDocument,
-  servedResults,
   TextWithStatements,
   viewProfileOf,
   type AboxViews,
   type MarkedTextProps,
   type RegestActions,
   type ServedRegestView,
-  type TermCards,
 } from "../src";
 import example from "../examples/rg-iii-01482.view.json";
 import profile from "../examples/rg-view-profile.json";
@@ -40,14 +39,11 @@ function Demo() {
   const [reported, setReported] = useState("");
   const texts = useMemo(() => viewTexts(language), [language]);
   const { body } = inputs;
-  const projected = useMemo(() => regestDocument({ sources: body.parts }, { ref: { documentId: body.document.id, version: body.document.version }, metadata: {} }), [body]);
-  const { results, anchors } = useMemo(() => servedResults(body, true), [body]);
+  const projected = useMemo(() => regestDocument(body.parts, { ref: { documentId: body.document.id, version: body.document.version }, metadata: {} }), [body]);
   // Marks that fall on other words than they quote are reported, not left to look right (I6).
   const problems = useMemo(() => anchorProblems(body), [body]);
-  // Each data-model version's terms as the served data names them (in the language it was written in), and the one
-  // profile given here for every version.
-  const commits = useMemo(() => [...new Set(body.results.map((result) => result.model.slice(result.model.indexOf("@") + 1)))], [body]);
-  const cards = useMemo(() => new Map(commits.map((commit) => [commit, termsOf(body, commit)] as const)), [body, commits]);
+  // The one profile given here for every data-model version the served data names.
+  const commits = useMemo(() => [...new Set(body.results.map((result) => commitOf(result.model)))], [body]);
   const views = useMemo((): AboxViews => {
     const read = withProfile ? viewProfileOf(inputs.profile) : null;
     const view = read === null ? { kind: "generic" as const } : { kind: "bound" as const, reference: "rg-view-profile.json", profile: read ?? NO_VIEW_PROFILE };
@@ -91,9 +87,8 @@ function Demo() {
           document={projected.document}
           partNames={projected.names}
           partPaths={projected.paths}
-          results={results}
-          anchors={anchors}
-          cards={cards}
+          regest={body}
+          accepted
           views={views}
           actions={actions}
           text={(props) => <MarkedText {...props} />}
@@ -142,11 +137,6 @@ function MarkedText({ document, names, heads, evidence, asides, pinned = false }
       })}
     </div>
   );
-}
-
-/** A data-model version's terms as the served data names and places them. */
-function termsOf(body: ServedRegestView, commit: string): TermCards {
-  return new Map(body.terms.filter((term) => term.model.endsWith(`@${commit}`)).map((term) => [term.iri, { iri: term.iri, labels: term.label === null ? [] : [{ text: term.label, language: null }], parents: term.parents }] as const));
 }
 
 const root = document.getElementById("root");

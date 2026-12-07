@@ -1,9 +1,8 @@
 /**
  * The demo's and the tests' host: plain stand-ins for what an app gives the view (`src/host.ts`). They are not DMW's;
  * DMW gives its own parts and helpers, and how the view looks there is checked in DMW (`just sandbox`). The stand-ins
- * keep to DMW's meaning where the view's rules depend on it: an N-Triples line's terms, which label a language prefers,
- * and how a text's parts are cut. The N-Triples reader and the label choice go once the view reads DMW's served rows
- * and names (M4 P7, cut B).
+ * keep to DMW's meaning where the view's rules depend on it: which label of a term a language prefers, and how a
+ * text's parts are cut. The statements' facts and names are DMW's served rows (`dmw-regest-view/2`), read as served.
  */
 import { useSyncExternalStore } from "react";
 import {
@@ -14,30 +13,11 @@ import {
   type IconButtonProps,
   type LocalizedValue,
   type OptionLabelProps,
-  type RdfTerm,
-  type RdfTriple,
   type SegmentedControlProps,
   type TermLabel,
 } from "../src/host";
 
 const classNames = (...classes: Array<string | false | null | undefined>) => classes.filter(Boolean).join(" ");
-
-const TERM = /^<([^>]*)>|^(_:\S+)|^"((?:[^"\\]|\\.)*)"(?:@([A-Za-z0-9-]+)|\^\^<[^>]*>)?/;
-
-function parseNTriple(line: string): RdfTriple | null {
-  let rest = line.trim();
-  const terms: RdfTerm[] = [];
-  for (let index = 0; index < 3; index += 1) {
-    const match = TERM.exec(rest);
-    if (match === null) return null;
-    const [, iri, blank, text, language] = match;
-    terms.push(iri !== undefined ? { kind: "iri", iri } : blank !== undefined ? { kind: "blank", label: blank }
-      : { kind: "literal", text: (text ?? "").replace(/\\(["\\nrt])/g, (_all, c: string) => ({ n: "\n", r: "\r", t: "\t" })[c] ?? c), language: language ?? null });
-    rest = rest.slice(match[0].length).trimStart();
-  }
-  const [subject, predicate, object] = terms;
-  return subject === undefined || predicate?.kind !== "iri" || object === undefined ? null : { subject, predicate: predicate.iri, object };
-}
 
 const primary = (tag: string) => tag.toLowerCase().split("-")[0] ?? "";
 
@@ -65,16 +45,6 @@ function partitionDisplaySources(sources: readonly (DocumentSegment & { readonly
     add(cursor, source.end);
     return pieces;
   }).sort((a, b) => a.start - b.start);
-}
-
-const RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
-
-/** `subject predicate object`, each term by its local name, `rdf:type` as `a`, a literal quoted with its language. */
-function readableTriple(line: string): string {
-  const triple = parseNTriple(line);
-  if (triple === null) return line;
-  const term = (value: RdfTerm) => (value.kind === "iri" ? localName(value.iri) : value.kind === "blank" ? value.label : JSON.stringify(value.text) + (value.language === null ? "" : `@${value.language}`));
-  return `${term(triple.subject)} ${triple.predicate === RDF_TYPE ? "a" : localName(triple.predicate)} ${term(triple.object)}`;
 }
 
 /** A source's date in the reader's language, its numbers as written ("26 Aug 1455"); a day no calendar month has, as numbers. */
@@ -105,12 +75,9 @@ provideRegestHost({
   termName: (iri, cards, language) => orderedLabels(cards?.get(iri)?.labels ?? [], language)[0]?.value ?? localName(iri),
   segmentDisplayName: (path) => { const name = path.split("/").map((step) => step.replace(/[._]/g, " ").trim()).filter(Boolean).join(", "); return name.charAt(0).toUpperCase() + name.slice(1); },
   formatCalendarDate,
-  readableTriple,
   displayKeyOf: (part) => part.displayKey ?? part.segmentPath,
   partitionDisplaySources,
-  documentOfSegmentRef: (text) => { const document = text.split("#")[0] ?? ""; return document.includes("@") ? document : null; },
   formatDocumentVersionRef: ({ documentId, version }) => `${documentId}@${version}`,
-  parseNTriple,
   useStoredString: (key) => useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, () => stored.get(key) ?? null),
   setStoredString: (key, value) => { if (value === null) stored.delete(key); else stored.set(key, value); for (const listener of listeners) listener(); },
 });

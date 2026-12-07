@@ -11,17 +11,16 @@ import {
   absorbNamedIndividuals,
   anchorProblems,
   describeStatement,
-  groupIndividuals,
   layOutStatement,
   mostSpecificClasses,
   nestSaid,
   regestDocument,
-  servedResults,
   viewProfileOf,
   type AboxViewProfile,
   type PlacedStatement,
   type ServedRegestView,
 } from "../src";
+import { individualsByView } from "../src/servedView";
 import { statementCard } from "../src/statements/statementCard";
 import { regestParts } from "../src/view/regestParts";
 
@@ -33,14 +32,13 @@ const RGI = "https://hisqu.de/rgi#";
 const localName = (iri: string) => iri.replace(/[<>]/g, "").split(/[#/]/).at(-1) ?? iri;
 
 /** The view's steps on the served body, as TextWithStatements runs them, without React. */
-function project(body: ServedRegestView, language = "de") {
+function project(body: ServedRegestView) {
   const parents = new Map(body.terms.map((term) => [term.iri, term.parents]));
   const parentsOf = (iri: string) => parents.get(iri) ?? [];
-  const { document } = regestDocument({ sources: body.parts }, { ref: { documentId: body.document.id, version: body.document.version }, metadata: {} });
-  const { results } = servedResults(body, true);
-  const placement = regestParts(`${body.document.id}@${body.document.version}`, document.segments, results);
-  const individuals = groupIndividuals(results.flatMap((result) => result.statements), language, profile.nameNotes ?? []);
-  const layOut = (placed: PlacedStatement) => layOutStatement(describeStatement(placed.statement, individuals, (iri) => parents.has(iri), language), profile, parentsOf);
+  const { document } = regestDocument(body.parts, { ref: { documentId: body.document.id, version: body.document.version }, metadata: {} });
+  const placement = regestParts(document.segments, body.results.map((result) => ({ ...result, accepted: true })));
+  const pools = individualsByView(body);
+  const layOut = (placed: PlacedStatement) => layOutStatement(describeStatement(placed.statement, pools.get(placed.view) ?? new Map()), profile, parentsOf);
   const lines = [...placement.parts.values(), placement.unplaced].flatMap((statements) => absorbNamedIndividuals(statements, layOut));
   const card = (line: (typeof lines)[number]) => statementCard(nestSaid(line.layout.said)[0], profile.statements);
   const cards = lines.flatMap((line) => { const shaped = card(line); return shaped === null ? [] : [{ line, card: shaped }]; });
@@ -49,7 +47,7 @@ function project(body: ServedRegestView, language = "de") {
 
 describe("statement cards (his render_statement, S1)", () => {
   const { placement, lines, cards, card, parentsOf } = project(example);
-  const about = (iri: string) => cards.find(({ card: shaped }) => shaped.about.individual.iri === `<${RGI}${iri}>`);
+  const about = (iri: string) => cards.find(({ card: shaped }) => shaped.about.individual.iri === `${RGI}${iri}`);
 
   // Spec: his page numbers 11 statements for RG III 01482: 9 factoids in the texts and 2 conclusions.
   test("every factoid and inference reads as one card; texts, mentions and readings do not", () => {
@@ -98,11 +96,10 @@ describe("participations, written as blank nodes (ALIGNMENT.md row 1)", () => {
     expect(rowsOf("Event_Annates_Zadelman").every((row) => "individual" in row.value && blanks.some((blank) => blank.key === (row.value as { individual: string }).individual))).toBe(true);
   });
 
-  // Spec: the same participants on the cards. Fails until the view reads the served rows (DMW M4 P7, cut B): it still
-  // lays a card out from the statement's triples, where only named individuals are described. Flip it then.
-  test.fails("the cards show them (cut B)", () => {
+  // Spec: the same participants on the cards, now that the view lays them out from the served rows (DMW M4 P7, cut B).
+  test("the cards show them (cut B)", () => {
     const { cards } = project(example);
-    const payment = cards.find(({ card: shaped }) => shaped.about.individual.iri === `<${RGI}Event_Annates_Zadelman>`);
+    const payment = cards.find(({ card: shaped }) => shaped.about.individual.iri === `${RGI}Event_Annates_Zadelman`);
     expect(payment?.card.participants).toHaveLength(3);
   });
 });
