@@ -20,7 +20,7 @@ import {
   type PlacedStatement,
   type ServedRegestView,
 } from "../src";
-import { individualsByView } from "../src/servedView";
+import { commitOf, individualsByView } from "../src/servedView";
 import { statementCard } from "../src/statements/statementCard";
 import { regestParts } from "../src/view/regestParts";
 
@@ -37,8 +37,10 @@ function project(body: ServedRegestView) {
   const parentsOf = (iri: string) => parents.get(iri) ?? [];
   const { document } = regestDocument(body.parts, { ref: { documentId: body.document.id, version: body.document.version }, metadata: {} });
   const placement = regestParts(document.segments, body.results.map((result) => ({ ...result, accepted: true })));
+  // Each result's individuals under its data model's version, as the view reads a statement in its view's group.
   const pools = individualsByView(body);
-  const layOut = (placed: PlacedStatement) => layOutStatement(describeStatement(placed.statement, pools.get(placed.view) ?? new Map()), profile, parentsOf);
+  const poolOf = new Map(body.results.map((result) => [commitOf(result.model), pools.get(result.view) ?? new Map()]));
+  const layOut = (placed: PlacedStatement) => layOutStatement(describeStatement(placed.statement, poolOf.get(placed.modelCommit) ?? new Map()), profile, parentsOf);
   const lines = [...placement.parts.values(), placement.unplaced].flatMap((statements) => absorbNamedIndividuals(statements, layOut));
   const card = (line: (typeof lines)[number]) => statementCard(nestSaid(line.layout.said)[0], profile.statements);
   const cards = lines.flatMap((line) => { const shaped = card(line); return shaped === null ? [] : [{ line, card: shaped }]; });
