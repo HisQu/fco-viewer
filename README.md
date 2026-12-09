@@ -21,6 +21,11 @@ python3 -m unittest discover -s tests -v
 To view data against a newer ontology, update the submodule
 (`git -C ontology checkout <commit>`) and rerun the tests.
 
+The viewer does not reason. The fixtures state the most specific class only, and a
+source-near proxy states its kind as `fco:claimedKind` (fco 0.9.0, rgo 0.12.0); the
+viewer reads the superclasses from the ontology modules, so it shows the fixtures
+and their generated closure (`ontology/src/tools/closure.py`) alike.
+
 ## Regest viewer
 
 Requires Python 3 and `rdflib`. Ontology labels and definitions are loaded from
@@ -31,7 +36,9 @@ or entity card; enable **Entitätsannotation** to add entity bars. Statement car
 show the source words first, then one row per property, keyed by the ontology's
 own label ("Hat Beteiligung", "Leitet ein", "Erkennt an", "Non-Obstanz"), so that
 a row reads almost as a sentence. A benefice in a participation is shown as
-"Person · Pfründe: …", not "Person als …". A clause read as a whole appears once,
+"Person · Pfründe: …", not "Person als …"; an act names the benefice it concerns
+under `rgo:concernsBenefice` and the person in his capacity (`rgo:grantee`,
+rgo 0.12.0). A clause read as a whole appears once,
 as a row of the statement that has it (`rgo:hasLegalClause`); the statements read
 within it say which clause they are part of. DE/EN switches labels and remarks.
 A label or remark without a translation is shown in its original language and
@@ -52,6 +59,21 @@ statements that use it and its identifications, containing its entity
 attestations (`fco:EntityAttestation`, one per source text), each containing
 its mentions. Statements show the evidence sets they use only at the technical
 level.
+
+A claim does not point at an entity (fco 0.12.0): its participants, benefices and
+objects are the mentions it hangs on. The viewer follows each mention to the
+entity it is bundled with now (mention → attestation → proxy) and names that
+entity; the technical level shows the mention's words beside it. A mention that
+was given to another entity is read at its successor, and the first reading stays
+visible as "Ursprüngliche Extraktion" at the technical level.
+
+The review status is derived, not recorded (fcx 0.6.0). The viewer derives it from
+the adjudications in the data, by the ontology's rule
+(`ontology/src/rules/assertion-status.rq`), unless the input already has a status
+(a `.derived.ttl`, or data of fcx 0.5.1 and earlier). A reading on which the
+reviewers' latest decisions disagree is marked "umstritten" (`fcx:contested`). At
+the detail level each statement lists the decisions about it: who decided, when,
+accepted or refused, and whether a later adjudication set the decision aside.
 
 Candidate identifications remain proposals and never rename entities. “Kandidat”
 badges and “nicht bestätigt” are temporarily suppressed while the scholarly-opinion

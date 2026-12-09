@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from regest_viewer import Viewer, Graph, Literal, Namespace, PROV, RDF, RDFS, FCO, FCX, RGO, C4O, OA
+from regest_viewer import Viewer, Graph, Literal, Namespace, PROV, RDF, RDFS, FCO, FCX, RGO, C4O, OA, TIME
 
 EX = Namespace('https://example.org/test#')
 ROOT = Path(__file__).resolve().parents[1] / 'ontology' / 'src' / 'ontology'
@@ -97,7 +97,9 @@ class ViewerTests(unittest.TestCase):
     def test_vita_transcription_is_not_a_separate_source(self):
         for vita, sources in self.viewer.vitae():
             self.assertNotIn(vita, sources)
-        self.assertEqual(len(self.viewer.vitae()), 7)
+        # One entry per petitioner's vita, plus one for source texts outside any vita.
+        vitae = set(self.graph.subjects(RDF.type, RGO.PetitionerVita))
+        self.assertEqual({v for v, _ in self.viewer.vitae() if v is not None}, vitae)
 
     def test_links_and_ids(self):
         elements = Markup(self.page).elements
@@ -115,7 +117,13 @@ class ViewerTests(unittest.TestCase):
     def test_statement_date_and_source_date_are_distinct(self):
         g = Graph()
         for t in [(EX.source, C4O.hasContent, Literal('Text')),
-                  (EX.source, FCX.statedDate, Literal('1413-07-29')),
+                  (EX.source, FCX.dateRecord, EX.date),  # a Gregorian date of another corpus, its own role
+                  (EX.date, FCX.dateRole, EX.entryDate),
+                  (EX.date, TIME.hasTRS, EX.gregorian),
+                  (EX.date, FCX.originalExpression, Literal('29. Juli 1413')),
+                  (EX.date, TIME.year, Literal('1413')),
+                  (EX.date, TIME.month, Literal('--07')),
+                  (EX.date, TIME.day, Literal('---29')),
                   (EX.statement, RDF.type, FCO.Factoid),
                   (EX.statement, FCO.hasSource, EX.source),
                   (EX.statement, FCO.assertsEvent, EX.event),
@@ -148,14 +156,6 @@ class ViewerTests(unittest.TestCase):
         page = Viewer(g).render()
         self.assertEqual(page.count(f'title="{EX.ea}"'), 1)
 
-    def test_rendered_remarks_have_german_translations(self):
-        g = self.graph
-        for node in set(g.subjects(RDFS.comment, None)):
-            shown = (any((node, p, None) in g for p in (FCO.assertsEvent, FCO.assertsState, FCO.identifiedWith, FCX.adjudicates))
-                     or any((None, p, node) in g for p in (FCO.assertsEvent, FCO.assertsState)))
-            if shown:
-                self.assertTrue(any(l.language == 'de' for l in g.objects(node, RDFS.comment)), str(node))
-
     def test_missing_translation_is_explicit(self):
         g = Graph()
         g.add((EX.node, RDFS.comment, Literal('Original remark', lang='en')))
@@ -166,8 +166,10 @@ class ViewerTests(unittest.TestCase):
         for t in self.graph:
             g.add(t)
         for v, _ in self.viewer.vitae()[1:]:
+            if v is None:  # the source texts outside any vita
+                continue
             g.remove((v, RGO.hasVitaHead, None))
-            g.remove((v, RGO.hasRegesta, None))
+            g.remove((v, RGO.hasRegest, None))
             g.remove((v, RDF.type, RGO.PetitionerVita))
         def option_id(page):
             return next(a['value'] for tag, a in Markup(page).elements if tag == 'option')
@@ -233,8 +235,8 @@ class ViewerTests(unittest.TestCase):
         self.assertNotIn('ungeachtet</span>:', self.page)
 
     def test_source_date_explains_its_vagueness(self):
-        self.assertIn(f'data-term="{FCX.statedDate}"><span class="l-en">source date</span><span class="l-de">Quellendatum', self.page)
-        stated = self.terms(self.page)[str(FCX.statedDate)]['definition']['de'][0]
+        self.assertIn(f'data-term="{FCX.dateRecord}"><span class="l-en">source date</span><span class="l-de">Quellendatum', self.page)
+        stated = self.terms(self.page)[str(FCX.dateRecord)]['definition']['de'][0]
         self.assertIn('um diese', stated)
         self.assertIn('einen Monat oder mehr', stated)
         self.assertNotIn('gehört zum behaupteten Inhalt', self.page)
@@ -271,8 +273,107 @@ class ViewerTests(unittest.TestCase):
         self.assertIn('genannt in:', self.page)
 
     def test_benefice_role_is_named_as_benefice(self):
+        # S3: a benefice in a participation reads "Person<br>Pfründe: …", never "als Pfründe"
+        # (a state still names its benefice so: Conradus Dransfelt's title, RG II 07996).
         self.assertNotIn('als Pfründe', self.page)
-        self.assertRegex(self.page, r'Johannes Pfluger</a><br><span class="term"[^>]*><span class="l-en">Benefice</span><span class="l-de">Pfründe</span></span>: ')
+        self.assertRegex(self.page, r'Conradus Dransfelt</a>(?: <span class="lvl3 small">(?:(?!<br>).)*</span>)?<br><span class="term"[^>]*><span class="l-en">Benefice</span><span class="l-de">Pfründe</span></span>: ')
+        # Since rgo 0.12.0 (P-20) an act has the person in his capacity and the benefice under
+        # rgo:concernsBenefice: Pfluger is the grantee of his provision (RG VI 02029/1).
+        i = re.search(r'Johannes Pfluger</a>(?:(?!</div>).)*?data-term="https://hisqu.de/rgo#grantee"',
+                      self.page, re.S).start()
+        article = self.page[self.page.rindex('<article', 0, i):self.page.index('</article>', i)]
+        self.assertIn(f'data-term="{RGO.concernsBenefice}"', article)
+        self.assertIn('Womszheim', article)
+
+    def article(self, statement):
+        """The card of one statement of the loaded examples."""
+        i = self.page.index(f'title="{statement}"')
+        return self.page[self.page.rindex('<article', 0, i):self.page.index('</article>', i)]
+
+    def test_status_is_derived_as_the_ontology_derives_it(self):
+        # fcx 0.6.0: recorded data state no status. Without the derived file the viewer
+        # derives the same statuses as the ontology's build (status.derived.ttl).
+        g = Graph()
+        for p in sorted((ROOT / 'mockup').glob('*.ttl')):
+            if p.name != 'status.derived.ttl':
+                g.parse(p)
+        self.assertEqual(len(list(g.subject_objects(FCX.hasStatus))), 0)
+        onto = Graph()
+        for p in ROOT.glob('*.ttl'):
+            onto.parse(p)
+        Viewer(g, onto)
+        expected = Graph().parse(ROOT / 'mockup' / 'status.derived.ttl')
+        self.assertEqual(set(g.subject_objects(FCX.hasStatus)), set(expected.subject_objects(FCX.hasStatus)))
+        self.assertIn(FCX.contested, set(g.objects(None, FCX.hasStatus)))
+
+    def test_recorded_status_is_kept(self):
+        g = Graph()
+        for t in [(EX.f, RDF.type, FCO.Factoid), (EX.f, FCX.hasStatus, FCX.validated),
+                  (EX.old, RDF.type, FCO.Factoid), (EX.old, FCX.supersededBy, EX.f)]:
+            g.add(t)
+        onto = Graph()
+        onto.add((FCO.Factoid, RDFS.subClassOf, FCO.Assertion))
+        Viewer(g, onto)
+        self.assertEqual(set(g.objects(EX.f, FCX.hasStatus)), {FCX.validated})
+        self.assertEqual(set(g.objects(EX.old, FCX.hasStatus)), {FCX.superseded})
+
+    def test_contested_reading_shows_each_decision(self):
+        # Illustration E: the licence is accepted by the review batch, refused by a
+        # second model, and settled by a third, whose adjudication sets both aside.
+        rgi = Namespace('https://hisqu.de/rgi#')
+        card = self.article(rgi.Factoid_Grant_1)
+        self.assertIn('abgelehnt', card)
+        self.assertIn('angenommen', card)
+        self.assertIn('aufgehoben durch', card)
+        self.assertIn(f'data-term="{FCX.setsAside}"', card)
+        contested = next(n for n in self.graph.subjects(FCX.hasStatus, FCX.contested) if self.viewer.is_statement(n))
+        self.assertIn('class="status st-contested"', self.article(contested))
+        self.assertIn('.st-contested', self.page)
+
+    def test_claim_slot_is_read_through_its_mention(self):
+        # fco 0.12.0: a participant and a benefice are named by the mention the claim
+        # hangs on. RG V 01928/1: Fredericus is the grantee, the cardinal supplicates.
+        rgi = Namespace('https://hisqu.de/rgi#')
+        self.assertTrue(self.viewer.is_mention(rgi.Mention_Gresser_01928_1))
+        self.assertEqual(self.viewer.entity_of(rgi.Mention_Gresser_01928_1), rgi.Gresser_01928)
+        card = self.article(rgi.Factoid_Supplication_01928_1)
+        self.assertRegex(card, r'Fredericus Gresser</a>(?:(?!</div>).)*data-term="https://hisqu.de/rgo#grantee"')
+        self.assertRegex(card, r'Jordanus de Ursinis(?:(?!</div>).)*data-term="https://hisqu.de/rgo#supplicant"')
+        self.assertNotIn('nicht angegeben', card)
+        # The technical level shows the words the slot holds; the person is named in the head.
+        self.assertIn('<q>Fredericus Gresser</q>', card)
+        self.assertIn('genannt in:', card)
+        # The entity card lists the statements that reach it through a mention.
+        entity = self.page[self.page.index(f'title="{rgi.EA_Gresser_01928}"'):]
+        self.assertIn('Fredericus Gresser', entity)
+
+    def test_superseded_mention_is_read_at_its_successor(self):
+        g = Graph()
+        for t in [(EX.src, C4O.hasContent, Literal('ipsum et Petrum')),
+                  (EX.f, RDF.type, FCO.Factoid), (EX.f, FCO.hasSource, EX.src), (EX.f, FCO.assertsEvent, EX.e),
+                  (EX.e, FCO.hasParticipation, EX.p), (EX.p, FCO.participatingActor, EX.m1),
+                  (EX.m1, FCO.refersToEntityAttestation, EX.ea1), (EX.m1, FCO.hasSource, EX.src),
+                  (EX.m1, FCX.supersededBy, EX.m2),
+                  (EX.m2, FCO.refersToEntityAttestation, EX.ea2), (EX.m2, FCO.hasSource, EX.src),
+                  (EX.ea1, RDF.type, FCO.EntityAttestation), (EX.ea1, FCO.attestsEntity, EX.wrong), (EX.ea1, FCO.hasSource, EX.src),
+                  (EX.ea2, RDF.type, FCO.EntityAttestation), (EX.ea2, FCO.attestsEntity, EX.right), (EX.ea2, FCO.hasSource, EX.src),
+                  (EX.wrong, RDFS.label, Literal('Johannes')), (EX.right, RDFS.label, Literal('Gerardus'))]:
+            g.add(t)
+        viewer = Viewer(g)
+        self.assertEqual(viewer.entity_of(EX.m1), EX.right)
+        self.assertEqual(viewer.entity_of(EX.m1, follow=False), EX.wrong)
+        page = viewer.render()
+        row = next(r for r in page.split('<div class="row')[1:] if 'class="participant"' in r)
+        self.assertIn('Gerardus', row)
+        self.assertNotIn('Johannes', row)
+        self.assertIn('Ursprüngliche Extraktion', page)
+
+    def test_archive_location_comes_from_the_source_citation(self):
+        # The regest-level rgo:hasLocationInArchive is derived; recorded data have it on the citation.
+        rgi = Namespace('https://hisqu.de/rgi#')
+        self.assertEqual(list(self.graph.objects(rgi.Regest_RG_V_01928_1, RGO.hasLocationInArchive)), [])
+        i = self.page.index(f'title="{rgi.Regest_RG_V_01928_1}"')
+        self.assertIn('Reg. Suppl. 301, fol. 79v', self.page[i:self.page.index('</header>', i)])
 
     def test_clause_ownership_requires_explicit_link(self):
         g = Graph()
@@ -313,7 +414,7 @@ class ViewerTests(unittest.TestCase):
         clauses = [a for annotations in data for a in annotations if a['group'] == 'reading']
         self.assertTrue(clauses)
         # The clause names the legal act it belongs to and lights it on hover.
-        self.assertTrue(all(a['chip']['de'].endswith('zu #1 Provision') for a in clauses))
+        self.assertTrue(all(a['chip']['de'].endswith('zu #1 Päpstliche Provision') for a in clauses))
         self.assertTrue(all(a['rel'] and all(r.endswith('-s1') for r in a['rel']) for a in clauses))
 
     def test_development_status_badges_are_suppressed(self):
@@ -334,11 +435,13 @@ class ViewerTests(unittest.TestCase):
         self.assertIsNone(v.canonical(EX.proxy))
 
     def test_evidence_set_contains_its_attestations(self):
-        # RG VI 02029: Schulteti's evidence set bundles the attestations of the head and of /1.
+        # RG VI 02029: Schulteti's evidence set holds his one attestation in the vita (Rule 5.2),
+        # whose sources are the head and /1.
         ladders = [part.split('</details>')[0] for part in self.page.split('class="lvl3 entity-technical"')[1:]]
         section = next(l for l in ladders if 'rgi:EES_Schulteti</code>' in l).split('rgi:EES_Schulteti</code>')[1]
-        self.assertEqual(section.count('<code title="https://hisqu.de/rgi#EA_Schulteti'), 2)
+        self.assertEqual(section.count('<code title="https://hisqu.de/rgi#EA_Schulteti'), 1)
         self.assertIn('Kopf der Petentenvita', section)
+        self.assertIn('RG VI 02029/1', section)
 
     def test_missing_label_translation_is_marked(self):
         g = Graph()

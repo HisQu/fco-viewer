@@ -26,10 +26,23 @@ Three levels of detail, switched globally or opened per item ("more"):
      the entity path mention -> attestation -> evidence set -> identification.
 
 Dates say whose they are: the date record of the source text (fcx:dateRecord
-with role rgo:terminal-date, or a Gregorian fcx:statedDate; shown with the text;
-a statement has it only through fco:hasSource), fcx:contentDate
+on its source citations, rgo:hasSourceCitation, role rgo:terminal-date first; shown
+with the text; a statement has it only through fco:hasSource), fcx:contentDate
 the date a statement claims for its event or state. A statement without a
 content date shows none, never the source date in its place.
+
+The viewer does not reason. The fixtures state the most specific class only
+(extraction profile, Rule 1.5), and a proxy states its kind as fco:claimedKind;
+the viewer reads superclasses from the ontology (Viewer.kinds), so it shows the
+fixtures and their generated closure (ontology/src/tools/closure.py) alike.
+
+A claim names its participants, benefices and objects by the mention it hangs
+on, not by an entity (fco 0.12.0). The viewer reads the entity through the
+mention, at the mention's last successor: mention -> attestation -> proxy
+(Viewer.entity_of). The review status is not recorded (fcx 0.6.0); the viewer
+derives it from the adjudications as the ontology's rule does
+(Viewer.derive_statuses) unless a status is already loaded, and lists every
+decision about a reading: who, when, accepted or refused, set aside or not.
 
 The source text uses labeled annotation bars; clicking one opens its card.
 Hovering highlights bars and cards sharing the same annotation ID.
@@ -54,6 +67,7 @@ RGO = Namespace("https://hisqu.de/rgo#")
 OA = Namespace("http://www.w3.org/ns/oa#")
 C4O = Namespace("http://purl.org/spar/c4o/")
 TIME = Namespace("http://www.w3.org/2006/time#")
+FRBR = Namespace("http://purl.org/vocab/frbr/core#")
 DEFINITION = URIRef("http://purl.obolibrary.org/obo/IAO_0000115")
 
 ONTOLOGY_DIR = Path(__file__).resolve().parent / "ontology" / "src" / "ontology"
@@ -65,7 +79,7 @@ ENTITY_KINDS = [
     (FCO.Group, ("Groups", "Gruppen"), "#a0612a"),
     (RGO.Benefice, ("Benefices", "Pfründen"), "#2c6fb0"),
     (FCO.Institution, ("Institutions", "Institutionen"), "#5f9516"),
-    (RGO.Diocesis, ("Places", "Orte"), "#c25a14"),
+    (RGO.Diocese, ("Places", "Orte"), "#c25a14"),
     (FCO.Place, ("Places", "Orte"), "#b0306f"),
     (None, ("Other", "Weitere"), "#777777"),
 ]
@@ -131,14 +145,90 @@ class Viewer:
         self.g = g
         self.term_modules = term_modules or {}  # term -> file name of its module
         self.used_terms = set()
+        # Named superclasses per class (transitive), from the ontology: the fixtures
+        # state the most specific class only, and a proxy its claimed kind.
+        self.supers = {}
         if onto is not None:
+            for c in set(onto.subjects(RDFS.subClassOf, None)):
+                self.supers[c] = {x for x in onto.transitive_objects(c, RDFS.subClassOf) if x != c}
             # Labels and definitions of classes, properties and statuses.
             for p in (RDFS.label, DEFINITION):
                 for s, o in onto.subject_objects(p):
                     g.add((s, p, o))
+            self.derive_statuses()
         self.ns = {p: str(n) for p, n in g.namespaces()}
 
     # ---------------------------------------------------------------- graph
+
+    def derive_statuses(self):
+        """The review status is derived, never recorded (fcx 0.6.0). This follows the
+        ontology's rule (ontology/src/rules/assertion-status.rq) for the nodes that
+        have no status, so that recorded data can be viewed without a derived graph
+        beside them; a status that is already loaded (a `.derived.ttl`, data of
+        fcx 0.5.1 and earlier) is kept. The tests compare the result with the
+        statuses the ontology's own build derives.
+
+        A decision is an adjudication's acceptance (fcx:accepts) or refusal
+        (fcx:adjudicates without fcx:accepts) of a node, by each of its agents at its
+        end time. It counts if the agent decided nothing later about the node and no
+        later adjudication about the node sets it aside. Superseded if the node names
+        a successor; else candidate without counting decisions, validated if all
+        accept, rejected if all refuse, contested if they disagree."""
+        g = self.g
+        content = {FCO.ExtractedContent, FCO.Assertion}
+        nodes = {n for n, c in g.subject_objects(RDF.type) if c in content or self.supers.get(c, set()) & content}
+        when = lambda adj: (lambda v: v.toPython() if v is not None else None)(self.one(adj, PROV.endedAtTime))
+        for node in nodes:
+            if (node, FCX.hasStatus, None) in g:
+                continue
+            if (node, FCX.supersededBy, None) in g:
+                g.add((node, FCX.hasStatus, FCX.superseded))
+                continue
+            made = [(adj, agent, when(adj)) for adj in {*g.subjects(FCX.adjudicates, node), *g.subjects(FCX.accepts, node)}
+                    for agent in g.objects(adj, PROV.wasAssociatedWith) if when(adj) is not None]
+            def counts(adj, agent, time):
+                if any(a == agent and t > time for _, a, t in made):
+                    return False
+                return not any(t > time for s, _, t in made if (s, FCX.setsAside, adj) in g)
+            verdicts = {(adj, FCX.accepts, node) in g for adj, agent, time in made if counts(adj, agent, time)}
+            g.add((node, FCX.hasStatus, FCX.contested if verdicts == {True, False} else FCX.validated if verdicts == {True}
+                   else FCX.rejected if verdicts == {False} else FCX.candidate))
+
+    def current(self, node):
+        """A node at its last successor (fcx:supersededBy*)."""
+        seen = set()
+        while node is not None and node not in seen:
+            seen.add(node)
+            later = self.one(node, FCX.supersededBy)
+            if later is None:
+                break
+            node = later
+        return node
+
+    def is_mention(self, node):
+        return node is not None and (node, FCO.refersToEntityAttestation, None) in self.g
+
+    def entity_of(self, node, follow=True):
+        """The entity a claim slot stands for. Since fco 0.12.0 a slot (participant,
+        benefice as role, direct object) holds the mention the claim hangs on; the
+        entity is read through it: mention, at its last successor, → attestation →
+        proxy. Anything else (a role value, a proxy in older data) is returned as is."""
+        if not self.is_mention(node):
+            return node
+        mention = self.current(node) if follow else node
+        proxy = self.one(self.one(mention, FCO.refersToEntityAttestation), FCO.attestsEntity)
+        return proxy if proxy is not None else node
+
+    def decisions(self, node):
+        """The review decisions about a node, oldest first: (adjudication, accepted,
+        agents, time, the later adjudications that set it aside for this node)."""
+        out = []
+        for adj in {*self.g.subjects(FCX.adjudicates, node), *self.g.subjects(FCX.accepts, node)}:
+            aside = sorted(s for s in self.g.subjects(FCX.setsAside, adj)
+                           if (s, FCX.adjudicates, node) in self.g or (s, FCX.accepts, node) in self.g)
+            out.append((adj, (adj, FCX.accepts, node) in self.g, sorted(self.g.objects(adj, PROV.wasAssociatedWith)),
+                        self.one(adj, PROV.endedAtTime), aside))
+        return sorted(out, key=lambda d: (str(d[3] or ""), str(d[0])))
 
     def one(self, s, p):
         if s is None:
@@ -213,14 +303,27 @@ class Viewer:
         return [(0, int(t), "") if t.isdigit() else (0, roman(t), "") if re.fullmatch(r"[IVXLC]+", t) else (1, 0, t)
                 for t in re.split(r"(\d+|\b[IVXLC]+\b)", self.label(node, "de")) if t]
 
+    def rg_key(self, node):
+        """Sort by the RG numbers stored as data (rgo:volumeNumber of the volume the
+        node is part of, rgo:vitaNumber, rgo:regestOrdinal); nodes without a number
+        come after, in label order."""
+        num = self.one(node, RGO.vitaNumber)
+        if num is None:
+            num = self.one(node, RGO.regestOrdinal)
+        if num is None:
+            return [(1, 0, "")] + self.natural_key(node)
+        vol = next((self.one(v, RGO.volumeNumber) for v in self.g.objects(node, FRBR.partOf)
+                    if self.one(v, RGO.volumeNumber) is not None), None)
+        return [(0, int(vol) if vol is not None else 0, ""), (0, int(num), "")] + self.natural_key(node)
+
     def vitae(self):
-        """[(vita or None, [source texts])]: head first, then regesta in print
+        """[(vita or None, [source texts])]: head first, then regests in print
         order. Source texts outside any vita are collected under None."""
         vitae = set(self.g.subjects(RDF.type, RGO.PetitionerVita))
-        vitae |= set(self.g.subjects(RGO.hasVitaHead, None)) | set(self.g.subjects(RGO.hasRegesta, None))
+        vitae |= set(self.g.subjects(RGO.hasVitaHead, None)) | set(self.g.subjects(RGO.hasRegest, None))
         out, placed = [], set()
-        for v in sorted(vitae, key=self.natural_key):
-            parts = [sorted(self.g.objects(v, p), key=self.natural_key) for p in (RGO.hasVitaHead, RGO.hasRegesta)]
+        for v in sorted(vitae, key=self.rg_key):
+            parts = [sorted(self.g.objects(v, p), key=self.rg_key) for p in (RGO.hasVitaHead, RGO.hasRegest)]
             srcs = [n for n in parts[0] + parts[1] if self.one(n, C4O.hasContent) is not None]
             placed |= set(srcs)
             out.append((v, srcs))
@@ -241,6 +344,20 @@ class Viewer:
     def contents(self, a):
         return [c for p in (FCO.assertsEvent, FCO.assertsState) for c in self.g.objects(a, p)]
 
+    # Nesting relations of the claim path (extraction rule 6.8; FCO event-state section).
+    NESTING = (FCO.acknowledges, RGO.confirms, RGO.mandatedAct, RGO.onAccountOf, FCO.initiates, FCO.terminates)
+
+    def claimed_content(self, a):
+        """The event/state nodes a statement carries, directly or nested at any depth."""
+        seen, todo = [], list(self.contents(a))
+        while todo:
+            n = todo.pop()
+            if n in seen:
+                continue
+            seen.append(n)
+            todo += [o for p in self.NESTING for o in self.g.objects(n, p)]
+        return seen
+
     def is_factoid(self, n):
         return (n, RDF.type, FCO.Factoid) in self.g and (n, RDF.type, FCO.EntityAttestation) not in self.g
 
@@ -249,7 +366,9 @@ class Viewer:
         return bool(self.contents(n))
 
     def content_type(self, content, default=FCO.State):
-        classes = sorted((t for t in self.g.objects(content, RDF.type) if t not in GENERIC_TYPES),
+        types = set(self.g.objects(content, RDF.type))
+        implied = set().union(*(self.supers.get(t, set()) for t in types))
+        classes = sorted((t for t in types if t not in GENERIC_TYPES and t not in implied),
                          key=lambda t: ((t, RDFS.label, None) not in self.g, self.curie(t).endswith(("Event", "State")), str(t)))
         return classes[0] if classes else default
 
@@ -276,6 +395,9 @@ class Viewer:
             return bi("?")
         if (None, RGO.hasVitaHead, src) in self.g:
             return bi("head", "Kopf")
+        ordinal = self.one(src, RGO.regestOrdinal)
+        if ordinal is not None:
+            return bi(f"/{ordinal}")
         m = re.search(r"/\d+\b", self.label(src, "de"))
         return bi(m.group(0)) if m else self.labels(src)
 
@@ -298,9 +420,14 @@ class Viewer:
         node = self.canonical(proxy) or proxy
         return {k: LABEL_SUFFIX.sub("", v) for k, v in self.labels(node).items()}
 
+    def kinds(self, node):
+        """Asserted types and claimed kinds (fco:claimedKind, on proxies), with superclasses."""
+        direct = {*self.g.objects(node, RDF.type), *self.g.objects(node, FCO.claimedKind)}
+        return direct.union(*(self.supers.get(c, set()) for c in direct))
+
     def entity_kind(self, proxy):
         """(group, class label, color) of an attested proxy entity."""
-        types = set(self.g.objects(proxy, RDF.type))
+        types = self.kinds(proxy)
         cls, group, color = next((k for k in ENTITY_KINDS if k[0] in types), ENTITY_KINDS[-1])
         return bi(*group), cap(self.labels(cls)) if cls is not None else bi("Entity", "Entität"), color
 
@@ -369,37 +496,62 @@ class Viewer:
         """A date with the node it belongs to: "src" (the source text) or
         "claim" (the content of a statement). `edtf` is the raw value shown on
         level 3; `shown` overrides its display (structured date records)."""
-        tag = (self.term(FCX.dateRecord if cal is not None else FCX.statedDate, bi("source", "Quelle"))
+        tag = (self.term(FCX.dateRecord, bi("source", "Quelle"))
                if whose == "src" else self.term(FCX.contentDate, bi("statement", "Aussage")))
         cal_html = f' <span class="muted">({h(self.labels(cal))})</span>' if cal is not None else ""
         return (f'<span class="date {whose}"><span class="tag">{tag}</span> {h(shown or fmt_date(edtf))}{cal_html}'
                 f' <code class="lvl3">"{html.escape(str(edtf))}"</code></span>')
 
+    def date_groups(self, src):
+        """The date records of a source text, one group per holder: the text itself
+        and each of its source citations (rgo:hasSourceCitation, Rule 2.9); within a
+        group the terminal dates (rgo:terminal-date), else the records of any other
+        role (other corpora). A vita head has no citation of its own; it was written
+        for its vita's regests (P-40), so it gets their groups and span=True."""
+        def recs(n):
+            records = list(self.g.objects(n, FCX.dateRecord))
+            return sorted(r for r in records if (r, FCX.dateRole, RGO["terminal-date"]) in self.g) or sorted(records)
+        holders = [src, *sorted(self.g.objects(src, RGO.hasSourceCitation), key=self.natural_key)]
+        groups = [g for g in map(recs, holders) if g]
+        if groups:
+            return groups, False
+        regests = [r for v in self.g.subjects(RGO.hasVitaHead, src) for r in self.g.objects(v, RGO.hasRegest)]
+        holders = [x for r in regests for x in (r, *self.g.objects(r, RGO.hasSourceCitation))]
+        return [g for g in map(recs, holders) if g], True
+
     def source_date(self, src):
-        """Terminal date of a source: (display, raw, calendar, years), from its
-        fcx:dateRecord descriptions with role rgo:terminal-date, else from a flat
-        fcx:statedDate; (None, None, None, []) if it has none. Components stay
-        in their own calendar; none is converted. Several terminal-date
-        records are alternative days given by the editors."""
-        recs = sorted(r for r in self.g.objects(src, FCX.dateRecord)
-                      if (r, FCX.dateRole, RGO["terminal-date"]) in self.g)
-        if recs:
-            def comp(r, p):
-                v = self.one(r, p)
-                return str(v).lstrip("-") if v is not None else ""
-            shown = [fmt_date("-".join(c for c in (comp(r, TIME.year), comp(r, TIME.month), comp(r, TIME.day)) if c))
-                     for r in recs]
-            display = {lang: (" or " if lang == "en" else " oder ").join(d[lang] for d in shown) for lang in ("en", "de")}
-            raw = "; ".join(dict.fromkeys(str(self.one(r, FCX.originalExpression)) for r in recs))
-            return display, raw, self.one(recs[0], TIME.hasTRS), [comp(r, TIME.year) for r in recs if comp(r, TIME.year)]
-        date = self.one(src, FCX.statedDate)
-        if date is None:
+        """Terminal date of a source: (display, raw, calendar, years); (None, None,
+        None, []) if it has none. Components stay in their own calendar; none is
+        converted. The records of one citation are alternative days given by the
+        editors ("21 (26) iul. 1414": "or"); the citations of one regest are listed;
+        a head shows the span of its vita's dates (first – last)."""
+        groups, span = self.date_groups(src)
+        if not groups:
             return None, None, None, []
-        return fmt_date(date), str(date), None, re.findall(r"\d{4}", str(date))
+        def comp(r, p):
+            v = self.one(r, p)
+            return str(v).lstrip("-") if v is not None else ""
+        def edtf(r):
+            return "-".join(c for c in (comp(r, TIME.year), comp(r, TIME.month), comp(r, TIME.day)) if c)
+        def show(rs):
+            return {lang: (" or " if lang == "en" else " oder ").join(fmt_date(edtf(r))[lang] for r in rs)
+                    for lang in ("en", "de")}
+        records = list(dict.fromkeys(r for g in groups for r in g))
+        if span:
+            ordered = sorted(records, key=lambda r: tuple(int(c or 0) for c in (comp(r, TIME.year), comp(r, TIME.month), comp(r, TIME.day))))
+            ends = list(dict.fromkeys(edtf(r) for r in (ordered[0], ordered[-1])))
+            display = {lang: " – ".join(fmt_date(e)[lang] for e in ends) for lang in ("en", "de")}
+        else:
+            parts = [show(g) for g in groups]
+            display = {lang: ", ".join(dict.fromkeys(x[lang] for x in parts)) for lang in ("en", "de")}
+        raw = "; ".join(dict.fromkeys(str(self.one(r, FCX.originalExpression)) for r in records))
+        return display, raw, self.one(records[0], TIME.hasTRS), [comp(r, TIME.year) for r in records if comp(r, TIME.year)]
 
     def provenance(self, node):
         """Who or what produced a node: activity, agents, time."""
         run = self.one(node, PROV.wasGeneratedBy)
+        if run is None and (node, PROV.wasAssociatedWith, None) in self.g:
+            run = node  # an activity (an adjudication): its own agents and time
         agents = [self.label(a, "de") for a in self.g.objects(node, PROV.wasAttributedTo)]
         if run is not None:
             agents += [self.label(a, "de") for a in self.g.objects(run, PROV.wasAssociatedWith)]
@@ -409,7 +561,8 @@ class Viewer:
         return (f'<div class="row lvl2"><span class="k">{self.term(PROV.wasGeneratedBy, bi("Made by", "Erstellt von"), always=True)}</span><span>'
                 + html.escape(", ".join(dict.fromkeys(agents)))
                 + (f' · {html.escape(str(when)[:10])}' if when is not None else "")
-                + (f' <span class="muted small">({h(self.labels(run, mark=True))})</span> {self.code(run)}' if run is not None else "")
+                + (f' <span class="muted small">({h(self.labels(run, mark=True))})</span> {self.code(run)}'
+                   if run is not None and run != node else "")
                 + "</span></div>")
 
     # ------------------------------------------------------------- one vita
@@ -460,8 +613,13 @@ class Viewer:
 
         def involved(a):
             """Proxies a statement is about: participants, roles, evidence sets."""
-            out = [n for c in self.contents(a) for p in self.g.objects(c, FCO.hasParticipation)
+            out = [n for c in self.claimed_content(a) for p in self.g.objects(c, FCO.hasParticipation)
                    for n in (self.one(p, FCO.participatingActor), self.one(p, FCO.inRole))]
+            # Every other slot of the content that holds a mention (rgo:concernsBenefice,
+            # rgo:valuedBenefice, rgo:rightOver …), and proxies named directly in older data.
+            out += [o for c in self.claimed_content(a) for o in self.g.objects(c, None)
+                    if self.is_mention(o) or o in proxies]
+            out = [self.entity_of(n) for n in out]
             out += [self.one(e, FCO.evidencesEntity) for e in self.g.objects(a, FCO.usesEntityEvidenceSet)]
             return [n for n in dict.fromkeys(out) if n in proxies]
         ctx["involved"] = {a: involved(a) for a in ordered}
@@ -560,13 +718,13 @@ class Viewer:
         meta = []
         shown, raw, cal, _ = self.source_date(src)
         if shown is not None:
-            prop = FCX.dateRecord if cal is not None else FCX.statedDate
-            meta.append(self.date_badge(raw, "src", cal, shown) + f' {self.code(prop)}')
-        locs = sorted(self.g.objects(src, RGO.hasLocationInArchive), key=self.natural_key)
+            meta.append(self.date_badge(raw, "src", cal, shown) + f' {self.code(FCX.dateRecord)}')
+        locs = sorted({l for n in (src, *self.g.objects(src, RGO.hasSourceCitation))
+                       for l in self.g.objects(n, RGO.hasLocationInArchive)}, key=self.natural_key)
         if locs:
             meta.append(f'<span class="k">{self.term(RGO.hasLocationInArchive, bi("Archive", "Archiv"))}</span> '
                         + html.escape(", ".join(self.label(l, "de") for l in locs)) + f' {self.code(RGO.hasLocationInArchive)}')
-        kind = RGO.PetitionerVitaHead if (None, RGO.hasVitaHead, src) in self.g else RGO.Regesta
+        kind = RGO.PetitionerVitaHead if (None, RGO.hasVitaHead, src) in self.g else RGO.Regest
 
         # Statements in reading order. A clause with one owning statement is a row
         # of that statement; a shared or unowned clause gets a card before its
@@ -646,16 +804,21 @@ class Viewer:
         who = (self.entity_ref(actor, ctx) if actor is not None else "?") + note
         if role is None:
             return who
-        if (role, RDF.type, RGO.Benefice) in self.g:
+        if RGO.Benefice in self.kinds(self.entity_of(role)):
             return f'{who}<br>{self.key(RGO.Benefice)}: {self.entity_ref(role, ctx)}'
         return f'{who} <span class="muted">{self.term(FCO.inRole, bi("as", "als"))}</span> {self.entity_ref(role, ctx)}'
 
     def named_in(self, actor, src, ctx):
-        """Where in the vita an actor not named in `src` is named, from its mentions."""
+        """Where in the vita an actor not named in `src` is named: the text of the
+        mention the claim hangs on (extraction profile, Rule 5.10); for a proxy named
+        directly (older data), the texts of all its mentions."""
         if actor is None or src is None:
             return ""
-        sources = {s for ea in self.g.subjects(FCO.attestsEntity, actor)
-                   for m in ctx["mentions"].get(ea, []) for s in self.g.objects(m, FCO.hasSource)}
+        if self.is_mention(actor):
+            sources = set(self.g.objects(self.current(actor), FCO.hasSource))
+        else:
+            sources = {s for ea in self.g.subjects(FCO.attestsEntity, actor)
+                       for m in ctx["mentions"].get(ea, []) for s in self.g.objects(m, FCO.hasSource)}
         if src in sources or not sources:
             return ""
         def ref(s):
@@ -667,13 +830,23 @@ class Viewer:
         return f' <span class="hint">({T("named in:", "genannt in:")} {refs})</span>'
 
     def entity_ref(self, node, ctx):
+        """An entity as a link to its card. A claim slot holds a mention: the entity
+        is the one the mention is bundled with now; the technical level shows the
+        mention's words, so that it is visible which words the claim hangs on."""
         if node is None:
             return T("not specified", "nicht angegeben")
+        words = ""
+        if self.is_mention(node):
+            mention = self.current(node)
+            surface = self.one(mention, FCO.surfaceForm)
+            words = (' <span class="lvl3 small">' + (f'<q>{html.escape(str(surface))}</q> ' if surface is not None else "")
+                     + f'{self.code(mention)}</span>')
+            node = self.entity_of(node)
         if node in ctx["ids"]:
             color = self.entity_kind(node)[2]
             return (f'<a class="ent" href="#{ctx["ids"][node]}" data-hl="{ctx["ids"][node]}" style="--c:{color}">'
-                    f'{h(self.entity_name(node))}</a>')
-        return self.term_link(node, h(self.entity_name(node)))
+                    f'{h(self.entity_name(node))}</a>') + words
+        return self.term_link(node, h(self.entity_name(node))) + words
 
     def render_statement(self, a, ctx):
         """One statement as short rows that read almost as sentences: the source
@@ -689,17 +862,24 @@ class Viewer:
         people = []
         for c in self.contents(a):
             for p in self.g.objects(c, FCO.hasParticipation):
-                actor, role = self.one(p, FCO.participatingActor), self.one(p, FCO.inRole)
-                original_actor = actor
+                slot, role = self.one(p, FCO.participatingActor), self.one(p, FCO.inRole)
+                actor = self.entity_of(slot)
+                # A mention given to another entity is superseded, not rewritten: the
+                # slot is read at its last successor; the first reading stays on record.
+                first = self.entity_of(slot, follow=False)
+                if first != actor:
+                    rows.append((T("Original extraction", "Ursprüngliche Extraktion"), self.entity_ref(first, ctx), 3, NO_ATTRS))
+                # An identity split keeps the vita-wide proxy in the claim and names the
+                # evidence set of the person meant (fco:usesEntityEvidenceSet, Rule 5.7).
                 replacements = {new for old in self.g.subjects(FCO.evidencesEntity, actor)
                                 for replacement in self.g.objects(old, FCX.supersededBy)
                                 if (a, FCO.usesEntityEvidenceSet, replacement) in self.g and self.live(replacement)
                                 for new in self.g.objects(replacement, FCO.evidencesEntity)} if actor is not None else set()
+                note = "" if inferred else self.named_in(slot, src, ctx)
                 if len(replacements) == 1:
-                    actor = next(iter(replacements))
-                    rows.append((T("Original extraction", "Ursprüngliche Extraktion"), self.entity_ref(original_actor, ctx), 3, NO_ATTRS))
-                note = "" if inferred else self.named_in(actor, src, ctx)
-                people.append(f'<div class="participant">{self.participant(actor, role, ctx, note)}</div>')
+                    rows.append((T("Original extraction", "Ursprüngliche Extraktion"), self.entity_ref(slot, ctx), 3, NO_ATTRS))
+                    slot = next(iter(replacements))
+                people.append(f'<div class="participant">{self.participant(slot, role, ctx, note)}</div>')
         if people:
             rows.append((self.key(FCO.hasParticipation), "".join(people), 1, NO_ATTRS))
 
@@ -714,7 +894,7 @@ class Viewer:
         else:
             source_date = self.source_date(src)[0] if src is not None else None
             text = (T("no more specific date given than", "kein spezielleres Datum genannt als") + " "
-                    + self.term_link(FCX.statedDate, T("source date", "Quellendatum") + " " + h(source_date), always=True)
+                    + self.term_link(FCX.dateRecord, T("source date", "Quellendatum") + " " + h(source_date), always=True)
                     ) if source_date else T("no specific date given; source undated", "kein spezielles Datum genannt; Quelle undatiert")
             if src is None:
                 text = T("no specific date given", "kein spezielles Datum genannt")
@@ -756,12 +936,7 @@ class Viewer:
                          " ".join(self.st_ref(d, ctx) for d in sorted(prem, key=lambda d: ctx["num"].get(d, 0))), 1, NO_ATTRS))
 
         # Review: adjudication and supersession.
-        for adj in self.g.subjects(FCX.adjudicates, a):
-            for w in set(self.g.objects(adj, FCX.accepts)) - {a}:
-                rows.append((T("Review", "Prüfung"), f'{T("rejected in favour of", "verworfen zugunsten von")} {self.st_ref(w, ctx)}', 2, NO_ATTRS))
-        for adj in self.g.subjects(FCX.accepts, a):
-            for l in set(self.g.objects(adj, FCX.adjudicates)) - {a}:
-                rows.append((T("Review", "Prüfung"), f'{T("accepted over", "angenommen gegenüber")} {self.st_ref(l, ctx)}', 2, NO_ATTRS))
+        rows += [(self.key(FCX.Adjudication, bi("Review", "Prüfung")), d, 2, NO_ATTRS) for d in self.decision_rows(a, ctx)]
         for new in self.g.objects(a, FCX.supersededBy):
             rows.append((T("Review", "Prüfung"), f'{T("superseded by", "ersetzt durch")} {self.st_ref(new, ctx)}', 2, NO_ATTRS))
 
@@ -794,6 +969,24 @@ class Viewer:
             f'{quote}<div class="rows">{body_html}</div>{editorial}{self.provenance(a)}{tech}</article>'
         )
 
+    def decision_rows(self, node, ctx):
+        """One line per review decision about a node: who decided, when, and how.
+        A decision that a later adjudication set aside no longer counts and says so.
+        A refusal in a conflict names the reading that was accepted instead."""
+        out = []
+        for adj, accepted, agents, when, aside in self.decisions(node):
+            verdict = self.term(FCX.accepts, bi("accepted", "angenommen")) if accepted else T("refused", "abgelehnt")
+            who = html.escape(", ".join(self.label(x, "de") for x in agents)) or T("no agent recorded", "kein Akteur erfasst")
+            line = f'{verdict} · {who}' + (f' · {html.escape(str(when)[:10])}' if when is not None else "")
+            others = sorted((w for w in set(self.g.objects(adj, FCX.accepts)) - {node} if w in ctx["num"]), key=ctx["num"].get)
+            if not accepted and 0 < len(others) <= 2:
+                line += f' · {T("in favour of", "zugunsten von")} ' + " ".join(self.st_ref(w, ctx) for w in others)
+            if aside:
+                line = (f'<s>{line}</s> <span class="muted">{self.term(FCX.setsAside, bi("set aside by", "aufgehoben durch"))} '
+                        + ", ".join(h(self.labels(s, mark=True)) + self.code(s) for s in aside) + "</span>")
+            out.append(line + self.code(adj))
+        return out
+
     # -------------------------------------------------------------- entities
 
     def render_entities(self, proxies, ctx):
@@ -815,7 +1008,7 @@ class Viewer:
         between (attestation, evidence set) are technical details."""
         eid = ctx["ids"][proxy]
         group, cls_label, color = self.entity_kind(proxy)
-        entity_type = next((t for t, _, _ in ENTITY_KINDS if (proxy, RDF.type, t) in self.g), FCO.Entity)
+        entity_type = next((t for t, _, _ in ENTITY_KINDS if t in self.kinds(proxy)), FCO.EntityProxy)
         eas = [ea for ea in ctx["attestations"] if self.one(ea, FCO.attestsEntity) == proxy]
         statements = [a for a, ps in ctx["involved"].items() if proxy in ps and self.live(a)]
         # Identified only through a live identification; its status shows how firmly.
@@ -893,7 +1086,10 @@ class Viewer:
                     + f" {self.code(m)}</li>")
             entity = self.one(ea, FCO.attestsEntity)
             return node(FCO.EntityAttestation, ea,
-                        row(self.key(FCO.hasSource), source(self.one(ea, FCO.hasSource)))
+                        row(self.key(FCO.hasSource), ", ".join(
+                            source(s) for s in sorted(self.g.objects(ea, FCO.hasSource),
+                                                      key=lambda s: ctx["srcs"].index(s) if s in ctx["srcs"] else len(ctx["srcs"])))
+                            or "?")
                         + row(self.key(FCO.attestsEntity), h(self.entity_name(entity)) + self.code(entity) if entity is not None else "?")
                         + row(self.key(FCO.Mention), f'<ul class="plain">{"".join(mentions)}</ul>' if mentions else T("none", "keine")))
 
@@ -944,10 +1140,14 @@ class Viewer:
             if not (won | lost) & statements:
                 continue
             note = self.labels(adj, RDFS.comment)
+            refs = lambda nodes: " ".join(self.st_ref(a, ctx) for a in sorted(nodes & statements, key=ctx["num"].get)) or "–"
+            aside = sorted(self.g.objects(adj, FCX.setsAside))
             rows.append(
                 f'<li><b>{h(self.labels(adj, mark=True))}</b> {self.code(adj)}<div>'
-                f'{T("accepted", "angenommen")}: {" ".join(self.st_ref(a, ctx) for a in won)} · '
-                f'{T("rejected", "verworfen")}: {" ".join(self.st_ref(a, ctx) for a in lost - won)}</div>'
+                f'{T("accepted", "angenommen")}: {refs(won)} · '
+                f'{T("refused", "abgelehnt")}: {refs(lost - won)}</div>'
+                + (f'<div>{self.key(FCX.setsAside)}: ' + ", ".join(h(self.labels(s, mark=True)) + self.code(s) for s in aside) + "</div>"
+                   if aside else "")
                 + (f'<div class="prose small">{h(note)}</div>' if note["en"] else "") + self.provenance(adj) + "</li>")
         if not rows:
             return ""
@@ -1023,6 +1223,7 @@ PAGE = r"""<!doctype html>
   .inference .chip.kind { background: #fff; color: var(--c); border-style: dashed; }
   .status { font-size: 11px; border-radius: 3px; padding: 1px 6px; color: #fff; background: #888; white-space: nowrap; }
   .st-validated { background: #2c7a4b; } .st-rejected { background: #b03a2e; } .st-superseded { background: #777; }
+  .st-contested { background: #b7791f; }
 
   .stmts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); align-items: start; gap: 12px; }
   .item { border: 1px solid var(--line); border-left: 4px solid var(--c, #999); border-radius: 10px; padding: 12px 14px; background: #fff;
