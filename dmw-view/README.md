@@ -101,7 +101,8 @@ Since fco 0.12.0 a claim names the mention it hangs on, not the entity. The prof
 names the way from a mention to its entity (for RG: `fco:refersToEntityAttestation`, then
 `fco:attestsEntity`); the cards then name the person, place or benefice, show the mention's words
 beside it at the technical level, and list the claim on that entity's card. A value that has no such
-path, as in data of an older version, reads as written. `statements.status` names the property of a
+path, as in data of an older version, reads as written. `mention_successor` (RG: `fcx:supersededBy`)
+reads a mention that was given to another entity at its last successor, as `main` does. `statements.status` names the property of a
 statement's review status and the statuses left unmarked (`fcx:hasStatus`, `fcx:candidate`): the
 card's head shows any other, once. The view reads the status as served; it derives none (fcx 0.6.0
 derives it by rule; DMW serves it from its derived graph where one exists). The example profile
