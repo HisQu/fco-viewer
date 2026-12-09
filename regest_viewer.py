@@ -534,17 +534,20 @@ class Viewer:
                     annos += [(s, e, ids[proxy], self.entity_kind(proxy)[2]) for s, e, _, _ in self.spans(m, text)]
         labels = {ids[f]: ({lang: f"#{ctx['num'][f]} {name}" for lang, name in self.kind(f)[0].items()},
                             self.kind(f)[1], "statement") for f in factoids}
+        rel = {}
         for reading in readings:
+            # The clause's chip names the legal act it belongs to ("zu #5 Provision").
             names = cap(self.labels(self.reading_type(reading)))
-            owners = self.clause_owners(reading, ctx)
-            numbers = ", ".join(f"#{ctx['num'][owner]}" for owner in owners)
-            label = {lang: name + ((" for statement " if lang == "en" else " zu Aussage ") + numbers if numbers else "")
+            owners = [o for o in self.clause_owners(reading, ctx) if o in ctx["num"]]
+            label = {lang: name + ((" to " if lang == "en" else " zu ")
+                                   + ", ".join(f"#{ctx['num'][o]} {self.kind(o)[0][lang]}" for o in owners) if owners else "")
                      for lang, name in names.items()}
             labels[ids[reading]] = (label, "#7f8c8d", "reading")
+            rel[ids[reading]] = [ids[o] for o in owners]
         labels.update({ids[p]: (self.entity_kind(p)[1], self.entity_kind(p)[2], "entity")
                        for p in ids if (None, FCO.attestsEntity, p) in self.g})
         annotations = [dict(id=i, spans=[[a, b]], chip=labels[i][0], color=labels[i][1],
-                            group=labels[i][2], title=labels[i][0], status="")
+                            group=labels[i][2], title=labels[i][0], status="", rel=rel.get(i, []))
                        for a, b, i, _ in annos if 0 <= a < b <= len(text)]
         # Web Annotation offsets count Unicode code points; DOM ranges count UTF-16 units.
         for annotation in annotations:
@@ -1090,6 +1093,9 @@ PAGE = r"""<!doctype html>
   .mark.hl { display: block; }
   .piece { position: absolute; height: 20px; pointer-events: auto; cursor: pointer; border: 0; padding: 0; background: transparent; }
   .piece .annotation-line { position: absolute; left: 0; right: 0; top: 8px; height: 4px; border-radius: 2px; }
+  .piece.braced { height: 42px; }
+  .piece .brace { position: absolute; left: 0; top: 0; overflow: visible; }
+  .piece.braced .chip { top: 18px; }
   .piece .chip { position: absolute; left: 50%; top: 1px; transform: translateX(-50%);
                  font: 600 11px/16px system-ui, sans-serif; padding: 0 5px; background: #fff;
                  border: 1px solid; border-radius: 5px; white-space: nowrap; }
@@ -1267,9 +1273,12 @@ function measure(el) {
     const half = Math.max(p.w, chipWidth(p.chip)) / 2, mid = p.x + p.w / 2;
     const [x0, x1] = [mid - half, mid + half];
     const lanes = used[p.line] ??= [];
+    // A clause (group "reading") takes two lanes: its brace, then its label.
+    const n = p.a.group === 'reading' ? 2 : 1;
+    const busy = j => lanes[j]?.some(([a, b]) => x0 < b + 4 && a < x1 + 4);
     let k = 0;
-    while (lanes[k]?.some(([a, b]) => x0 < b + 4 && a < x1 + 4)) k++;
-    (lanes[k] ??= []).push([x0, x1]);
+    while ([...Array(n).keys()].some(d => busy(k + d))) k++;
+    for (let d = 0; d < n; d++) (lanes[k + d] ??= []).push([x0, x1]);
     p.lane = k;
   }
   const laneCount = Object.fromEntries(Object.entries(used).map(([l, lanes]) => [l, lanes.length]));
@@ -1289,6 +1298,14 @@ const ctx = document.createElement('canvas').getContext('2d');
 function chipWidth(label) {
   ctx.font = '600 11px system-ui, sans-serif';
   return ctx.measureText(label).width + 10;
+}
+
+// A curly brace under a clause: ends curl up to the text, the tip points to its label.
+function brace(w, color) {
+  const r = Math.min(6, w / 4), m = w / 2, h = 14;
+  const d = `M1,1 Q1,${h / 2} ${r},${h / 2} L${m - r},${h / 2} Q${m},${h / 2} ${m},${h - 1}` +
+            ` Q${m},${h / 2} ${m + r},${h / 2} L${w - r},${h / 2} Q${w - 1},${h / 2} ${w - 1},1`;
+  return `<svg class="brace" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="${color}" stroke-width="2"/></svg>`;
 }
 
 function layout(el) {
@@ -1311,14 +1328,17 @@ function layout(el) {
     Object.assign(mark.style, {left: `${p.x}px`, width: `${p.w}px`, top: `${p.top}px`, height: `${p.bottom - p.top}px`});
     const piece = document.createElement('button');
     piece.type = 'button';
-    piece.dataset.a = piece.dataset.hl = p.ids.join(' ');
+    piece.dataset.a = p.ids.join(' ');
+    piece.dataset.hl = [...p.ids, ...(p.a.rel || [])].join(' ');  // a clause also lights its legal act
     piece.addEventListener('click', () => openItem(p.ids[0]));
     piece.className = `piece ps-${p.a.status} g-${p.a.group}`; piece.dataset.id = p.ids.join(' ');
     piece.dataset.rel = (p.a.rel || []).join(' ');
     piece.title = p.ids.length > 1 ? `${p.ids.length} × ${p.a.chip[lang()]}` : p.a.title[lang()];
     Object.assign(piece.style, {left: `${p.x}px`, width: `${p.w}px`, top: `${p.bottom + GAP + p.lane * LANE}px`});
-    piece.innerHTML = `<div class="annotation-line" style="background:${p.a.color};border-color:${p.a.color}"></div>` +
+    piece.innerHTML = (p.a.group === 'reading' ? brace(p.w, p.a.color)
+      : `<div class="annotation-line" style="background:${p.a.color};border-color:${p.a.color}"></div>`) +
       `<div class="chip" style="color:${p.a.color};border-color:${p.a.color}">${esc(p.chip)}</div>`;
+    if (p.a.group === 'reading') piece.classList.add('braced');
     el.bars.append(mark, piece);
     const chip = piece.querySelector('.chip');
     const half = chipWidth(p.chip) / 2;

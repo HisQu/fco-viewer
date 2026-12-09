@@ -67,3 +67,7 @@ e.g. "(genannt in: Kopf der Petentenvita)". The source's explicit silver
 qualification in “8 m. arg.” is encoded as `rgo:markSilver` and rendered as
 “8 Mark Silber”, with no conversion or regional weight inferred. Label
 conventions are in [the modelling notes](ontology/docs/ontology-modelling.md).
+
+## License
+
+The viewer is licensed under the [MIT License](LICENSE). The ontology in the `ontology` submodule is not covered by this license.

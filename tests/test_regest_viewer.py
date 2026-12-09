@@ -312,7 +312,9 @@ class ViewerTests(unittest.TestCase):
         data = [json.loads(a['data-annos']) for _, a in Markup(self.page).elements if 'data-annos' in a]
         clauses = [a for annotations in data for a in annotations if a['group'] == 'reading']
         self.assertTrue(clauses)
-        self.assertTrue(all('zu Aussage #1' in a['chip']['de'] for a in clauses))
+        # The clause names the legal act it belongs to and lights it on hover.
+        self.assertTrue(all(a['chip']['de'].endswith('zu #1 Provision') for a in clauses))
+        self.assertTrue(all(a['rel'] and all(r.endswith('-s1') for r in a['rel']) for a in clauses))
 
     def test_development_status_badges_are_suppressed(self):
         v = Viewer(self.graph_with_identity())
