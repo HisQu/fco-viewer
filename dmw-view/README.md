@@ -108,7 +108,9 @@ card's head shows any other, once. The view reads the status as served; it deriv
 derives it by rule; DMW serves it from its derived graph where one exists). Since rgo 0.17 a regest's
 date and Fundstellen sit on its source citations (rule 2.9), not on the regest: `texts.citation_path`
 names the way from a text to them (RG: `rgo:hasSourceCitation`), and a text's head reads their `date`
-and `archive` rows after its own, so a text of either shape shows both. The example profile
+and `archive` rows after its own, so a text of either shape shows both. As `main` does, each holder's days
+are alternatives ("or") and the holders are listed, citations in natural order; each Fundstelle shows
+once. The example profile
 lists `rgo:Diocese` and, for the older example, `rgo:Diocesis`.
 
 In DMW the profile is an item of the project, versioned with its data model and changed through a
