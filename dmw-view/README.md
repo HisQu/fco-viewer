@@ -97,5 +97,15 @@ card, which rows show first, the entity groups with their titles and colours, wh
 conclusion or a clause. The code names no RG, FCO or RGO term. Without a profile, every statement
 shows generically, all rows as written (the demo's "RG view profile" switch).
 
+Since fco 0.12.0 a claim names the mention it hangs on, not the entity. The profile's `mention_path`
+names the way from a mention to its entity (for RG: `fco:refersToEntityAttestation`, then
+`fco:attestsEntity`); the cards then name the person, place or benefice, show the mention's words
+beside it at the technical level, and list the claim on that entity's card. A value that has no such
+path, as in data of an older version, reads as written. `statements.status` names the property of a
+statement's review status and the statuses left unmarked (`fcx:hasStatus`, `fcx:candidate`): the
+card's head shows any other, once. The view reads the status as served; it derives none (fcx 0.6.0
+derives it by rule; DMW serves it from its derived graph where one exists). The example profile
+lists `rgo:Diocese` and, for the older example, `rgo:Diocesis`.
+
 In DMW the profile is an item of the project, versioned with its data model and changed through a
 change set and its review. Here, edit `examples/rg-view-profile.json`.
