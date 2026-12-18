@@ -135,8 +135,8 @@ ontology, not only the version that `core` has today.
   `rgo`, `oa`, `c4o`, `prov` and `time`. Examples:
   - the vita structure (`rgo:hasVitaHead`, `rgo:hasRegesta`);
   - the source link (`fco:hasSource`);
-  - the entity chain (`fco:refersToEntityAttestation` → `fco:attestsEntity` →
-    `fco:evidencesEntity` → `fco:identifiedWith`);
+  - the entity chain (`fco:refersToEntityAttestation` → `fco:hasEvidenceAttestation` →
+    `fco:identifiedFrom` → `fco:identifiedWith`);
   - dates (`fcx:statedDate`, `fcx:dateRecord`, `time:year`);
   - statuses (`fcx:hasStatus`, `fcx:candidate`, `fcx:supersededBy`);
   - amounts (`rgo:amount`, `rgo:currency`).

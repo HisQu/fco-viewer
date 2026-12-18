@@ -32,14 +32,16 @@ the date a statement claims for its event or state. A statement without a
 content date shows none, never the source date in its place.
 
 The viewer does not reason. The fixtures state the most specific class only
-(extraction profile, Rule 1.5), and a proxy states its kind as fco:claimedKind;
+(extraction profile, Rule 1.5), and an entity attestation states its kind as fco:claimedKind;
 the viewer reads superclasses from the ontology (Viewer.kinds), so it shows the
 fixtures and their generated closure (ontology/src/tools/closure.py) alike.
 
 A claim names its participants, benefices and objects by the mention it hangs
 on, not by an entity (fco 0.12.0). The viewer reads the entity through the
-mention, at the mention's last successor: mention -> attestation -> proxy
-(Viewer.entity_of). The review status is not recorded (fcx 0.6.0); the viewer
+mention, at the mention's last successor: mention -> entity attestation
+(Viewer.entity_of). The attestation is the vita's record of the entity (fco 0.13.0);
+data of fco 0.9.0-0.12.1, where a separate proxy node stood behind it, is brought
+into this form when it is loaded (upgrade_proxy_layer). The review status is not recorded (fcx 0.6.0); the viewer
 derives it from the adjudications as the ontology's rule does
 (Viewer.derive_statuses) unless a status is already loaded, and lists every
 decision about a reading: who, when, accepted or refused, set aside or not.
@@ -72,7 +74,7 @@ DEFINITION = URIRef("http://purl.obolibrary.org/obo/IAO_0000115")
 
 ONTOLOGY_DIR = Path(__file__).resolve().parent / "ontology" / "src" / "ontology"
 
-# Named-entity kinds by the type of the attested proxy entity (first match wins):
+# Named-entity kinds by the claimed kind of the entity attestation (first match wins):
 # (class, group, color).
 ENTITY_KINDS = [
     (FCO.Person, ("Persons", "Personen"), "#b5761a"),
@@ -91,9 +93,36 @@ MENTION_TYPES = [FCO.ExplicitMention, FCO.CoreferentMention, FCO.ImplicitMention
 DISCARDED = {"rejected", "superseded"}
 # Shown with their own markup, not as plain property rows of an event/state.
 OWN_MARKUP = {RDF.type, RDFS.label, RDFS.comment, FCO.hasParticipation, RGO.hasLegalClause}
-# Bookkeeping suffixes of entry labels: "(proxy, vita RG III 01482)",
-# "(vita-scoped proxy)", "(vitabezogener Proxy)", "(canonical entity)", "(kanonische Entität)".
-LABEL_SUFFIX = re.compile(r"\s*\((?:[^()]*\b[Pp]roxy\b|canonical (?:entity|benefice)|kanonische (?:Entität|Pfründe))[^)]*\)$")
+# Bookkeeping suffixes of entry labels: "(vita RG III 01482)", "(as attested in vita RG IX 00109)",
+# "(canonical entity)", "(kanonische Entität)"; in older data "(proxy, vita RG III 01482)".
+LABEL_SUFFIX = re.compile(r"\s*\((?:[^()]*\b[Pp]roxy\b|(?:as attested in |wie in )?(?:[Vv]ita )?RG [IVX]+ \d|canonical (?:entity|benefice)|kanonische (?:Entität|Pfründe))[^)]*\)$")
+
+
+def upgrade_proxy_layer(g):
+    """Bring data of fco 0.9.0-0.12.1 into the form of fco 0.13.0, in the loaded graph only.
+    There a mention led to an attestation and on to a proxy (fco:attestsEntity), and an
+    evidence set named the proxy (fco:evidencesEntity). Now the attestation is the entity
+    record: the proxy's node takes over what its attestations said and becomes the
+    fco:EntityAttestation. Returns the number of proxies folded."""
+    ATTESTS, EVIDENCES, PROXY = FCO.attestsEntity, FCO.evidencesEntity, FCO.EntityProxy
+    pairs = list(g.subject_objects(ATTESTS))
+    for a, e in pairs:
+        for t in list(g.triples((a, None, None))):
+            g.remove(t)
+            if t[1] not in (ATTESTS, RDFS.label):
+                g.add((e, t[1], t[2]))
+        for t in list(g.triples((None, None, a))):
+            g.remove(t)
+            g.add((t[0], t[1], e))
+    folded = {e for _, e in pairs} | set(g.subjects(RDF.type, PROXY))
+    for ees, e in list(g.subject_objects(EVIDENCES)):
+        g.remove((ees, EVIDENCES, e))
+        g.add((ees, FCO.hasEvidenceAttestation, e))
+        folded.add(e)
+    for e in folded:
+        g.remove((e, RDF.type, PROXY))
+        g.add((e, RDF.type, FCO.EntityAttestation))
+    return len(folded)
 MONTHS = {"en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
           "de": "Jan. Feb. März Apr. Mai Juni Juli Aug. Sept. Okt. Nov. Dez.".split()}
 
@@ -144,9 +173,10 @@ class Viewer:
     def __init__(self, g: Graph, onto: Graph | None = None, term_modules=None):
         self.g = g
         self.term_modules = term_modules or {}  # term -> file name of its module
+        upgrade_proxy_layer(g)
         self.used_terms = set()
         # Named superclasses per class (transitive), from the ontology: the fixtures
-        # state the most specific class only, and a proxy its claimed kind.
+        # state the most specific class only, and an entity attestation its claimed kind.
         self.supers = {}
         if onto is not None:
             for c in set(onto.subjects(RDFS.subClassOf, None)):
@@ -211,13 +241,19 @@ class Viewer:
     def entity_of(self, node, follow=True):
         """The entity a claim slot stands for. Since fco 0.12.0 a slot (participant,
         benefice as role, direct object) holds the mention the claim hangs on; the
-        entity is read through it: mention, at its last successor, → attestation →
-        proxy. Anything else (a role value, a proxy in older data) is returned as is."""
+        entity is read through it: mention, at its last successor, → entity
+        attestation. Anything else (a role value, an attestation named directly in
+        older data) is returned as is."""
         if not self.is_mention(node):
             return node
         mention = self.current(node) if follow else node
-        proxy = self.one(self.one(mention, FCO.refersToEntityAttestation), FCO.attestsEntity)
-        return proxy if proxy is not None else node
+        attestation = self.one(mention, FCO.refersToEntityAttestation)
+        return attestation if attestation is not None else node
+
+    def set_entity(self, ees):
+        """The entity attestation an evidence set stands for: its one member in force."""
+        members = sorted(self.g.objects(ees, FCO.hasEvidenceAttestation))
+        return next(iter([m for m in members if self.live(m)] or members), None)
 
     def decisions(self, node):
         """The review decisions about a node, oldest first: (adjudication, accepted,
@@ -403,31 +439,31 @@ class Viewer:
 
     # -------------------------------------------------------------- entities
 
-    def canonical(self, proxy):
+    def canonical(self, entity):
         """The unique labeled target of mutually agreeing validated identifications."""
         targets = {frozenset(self.g.objects(i, FCO.identifiedWith))
-                   for ees in self.g.subjects(FCO.evidencesEntity, proxy) if self.live(ees)
+                   for ees in self.g.subjects(FCO.hasEvidenceAttestation, entity) if self.live(ees)
                    for i in self.g.subjects(FCO.identifiedFrom, ees) if self.status_name(i) == "validated"}
         targets.discard(frozenset())
         if len(targets) != 1:
             return None
-        canons = {t for ees in self.g.subjects(FCO.evidencesEntity, proxy) if self.live(ees)
+        canons = {t for ees in self.g.subjects(FCO.hasEvidenceAttestation, entity) if self.live(ees)
                   for i in self.g.subjects(FCO.identifiedFrom, ees) if self.status_name(i) == "validated"
                   for t in self.g.objects(i, FCO.identifiedWith) if (t, RDFS.label, None) in self.g}
         return canons.pop() if len(canons) == 1 else None
 
-    def entity_name(self, proxy):
-        node = self.canonical(proxy) or proxy
+    def entity_name(self, entity):
+        node = self.canonical(entity) or entity
         return {k: LABEL_SUFFIX.sub("", v) for k, v in self.labels(node).items()}
 
     def kinds(self, node):
-        """Asserted types and claimed kinds (fco:claimedKind, on proxies), with superclasses."""
+        """Asserted types and claimed kinds (fco:claimedKind, on entity attestations), with superclasses."""
         direct = {*self.g.objects(node, RDF.type), *self.g.objects(node, FCO.claimedKind)}
         return direct.union(*(self.supers.get(c, set()) for c in direct))
 
-    def entity_kind(self, proxy):
-        """(group, class label, color) of an attested proxy entity."""
-        types = self.kinds(proxy)
+    def entity_kind(self, entity):
+        """(group, class label, color) of an attested entity."""
+        types = self.kinds(entity)
         cls, group, color = next((k for k in ENTITY_KINDS if k[0] in types), ENTITY_KINDS[-1])
         return bi(*group), cap(self.labels(cls)) if cls is not None else bi("Entity", "Entität"), color
 
@@ -590,10 +626,10 @@ class Viewer:
         ids.update({r: f"{vid}-r{i}" for i, r in enumerate(r for rs in readings.values() for r in rs)})
         by_content = {c: a for a in ordered for c in self.contents(a)}
 
-        # Entities: proxies attested in the vita's texts, one card each.
+        # Entities: the entity attestations of the vita's texts, one card each.
         attestations = sorted({ea for s in srcs for ea in anchored[s] if (ea, RDF.type, FCO.EntityAttestation) in self.g})
-        proxies = list(dict.fromkeys(p for p in (self.one(ea, FCO.attestsEntity) for ea in attestations) if p is not None))
-        ids.update({p: f"{vid}-e{i}" for i, p in enumerate(proxies)})
+        entities = list(attestations)
+        ids.update({p: f"{vid}-e{i}" for i, p in enumerate(entities)})
         mentions = defaultdict(list)  # attestation -> mentions
         for s in srcs:
             for m in anchored[s]:
@@ -612,25 +648,21 @@ class Viewer:
                 ctx["clause_reading"][self.one(r, OA.hasBody)] = r
 
         def involved(a):
-            """Proxies a statement is about: participants, roles, evidence sets."""
+            """Entities a statement is about: participants, roles, evidence sets."""
             out = [n for c in self.claimed_content(a) for p in self.g.objects(c, FCO.hasParticipation)
                    for n in (self.one(p, FCO.participatingActor), self.one(p, FCO.inRole))]
             # Every other slot of the content that holds a mention (rgo:concernsBenefice,
-            # rgo:valuedBenefice, rgo:rightOver …), and proxies named directly in older data.
+            # rgo:valuedBenefice, rgo:rightOver …), and attestations named directly in older data.
             out += [o for c in self.claimed_content(a) for o in self.g.objects(c, None)
-                    if self.is_mention(o) or o in proxies]
+                    if self.is_mention(o) or o in entities]
             out = [self.entity_of(n) for n in out]
-            out += [self.one(e, FCO.evidencesEntity) for e in self.g.objects(a, FCO.usesEntityEvidenceSet)]
-            return [n for n in dict.fromkeys(out) if n in proxies]
+            out += [self.set_entity(e) for e in self.g.objects(a, FCO.usesEntityEvidenceSet)]
+            return [n for n in dict.fromkeys(out) if n in entities]
         ctx["involved"] = {a: involved(a) for a in ordered}
 
         sources = "".join(self.render_source(s, factoids[s], readings[s], ctx) for s in srcs)
-        malformed = [ea for ea in attestations if self.one(ea, FCO.attestsEntity) is None]
-        if malformed:
-            sources += '<p class="warn">' + T("Attestations without an entity: ",
-                                               "Attestationen ohne Entität: ") + str(len(malformed)) + '</p>'
         concl = "".join(self.render_statement(a, ctx) for a in inferences)
-        ents = self.render_entities(proxies, ctx)
+        ents = self.render_entities(entities, ctx)
         review = self.render_review(set(ordered), ctx)
 
         # Header: what this vita is, how much, which years, how far reviewed.
@@ -684,12 +716,10 @@ class Viewer:
         for r in readings:
             annos += [(s, e, ids[r], None) for s, e, _, _ in self.spans(r, text)]
         for ea in ctx["attestations"]:
-            proxy = self.one(ea, FCO.attestsEntity)
-            if proxy not in ids:
-                continue
+            entity = ea
             for m in ctx["mentions"][ea]:
                 if (m, FCO.hasSource, src) in self.g:
-                    annos += [(s, e, ids[proxy], self.entity_kind(proxy)[2]) for s, e, _, _ in self.spans(m, text)]
+                    annos += [(s, e, ids[entity], self.entity_kind(entity)[2]) for s, e, _, _ in self.spans(m, text)]
         labels = {ids[f]: ({lang: f"#{ctx['num'][f]} {name}" for lang, name in self.kind(f)[0].items()},
                             self.kind(f)[1], "statement") for f in factoids}
         rel = {}
@@ -703,7 +733,7 @@ class Viewer:
             labels[ids[reading]] = (label, "#7f8c8d", "reading")
             rel[ids[reading]] = [ids[o] for o in owners]
         labels.update({ids[p]: (self.entity_kind(p)[1], self.entity_kind(p)[2], "entity")
-                       for p in ids if (None, FCO.attestsEntity, p) in self.g})
+                       for p in ctx["attestations"]})
         annotations = [dict(id=i, spans=[[a, b]], chip=labels[i][0], color=labels[i][1],
                             group=labels[i][2], title=labels[i][0], status="", rel=rel.get(i, []))
                        for a, b, i, _ in annos if 0 <= a < b <= len(text)]
@@ -810,15 +840,14 @@ class Viewer:
 
     def named_in(self, actor, src, ctx):
         """Where in the vita an actor not named in `src` is named: the text of the
-        mention the claim hangs on (extraction profile, Rule 5.10); for a proxy named
-        directly (older data), the texts of all its mentions."""
+        mention the claim hangs on (extraction profile, Rule 5.10); for an attestation
+        named directly (older data), the texts of all its mentions."""
         if actor is None or src is None:
             return ""
         if self.is_mention(actor):
             sources = set(self.g.objects(self.current(actor), FCO.hasSource))
         else:
-            sources = {s for ea in self.g.subjects(FCO.attestsEntity, actor)
-                       for m in ctx["mentions"].get(ea, []) for s in self.g.objects(m, FCO.hasSource)}
+            sources = {s for m in ctx["mentions"].get(actor, []) for s in self.g.objects(m, FCO.hasSource)}
         if src in sources or not sources:
             return ""
         def ref(s):
@@ -869,12 +898,12 @@ class Viewer:
                 first = self.entity_of(slot, follow=False)
                 if first != actor:
                     rows.append((T("Original extraction", "Ursprüngliche Extraktion"), self.entity_ref(first, ctx), 3, NO_ATTRS))
-                # An identity split keeps the vita-wide proxy in the claim and names the
+                # An identity split keeps the vita-wide attestation in the claim and names the
                 # evidence set of the person meant (fco:usesEntityEvidenceSet, Rule 5.7).
-                replacements = {new for old in self.g.subjects(FCO.evidencesEntity, actor)
+                replacements = {self.set_entity(replacement) for old in self.g.subjects(FCO.hasEvidenceAttestation, actor)
                                 for replacement in self.g.objects(old, FCX.supersededBy)
-                                if (a, FCO.usesEntityEvidenceSet, replacement) in self.g and self.live(replacement)
-                                for new in self.g.objects(replacement, FCO.evidencesEntity)} if actor is not None else set()
+                                if (a, FCO.usesEntityEvidenceSet, replacement) in self.g and self.live(replacement)} if actor is not None else set()
+                replacements.discard(None)
                 note = "" if inferred else self.named_in(slot, src, ctx)
                 if len(replacements) == 1:
                     rows.append((T("Original extraction", "Ursprüngliche Extraktion"), self.entity_ref(slot, ctx), 3, NO_ATTRS))
@@ -885,7 +914,7 @@ class Viewer:
 
         for ees in sorted(self.g.objects(a, FCO.usesEntityEvidenceSet)):
             rows.append((self.key(FCO.usesEntityEvidenceSet),
-                         self.entity_ref(self.one(ees, FCO.evidencesEntity), ctx) + " " + self.status(ees) + self.code(ees), 3, NO_ATTRS))
+                         self.entity_ref(self.set_entity(ees), ctx) + " " + self.status(ees) + self.code(ees), 3, NO_ATTRS))
 
         # When: only a date the statement itself claims, never the source's.
         dates = [self.date_badge(d, "claim") for d in self.g.objects(a, FCX.contentDate)]
@@ -989,11 +1018,11 @@ class Viewer:
 
     # -------------------------------------------------------------- entities
 
-    def render_entities(self, proxies, ctx):
-        if not proxies:
+    def render_entities(self, entities, ctx):
+        if not entities:
             return ""
         groups = defaultdict(list)
-        for p in proxies:
+        for p in entities:
             group = self.entity_kind(p)[0]
             groups[group["en"], group["de"]].append(self.render_entity(p, ctx))
         return (
@@ -1002,17 +1031,17 @@ class Viewer:
             + "</section>"
         )
 
-    def render_entity(self, proxy, ctx):
+    def render_entity(self, entity, ctx):
         """An entry as rows: its mentions (the source's words), the statements
         about it, and, on request, what it is identified with. The layers in
         between (attestation, evidence set) are technical details."""
-        eid = ctx["ids"][proxy]
-        group, cls_label, color = self.entity_kind(proxy)
-        entity_type = next((t for t, _, _ in ENTITY_KINDS if t in self.kinds(proxy)), FCO.EntityProxy)
-        eas = [ea for ea in ctx["attestations"] if self.one(ea, FCO.attestsEntity) == proxy]
-        statements = [a for a, ps in ctx["involved"].items() if proxy in ps and self.live(a)]
+        eid = ctx["ids"][entity]
+        group, cls_label, color = self.entity_kind(entity)
+        entity_type = next((t for t, _, _ in ENTITY_KINDS if t in self.kinds(entity)), FCO.EntityAttestation)
+        eas = [entity]
+        statements = [a for a, ps in ctx["involved"].items() if entity in ps and self.live(a)]
         # Identified only through a live identification; its status shows how firmly.
-        idents = [i for ees in self.g.subjects(FCO.evidencesEntity, proxy) if self.live(ees)
+        idents = [i for ees in self.g.subjects(FCO.hasEvidenceAttestation, entity) if self.live(ees)
                   for i in self.g.subjects(FCO.identifiedFrom, ees) if self.live(i)]
         validated = [i for i in idents if self.status_name(i) == "validated"]
         target_sets = {frozenset(self.g.objects(i, FCO.identifiedWith)) for i in validated}
@@ -1035,9 +1064,9 @@ class Viewer:
         body = "".join(f'<div class="row{l}"><span class="k">{k}</span><span class="v">{v}</span></div>' for l, k, v in rows)
         return (
             f'<article class="entity item" id="{eid}" data-id="{eid}" data-hl="{eid}" style="--c:{color}">'
-            f'<div class="head"><b class="name">{h(self.entity_name(proxy))}</b> {self.chip(cls_label, color, term=entity_type)} {identified} {self.more_button()}</div>'
+            f'<div class="head"><b class="name">{h(self.entity_name(entity))}</b> {self.chip(cls_label, color, term=entity_type)} {identified} {self.more_button()}</div>'
             f'<div class="rows">{body}</div>'
-            f'<details class="lvl3 entity-technical"><summary>{T("Technical annotation structure", "Technische Annotationsstruktur")}</summary><ol class="ladder">{self.ladder(proxy, eas, ctx)}</ol></details></article>'
+            f'<details class="lvl3 entity-technical"><summary>{T("Technical annotation structure", "Technische Annotationsstruktur")}</summary><ol class="ladder">{self.ladder(entity, eas, ctx)}</ol></details></article>'
         )
 
     def entity_passages(self, eas, ctx):
@@ -1058,7 +1087,7 @@ class Viewer:
                     items.append(f'<li>{words} <span class="passage-source">{source_label}</span></li>')
         return '<ul class="plain">' + ''.join(items) + '</ul>' if items else ""
 
-    def ladder(self, proxy, eas, ctx):
+    def ladder(self, entity, eas, ctx):
         """The annotation structure behind an entry, nested as the ontology relates
         it: an evidence set collects attestations (one per text), an attestation
         collects mentions; identifications are made from the set."""
@@ -1084,13 +1113,12 @@ class Viewer:
                     f'<li>{self.chip(cap(self.labels(mcls)), "#555", "plain", mcls)} <q>{html.escape(str(self.one(m, FCO.surfaceForm) or ""))}</q>'
                     + (f' {self.term(FCO.hasAntecedent)} <q>{html.escape(str(self.one(ante, FCO.surfaceForm) or ""))}</q>' if ante is not None else "")
                     + f" {self.code(m)}</li>")
-            entity = self.one(ea, FCO.attestsEntity)
             return node(FCO.EntityAttestation, ea,
                         row(self.key(FCO.hasSource), ", ".join(
                             source(s) for s in sorted(self.g.objects(ea, FCO.hasSource),
                                                       key=lambda s: ctx["srcs"].index(s) if s in ctx["srcs"] else len(ctx["srcs"])))
                             or "?")
-                        + row(self.key(FCO.attestsEntity), h(self.entity_name(entity)) + self.code(entity) if entity is not None else "?")
+                        + "".join(row(self.key(FCO.claimedKind), self.term(k)) for k in sorted(self.g.objects(ea, FCO.claimedKind)))
                         + row(self.key(FCO.Mention), f'<ul class="plain">{"".join(mentions)}</ul>' if mentions else T("none", "keine")))
 
         def identification(i):
@@ -1101,19 +1129,16 @@ class Viewer:
                         + (f'<div class="prose small">{h(note)}</div>' if note["en"] else "") + self.provenance(i))
 
         out = []
-        eess = sorted(set(self.g.subjects(FCO.evidencesEntity, proxy))
-                      | {e for ea in eas for e in self.g.subjects(FCO.hasEvidenceAttestation, ea)})
+        eess = sorted(set(self.g.subjects(FCO.hasEvidenceAttestation, entity)))
         in_sets = set()
         for ees in eess:
             members = sorted(self.g.objects(ees, FCO.hasEvidenceAttestation), key=lambda m: self.natural_key(self.one(m, FCO.hasSource)) if self.one(m, FCO.hasSource) is not None else [])
             in_sets |= set(members)
-            entity = self.one(ees, FCO.evidencesEntity)
             users = sorted((a for a in self.g.subjects(FCO.usesEntityEvidenceSet, ees) if a in ctx["num"]), key=ctx["num"].get)
             idents = sorted(self.g.subjects(FCO.identifiedFrom, ees))
-            body = (row(self.key(FCO.evidencesEntity), h(self.entity_name(entity)) + self.code(entity) if entity is not None else "?")
-                    + row(self.key(FCO.hasEvidenceAttestation),
+            body = (row(self.key(FCO.hasEvidenceAttestation),
                           f'<ol class="ladder">{"".join(attestation(m) for m in members)}</ol>' if members else T("none", "keine"))
-                    + "".join(row(self.key(FCX.supersededBy), self.entity_ref(self.one(new, FCO.evidencesEntity), ctx) + self.code(new))
+                    + "".join(row(self.key(FCX.supersededBy), self.entity_ref(self.set_entity(new), ctx) + self.code(new))
                               for new in self.g.objects(ees, FCX.supersededBy))
                     + (row(self.term(FCO.usesEntityEvidenceSet, bi("Used by", "Verwendet von")),
                            " ".join(self.st_ref(a, ctx) for a in users)) if users else "")

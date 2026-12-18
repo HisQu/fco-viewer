@@ -2,6 +2,7 @@
 
 Run: python3 -m unittest discover -s tests -v
 """
+import os
 import sys
 import re
 import json
@@ -14,7 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from regest_viewer import Viewer, Graph, Literal, Namespace, PROV, RDF, RDFS, FCO, FCX, RGO, C4O, OA, TIME
 
 EX = Namespace('https://example.org/test#')
-ROOT = Path(__file__).resolve().parents[1] / 'ontology' / 'src' / 'ontology'
+# The pinned submodule, or another ontology checkout named in FCO_ONTOLOGY (its src/ontology directory).
+ROOT = Path(os.environ.get('FCO_ONTOLOGY') or Path(__file__).resolve().parents[1] / 'ontology' / 'src' / 'ontology')
 
 
 class Markup(HTMLParser):
@@ -41,26 +43,27 @@ class ViewerTests(unittest.TestCase):
 
     def graph_with_identity(self, status='candidate'):
         g = Graph()
-        for triple in [(EX.proxy, RDFS.label, Literal('Attested name')),
+        for triple in [(EX.entity, RDFS.label, Literal('Attested name')),
                        (EX.canonical, RDFS.label, Literal('Identified name')),
-                       (EX.ees, FCO.evidencesEntity, EX.proxy),
+                       (EX.entity, RDF.type, FCO.EntityAttestation),
+                       (EX.ees, FCO.hasEvidenceAttestation, EX.entity),
                        (EX.ident, FCO.identifiedFrom, EX.ees),
                        (EX.ident, FCO.identifiedWith, EX.canonical),
                        (EX.ident, FCX.hasStatus, FCX[status])]:
             g.add(triple)
         return g
 
-    def test_candidate_does_not_rename_proxy(self):
+    def test_candidate_does_not_rename_entity(self):
         v = Viewer(self.graph_with_identity())
-        self.assertIsNone(v.canonical(EX.proxy))
-        self.assertEqual(v.entity_name(EX.proxy)['en'], 'Attested name')
-        card = v.render_entity(EX.proxy, self.context(EX.proxy))
+        self.assertIsNone(v.canonical(EX.entity))
+        self.assertEqual(v.entity_name(EX.entity)['en'], 'Attested name')
+        card = v.render_entity(EX.entity, self.context(EX.entity))
         self.assertIn('Identified name', card)
         self.assertNotIn('✓', card)
 
-    def test_validated_identification_renames_proxy(self):
+    def test_validated_identification_renames_entity(self):
         v = Viewer(self.graph_with_identity('validated'))
-        self.assertEqual(v.canonical(EX.proxy), EX.canonical)
+        self.assertEqual(v.canonical(EX.entity), EX.canonical)
 
     def test_conflicting_identifications_do_not_rename(self):
         g = self.graph_with_identity('validated')
@@ -69,30 +72,55 @@ class ViewerTests(unittest.TestCase):
                   (EX.other, FCX.hasStatus, FCX.validated)]:
             g.add(t)
         v = Viewer(g)
-        self.assertIsNone(v.canonical(EX.proxy))
-        self.assertIn('conflicting identifications', v.render_entity(EX.proxy, self.context(EX.proxy)))
+        self.assertIsNone(v.canonical(EX.entity))
+        self.assertIn('conflicting identifications', v.render_entity(EX.entity, self.context(EX.entity)))
 
     def test_external_only_identification_is_recognized(self):
         g = self.graph_with_identity('validated')
         g.remove((EX.canonical, RDFS.label, None))
-        card = Viewer(g).render_entity(EX.proxy, self.context(EX.proxy))
+        card = Viewer(g).render_entity(EX.entity, self.context(EX.entity))
         self.assertIn('✓', card)
         self.assertNotIn('not identified', card)
 
     @staticmethod
-    def context(proxy):
-        return dict(ids={proxy: 'entity'}, attestations=[], mentions=defaultdict(list),
+    def context(entity):
+        return dict(ids={entity: 'entity'}, attestations=[], mentions=defaultdict(list),
                     involved={}, texts={}, num={})
 
-    def test_missing_attested_entity_does_not_crash(self):
+    def test_attestation_without_name_or_kind_does_not_crash(self):
         g = Graph()
         for t in [(EX.source, C4O.hasContent, Literal('Name')),
                   (EX.ea, RDF.type, FCO.EntityAttestation),
                   (EX.ea, FCO.hasSource, EX.source),
                   (EX.mention, FCO.refersToEntityAttestation, EX.ea),
+                  (EX.mention, FCO.surfaceForm, Literal('Name')),
                   (EX.mention, FCO.hasSource, EX.source)]:
             g.add(t)
-        self.assertIn('Attestationen ohne Entität', Viewer(g).render())
+        page = Viewer(g).render()
+        self.assertIn(f'title="{EX.ea}"', page)
+        self.assertIn('<q>Name</q>', page)
+
+    def test_data_with_a_proxy_layer_is_read_as_attestations(self):
+        # fco 0.9.0-0.12.1: mention -> attestation -> fco:attestsEntity -> proxy, and the
+        # evidence set names the proxy. The viewer folds the two nodes when it loads the data.
+        g = Graph()
+        PROXY, ATTESTS, EVIDENCES = FCO.EntityProxy, FCO.attestsEntity, FCO.evidencesEntity
+        for t in [(EX.source, C4O.hasContent, Literal('Petrus')),
+                  (EX.old, RDF.type, PROXY), (EX.old, RDFS.label, Literal('Petrus (proxy, vita RG I 00001)')),
+                  (EX.old, FCO.claimedKind, FCO.Person),
+                  (EX.ea, RDF.type, FCO.EntityAttestation), (EX.ea, RDFS.label, Literal('Entity attestation: Petrus')),
+                  (EX.ea, ATTESTS, EX.old), (EX.ea, FCO.hasSource, EX.source),
+                  (EX.ees, EVIDENCES, EX.old), (EX.ees, FCO.hasEvidenceAttestation, EX.ea),
+                  (EX.mention, FCO.refersToEntityAttestation, EX.ea), (EX.mention, FCO.hasSource, EX.source)]:
+            g.add(t)
+        v = Viewer(g)
+        for gone in (PROXY, ATTESTS, EVIDENCES, EX.ea):
+            self.assertFalse(any(gone in t for t in g), str(gone))
+        self.assertIn((EX.old, RDF.type, FCO.EntityAttestation), g)
+        self.assertIn((EX.old, FCO.hasSource, EX.source), g)
+        self.assertEqual(v.entity_of(EX.mention), EX.old)
+        self.assertEqual(v.set_entity(EX.ees), EX.old)
+        self.assertEqual(v.entity_name(EX.old)['en'], 'Petrus')
 
     def test_vita_transcription_is_not_a_separate_source(self):
         for vita, sources in self.viewer.vitae():
@@ -152,7 +180,6 @@ class ViewerTests(unittest.TestCase):
                       (EX.ea, FCO.hasSource, source)]:
                 g.add(t)
         g.add((EX.ea, RDF.type, FCO.EntityAttestation))
-        g.add((EX.ea, FCO.attestsEntity, EX.proxy))
         page = Viewer(g).render()
         self.assertEqual(page.count(f'title="{EX.ea}"'), 1)
 
@@ -186,7 +213,7 @@ class ViewerTests(unittest.TestCase):
             statement = next(s for s in self.graph.subjects(FCO.usesEntityEvidenceSet, None)
                              if str(s).endswith('Factoid_Provision_Buren_' + suffix))
             ees = self.viewer.one(statement, FCO.usesEntityEvidenceSet)
-            person = self.viewer.one(ees, FCO.evidencesEntity)
+            person = self.viewer.set_entity(ees)
             expected = self.viewer.entity_name(person)['de']
             rows = [row for row in self.page.split('<div class="row')[1:] if '>Hat Beteiligung<' in row.split('<span class="v">')[0]]
             self.assertTrue(any(expected in row for row in rows), expected)
@@ -344,7 +371,7 @@ class ViewerTests(unittest.TestCase):
         self.assertIn('<q>Fredericus Gresser</q>', card)
         self.assertIn('genannt in:', card)
         # The entity card lists the statements that reach it through a mention.
-        entity = self.page[self.page.index(f'title="{rgi.EA_Gresser_01928}"'):]
+        entity = self.page[self.page.index(f'title="{rgi.Gresser_01928}"'):]
         self.assertIn('Fredericus Gresser', entity)
 
     def test_superseded_mention_is_read_at_its_successor(self):
@@ -352,11 +379,11 @@ class ViewerTests(unittest.TestCase):
         for t in [(EX.src, C4O.hasContent, Literal('ipsum et Petrum')),
                   (EX.f, RDF.type, FCO.Factoid), (EX.f, FCO.hasSource, EX.src), (EX.f, FCO.assertsEvent, EX.e),
                   (EX.e, FCO.hasParticipation, EX.p), (EX.p, FCO.participatingActor, EX.m1),
-                  (EX.m1, FCO.refersToEntityAttestation, EX.ea1), (EX.m1, FCO.hasSource, EX.src),
+                  (EX.m1, FCO.refersToEntityAttestation, EX.wrong), (EX.m1, FCO.hasSource, EX.src),
                   (EX.m1, FCX.supersededBy, EX.m2),
-                  (EX.m2, FCO.refersToEntityAttestation, EX.ea2), (EX.m2, FCO.hasSource, EX.src),
-                  (EX.ea1, RDF.type, FCO.EntityAttestation), (EX.ea1, FCO.attestsEntity, EX.wrong), (EX.ea1, FCO.hasSource, EX.src),
-                  (EX.ea2, RDF.type, FCO.EntityAttestation), (EX.ea2, FCO.attestsEntity, EX.right), (EX.ea2, FCO.hasSource, EX.src),
+                  (EX.m2, FCO.refersToEntityAttestation, EX.right), (EX.m2, FCO.hasSource, EX.src),
+                  (EX.wrong, RDF.type, FCO.EntityAttestation), (EX.wrong, FCO.hasSource, EX.src),
+                  (EX.right, RDF.type, FCO.EntityAttestation), (EX.right, FCO.hasSource, EX.src),
                   (EX.wrong, RDFS.label, Literal('Johannes')), (EX.right, RDFS.label, Literal('Gerardus'))]:
             g.add(t)
         viewer = Viewer(g)
@@ -428,18 +455,18 @@ class ViewerTests(unittest.TestCase):
         g = self.graph_with_identity()
         g.set((EX.canonical, RDFS.label, Literal('Attested name')))
         v = Viewer(g)
-        card = v.render_entity(EX.proxy, self.context(EX.proxy))
+        card = v.render_entity(EX.entity, self.context(EX.entity))
         reading_view = card.split('<details class="lvl3 entity-technical">')[0]
         self.assertIn('identifiedWith', reading_view)
         self.assertNotIn('EntityEvidenceSet', reading_view)
-        self.assertIsNone(v.canonical(EX.proxy))
+        self.assertIsNone(v.canonical(EX.entity))
 
     def test_evidence_set_contains_its_attestations(self):
         # RG VI 02029: Schulteti's evidence set holds his one attestation in the vita (Rule 5.2),
         # whose sources are the head and /1.
         ladders = [part.split('</details>')[0] for part in self.page.split('class="lvl3 entity-technical"')[1:]]
         section = next(l for l in ladders if 'rgi:EES_Schulteti</code>' in l).split('rgi:EES_Schulteti</code>')[1]
-        self.assertEqual(section.count('<code title="https://hisqu.de/rgi#EA_Schulteti'), 1)
+        self.assertEqual(section.count('<code title="https://hisqu.de/rgi#Schulteti_att'), 1)
         self.assertIn('Kopf der Petentenvita', section)
         self.assertIn('RG VI 02029/1', section)
 

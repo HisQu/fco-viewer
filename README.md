@@ -19,10 +19,12 @@ python3 -m unittest discover -s tests -v
 ```
 
 To view data against a newer ontology, update the submodule
-(`git -C ontology checkout <commit>`) and rerun the tests.
+(`git -C ontology checkout <commit>`) and rerun the tests. To test against another
+checkout without moving the submodule, name its `src/ontology` directory in
+`FCO_ONTOLOGY`.
 
 The viewer does not reason. The fixtures state the most specific class only, and a
-source-near proxy states its kind as `fco:claimedKind` (fco 0.9.0, rgo 0.12.0); the
+entity attestation states its kind as `fco:claimedKind` (fco 0.13.0); the
 viewer reads the superclasses from the ontology modules, so it shows the fixtures
 and their generated closure (`ontology/src/tools/closure.py`) alike.
 
@@ -62,8 +64,11 @@ level.
 
 A claim does not point at an entity (fco 0.12.0): its participants, benefices and
 objects are the mentions it hangs on. The viewer follows each mention to the
-entity it is bundled with now (mention → attestation → proxy) and names that
-entity; the technical level shows the mention's words beside it. A mention that
+entity attestation it is bundled with now and names that entity; the technical
+level shows the mention's words beside it. The attestation is the vita's record of
+the entity (fco 0.13.0). Data of fco 0.9.0 to 0.12.1, where a separate proxy node
+stood behind the attestation (`fco:attestsEntity`, `fco:evidencesEntity`), is read
+all the same: the viewer folds the two nodes into one when it loads the data. A mention that
 was given to another entity is read at its successor, and the first reading stays
 visible as "Ursprüngliche Extraktion" at the technical level.
 
