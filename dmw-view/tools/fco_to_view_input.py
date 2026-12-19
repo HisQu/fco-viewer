@@ -12,12 +12,15 @@ server reads recorded data and writes the view's data (`dmw-regest-view/2`). Wit
 checkout>` it runs that command for you (it needs `uv`); without, it writes the Turtle and prints
 the command. The statements are cut as DMW's extraction writes them:
 
-- one statement per source text: its type, label, date record and archive location (the first
-  also names the vita), anchored to the words of its date or archive reference, else its first word;
+- one statement per source text: its type, label, date records and archive locations, on the text
+  and on its source citations (the first also names the vita), anchored to the words of its date
+  or archive reference, else its first word;
 - one per factoid, inference and clause reading: the node itself and what it owns (its event
   or state, participations, clauses, amounts, date records, blank nodes), anchored to its own
-  oa:hasTarget spans; entity proxies, source texts and other statements are named, not copied;
-- one per entity mention: the mention, its attestation and the entity it attests, anchored to
+  oa:hasTarget spans; entity attestations, mentions, source texts and other statements are named,
+  not copied;
+- one per entity mention: the mention and the attestation it refers to (fco 0.13: the entity
+  record, with its claimed kind and name; the first mention also gives its links), anchored to
   the mention's span.
 
 Offsets are code points in the vita's text: its source texts joined by a blank line.
@@ -84,7 +87,9 @@ class Cutter:
                                  key=lambda a: (len(viewer.derived_closure(a)), str(a)))
         self.statements = set(self.factoids) | set(self.inferences) | set(self.readings)
         self.contents = {c: a for a in self.statements for c in viewer.contents(a)}
-        self.proxies = set(self.g.objects(None, FCO.attestsEntity))
+        # The entity records (fco 0.13.0: the attestation itself; Viewer folds older data into this form). A statement
+        # names one, as it named a proxy before; the statement of its first mention describes it.
+        self.proxies = set(self.g.subjects(RDF.type, FCO.EntityAttestation))
         self.mentioned = set()
 
     def owned(self, node, owner):
@@ -95,10 +100,14 @@ class Cutter:
             return False
         if node in self.contents and self.contents[node] != owner:
             return False
-        if (node, FCO.evidencesEntity, None) in self.g:
-            return True  # an evidence set: its link to its entity (NOT_FOLLOWED keeps out its attestations)
+        if (node, FCO.hasEvidenceAttestation, None) in self.g:
+            return True  # an evidence set: its link to its entity records (NOT_FOLLOWED keeps out their descriptions)
         if (node, C4O.hasContent, None) in self.g:
             return False
+        if (node, FCO.refersToEntityAttestation, None) in self.g:
+            return False  # a mention is a statement of its own (below), which a claim names in its slot
+        if (node, RGO.amount, None) in self.g:
+            return True  # an amount: its value and currency are what the statement says, labelled or not
         if node in self.contents or any((None, p, node) in self.g for p in OWNING):
             return True  # its event or state, a participation, a clause: labelled or not, the statement's own
         # A term of the ontology or an individual of its own (a currency, a status) is named.
@@ -117,9 +126,12 @@ class Cutter:
                 out += self.describe(o, owner, seen)
             elif o in self.proxies and not self.mentioned_here(o):
                 out += self.name(o)
-            elif p not in NOT_FOLLOWED and isinstance(o, URIRef) and o not in self.proxies and o not in self.statements \
-                    and o not in self.srcs and (o, RDFS.label, None) in self.g:
-                out += self.name(o)  # an individual of the data, such as a role: its name, where the statement names it
+            elif (p not in NOT_FOLLOWED or p == PROV.wasGeneratedBy) and isinstance(o, URIRef) and o not in self.proxies \
+                    and o not in self.statements and o not in self.srcs and (o, RDFS.label, None) in self.g \
+                    and (o, FCO.refersToEntityAttestation, None) not in self.g:
+                # An individual of the data, such as a role, or the run that made the statement: its name and class,
+                # where the statement names it, so the view reads a run as evidence by its class.
+                out += self.name(o)
         return out
 
     def mentioned_here(self, proxy):
@@ -156,21 +168,33 @@ class Cutter:
         for src in self.srcs:
             for m in sorted(self.anchored[src]):
                 ea = self.v.one(m, FCO.refersToEntityAttestation)
-                proxy = self.v.one(ea, FCO.attestsEntity) if ea is not None else None
-                if proxy is None:
+                if ea is None:
                     continue
-                self.mentioned.add(proxy)
-                mentions.append((m, ea, proxy, src))
-        for i, src in enumerate(self.srcs):
-            triples = self.name(src)
+                first = ea not in self.mentioned
+                self.mentioned.add(ea)
+                mentions.append((m, ea, src, first))
+
+        def dated(holder):
+            """What heads a text, said of `holder` (the text or a source citation): its date records and archive
+            references, each described or named."""
+            out = []
             for p in (FCX.dateRecord, RGO.hasLocationInArchive):
-                for o in self.g.objects(src, p):
-                    triples.append(triple(src, p, o))
-                    triples += self.describe(o, src, set()) if isinstance(o, BNode) or (o, RDFS.label, None) not in self.g else self.name(o)
+                for o in sorted(self.g.objects(holder, p), key=written):
+                    out.append(triple(holder, p, o))
+                    out += self.describe(o, holder, set()) if isinstance(o, BNode) or (o, RDFS.label, None) not in self.g else self.name(o)
+            return out
+
+        for i, src in enumerate(self.srcs):
+            # A regest's date and Fundstellen stand on its source citations (rgo 0.17: rgo:hasSourceCitation).
+            citations = sorted(self.g.objects(src, RGO.hasSourceCitation), key=written)
+            triples = self.name(src) + dated(src)
+            for citation in citations:
+                triples += [triple(src, RGO.hasSourceCitation, citation), *self.name(citation), *dated(citation)]
             if i == 0 and self.vita is not None:
-                triples += self.name(self.vita) + [triple(self.vita, p, src) for p in (RGO.hasVitaHead, RGO.hasRegesta) if (self.vita, p, src) in self.g]
-            words = [str(self.v.one(r, FCX.originalExpression) or "") for r in self.g.objects(src, FCX.dateRecord)]
-            words += [str(self.v.one(loc, RDFS.label) or "").split(" (")[0] for loc in self.g.objects(src, RGO.hasLocationInArchive)]
+                triples += self.name(self.vita) + [triple(self.vita, p, src) for p in (RGO.hasVitaHead, RGO.hasRegest) if (self.vita, p, src) in self.g]
+            holders = [src, *citations]
+            words = [str(self.v.one(r, FCX.originalExpression) or "") for h in holders for r in self.g.objects(h, FCX.dateRecord)]
+            words += [str(self.v.one(loc, RDFS.label) or "").split(" (")[0] for h in holders for loc in self.g.objects(h, RGO.hasLocationInArchive)]
             # A text without a date or archive reference in its words stands at its first word, so it has a place.
             words.append(self.texts[src].split(" ")[0])
             evidence = next((span for w in words if (span := self.find(w.strip("<>() "), src))), [])
@@ -179,10 +203,20 @@ class Cutter:
             src = self.v.one(a, FCO.hasSource)
             evidence = self.spans(a, src) if src in self.srcs else []
             add(self.describe(a, a, set()), evidence, self.note(a, language))
-        for m, ea, proxy, src in mentions:
+        for m, ea, src, first in mentions:
             triples = [triple(m, RDF.type, t) for t in self.g.objects(m, RDF.type)]
-            triples += [triple(m, FCO.refersToEntityAttestation, ea), triple(ea, RDF.type, FCO.EntityAttestation),
-                        triple(ea, FCO.attestsEntity, proxy), *self.name(proxy)]
+            triples += [triple(m, FCO.refersToEntityAttestation, ea), *self.name(ea)]
+            triples += [triple(ea, FCO.claimedKind, k) for k in sorted(self.g.objects(ea, FCO.claimedKind), key=written)]
+            if first:
+                # The record's own links (a benefice's place, its office), once, with its first mention.
+                for p, o in sorted(self.g.predicate_objects(ea), key=lambda po: (written(po[0]), written(po[1]))):
+                    if p in (RDF.type, RDFS.label, RDFS.comment, FCO.claimedKind, FCO.hasSource, OA.hasTarget) or p in NOT_FOLLOWED:
+                        continue
+                    triples.append(triple(ea, p, o))
+                    if isinstance(o, BNode):
+                        triples += self.describe(o, m, set())
+                    elif isinstance(o, URIRef) and o not in self.statements and o not in self.srcs and (o, RDFS.label, None) in self.g:
+                        triples += self.name(o)
             add(triples, self.spans(m, src))
         return statements
 
