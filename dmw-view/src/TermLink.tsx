@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { useRegestActions, type TermLinkProps } from "./actions";
-import { sentenceCase, termName } from "./host";
+import { kindName, termName } from "./host";
 import { DetailLevelContext } from "./statements/detailLevel";
 
 /** A term by its name in the reader's language, a link where the page gives one; its IRI shows on hover at Technical. */
@@ -19,6 +19,3 @@ export function KindLink({ iri, commit, cards }: Omit<TermLinkProps, "children">
   const { i18n } = useTranslation();
   return <TermLink iri={iri} commit={commit} cards={cards}>{kindName(iri, cards, i18n.resolvedLanguage ?? "en")}</TermLink>;
 }
-
-/** A kind's name as `KindLink` shows it, for a kind read as words. */
-export const kindName = (iri: string, cards: TermLinkProps["cards"], language: string): string => sentenceCase(termName(iri, cards, language));

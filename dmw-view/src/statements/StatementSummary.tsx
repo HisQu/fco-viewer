@@ -5,8 +5,8 @@ import { useCardMore } from "./useCardMore";
 import { statementCard, statementStatus, type StatementCard } from "./statementCard";
 import { readAmount, readDate, type AmountReadingShape, type DateReadingShape } from "./valueReadings";
 import StatementRow from "./StatementRow";
-import TermLink, { KindLink, kindName } from "../TermLink";
-import { classNames, orderedLabels, type TermCards } from "../host";
+import TermLink, { KindLink } from "../TermLink";
+import { classNames, kindName, orderedLabels, type TermCards } from "../host";
 import { Chip } from "../parts";
 import { classesAbove, type Individual, mostSpecificClasses, type NestedDescription, type NestedValue, nestSaid, type ParticipationShape, type RoleWordShape, type StatementCardShape, type StatementLayout, type StatementValue } from "./statementModel";
 
