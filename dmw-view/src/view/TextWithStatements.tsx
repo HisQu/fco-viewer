@@ -6,6 +6,7 @@ import PartStatements, { type StatementExtra } from "./PartStatements";
 import { nameInDocument, partFacts, regestSummary, sourceTextCount, type TextFacts } from "./regestFacts";
 import RegestHeader, { PartEntityBox, RegestOpening, TextHead } from "./RegestHeader";
 import RegestSections from "./RegestSections";
+import StatementsSection from "./StatementsSection";
 import type { EntityExtra } from "./entities/EntityCards";
 import { documentEntities, entityKey, entityOfKey } from "./entities/regestEntities";
 import { clauseLinks, clauseReadings, withoutReadClauses } from "./clauseReadings";
@@ -385,10 +386,8 @@ function TextWithStatements({ document, regest, accepted, views: aboxViews, acti
   for (const [segmentPath, items] of partLines) if (items.some(isStatement) || !asides.has(segmentPath)) asides.set(segmentPath, statementsOf(segmentPath, items));
   // Annotations: the set alone on the text, without statement marks, cards or their header (document-view.md §1).
   const withStatements = representation === "statements";
-  // A reading round's statements after the entities, under one heading as the entities have (the round's picture
-  // review, 18 Dec: headed by their text's name, they repeated the text box's heading); the text's name only tells
-  // the parts apart.
-  const statementParts = entitiesFirst && withStatements ? [...partLines].filter(([, items]) => items.some(isStatement)) : [];
+  // A reading round's statements, after the entities (`StatementsSection`).
+  const statementParts = entitiesFirst && withStatements ? [...partLines].filter(([, items]) => items.some(isStatement)).map(([key]) => key) : [];
   // The jump line names the page's parts in the page's order.
   const jumps = [...textNames].map(([segmentPath, name]) => ({ target: `segment-${segmentPath}`, name: nameInDocument(name, documentName) }));
   const conclusionsJump = conclusions.length === 0 ? [] : [{ target: "regest-conclusions", name: t("sources.document.conclusions.title") }];
@@ -464,17 +463,7 @@ function TextWithStatements({ document, regest, accepted, views: aboxViews, acti
         }}
       />
       {entitiesFirst ? sections("entities") : null}
-      {statementParts.length === 0 ? null : (
-        <section id="regest-statements" aria-labelledby="regest-statements-title" className="space-y-3 py-3">
-          <h3 id="regest-statements-title" className="app-title text-base font-semibold">{t("sources.document.added.statements")}</h3>
-          {statementParts.map(([key, items]) => (
-            <div key={key} className="space-y-1">
-              {statementParts.length > 1 ? <h4 className="app-label text-xs uppercase tracking-wide">{textNames.get(placement.sourcePaths.get(key) ?? key)}</h4> : null}
-              {statementsOf(key, items)}
-            </div>
-          ))}
-        </section>
-      )}
+      <StatementsSection parts={statementParts} nameOf={(key) => textNames.get(placement.sourcePaths.get(key) ?? key)} statementsOf={(key) => statementsOf(key, partLines.get(key) ?? [])} />
       {unplacedLines.length === 0 || !withStatements ? null : (
         <section className="space-y-1 py-3">
           <h4 className="app-label text-xs">{t("sources.document.regest.unplaced")}</h4>
